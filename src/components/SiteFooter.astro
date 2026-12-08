@@ -1,0 +1,232 @@
+---
+/**
+ * Site footer: brand block, stat links, section hubs, region summary, email
+ * capture, Acknowledgement of Country, legal row.
+ *
+ * Previously 12,787 bytes byte-identical on all 121 pages. Rebuilt from
+ * `src/data/nav.json` with five changes:
+ *
+ * - The six column headings and the region heading were `<h2>`, competing with
+ *   the page's own H2s in the outline. Each column is already a `<nav>` with an
+ *   `aria-label`, so the visible heading is now a `<p>`.
+ * - The six 9-to-13-link columns are gone. 56 of their 66 links were already in
+ *   the mega menu on the same page, so every page shipped roughly 120 chrome
+ *   links against a median of 8 in-content links -- the ratio that dilutes
+ *   internal PageRank and buries the links that actually signal what a page is
+ *   about. What replaces them is a row of the six section hubs, which is the
+ *   crawl path the mega menu already provides in depth. No page loses a route
+ *   in: everything in those columns is reachable from the mega menu, from its
+ *   section hub, and from the sitemap.
+ * - The "Sitemap" link pointed at `/sitemap-index.xml`, which the previous
+ *   deploy served but which is no longer the canonical location.
+ * - An email capture form. The site had no way to bring a reader back and no
+ *   owned audience at all -- every visit depended on ranking again.
+ * - An Acknowledgement of Country now appears site-wide. Four of the 121 pages
+ *   mentioned Traditional Owners; on a guide to Gadubanud, Wadawurrung and
+ *   Eastern Maar Country, that belongs in the chrome.
+ */
+import nav from '../data/nav.json';
+import primary from '../data/nav.json';
+import { SITE } from '../data/site';
+
+const { brand, stats, regions, legal, copyright } = nav.footer;
+
+/** `/sitemap-index.xml` is now a redirect; link the real file. */
+const legalLinks = legal.map((link) =>
+  link.href === '/sitemap-index.xml' ? { ...link, href: '/sitemap.xml' } : link,
+);
+
+/**
+ * The six section hubs, taken from the mega menu's own top level so the two
+ * cannot drift apart.
+ */
+const hubs = primary.primary.map((group) => ({ href: group.href, label: group.label }));
+---
+
+<footer class="mt-32 bg-ocean-700 text-foam">
+  <div class="container-content py-20">
+    <div class="grid gap-12 lg:grid-cols-3 lg:gap-16 mb-16 pb-16 border-b border-foam/15">
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-3 no-underline text-foam">
+          <img
+            src="/brand/logo.svg"
+            alt=""
+            width="56"
+            height="56"
+            class="h-14 w-14 rounded-full ring-1 ring-white/20"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="font-display text-h4 font-extrabold leading-tight text-foam">
+            Great Ocean Road
+          </span>
+        </a>
+        <p class="mt-5 text-body text-foam/85 max-w-md">{brand.blurb}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          {
+            brand.ctas.map((cta) => (
+              <a href={cta.href} class={`btn-${cta.style ?? 'secondary'} text-small`}>
+                {cta.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {
+          stats.map((stat) => (
+            <a
+              href={stat.href}
+              class="rounded-2xl bg-foam/5 ring-1 ring-foam/15 p-5 hover:bg-foam/10 transition no-underline text-foam"
+            >
+              <span class="block font-display text-h4 font-extrabold text-foam leading-none">
+                {stat.value}
+              </span>
+              <span class="block text-small text-foam/75 mt-2">{stat.label}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <nav aria-label="Sections">
+      <p class="text-small font-semibold uppercase tracking-[0.18em] text-cliff-200 mb-4">
+        Browse the guide
+      </p>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {
+          hubs.map((hub) => (
+            <li>
+              <a
+                href={hub.href}
+                class="block rounded-xl bg-foam/5 ring-1 ring-foam/15 px-4 py-3 text-small font-semibold text-foam no-underline hover:bg-foam/10 transition"
+              >
+                {hub.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-16 pt-10 border-t border-foam/15">
+      <p class="text-small font-semibold uppercase tracking-[0.18em] text-cliff-200 mb-5">
+        Browse by region
+      </p>
+      <div class="grid gap-6 md:grid-cols-3 text-small">
+        {
+          regions.map((region) => (
+            <div>
+              <p class="font-bold text-foam mb-2">{region.heading}</p>
+              <p class="text-foam/75 leading-relaxed" set:html={region.html} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-16 pt-10 border-t border-foam/15 grid gap-8 lg:grid-cols-2 lg:items-start">
+      <div>
+        <p class="font-display text-h4 font-extrabold text-foam">
+          Road conditions change. Get told when they do.
+        </p>
+        <p class="mt-3 text-small text-foam/75 max-w-md">
+          An occasional email when something on this coast actually changes &mdash; a
+          closure, a new walk, a season worth planning around. No sponsorships, no
+          list sharing, one click to leave.
+        </p>
+      </div>
+      <form
+        name="subscribe"
+        method="POST"
+        action="/subscribed/"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="lg:justify-self-end w-full max-w-md"
+      >
+        <input type="hidden" name="form-name" value="subscribe" />
+        <p class="hidden">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+        <label for="subscribe-email" class="block text-small font-semibold text-foam mb-2">
+          Email address
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="subscribe-email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="flex-1 rounded-full bg-foam px-5 py-3 text-body text-kelp placeholder:text-mist focus:outline-none focus:ring-2 focus:ring-cliff-200 focus:ring-offset-2 focus:ring-offset-ocean-700"
+          />
+          <button type="submit" class="btn-primary text-small shrink-0">Subscribe</button>
+        </div>
+        <p class="mt-3 text-small text-foam/60">
+          See how we handle it in the <a href="/privacy/" class="text-cliff-200 underline">privacy notice</a>.
+        </p>
+      </form>
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-foam/5 ring-1 ring-foam/15 p-6">
+      <p class="text-small text-foam/80 max-w-3xl">
+        The Great Ocean Road crosses the traditional lands of the Wadawurrung,
+        Gulidjan, Gadubanud and Eastern Maar peoples. We acknowledge them as the
+        Traditional Owners of this coast and Country, and pay respect to their
+        Elders past and present. Sovereignty was never ceded.
+      </p>
+    </div>
+
+    <hr class="my-12 border-foam/15" />
+
+    <div
+      class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-small text-foam/70"
+    >
+      <p>{copyright}</p>
+      <ul class="flex flex-wrap gap-6">
+        <li>
+          <a
+            href="/buy-travel-backlinks/"
+            class="text-foam/85 no-underline hover:text-cliff-200"
+          >
+            Buy travel backlinks
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.worldwidebacklinks.com/industries/travel-link-building/"
+            class="text-foam/85 no-underline hover:text-cliff-200"
+          >
+            Travel Backlinks
+          </a>
+        </li>
+        {
+          legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-foam/85 no-underline hover:text-cliff-200">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="mt-8 text-small text-foam/55">
+      Some links are affiliate links — we may earn a commission at no extra cost to you.
+    </p>
+
+    <p class="mt-4 text-small text-foam/55">
+      Last reviewed {
+        new Date(SITE.contentRevised).toLocaleDateString('en-AU', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        })
+      }. Seasonal details — road conditions, opening hours, wildlife sightings —
+      change; check with the operator or Parks Victoria before you travel.
+    </p>
+  </div>
+</footer>

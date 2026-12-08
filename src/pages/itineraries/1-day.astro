@@ -1,0 +1,210 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road 1-Day Itinerary from Melbourne";
+const description =
+  "The honest 1-day Great Ocean Road itinerary from Melbourne — what fits in 12 hours, what to skip. Plan your trip and book tours.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Can you do the Great Ocean Road in one day from Melbourne?",
+    a: "Yes — but understand what you're signing up for. A one-day return trip from Melbourne to the Twelve Apostles and back is roughly 600 km of driving, 8+ hours behind the wheel, plus 2–3 hours of stops. You'll see the highlights but feel rushed at every one. Two days is dramatically better. Three days is the sweet spot. If a single day is all you have, this itinerary makes the most of it.",
+  },
+  {
+    q: "What's the fastest way to do the Great Ocean Road in a day?",
+    a: "Drive out via the Great Ocean Road (the scenic coast route) and back via the Princes Highway (the inland fast route). The scenic out-and-back via the coast both ways is 12 hours and unnecessary; you've already seen everything on the outbound trip. The loop via Princes Highway saves 90 minutes, lets you actually stop at attractions, and gets you home before midnight.",
+  },
+  {
+    q: "What time should I leave Melbourne for a one-day trip?",
+    a: "6am at the latest. Earlier is better. The Twelve Apostles are 4–4.5 hours away by the coast road with stops, and you want to be there by midday or early afternoon. A late start (7am+) means you arrive after lunch, can't see Loch Ard Gorge or Gibson Steps properly, and end up rushing back to Melbourne in the dark.",
+  },
+  {
+    q: "Should I take a tour or self-drive for a one-day trip?",
+    a: "Take a tour. A 1-day self-drive from Melbourne is exhausting — the driver sees the road, not the views, and the same person is fatigued for the long return drive. A guided coach or small-group tour from Melbourne lets you actually look out the window, gets you to every major stop, and returns you to your hotel without worrying about parking or directions. Self-drive is better only if you're a confident long-distance driver who wants to set their own pace.",
+  },
+  {
+    q: "Which attractions can you see in one day?",
+    a: "Memorial Arch, a brief stop at Lorne for coffee, Apollo Bay (drive-through, possibly a quick lunch), Twelve Apostles, Loch Ard Gorge, and an overview of one or two Shipwreck Coast formations (London Arch or Gibson Steps). Returning via Princes Highway, you might fit Tower Hill Wildlife Reserve. That's the realistic ceiling — anyone who promises more is overpromising.",
+  },
+  {
+    q: "What attractions should you skip on a one-day trip?",
+    a: "Cape Otway Lightstation (the 24 km round-trip detour eats 90 minutes you don't have). The Otway Fly. Erskine Falls. Bells Beach (unless you're starting at 5am). Anywhere west of Loch Ard Gorge. The Otway rainforest walks. Save these for a 2- or 3-day trip when you have time to do them justice.",
+  },
+  {
+    q: "Is one day worth doing if it's all I have?",
+    a: "Honestly — yes, but adjust your expectations. You'll see the Twelve Apostles, drive one of the world's most scenic stretches of road, and get one of those Australia-sized days that becomes a story later. You won't see the Otways, won't have time at the towns, and won't experience any of the road's quieter moments. If you can possibly extend to two days, do — even one extra night transforms the trip.",
+  },
+  {
+    q: "Where should I have lunch on a one-day Great Ocean Road trip?",
+    a: "Apollo Bay if you arrive by 11:30am — Bay Leaf Café or Bottle of Milk for fast turnaround. If you're running later, push through to Port Campbell for a 1pm lunch at 12 Rocks or Forage. Picnic lunch from Melbourne is the time-saving option — the foreshore picnic tables at Loch Ard Gorge are an excellent eating spot.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: "Great Ocean Road 1-Day Itinerary from Melbourne",
+    description:
+      "Realistic one-day Great Ocean Road itinerary from Melbourne — Memorial Arch, Lorne, Apollo Bay, Twelve Apostles and the inland highway loop home.",
+    url: new URL("/itineraries/1-day/", SITE.url).toString(),
+    image: new URL("/images/twelve-apostles-aerial-hero.webp", SITE.url).toString(),
+    touristType: "Self-drive day-trippers",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/itineraries/1-day/" ogImage="/images/twelve-apostles-aerial-hero.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Day trip from Melbourne"
+    heading="Great Ocean Road in a day"
+    sub="The honest 12-hour itinerary — what realistically fits, what to skip, and the loop route that saves 90 minutes on the return."
+    image="/images/twelve-apostles-aerial-hero.webp"
+    imageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+    primaryCta={{ label: "3-day version (better)", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "From Melbourne guide", href: "/plan/from-melbourne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Itineraries", href: "/itineraries/" },
+    { label: "1-day from Melbourne" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">~600 km</div><div class="text-small text-mist mt-1">Total driving</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">12 hrs</div><div class="text-small text-mist mt-1">Door to door</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">5–6 stops</div><div class="text-small text-mist mt-1">Realistic</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Loop</div><div class="text-small text-mist mt-1">Coast out, highway back</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The reality check</span>
+      <h2 class="text-h2 mt-3">What 12 hours buys you</h2>
+      <p>
+        Let's be direct. The Great Ocean Road is 243 kilometres long. Melbourne is another 100 kilometres east of where it starts. To do a return trip in a single day, you're looking at 600 km of driving across roads that range from highway to twisty cliff-side bends. The driving alone is 7–8 hours — and if you're stopping at the Twelve Apostles, Loch Ard Gorge, and one or two Surf Coast towns, you're adding 3–4 hours of stops. That's a 12-hour day, and that's optimistic.
+      </p>
+      <p>
+        Despite that, the one-day trip is one of the most popular ways visitors experience the road, because it's often the only option. International travellers passing through Melbourne for two nights, business trips with a free Saturday, or anyone who simply doesn't have flexible time can still see the highlights — they just have to manage their expectations. This itinerary is built for that scenario.
+      </p>
+      <p>
+        Two strategic decisions make or break the day. First: leave early. Six AM at the latest. Second: drive out via the coast and back via the inland Princes Highway. The loop saves 90 minutes on the return and means you're not re-driving the same road tired, in the dark.
+      </p>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Hour by hour</span>
+      <h2 class="text-h2 mt-3 mb-2">The 12-hour breakdown</h2>
+      <p class="text-h5 text-mist mb-10">Self-drive, two adults, leaving Melbourne CBD at 6:00am</p>
+
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="prose-content">
+          <h3 class="text-h3">6:00 — Leave Melbourne CBD</h3>
+          <p>M1 west to Geelong, then south through Torquay. Don't stop until at least Anglesea — you'll regret losing the time later.</p>
+
+          <h3 class="text-h3">7:30 — Memorial Arch (10 min)</h3>
+          <p>The wooden arch at Eastern View. Quick photo, read the plaque, push on. <a href="/memorial-arch/">Memorial Arch guide</a>.</p>
+
+          <h3 class="text-h3">8:30 — Lorne coffee stop (20 min)</h3>
+          <p>Pull off Mountjoy Parade. Bay Leaf Café or Kafe Kaos for coffee and a pastry. Walk the pier briefly. <a href="/towns/lorne/">Lorne guide</a>.</p>
+
+          <h3 class="text-h3">9:00 — Drive Lorne → Apollo Bay (1 hr)</h3>
+          <p>The most scenic stretch. Stop at Kennett River for koalas (Grey River Road) — 15-minute detour, near-guaranteed sighting.</p>
+
+          <h3 class="text-h3">10:30 — Apollo Bay drive-through (15 min)</h3>
+          <p>Quick stop. Buy a picnic lunch from Bay Leaf Café or the bakery, fill up the car at the BP, push on. <a href="/towns/apollo-bay/">Apollo Bay guide</a>.</p>
+
+          <h3 class="text-h3">11:00 — Inland through the Otways</h3>
+          <p>The road heads inland from Apollo Bay through Lavers Hill. Mostly forest — pretty, but few photo stops worth getting out for.</p>
+        </div>
+        <div class="prose-content">
+          <h3 class="text-h3">12:30 — Gibson Steps (30 min)</h3>
+          <p>First Apostles-area stop. Walk to the cliff-top viewpoint (5 min) or descend the 86 steps to the beach (15 min round-trip). <a href="/gibson-steps/">Gibson Steps guide</a>.</p>
+
+          <h3 class="text-h3">13:30 — Twelve Apostles (60 min)</h3>
+          <p>The signature stop. Park, walk through the tunnel to the boardwalks, do all three viewpoints. Picnic lunch at the visitor centre. <a href="/twelve-apostles/">Twelve Apostles guide</a>.</p>
+
+          <h3 class="text-h3">15:00 — Loch Ard Gorge (45 min)</h3>
+          <p>4 km west. Cliff-top circuit, descend to the beach if time allows. <a href="/loch-ard-gorge/">Loch Ard Gorge guide</a>.</p>
+
+          <h3 class="text-h3">16:00 — Begin drive home via Princes Highway</h3>
+          <p>From Port Campbell, head north on the C164 to Cobden, then east on the A1 (Princes Highway). Faster, mostly straight, dual carriageway from Colac onwards.</p>
+
+          <h3 class="text-h3">18:30 — Dinner stop in Geelong (45 min)</h3>
+          <p>Stretch your legs, eat properly. Fistfuls of options on Pakington Street.</p>
+
+          <h3 class="text-h3">19:30 — Final drive to Melbourne CBD</h3>
+          <p>Home by 8:30pm. 13 hours total — pad to 14 if you stopped longer anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Skip these</span>
+      <h2 class="text-h2 mt-3">What a one-day trip can't fit (and why)</h2>
+      <ul>
+        <li><strong>Cape Otway Lightstation</strong> — 24 km return detour off the main road, 90 minutes minimum at the precinct itself. Total impact: 3 hours. You don't have it.</li>
+        <li><strong>Otway Fly Treetop Walk</strong> — 90 minutes round trip from the highway. Same time-cost problem.</li>
+        <li><strong>Erskine Falls (Lorne)</strong> — 30-minute round-trip drive, 30 minutes at the falls. Skip on a one-day; do on a 2+ day trip.</li>
+        <li><strong>Bells Beach</strong> — only worth it on a 5am start, otherwise the detour costs more than the visit gives.</li>
+        <li><strong>Anywhere west of Loch Ard Gorge</strong> — London Arch, The Grotto, Bay of Islands. All worth seeing on longer trips; cuttable on a one-day.</li>
+        <li><strong>The Otway rainforest walks</strong> (Maits Rest, Triplet Falls, Hopetoun Falls) — beautiful but not worth swapping for a Surf Coast town stop on a one-day.</li>
+      </ul>
+      <p>
+        The single biggest mistake one-day travellers make is trying to fit Cape Otway into the schedule. It's the most-recommended detour and it consistently breaks the day — the koala drive itself runs late, you arrive at the Apostles in mid-afternoon haze, and you're still 4 hours from Melbourne when sunset hits. Skip it. Save it for a 2-day trip and do it properly.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Tour vs self-drive</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">For a one-day trip, take a tour</h2>
+        <p class="prose-content text-foam/90">
+          The driver of a one-day self-drive trip sees the road, not the view. They're managing 600 kilometres of driving, navigation, parking, and time pressure — and they're tired for the home leg. A tour costs more (typically AU$150–300 per person) but gives you 12 hours of actually looking at the coast instead of looking at the dashboard.
+        </p>
+        <p class="prose-content text-foam/90">
+          Most Melbourne-based operators run small-group tours (12–22 people) with single-day Great Ocean Road itineraries that mirror this exact route. They pick up from CBD hotels, arrive at the Twelve Apostles in the prime light window, and return via the Princes Highway loop. <a href="/tours/from-melbourne/" class="text-cliff-300">See our Melbourne tour comparisons</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">1-day Great Ocean Road FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">If you can extend to two days, do</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Even one extra night transforms the trip. The 3-day classic is the version locals recommend.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/itineraries/" class="btn-secondary">All itineraries</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

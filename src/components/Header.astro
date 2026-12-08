@@ -1,0 +1,259 @@
+---
+import { MEGA_NAV } from "../data/site";
+
+export interface Props {
+  /** When true, header is overlaid on a hero with transparent bg + blur on scroll. */
+  transparent?: boolean;
+}
+const { transparent = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<header
+  class:list={[
+    "fixed top-0 left-0 right-0 z-40 transition-all duration-300 group/header",
+    transparent
+      ? "bg-transparent text-foam [&.scrolled]:bg-foam/95 [&.scrolled]:backdrop-blur-md [&.scrolled]:text-ocean-700 [&.scrolled]:shadow-card"
+      : "bg-foam/95 backdrop-blur-md text-ocean-700 shadow-card",
+  ]}
+  data-header
+>
+  <div class="container-content flex items-center justify-between py-4 relative">
+    <a href="/" class="flex items-center gap-2.5 no-underline text-current group" aria-label="Great Ocean Road home">
+      <img
+        src="/brand/logo.svg"
+        alt=""
+        width="44"
+        height="44"
+        class="h-11 w-11 rounded-full ring-1 ring-current/20 transition group-hover:ring-cliff-400 shrink-0"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="font-display text-h5 font-extrabold leading-none tracking-tight text-current">
+        Great Ocean Road
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {MEGA_NAV.map((item) => {
+          const active =
+            item.href === "/"
+              ? path === "/"
+              : path.startsWith(item.href);
+          return (
+            <li class="relative group/item" data-mega-item>
+              <a
+                href={item.href}
+                class:list={[
+                  "no-underline text-current rounded-full px-4 py-2 text-small font-semibold transition hover:bg-current/10 hover:text-current inline-flex items-center gap-1",
+                  active && "bg-current/10",
+                ]}
+                aria-current={active ? "page" : undefined}
+                aria-haspopup="true"
+                aria-expanded="false"
+                data-mega-trigger
+              >
+                {item.label}
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 transition group-hover/item:rotate-180" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </a>
+              {/* Mega panel */}
+              <div
+                class="invisible opacity-0 translate-y-1 group-hover/item:visible group-hover/item:opacity-100 group-hover/item:translate-y-0 group-focus-within/item:visible group-focus-within/item:opacity-100 group-focus-within/item:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[min(960px,calc(100vw-2rem))] bg-foam text-ocean-700 ring-1 ring-surf shadow-elev rounded-2xl p-6 z-50"
+                role="region"
+                aria-label={`${item.label} menu`}
+              >
+                <div class="grid gap-6" style={`grid-template-columns: ${item.feature ? "minmax(180px,1fr) " : ""}repeat(${item.columns.length}, minmax(0, 1fr))`}>
+                  {item.feature && (
+                    <a
+                      href={item.feature.href}
+                      class="relative block rounded-xl overflow-hidden ring-1 ring-surf no-underline text-foam aspect-[4/3] group/feat"
+                    >
+                      <img
+                        src={item.feature.image}
+                        alt={item.feature.alt}
+                        width="320"
+                        height="240"
+                        loading="lazy"
+                        decoding="async"
+                        class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover/feat:scale-105"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/85 via-ocean-900/20 to-transparent"></div>
+                      <div class="absolute left-3 right-3 bottom-3">
+                        <div class="text-small font-semibold uppercase tracking-[0.16em] text-cliff-300 mb-1">Featured</div>
+                        <div class="text-body font-bold leading-tight">{item.feature.label}</div>
+                      </div>
+                    </a>
+                  )}
+                  {item.columns.map((col) => (
+                    <div>
+                      <h3 class="text-small font-semibold uppercase tracking-[0.16em] text-cliff-500 mb-3">{col.title}</h3>
+                      <ul class="space-y-2 text-small">
+                        {col.links.map((l) => (
+                          <li>
+                            <a
+                              href={l.href}
+                              class="block rounded-md px-2 -mx-2 py-1 text-ocean-700 hover:text-cliff-500 hover:bg-sand no-underline transition"
+                            >
+                              {l.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div class="mt-5 pt-4 border-t border-surf flex items-center justify-between text-small">
+                  <p class="text-mist max-w-md">{item.blurb}</p>
+                  <a href={item.href} class="font-semibold text-wave-500 hover:text-cliff-500 no-underline whitespace-nowrap">
+                    View {item.label.toLowerCase()} hub →
+                  </a>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+        <li>
+          <a
+            href="/contact/"
+            class:list={[
+              "no-underline text-current rounded-full px-4 py-2 text-small font-semibold transition hover:bg-current/10 hover:text-current inline-flex items-center gap-1",
+              path.startsWith("/contact/") && "bg-current/10",
+            ]}
+            aria-current={path.startsWith("/contact/") ? "page" : undefined}
+          >
+            Contact
+          </a>
+        </li>
+        <li>
+          <a
+            href="/search/"
+            class:list={[
+              "no-underline text-current rounded-full p-2.5 transition hover:bg-current/10 hover:text-current inline-flex items-center",
+              path.startsWith("/search") && "bg-current/10",
+            ]}
+            aria-label="Search the guide"
+            title="Search the guide"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+          </a>
+        </li>
+        <li class="ml-2">
+          <a href="/itineraries/3-day/" class="btn-primary text-small">
+            Plan trip →
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="lg:hidden rounded-full p-2 text-current transition hover:bg-current/10"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      data-mobile-toggle
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  {/* Mobile mega-menu — accordion of every section */}
+  <div
+    class="hidden lg:hidden border-t border-ocean-700/10 bg-foam/98 backdrop-blur-md text-ocean-700 max-h-[80vh] overflow-y-auto"
+    data-mobile-menu
+  >
+    <div class="container-content py-4">
+      <form role="search" action="/search/" method="get" class="mb-4">
+        <label for="mobile-q" class="sr-only">Search the Great Ocean Road guide</label>
+        <div class="relative">
+          <svg
+            class="absolute left-4 top-1/2 -translate-y-1/2 text-mist pointer-events-none"
+            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <input
+            type="search"
+            id="mobile-q"
+            name="q"
+            placeholder="Search towns, stops, itineraries…"
+            class="w-full rounded-full bg-foam ring-1 ring-ocean-200 pl-11 pr-4 py-3 text-small text-kelp placeholder:text-mist/70 focus:ring-2 focus:ring-cliff-400"
+          />
+        </div>
+      </form>
+      <ul class="space-y-2">
+        {MEGA_NAV.map((item) => (
+          <li>
+            <details class="group/m rounded-xl bg-sand/40 ring-1 ring-surf">
+              <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3 text-body font-semibold text-ocean-700">
+                <a href={item.href} class="no-underline text-ocean-700 hover:text-ocean-700">{item.label}</a>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="text-ocean-700 transition group-open/m:rotate-180" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 grid gap-4 sm:grid-cols-2">
+                {item.columns.map((col) => (
+                  <div>
+                    <div class="text-small font-semibold uppercase tracking-[0.16em] text-cliff-500 mb-2">{col.title}</div>
+                    <ul class="space-y-1.5 text-small">
+                      {col.links.map((l) => (
+                        <li>
+                          <a href={l.href} class="block py-1 text-ocean-700 hover:text-cliff-500 no-underline">{l.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </li>
+        ))}
+        <li>
+          <a
+            href="/contact/"
+            class="flex items-center px-4 py-3 rounded-xl text-body font-semibold text-ocean-700 no-underline hover:bg-sand/40 transition"
+          >
+            Contact
+          </a>
+        </li>
+        <li class="pt-3">
+          <a href="/itineraries/3-day/" class="btn-primary w-full">Plan trip →</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector("[data-header]");
+  if (header) {
+    const onScroll = () => {
+      if (window.scrollY > 32) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  const toggle = document.querySelector("[data-mobile-toggle]");
+  const menu = document.querySelector("[data-mobile-menu]");
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("hidden");
+      toggle.setAttribute("aria-expanded", String(!open));
+    });
+  }
+  // Mega trigger aria-expanded sync
+  document.querySelectorAll("[data-mega-item]").forEach((li) => {
+    const trig = li.querySelector("[data-mega-trigger]");
+    if (!trig) return;
+    li.addEventListener("mouseenter", () => trig.setAttribute("aria-expanded", "true"));
+    li.addEventListener("mouseleave", () => trig.setAttribute("aria-expanded", "false"));
+    li.addEventListener("focusin", () => trig.setAttribute("aria-expanded", "true"));
+    li.addEventListener("focusout", () => trig.setAttribute("aria-expanded", "false"));
+  });
+</script>

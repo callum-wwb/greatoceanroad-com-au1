@@ -1,0 +1,29 @@
+---
+import { affiliateDisclosure, tourAffiliateUrl, tourCampaign } from "../data/tour-affiliates";
+
+const campaign = tourCampaign(Astro.url.pathname, "also");
+const tours = [
+  {
+    title: "Great Ocean Road, 12 Apostles & Rainforest Tour",
+    path: "melbourne-l202/melbourne-great-ocean-road-12-apostles-rainforest-tour-t66634/",
+  },
+  {
+    title: "Great Ocean Road & 12 Apostles Luxury Coach Tour",
+    path: "melbourne-l202/melbourne-great-ocean-road-12-apostles-luxury-coach-tour-t934808/",
+  },
+];
+---
+
+<aside class="mt-6 rounded-2xl bg-sand/70 p-5 sm:p-6" aria-labelledby="also-popular-heading">
+  <h3 id="also-popular-heading" class="text-h5 font-display font-bold text-ocean-700">Also popular</h3>
+  <ul class="mt-3 space-y-3">
+    {tours.map((tour) => (
+      <li>
+        <a href={tourAffiliateUrl(tour.path, campaign)} target="_blank" rel="sponsored noopener noreferrer" class="font-semibold text-ocean-700 underline underline-offset-4 hover:text-ocean-900">
+          {tour.title}<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>
+<p class="mt-2 text-small text-mist">{affiliateDisclosure}</p>

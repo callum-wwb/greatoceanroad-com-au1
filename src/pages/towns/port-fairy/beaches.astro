@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Port Fairy Beaches: East Beach, Pea Soup & Family Swim";
+const description =
+  "Port Fairy beaches — patrolled East Beach, sheltered Pea Soup, the Moyne River mouth, surf spots. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best beach in Port Fairy?",
+    a: "East Beach for swimming — patrolled in summer, gentle waves, full foreshore facilities. Pea Soup for very young children — small protected sheltered swim. The Moyne River mouth for calm-water swimming. Multiple options within walking distance of central accommodation.",
+  },
+  {
+    q: "Is East Beach Port Fairy safe for swimming?",
+    a: "Yes — patrolled in summer (typically late November to Easter, 10am–5pm). Sand-bottom, gentle waves, family-friendly. Multiple beach access points along the foreshore. The bay's geometry provides partial shelter from the heaviest swells.",
+  },
+  {
+    q: "What's Pea Soup beach?",
+    a: "A small protected beach next to the Moyne River, popular with young families. The shallow gradient and sheltered position make it ideal for toddlers and young children. Walking distance from town centre. Not patrolled, but conditions are usually calm enough for confident parental supervision.",
+  },
+  {
+    q: "Can you surf at Port Fairy?",
+    a: "Yes — Port Fairy and surrounding beaches have several surf spots. The Passage is a shallow reef break for experienced surfers. Yambuk Beach (25 min west) has consistent beach breaks. Some local surf knowledge helps; the surf isn't as accessible to beginners as it is at Torquay or Anglesea.",
+  },
+  {
+    q: "Are dogs allowed on Port Fairy beaches?",
+    a: "Yes, with restrictions. Dog-friendly zones at East Beach outside summer patrol hours, plus year-round dog-friendly stretches. The Moyne River foreshore has additional dog-walking sections. Always check current Moyne Shire signage.",
+  },
+  {
+    q: "What's the water temperature at Port Fairy?",
+    a: "Cool. Summer (Dec–Feb): 16–18°C. Winter (Jun–Aug): 11–13°C. Slightly cooler than the eastern Surf Coast due to the more exposed coastal aspect. Wetsuits make summer swimming comfortable; without one, expect 5–10 minutes of swimming.",
+  },
+  {
+    q: "Where can you fish in Port Fairy?",
+    a: "The Moyne River wharf is the prime land-based spot — bream, mullet, salmon. Surf fishing on East Beach for salmon and tailor in summer. Boat charters from the harbour for snapper, gummy shark, and bluefin tuna in season. Tackle and bait at local shops on Bank Street.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Port Fairy Beaches",
+    description: "Port Fairy beach guide — patrolled East Beach, sheltered Pea Soup, Moyne River mouth, family swimming and surf spots.",
+    url: new URL("/towns/port-fairy/beaches/", SITE.url).toString(),
+    image: new URL("/images/port-fairy-historic-harbour.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-fairy/beaches/" ogImage="/images/port-fairy-historic-harbour.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Fairy beaches"
+    heading="East Beach and Pea Soup"
+    sub="The patrolled main beach for swimming, Pea Soup for toddlers, the Moyne River mouth for calm water — multiple sheltered options within walking distance."
+    image="/images/port-fairy-historic-harbour.webp"
+    imageAlt="Port Fairy historic harbour with fishing boats and bluestone buildings"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-fairy/where-to-stay/" }}
+    secondaryCta={{ label: "Port Fairy overview", href: "/towns/port-fairy/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Fairy", href: "/towns/port-fairy/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-fairy" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">A patrolled main beach plus sheltered family alternatives</h2>
+      <p>
+        Port Fairy's coast splits into three swimming zones. <strong>East Beach</strong> is the patrolled main beach with full facilities — the family-friendly default for most travellers. <strong>Pea Soup</strong> is a small protected beach near the Moyne River mouth — calm, sheltered, ideal for very young children. The <strong>Moyne River foreshore</strong> provides additional calm-water swimming where the river meets the ocean.
+      </p>
+      <p>
+        Beyond the town beaches, Yambuk Beach (25 min west) offers wider surf-coast options, while Griffiths Island has cliff-top access to additional small beaches but no swimming. The town's beaches collectively offer good variety for a smaller settlement.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Beaches in detail</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Patrolled</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">East Beach</h3>
+          <p class="text-small text-mist mt-1">Main town beach</p>
+          <p class="mt-4 text-small">The town's main beach, patrolled in summer. Sand-bottom, gentle waves. Walking distance from accommodation. Full foreshore facilities.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Pea Soup</h3>
+          <p class="text-small text-mist mt-1">Sheltered family swim</p>
+          <p class="mt-4 text-small">Small protected beach near the Moyne River. Ideal for toddlers and young children. Calm, shallow, walking distance from town.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Moyne River Mouth</h3>
+          <p class="text-small text-mist mt-1">Calm river-meets-sea swimming</p>
+          <p class="mt-4 text-small">Where the river meets the ocean — sheltered swimming for very young children. Popular fishing spot. Walking-from-town access.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">South Beach</h3>
+          <p class="text-small text-mist mt-1">South of town · Quieter</p>
+          <p class="mt-4 text-small">Slightly south of the main town beach, quieter and less developed. Good walking beach. Not patrolled.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Griffiths Island Beaches</h3>
+          <p class="text-small text-mist mt-1">Cliff-edge coves</p>
+          <p class="mt-4 text-small">Multiple small beaches accessed from the Griffiths Island walking circuit. Not for swimming — exposed conditions and difficult access — but good for photography.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Yambuk Beach</h3>
+          <p class="text-small text-mist mt-1">25 km west · Surf coast</p>
+          <p class="mt-4 text-small">Wider, more exposed beach 25 minutes west. Surf spots, walking, less developed than Port Fairy main beaches.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Fairy beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair beach time with the heritage walks</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-fairy/things-to-do/" class="btn-primary">Things to do →</a>
+        <a href="/towns/port-fairy/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

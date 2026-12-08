@@ -1,0 +1,205 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Anglesea: Kangaroos, Family Beaches & Surf Coast Town";
+const description =
+  "Anglesea guide — wild kangaroos at the golf course, patrolled family beaches and fishing. Plan your Surf Coast stop with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Anglesea worth visiting?",
+    a: "Yes — particularly for families. Anglesea has the most kid-friendly town beach on the Surf Coast (patrolled summer, gentle waves), the famous wild-kangaroo population grazing the golf course fairways, and a relaxed family-holiday vibe that bigger towns like Lorne and Torquay can't match. Most travellers stop for an hour; a 1-2 night stay is excellent for families.",
+  },
+  {
+    q: "Where can you see kangaroos in Anglesea?",
+    a: "Anglesea Golf Course — eastern grey kangaroos graze the fairways year-round in numbers (often 50+ visible at once). You can view from the road or from the clubhouse without paying course fees. Best at dawn and dusk when the kangaroos are most active. Drive Golf Links Road to find them; signage is good.",
+  },
+  {
+    q: "How far is Anglesea from Melbourne?",
+    a: "About 110 km via the M1 to Geelong, then south on the Surf Coast Highway through Torquay to Anglesea. Drive time is roughly 1 hour 30 minutes direct. Add 30–45 min if you stop in Torquay or at Bells Beach on the way.",
+  },
+  {
+    q: "What is there to do in Anglesea?",
+    a: "Visit the Anglesea Golf Course kangaroos (free), swim at the patrolled main beach, walk the Surf Coast Walk sections, eat at the foreshore café strip, watch surfers at Pt Roadknight, stand-up paddleboard or fish in the Anglesea River. Small but solid family-activity list. Multiple surf schools operate in summer.",
+  },
+  {
+    q: "Where should I stay in Anglesea?",
+    a: "Foreshore zone for walkability to beach and cafés. Anglesea Family Caravan Park is the standout family stay (large foreshore park with cabins). Anglesea Surf Coast Resort for upper-mid-range. Multiple holiday rentals on the streets behind the foreshore. The smaller pool than Lorne or Torquay means booking ahead matters.",
+  },
+  {
+    q: "Is Anglesea or Torquay better for staying overnight?",
+    a: "Depends on priorities. Torquay is bigger, has more restaurants and accommodation options, and is the official Surf Coast launching point. Anglesea is smaller, quieter, and more family-friendly with the kangaroos as a unique draw. For families with young children, Anglesea wins. For surf-focused or food-focused travellers, Torquay wins.",
+  },
+  {
+    q: "How long should I stay in Anglesea?",
+    a: "A few hours covers the kangaroos, beach, and lunch. One night gives you a proper family beach day plus the kangaroo viewing at dawn or dusk. Two nights lets you add a Surf Coast Walk section, a fishing trip on the river, and time to actually enjoy the relaxed pace.",
+  },
+  {
+    q: "Can you swim at Anglesea?",
+    a: "Yes — the main beach is patrolled in summer (typically late November to Easter). The bay is partially sheltered, with gentle waves suitable for families and kids. The Anglesea River mouth provides additional calm-water swimming for very young children. The water is cool year-round (17–19°C in summer); wetsuits help.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": new URL("/towns/anglesea/", SITE.url).toString(),
+    name: "Anglesea",
+    description: "Family-friendly Surf Coast town along the Great Ocean Road, famous for the wild kangaroos at the golf course and patrolled family beaches.",
+    url: new URL("/towns/anglesea/", SITE.url).toString(),
+    image: new URL("/images/anglesea-coastal-town-beach.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.4078, longitude: 144.1869 },
+    address: { "@type": "PostalAddress", addressLocality: "Anglesea", addressRegion: "VIC", postalCode: "3230", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/anglesea/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Family Surf Coast"
+    heading="Anglesea"
+    sub="Wild kangaroos on the golf course, the safest family beach on the Surf Coast, fishing on the Anglesea River — the relaxed alternative to Lorne and Torquay."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All towns", href: "/towns/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Anglesea" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="anglesea" heading="Anglesea deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">110 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2,500</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Kangaroos</div><div class="text-small text-mist mt-1">On the golf course</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Family</div><div class="text-small text-mist mt-1">Friendliest Surf Coast town</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">Quietly the Surf Coast's best family town</h2>
+      <p>
+        Anglesea sits between the surf-culture intensity of Torquay and the resort-town busyness of Lorne — about 30 minutes from each. The town has been a Melbourne family-holiday destination for over a century, and that heritage is reflected in everything from its accommodation pool (heavy on caravan parks and self-contained holiday rentals) to its food scene (relaxed, family-friendly, less-restaurant-strip-driven than Torquay).
+      </p>
+      <p>
+        Anglesea's defining feature is the kangaroo population at the Anglesea Golf Course. Dozens of eastern grey kangaroos graze the fairways year-round — visible from public roads and the clubhouse without paying course fees. It's one of the few places in Australia where you can reliably see large numbers of wild kangaroos in close range without entering a wildlife park.
+      </p>
+      <p>
+        Beyond the kangaroos, Anglesea offers patrolled family swimming, fishing on the Anglesea River, sections of the 44 km Surf Coast Walk, and a small but solid foreshore café scene. The town is a strong overnight option for families travelling with young children, and an underrated alternative for travellers who want to be on the Surf Coast without the busier town energy of Torquay or Lorne.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/anglesea-coastal-town-beach.webp"
+      alt="Anglesea coastal town and beach along the Great Ocean Road"
+      caption="Anglesea's main beach. Patrolled in summer, partially sheltered by the bay's geometry — one of the safer family swimming spots on the Surf Coast."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A typical day</span>
+      <h2 class="text-h2 mt-3">What fills a stop in Anglesea</h2>
+      <p>
+        For a brief stop on a road trip: drive past the <strong>Anglesea Golf Course</strong> kangaroos (15-min photo stop), grab coffee on the <strong>foreshore strip</strong>, and continue south. Combined: 30-45 minutes.
+      </p>
+      <p>
+        For a half-day: add the patrolled <strong>main beach</strong> for a swim, a walk along the <strong>Anglesea River</strong> mouth, and lunch at one of the foreshore cafés. For a full day, do a section of the <strong>Surf Coast Walk</strong> (Anglesea to Aireys Inlet is the standard one-way day section, ~16 km) or fish on the river.
+      </p>
+      <p>
+        For an overnight, time the kangaroo viewing for dawn or dusk, eat at the local pub or café, and use Anglesea as a calm base for day trips to <a href="/bells-beach/">Bells Beach</a>, <a href="/split-point-lighthouse/">Split Point Lighthouse</a>, or further south to Lorne.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">The strip</h2>
+        <ul>
+          <li><strong>Captain Moonlite Anglesea</strong> — modern Australian, good lunch and dinner.</li>
+          <li><strong>Four Kings</strong> — café with strong coffee and brunch menu.</li>
+          <li><strong>Anglesea Hotel</strong> — pub bistro, family-friendly.</li>
+          <li><strong>The Boat Builders</strong> — riverside café, popular with locals.</li>
+          <li><strong>Anglesea IGA</strong> — for picnic provisioning before a beach day or Surf Coast Walk.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/anglesea/restaurants/">Full Anglesea restaurants guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Anglesea Family Caravan Park</strong> — the family standout, foreshore position.</li>
+          <li><strong>Anglesea Surf Coast Resort</strong> — apartment-style, family-friendly.</li>
+          <li><strong>Debonair Beach Front</strong> — boutique apartments.</li>
+          <li><strong>Anglesea Beachfront Family Caravan Park</strong> — second caravan park.</li>
+          <li><strong>Holiday rentals</strong> — multiple 2-4 bedroom houses on the streets behind the foreshore.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/anglesea/where-to-stay/">Full Anglesea accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Day-trip from Anglesea</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Within 30 minutes</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/bells-beach/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Bells Beach</h3>
+          <p class="mt-3 text-foam/85 text-small">15 min north. Australia's most famous surf break with cliff-top viewing.</p>
+        </a>
+        <a href="/split-point-lighthouse/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Split Point Lighthouse</h3>
+          <p class="mt-3 text-foam/85 text-small">15 min south. The 1891 'White Queen' on the Aireys Inlet headland.</p>
+        </a>
+        <a href="/towns/lorne/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Lorne</h3>
+          <p class="mt-3 text-foam/85 text-small">30 min south. The pretty café town with Erskine Falls inland.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Anglesea FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Skip the Lorne crowds — base in Anglesea instead</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

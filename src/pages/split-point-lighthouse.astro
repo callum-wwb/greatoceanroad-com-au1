@@ -1,0 +1,212 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Split Point Lighthouse: Tours, Cliff Walk & Tower Tips";
+const description =
+  "Split Point Lighthouse guide — Aireys Inlet. Compare and book tours online. Independent Great Ocean Road tips for stops, drive times and tour options.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Split Point Lighthouse?",
+    a: "Split Point Lighthouse stands on a clifftop in Aireys Inlet, on Victoria's Surf Coast, about 125 km from Melbourne and 75 km west of Geelong via the Great Ocean Road. The lighthouse car park is on Federal Street; from there it's a 200-metre walk to the tower itself.",
+  },
+  {
+    q: "Can you go inside Split Point Lighthouse?",
+    a: "Yes — guided tours run daily. Tours take you up the 132 internal steps to the working light room and the external balcony at 33 metres above the cliff edge (so roughly 65 metres above sea level). The view stretches from Bells Beach to Cape Otway on a clear day. Tours run for about 45 minutes and book out in summer; reserve in advance.",
+  },
+  {
+    q: "How old is Split Point Lighthouse?",
+    a: "Split Point Lighthouse was built in 1891 to guide ships through the dangerous waters off the Surf Coast. The tower itself is 34 metres tall and was originally manned by three keepers and their families. It was automated in 1919 and remains an active aid to navigation, though it now uses solar-powered LED optics rather than the original kerosene lamp.",
+  },
+  {
+    q: "Why is Split Point Lighthouse called the White Queen?",
+    a: "The lighthouse's nickname comes from its distinctive white limestone exterior with a red cap, which dominates the headland and is visible from miles along the coast in either direction. The name has stuck since the late 19th century. It's also referred to locally as 'Aireys Inlet Lighthouse'.",
+  },
+  {
+    q: "What is the Round the Twist connection?",
+    a: "Split Point Lighthouse and the cliffs around Aireys Inlet were the primary filming location for the cult Australian children's TV series Round the Twist (which aired across four series from 1989 to 2001). The lighthouse-keeper's cottage in the show is the actual cottage at the lighthouse base, and the cliffs and beach below appear in nearly every episode. Generations of Australian and British kids associate this exact view with the show's theme tune.",
+  },
+  {
+    q: "Is the Split Point Lighthouse walk free?",
+    a: "Yes. You can walk to the lighthouse, around the headland, and along the Surf Coast Walk without paying anything. Only the guided tour up the tower itself has an entry fee (typically around AU$20 per adult). The car park is free.",
+  },
+  {
+    q: "How long is the cliff-top walk at Split Point?",
+    a: "The signposted Split Point loop is about 2 km return and takes 45 minutes at a relaxed pace. It links the lighthouse to Eagle Rock, Pulpit Rock, and the Steps Beach lookout. The path is mostly flat with one short climb back to the lighthouse car park; suitable for most fitness levels but not wheelchair accessible.",
+  },
+  {
+    q: "Is Split Point Lighthouse worth visiting?",
+    a: "Yes. It's one of the best-preserved 19th-century lighthouses on the Australian coast, the cliff-top walk is genuinely spectacular, and the Round the Twist association makes it a soft pop-culture pilgrimage for many travellers. Allow 1.5 hours — the lighthouse, the walk, and a coffee at one of the Aireys cafés afterwards.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Split Point Lighthouse",
+    description:
+      "Historic 1891 lighthouse on the Aireys Inlet headland, with daily tower tours and the famous Round the Twist filming locations.",
+    url: new URL("/split-point-lighthouse/", SITE.url).toString(),
+    image: new URL("/images/split-point-lighthouse-aireys-inlet.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.4634, longitude: 144.1077 },
+    address: { "@type": "PostalAddress", addressLocality: "Aireys Inlet", addressRegion: "VIC", addressCountry: "AU" },
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/split-point-lighthouse/" ogImage="/images/split-point-lighthouse-aireys-inlet.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Surf coast lighthouse"
+    heading="Split Point Lighthouse"
+    sub="The 1891 'White Queen' on the Aireys Inlet headland — guided tower tours, a cliff-top walk that frames the entire Surf Coast, and a generation of Australian TV nostalgia."
+    image="/images/split-point-lighthouse-aireys-inlet.webp"
+    imageAlt="Split Point Lighthouse on the Aireys Inlet headland along the Great Ocean Road"
+    primaryCta={{ label: "Plan a Surf Coast trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Split Point Lighthouse" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1891</div><div class="text-small text-mist mt-1">Year built</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">34 m</div><div class="text-small text-mist mt-1">Tower height</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">132 steps</div><div class="text-small text-mist mt-1">To the balcony</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2 km</div><div class="text-small text-mist mt-1">Cliff-top loop walk</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why it's special</span>
+      <h2 class="text-h2 mt-3">The most photographed lighthouse on the Surf Coast</h2>
+      <p>
+        Split Point Lighthouse stands on a sheer 30-metre cliff on the southern tip of Aireys Inlet, looking out over Bass Strait and the start of the Great Ocean Road. It was built in 1891 to guide shipping through one of Australia's most treacherous coastlines — the 800 kilometres between Wilsons Promontory and the South Australian border had claimed dozens of ships in the 19th century. Split Point closed a critical visibility gap between Cape Schanck (to the east) and Cape Otway (to the west).
+      </p>
+      <p>
+        The tower is 34 metres tall, built from local limestone and topped with the original red lantern room and gallery. From the gallery on a clear day you can see east to Bells Beach, west to Cape Otway, and on the rare exceptional day, almost to King Island, 80 kilometres south. The current LED optic flashes every 20 seconds and is visible to ships up to 28 nautical miles offshore.
+      </p>
+      <p>
+        For most travellers, though, the appeal is split between the lighthouse itself, the dramatic Aireys Inlet cliffs, and the surreal recognition factor for anyone who grew up on Australian children's television in the 1990s.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/split-point-lighthouse-aireys-inlet.webp"
+      alt="Split Point Lighthouse on the Aireys Inlet headland along the Great Ocean Road"
+      caption="Split Point Lighthouse — the 1891 'White Queen' that's appeared in everything from shipping charts to children's TV theme songs."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Round the Twist</span>
+      <h2 class="text-h2 mt-3">A pop-culture footnote that's bigger than the lighthouse</h2>
+      <p>
+        From 1989, ABC produced four series of <em>Round the Twist</em> — a children's TV show about a family of three kids living in a haunted lighthouse on the Australian coast. Every episode opened with sweeping aerial shots of the lighthouse and the cliffs below, set to a theme tune that any Australian or British child of the 90s can sing on demand.
+      </p>
+      <p>
+        The lighthouse in the show is Split Point. The keeper's cottage at its base is the actual cottage you can see at the lighthouse today. The cliffs, beach, and rock pools that feature in nearly every episode are the same ones you'll walk past on the loop trail. For a generation of viewers, this is the most recognisable headland on the Australian coast — even more familiar than its actual maritime role.
+      </p>
+      <p>
+        The show was produced for ABC Australia but also aired widely on the BBC, in Canada, the Netherlands, and across Asia, so visitors arrive from all over the world specifically because they recognise the lighthouse from television. None of this is heritage-listed but it is, in its own way, a layer of cultural significance laid over the maritime history.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">The tour, the walk, and a coffee in town</h2>
+        <p>
+          Park on Federal Street at the lighthouse car park (free, ~30 spaces). From the car park, a 200-metre paved path leads to the lighthouse keeper's cottages and the tower base. The grounds are open to walk freely without paying — only the tower interior tour has a ticket cost.
+        </p>
+        <p>
+          <strong>Tower tour:</strong> Daily, every 45 minutes from 11am to 3pm. Adults around AU$20, kids and concessions cheaper, family pass available. Tours include the climb up the 132 internal stairs (steep but well-handrailed), a stop at the lamp room with the working LED optic, and time on the external gallery balcony. Booking ahead is strongly recommended in summer and school holidays.
+        </p>
+        <p>
+          <strong>Cliff-top walk:</strong> The Split Point loop is 2 km return and takes about 45 minutes. The path is mostly flat coastal heath with one short climb back to the car park. It links the lighthouse to Eagle Rock (a striking offshore stack), Pulpit Rock, the Steps Beach lookout, and the Devil's Cove. Wear closed shoes — the path crosses some loose rock.
+        </p>
+        <p>
+          After the lighthouse, walk or drive 5 minutes back into Aireys Inlet itself for coffee at A La Grecque or the Aireys Pub. Aireys is the quietest of the Surf Coast towns and the most underrated stop on this stretch of road.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Federal St, Aireys Inlet VIC 3231</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Tower tour</dt><dd class="text-mist">11am – 3pm daily, ~AU$20/adult</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Grounds</dt><dd class="text-mist">Free, 24 hours</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Walk</dt><dd class="text-mist">2 km loop, ~45 min</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Toilets</dt><dd class="text-mist">At car park</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Accessibility</dt><dd class="text-mist">Path step-free; tower stairs only</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Other lighthouses and Surf Coast stops</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/cape-otway-lightstation/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Cape Otway</h3>
+          <p class="mt-3 text-foam/85 text-small">Mainland Australia's oldest surviving lighthouse (1848), 90 km west, plus the koala-thick forest on the road in.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Cape Otway guide →</span>
+        </a>
+        <a href="/memorial-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Memorial Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">5 km south. The wooden gateway at Eastern View — the official photo stop where most road trips begin.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Memorial Arch →</span>
+        </a>
+        <a href="/towns/aireys-inlet/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Aireys Inlet</h3>
+          <p class="mt-3 text-foam/85 text-small">The quietest of the Surf Coast towns, with great cafés and the cliff path linking back to Pulpit Rock.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Aireys Inlet guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Split Point Lighthouse FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Combine the lighthouse with the full Surf Coast morning</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        The 3-day classic itinerary times Memorial Arch, Bells Beach and Split Point as a single morning before pushing west to Apollo Bay.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/attractions/" class="btn-secondary">All attractions</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

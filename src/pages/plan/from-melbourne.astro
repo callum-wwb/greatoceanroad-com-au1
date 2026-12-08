@@ -1,0 +1,247 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road from Melbourne: Routes & Departure Tips";
+const description =
+  "Plan the Great Ocean Road from Melbourne with route options, realistic drive times, departure tips, winter closures. Plan your trip and book tours.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How far is the Great Ocean Road from Melbourne?",
+    a: "The official start of the Great Ocean Road at Memorial Arch (Eastern View) is 110 km from Melbourne CBD — about 1 hour 30 minutes' drive via the M1 to Geelong, then south through Torquay. The Twelve Apostles, the road's most famous attraction, are 275 km from Melbourne via the coast (about 4 hours) or 220 km via the inland Princes Highway (2 hours 45 minutes).",
+  },
+  {
+    q: "What's the fastest route from Melbourne to the Great Ocean Road?",
+    a: "M1 west out of Melbourne to Geelong (1 hour), then south on the Surf Coast Highway through Torquay (30 minutes) to the start of the Great Ocean Road at Memorial Arch. The same route also reaches Lorne in 2 hours 15 minutes and Apollo Bay in 3 hours. Avoid peak commute times (7–9am and 4–6pm) on the M1 — leaving Melbourne by 6am or after 9:30am avoids the worst of it.",
+  },
+  {
+    q: "Is the Great Ocean Road a day trip from Melbourne?",
+    a: "It can be, but it's a 12-hour day with a lot of driving. A 1-day return trip from Melbourne to the Twelve Apostles and back covers around 600 km, with 7+ hours behind the wheel, plus stops. The drive itself is the experience, but you'll see only the highlights and feel rushed at every one. Two days is dramatically better; three days is the sweet spot.",
+  },
+  {
+    q: "Should I take a tour or self-drive from Melbourne?",
+    a: "Tour for a single day; self-drive for two or more. A 1-day tour gets you to the Twelve Apostles without 7 hours of driving fatigue and includes a guide who knows the timing. Self-drive is essential for 2+ day trips because you control the pace, the towns you stay in, and the side trips. For 3-day trips, self-drive almost always beats a multi-day tour.",
+  },
+  {
+    q: "When should I leave Melbourne for the Great Ocean Road?",
+    a: "For a 1-day return: 6am at the latest, 5am if you want to do the trip properly. For a multi-day trip with overnight in Lorne or Apollo Bay: any time before 11am, but earlier is better — you'll want to enjoy the Surf Coast stops on the way without rushing into the dark on the cliff-side bends west of Lorne.",
+  },
+  {
+    q: "Can you take public transport from Melbourne to the Great Ocean Road?",
+    a: "Yes, but slowly. V/Line runs a daily coach service from Melbourne (via Geelong) along the road as far as Apollo Bay. The journey takes about 4 hours. Beyond Apollo Bay, public transport is sparse. For the Twelve Apostles, you'll likely need to combine the V/Line coach with a guided tour from Apollo Bay or hire a car at Apollo Bay. Most travellers self-drive or take a tour.",
+  },
+  {
+    q: "Is the Great Ocean Road drive from Melbourne suitable for nervous drivers?",
+    a: "The first half is fine — Geelong to Lorne is highway and gentle coastal road. The cliff section between Lorne and Apollo Bay involves continuous tight bends with sheer drops — manageable at the 80 km/h limit but tiring for anxious drivers. The Otway forest section from Apollo Bay to Princetown is winding inland road. If you're not confident driving on winding roads, take a tour for the first time.",
+  },
+  {
+    q: "What should I pack for a Great Ocean Road trip from Melbourne?",
+    a: "Layers — Victorian coastal weather can shift 10°C in an hour. Sturdy shoes for cliff walks. Sunscreen and a hat (the southern UV is strong even on cloudy days). A full water bottle. Snacks for between-town stretches. A camera or phone with plenty of storage. If you're staying overnight, swimwear (Apollo Bay and Lorne both have safe swimming beaches). In winter: a waterproof jacket.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Great Ocean Road from Melbourne",
+    description:
+      "Complete guide to driving from Melbourne to the Great Ocean Road — routes, times, fastest paths, day-trip vs multi-day options.",
+    url: new URL("/plan/from-melbourne/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/plan/from-melbourne/"
+  ogImage="/images/great-ocean-road-aerial-winding-coast.webp"
+  ogImageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+  schema={schema}
+  bareTop
+>
+  <Hero
+    eyebrow="Plan your trip"
+    heading="From Melbourne"
+    sub="Distances, routes, departure times, and the question every traveller asks first — can you actually do this in a day?"
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "1-day itinerary", href: "/itineraries/1-day/" }}
+    secondaryCta={{ label: "3-day itinerary", href: "/itineraries/3-day/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Plan", href: "/plan/" },
+    { label: "From Melbourne" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">110 km</div><div class="text-small text-mist mt-1">To Memorial Arch</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">275 km</div><div class="text-small text-mist mt-1">To Twelve Apostles</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1.5 hrs</div><div class="text-small text-mist mt-1">To road's start</div></div>
+      <div><div class="text-h4 font-District font-extrabold text-ocean-700">4 hrs</div><div class="text-small text-mist mt-1">To Apostles via coast</div></div>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Distances at a glance</span>
+      <h2 class="text-h2 mt-3">Melbourne to every key point on the road</h2>
+      <p>
+        The numbers below assume you're starting from Melbourne CBD. Add 30 minutes if you're starting from Melbourne Airport via the Western Ring Road. Times are realistic — they include normal Melbourne traffic at non-peak hours.
+      </p>
+      <ul>
+        <li><strong>Geelong</strong> — 75 km, 1 hour. The Western Ring Road / M1 is fast.</li>
+        <li><strong>Torquay</strong> — 100 km, 1 hour 15 minutes. Where surf culture begins.</li>
+        <li><strong>Bells Beach</strong> — 105 km, 1 hour 20 minutes. Detour 6 km off the highway.</li>
+        <li><strong>Memorial Arch (road's start)</strong> — 110 km, 1 hour 30 minutes.</li>
+        <li><strong>Aireys Inlet</strong> — 125 km, 1 hour 45 minutes.</li>
+        <li><strong>Lorne</strong> — 145 km, 2 hours 15 minutes.</li>
+        <li><strong>Apollo Bay</strong> — 190 km, 3 hours.</li>
+        <li><strong>Cape Otway Lightstation</strong> — 215 km, 3 hours 30 minutes (12 km detour off highway).</li>
+        <li><strong>Twelve Apostles (via coast)</strong> — 275 km, 4 hours.</li>
+        <li><strong>Twelve Apostles (via Princes Highway)</strong> — 220 km, 2 hours 45 minutes.</li>
+        <li><strong>Port Campbell</strong> — 285 km / 4 hours via coast, 230 km / 3 hours via highway.</li>
+        <li><strong>Warrnambool</strong> — 265 km, 3 hours via Princes Highway.</li>
+        <li><strong>Port Fairy</strong> — 295 km, 3 hours 30 minutes via Princes Highway.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Before leaving Melbourne</span>
+        <h2 class="text-h2 mt-3">Departure, winter closures and daylight</h2>
+        <p>
+          A workable Great Ocean Road day begins before Melbourne traffic and is planned around the hours of usable light, not just the distance on a map. Conditions can change quickly after heavy rain, high winds or bushfire activity, so check official road and emergency updates on the morning you travel.
+        </p>
+        <p>
+          If a long self-drive day does not suit your group, compare <a href="/tours/">Great Ocean Road tours</a>. A guided day tour handles the return drive and lets every traveller look at the coast rather than concentrating on the road after dark.
+        </p>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <article class="rounded-3xl bg-foam p-6 ring-1 ring-surf sm:col-span-2">
+          <h3 class="text-h4 text-ocean-700">Choose the departure time first</h3>
+          <p class="mt-3 text-mist">
+            Leave the CBD by 6am for a same-day Twelve Apostles return. For an overnight trip to Lorne or Apollo Bay, leaving before 9am avoids much of the weekday peak and preserves time for stops. Allow extra time from Melbourne Airport and from eastern suburbs crossing the city.
+          </p>
+        </article>
+        <article class="rounded-3xl bg-foam p-6 ring-1 ring-surf">
+          <h3 class="text-h4 text-ocean-700">Winter is a shorter driving day</h3>
+          <p class="mt-3 text-mist">
+            June to August brings early sunsets, wet roads and occasional storm-related closures. Put winding coastal and Otway sections in daylight, carry warm waterproof layers, and keep the inland Princes Highway as the simpler return route.
+          </p>
+        </article>
+        <article class="rounded-3xl bg-ocean-700 p-6 text-foam ring-1 ring-ocean-600">
+          <h3 class="text-h4 text-foam">Check conditions, then adjust</h3>
+          <p class="mt-3 text-foam/80">
+            Review VicTraffic, VicEmergency and Parks Victoria notices before departure. Never drive around a closure. The practical fallback is to shorten the route, stay overnight, or use a tour rather than forcing the full coast into poor weather or darkness.
+          </p>
+          <a href="/drive/conditions/" class="mt-5 inline-flex font-semibold text-cliff-200 underline underline-offset-4">Road conditions guide</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Route option 1</span>
+        <h2 class="text-h2 mt-3">The scenic coastal route</h2>
+        <p>
+          Take the M1 west to Geelong, then the Surf Coast Highway (B100) south through Torquay, then the Great Ocean Road (B100) all the way to Warrnambool. This is the slow, beautiful route — you drive the entire length of the famous road.
+        </p>
+        <p>
+          Use this route on the way out, on a multi-day trip, or any time you actually want to see the road. It takes ~4 hours to the Twelve Apostles (without stops) and ~5 hours to Warrnambool.
+        </p>
+        <p>
+          Pros: every Surf Coast town, every viewpoint, the cliff section, the Otway forest. The reason you came.
+        </p>
+        <p>
+          Cons: long. The road is 80 km/h limit but the bends mean you average closer to 60. Tiring for the driver.
+        </p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Route option 2</span>
+        <h2 class="text-h2 mt-3">The inland fast highway</h2>
+        <p>
+          Take the M1 west all the way to the Princes Highway (A1), then west through Colac and Camperdown to Warrnambool, then south to Port Campbell or the Twelve Apostles. Fast, mostly straight, dual carriageway for much of it.
+        </p>
+        <p>
+          Use this route on the way home from a multi-day trip, or for a 1-day trip's return leg. It takes ~2 hours 45 minutes to the Twelve Apostles direct and ~3 hours to Warrnambool. You miss almost everything beautiful but save 90 minutes.
+        </p>
+        <p>
+          Pros: fast, predictable, easy on the driver, dual carriageway from Colac onwards.
+        </p>
+        <p>
+          Cons: passes through forgettable agricultural land. You can't stop and say you've seen the Great Ocean Road if this is all you've driven.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The standard moves</span>
+      <h2 class="text-h2 mt-3">Which itinerary works for which timeline</h2>
+      <ul>
+        <li><strong>Half day (4–6 hours)</strong>: Melbourne → Bells Beach → Memorial Arch → Lorne for lunch → return. Just the Surf Coast. Doesn't reach the Twelve Apostles.</li>
+        <li><strong>1 day (12 hours)</strong>: Coast out, highway back. Memorial Arch → Lorne coffee → Apollo Bay drive-through → Twelve Apostles → Loch Ard Gorge → Princes Highway home. <a href="/itineraries/1-day/">Full 1-day itinerary</a>.</li>
+        <li><strong>2 days</strong>: One night in Apollo Bay or Port Campbell. Drive coast out, see Twelve Apostles at sunset, return next day via Princes Highway.</li>
+        <li><strong>3 days</strong>: The classic. Two nights — Apollo Bay night 1, Port Campbell night 2. <a href="/itineraries/3-day/">Full 3-day itinerary</a>.</li>
+        <li><strong>5–7 days</strong>: Add the Otway Fly, sections of the Great Ocean Walk, Cape Otway, Tower Hill, Port Fairy. <a href="/itineraries/7-day/">Full 7-day itinerary</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Travel options</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Self-drive, tour, or public transport</h2>
+        <p class="prose-content text-foam/90">
+          Self-drive from Melbourne is the standard option for 2+ day trips — rent a car at the airport or in the CBD, head out via the M1, return via the Princes Highway. Major rental brands all have Melbourne CBD outlets. Allow 4–5 hours for a one-way Melbourne-to-Twelve-Apostles transit.
+        </p>
+        <p class="prose-content text-foam/90">
+          Tours from Melbourne range from 1-day coach trips (~AU$150–220 per person) to 3-day small-group tours (~AU$700–1,200 per person). The 1-day tour is genuinely useful — saves you 7 hours of driving, gets you to every major stop, returns to your hotel by 9pm. Multi-day tours are less compelling because they constrain your accommodation and pace.
+        </p>
+        <p class="prose-content text-foam/90">
+          Public transport is sparse. V/Line operates a daily coach from Melbourne to Apollo Bay (about 4 hours). Beyond Apollo Bay, the only options are tours. If you don't drive, the most practical approach is V/Line to Apollo Bay, overnight there, then a guided tour from Apollo Bay to the Twelve Apostles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">From Melbourne FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pick the itinerary that matches your timeline</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/1-day/" class="btn-secondary">1-day from Melbourne</a>
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day deep dive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

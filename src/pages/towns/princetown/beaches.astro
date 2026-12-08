@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Princetown Beaches: River Mouth & Wide Wild Sand";
+const description =
+  "Princetown beaches — Princetown Beach, Gellibrand River mouth and wide wild sand near the Twelve Apostles. Plan your visit.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Can you swim at Princetown?",
+    a: "The beaches near Princetown are exposed Shipwreck Coast. Not patrolled. Swimming is generally not recommended due to strong currents and unpredictable surge. The Gellibrand River mouth provides calmer water but isn't a swimming destination. For safe swimming, drive 12 minutes west to Port Campbell's protected harbour beach.",
+  },
+  {
+    q: "Is there a beach at Princetown?",
+    a: "Yes — Princetown Beach extends west of the Gellibrand River mouth. It's wide, mostly empty, walk-only access from the village. Better for walking and photography than swimming. The Great Ocean Walk's final section passes along this beach.",
+  },
+  {
+    q: "Are there any safe swimming options near Princetown?",
+    a: "Port Campbell's protected harbour beach (12 minutes west) is the closest safe swimming option — patrolled in summer with sheltered conditions. The Gellibrand River pools (just inland from the river mouth) sometimes provide shallow calm-water swimming for very young children, but conditions vary.",
+  },
+  {
+    q: "What's the Gellibrand River mouth?",
+    a: "Where the Gellibrand River meets the Southern Ocean at Princetown. The estuary creates a wetland environment with strong birdlife, walking trails, and photogenic sand-and-water patterns at low tide. Better for walking and birdwatching than swimming.",
+  },
+  {
+    q: "Are dogs allowed on Princetown Beach?",
+    a: "Yes — outside of national park boundaries, the Princetown wetland and beach areas allow dogs (typically leashed during peak times). Always check current Moyne Shire signage. The Great Ocean Walk through this area has specific dog-rules — dogs are generally permitted on the GOW's western terminal section but not within the adjacent national park sections.",
+  },
+  {
+    q: "Can you walk to the Twelve Apostles beach from Princetown?",
+    a: "The Great Ocean Walk's western section passes near the Twelve Apostles area, but the actual Twelve Apostles main beach is not accessible — there's no beach access there. Gibson Steps (5 km east of Princetown) is the only beach access in the Apostles area.",
+  },
+  {
+    q: "What beach activities suit Princetown?",
+    a: "Walking, photography, birdwatching, beachcombing. The wide remote stretches reward fitness-comfortable walkers willing to spend hours on quiet sand. Dog-walking outside summer patrol times. Not really a swimming or surfing destination.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Princetown Beaches",
+    description: "Princetown beach guide — Princetown Beach, Gellibrand River mouth, walking and birdwatching, exposed Shipwreck Coast conditions.",
+    url: new URL("/towns/princetown/beaches/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/princetown/beaches/" ogImage="/images/princetown-village-gellibrand-river.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Princetown beaches"
+    heading="Princetown's wild coast"
+    sub="Wide remote stretches of exposed Shipwreck Coast sand, the Gellibrand River mouth wetland, and walk-only access — for walkers and photographers, not swimmers."
+    image="/images/princetown-village-gellibrand-river.webp"
+    imageAlt="Princetown village and Gellibrand River near the Twelve Apostles"
+    primaryCta={{ label: "Where to stay", href: "/towns/princetown/where-to-stay/" }}
+    secondaryCta={{ label: "Princetown overview", href: "/towns/princetown/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Princetown", href: "/towns/princetown/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="princetown" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The reality</span>
+      <h2 class="text-h2 mt-3">Wild and exposed, not for swimming</h2>
+      <p>
+        Princetown's coast is exposed Shipwreck Coast — the same wild geography that produces the dramatic Twelve Apostles 10 km east. Strong currents, unpredictable swell, and rocky shorelines make swimming generally unsafe. What this coast offers instead: walking, photography, birdwatching, and the rare experience of sustained solitude on a wide remote beach.
+      </p>
+      <p>
+        For swimming, drive 12 minutes west to Port Campbell's protected harbour beach. For everything else — Princetown's coast genuinely delivers.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Beaches in the Princetown area</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Princetown Beach</h3>
+          <p class="text-small text-mist mt-1">Wide exposed Shipwreck Coast</p>
+          <p class="mt-4 text-small">Wide remote beach extending west of the Gellibrand River mouth. Walk-only access from the village. Exposed conditions; not for swimming. Excellent for walking, photography, beachcombing.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Gellibrand River Mouth</h3>
+          <p class="text-small text-mist mt-1">Estuary + wetland</p>
+          <p class="mt-4 text-small">Where the river meets the ocean — wetland environment with strong birdlife, walking trails. Sand-and-water patterns at low tide. Not a swimming spot.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Gibson Steps Beach</h3>
+          <p class="text-small text-mist mt-1">5 km east · Apostles beach</p>
+          <p class="mt-4 text-small">The only beach access in the Twelve Apostles area. 86 wooden steps to wide sand below the cliffs. Don't swim — currents are strong. Photogenic.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Port Campbell Beach</h3>
+          <p class="text-small text-mist mt-1">12 min west · Safe swimming</p>
+          <p class="mt-4 text-small">The closest safe swimming option. Sheltered cove, patrolled in summer, family-friendly. The default for travellers wanting actual swimming during a Princetown stay.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Princetown beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">For swimming, drive to Port Campbell</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-campbell/beaches/" class="btn-primary">Port Campbell beaches →</a>
+        <a href="/towns/princetown/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

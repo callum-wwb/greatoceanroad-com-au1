@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Port Campbell: Apostles & Shipwreck Coast";
+const description =
+  "Things to do in Port Campbell — Twelve Apostles, Loch Ard Gorge, London Arch, helicopter flights, harbour walks. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Port Campbell?",
+    a: "The Twelve Apostles at sunset (12 minutes east), Loch Ard Gorge (8 min east), London Arch (8 min west), The Grotto (12 min west), the protected swimming beach in Port Campbell itself, the harbour walk, and the 12 Apostles helicopter flight from the helipad next to the main lookout. Combined: a packed day or a relaxed two-night stay.",
+  },
+  {
+    q: "Is Port Campbell only worth visiting for the Twelve Apostles?",
+    a: "No — though the Apostles are why most travellers come. Port Campbell sits in the middle of a 30-kilometre stretch of Shipwreck Coast erosion that includes Loch Ard Gorge, London Arch, The Grotto, Bay of Islands, and Bay of Martyrs. The town also has a sheltered swimming bay, a working harbour, and is the natural launch point for the Great Ocean Road's western half.",
+  },
+  {
+    q: "Can you swim at Port Campbell?",
+    a: "Yes — Port Campbell beach is one of the few safe swimming options on the entire Shipwreck Coast. The bay is enclosed by sandstone cliffs that protect it from the open ocean swell. Patrolled in summer. Don't expect surf — this is calm, sheltered swimming. For surf head 30 km east to Apollo Bay.",
+  },
+  {
+    q: "How long should you spend in Port Campbell?",
+    a: "Two nights is ideal — Day 1 sunset at the Twelve Apostles, Day 2 morning Shipwreck Coast loop (London Arch, The Grotto, Bay of Islands), Day 2 sunrise + breakfast back in town. One night is the bare minimum to see the Apostles in good light. Three nights is excessive unless you're using the town as a writing retreat.",
+  },
+  {
+    q: "Are there helicopter flights from Port Campbell?",
+    a: "Yes — 12 Apostles Helicopters operates scenic flights from the helipad next to the main Twelve Apostles car park (12 km east of Port Campbell). 15-minute Apostles flight is the standard option (~AU$165/person). Longer flights take you along the full Shipwreck Coast to London Arch and back. Book ahead in summer.",
+  },
+  {
+    q: "What's the Shipwreck Coast walking trail?",
+    a: "The Loch Ard Gorge area has a network of cliff-top walking trails connecting six separate viewpoints — the main Loch Ard Gorge cove, the beach access, the Tom and Eva memorial, Mutton Bird Island lookout, the Loch Ard cemetery, and the Razorback. The full circuit takes 90 minutes and is mostly step-free.",
+  },
+  {
+    q: "Can kids enjoy Port Campbell?",
+    a: "Yes — though it's quieter than Apollo Bay or Lorne. The protected swimming bay is excellent for kids. Climbing on the limestone cliffs at Loch Ard Gorge (within safe areas) is a classic kid experience. The harbour with fishing boats fascinates children. The Twelve Apostles helicopter is a hit. The downside: smaller restaurant range and limited rainy-day indoor options.",
+  },
+  {
+    q: "What's the best Port Campbell viewpoint after the Twelve Apostles?",
+    a: "The Razorback near Loch Ard Gorge — a thin limestone ridge with a 10-minute walk from the car park, often empty. The view back along the coastline is exceptional. London Arch's outer viewpoint is the second pick — quiet, dramatic, telling of the 1990 collapse. Bay of Islands has the broadest sea-stack panorama anywhere on the road.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Port Campbell",
+    description: "Things to do in Port Campbell — the Twelve Apostles, Loch Ard Gorge, London Arch, The Grotto, helicopter flights, harbour walks.",
+    url: new URL("/towns/port-campbell/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/twelve-apostles-aerial-hero.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-campbell/things-to-do/" ogImage="/images/twelve-apostles-aerial-hero.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Campbell activities"
+    heading="Things to do in Port Campbell"
+    sub="Twelve minutes from the Twelve Apostles. Most travellers stay for one sunset and miss the entire Shipwreck Coast — here's the full circuit."
+    image="/images/twelve-apostles-aerial-hero.webp"
+    imageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-campbell/where-to-stay/" }}
+    secondaryCta={{ label: "Port Campbell overview", href: "/towns/port-campbell/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Campbell", href: "/towns/port-campbell/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-campbell" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>
+        Port Campbell's appeal isn't the town itself — it's the eight world-class attractions within twenty minutes of the harbour. Most travellers do the Twelve Apostles, eat dinner, sleep, and leave the next morning, missing 80% of what makes this stretch special. Here's the strict shortlist:
+      </p>
+      <ol>
+        <li><strong>Twelve Apostles at sunset</strong> — 12 km east. Arrive 90 minutes before sunset, stay 30 minutes after. <a href="/twelve-apostles/">Full Apostles guide</a>.</li>
+        <li><strong>Loch Ard Gorge full circuit</strong> — 8 km east. Six viewpoints, the beach descent, the cemetery walk. 90 minutes. <a href="/loch-ard-gorge/">Loch Ard guide</a>.</li>
+        <li><strong>Gibson Steps</strong> — 14 km east. The only beach access beneath the Apostles. <a href="/gibson-steps/">Gibson Steps guide</a>.</li>
+        <li><strong>London Arch + The Grotto</strong> — 8 and 12 km west. The quieter Shipwreck Coast siblings. 60 minutes combined.</li>
+        <li><strong>Bay of Islands + Bay of Martyrs</strong> — 15-20 km west. Wide stretches of offshore sea stacks. Often empty.</li>
+        <li><strong>The Twelve Apostles helicopter</strong> — 15-min scenic flight, ~AU$165/person. Optional but transformative.</li>
+        <li><strong>Port Campbell beach + harbour</strong> — in town. Safe swimming, working harbour walk.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">East of town</span>
+        <h2 class="text-h2 mt-3 mb-6">Toward the Apostles</h2>
+        <ul>
+          <li><strong>Twelve Apostles</strong> (12 min) — the main lookout, eastern viewpoint, and the helipad.</li>
+          <li><strong>Loch Ard Gorge</strong> (8 min) — six-stop walking circuit, beach descent.</li>
+          <li><strong>Gibson Steps</strong> (14 min) — beach access via 86 wooden steps cut into the cliff.</li>
+          <li><strong>The Razorback</strong> — thin limestone ridge near Loch Ard Gorge, 10-min walk from the car park.</li>
+          <li><strong>Princetown wetlands</strong> (10 min) — short detour for birdwatchers; Gellibrand River estuary.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">West of town</span>
+        <h2 class="text-h2 mt-3 mb-6">Toward Bay of Islands</h2>
+        <ul>
+          <li><strong>London Arch</strong> (8 min) — formerly London Bridge until 1990. Two-platform viewpoint.</li>
+          <li><strong>The Grotto</strong> (12 min) — sea-arch viewing platform sitting below sea level at high tide. Stairway down.</li>
+          <li><strong>Bay of Islands</strong> (20 min) — wide stretch of offshore sea stacks. Multiple viewpoints.</li>
+          <li><strong>Bay of Martyrs</strong> (15 min) — secondary cluster of sea stacks. Often empty.</li>
+          <li><strong>Childers Cove</strong> (35 min) — even quieter; small protected cove. Walk down.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/port-campbell-harbour-cove.webp"
+        alt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+        caption="Port Campbell harbour at the eastern end of town. The protected cove is the only safe swimming option for 60 km in either direction."
+      />
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">In town</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">What to do in Port Campbell itself</h2>
+      <p class="text-foam/90">
+        The town is small, but there's enough to fill morning and evening either side of your Apostles trip:
+      </p>
+      <ul class="text-foam/90">
+        <li><strong>Port Campbell beach</strong> — the only safe swimming spot on the Shipwreck Coast. Sheltered by cliffs on three sides.</li>
+        <li><strong>Harbour walk</strong> — short circuit around the working fishing harbour at the eastern end of town.</li>
+        <li><strong>Port Campbell pier</strong> — fishing, jumping (in summer), photographing the harbour at sunrise.</li>
+        <li><strong>Discovery Walk</strong> — short signposted heritage walk through town with information boards on the 1840s settlement history.</li>
+        <li><strong>Boat ramp + jetty</strong> — watch fishing boats unload around 4–5pm in season.</li>
+        <li><strong>Sunset photography from the cliff lookout above town</strong> — short walk from Lord Street up to the headland for an alternate sunset spot.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Campbell things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan two nights — Day 1 sunset, Day 2 sunrise</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-campbell/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

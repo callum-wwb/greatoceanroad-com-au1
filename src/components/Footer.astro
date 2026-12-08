@@ -1,0 +1,124 @@
+---
+import { FOOTER_MEGA, SITE } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-32 bg-ocean-700 text-foam">
+  <div class="container-content py-20">
+    {/* Brand row + tagline */}
+    <div class="grid gap-12 lg:grid-cols-3 lg:gap-16 mb-16 pb-16 border-b border-foam/15">
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-3 no-underline text-foam">
+          <img
+            src="/brand/logo.svg"
+            alt=""
+            width="56"
+            height="56"
+            class="h-14 w-14 rounded-full ring-1 ring-white/20"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="font-display text-h4 font-extrabold leading-tight text-foam">
+            Great Ocean Road
+          </span>
+        </a>
+        <p class="mt-5 text-body text-foam/85 max-w-md">
+          The independent guide to Australia's most spectacular coastal drive — every attraction, town, walk and detour from Torquay to Allansford in one place.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/itineraries/3-day/" class="btn-primary text-small">Plan a 3-day trip →</a>
+          <a href="/map/" class="btn-secondary text-small">Open the map</a>
+        </div>
+      </div>
+
+      {/* Top-of-mind stats / quick facts row */}
+      <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <a href="/great-ocean-road-stops/" class="rounded-2xl bg-foam/5 ring-1 ring-foam/15 p-5 hover:bg-foam/10 transition no-underline text-foam">
+          <div class="font-display text-h4 font-extrabold text-foam leading-none">25+</div>
+          <div class="text-small text-foam/75 mt-2">Stops along the road</div>
+        </a>
+        <a href="/towns/" class="rounded-2xl bg-foam/5 ring-1 ring-foam/15 p-5 hover:bg-foam/10 transition no-underline text-foam">
+          <div class="font-display text-h4 font-extrabold text-foam leading-none">10</div>
+          <div class="text-small text-foam/75 mt-2">Coastal towns guided</div>
+        </a>
+        <a href="/itineraries/" class="rounded-2xl bg-foam/5 ring-1 ring-foam/15 p-5 hover:bg-foam/10 transition no-underline text-foam">
+          <div class="font-display text-h4 font-extrabold text-foam leading-none">8</div>
+          <div class="text-small text-foam/75 mt-2">Sequenced itineraries</div>
+        </a>
+        <a href="/great-ocean-walk/" class="rounded-2xl bg-foam/5 ring-1 ring-foam/15 p-5 hover:bg-foam/10 transition no-underline text-foam">
+          <div class="font-display text-h4 font-extrabold text-foam leading-none">110 km</div>
+          <div class="text-small text-foam/75 mt-2">Great Ocean Walk</div>
+        </a>
+      </div>
+    </div>
+
+    {/* Mega-footer link grid — every important page, one click from anywhere */}
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {FOOTER_MEGA.map((group) => (
+        <nav aria-label={group.title}>
+          <h2 class="text-small font-semibold uppercase tracking-[0.18em] text-cliff-300 mb-4">
+            {group.title}
+          </h2>
+          <ul class="space-y-2.5 text-small">
+            {group.links.map((l) => (
+              <li>
+                <a href={l.href} class="text-foam/85 hover:text-cliff-300 no-underline transition">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    {/* Region anchors — strong internal-link signals for SEO */}
+    <div class="mt-16 pt-10 border-t border-foam/15">
+      <h2 class="text-small font-semibold uppercase tracking-[0.18em] text-cliff-300 mb-5">
+        Browse by region
+      </h2>
+      <div class="grid gap-6 md:grid-cols-3 text-small">
+        <div>
+          <h3 class="font-bold text-foam mb-2">Surf Coast (east)</h3>
+          <p class="text-foam/75 leading-relaxed">
+            <a href="/towns/torquay/" class="text-foam/85 hover:text-cliff-300 no-underline">Torquay</a>,
+            <a href="/towns/anglesea/" class="text-foam/85 hover:text-cliff-300 no-underline"> Anglesea</a>,
+            <a href="/towns/aireys-inlet/" class="text-foam/85 hover:text-cliff-300 no-underline"> Aireys Inlet</a>,
+            <a href="/towns/lorne/" class="text-foam/85 hover:text-cliff-300 no-underline"> Lorne</a> — surf breaks, lighthouses and the Memorial Arch.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-foam mb-2">Otways (centre)</h3>
+          <p class="text-foam/75 leading-relaxed">
+            <a href="/towns/apollo-bay/" class="text-foam/85 hover:text-cliff-300 no-underline">Apollo Bay</a>,
+            <a href="/cape-otway-lightstation/" class="text-foam/85 hover:text-cliff-300 no-underline"> Cape Otway</a>,
+            <a href="/great-otway-national-park/" class="text-foam/85 hover:text-cliff-300 no-underline"> rainforest</a> and
+            <a href="/erskine-falls/" class="text-foam/85 hover:text-cliff-300 no-underline"> waterfalls</a>.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-foam mb-2">Shipwreck Coast (west)</h3>
+          <p class="text-foam/75 leading-relaxed">
+            <a href="/twelve-apostles/" class="text-foam/85 hover:text-cliff-300 no-underline">Twelve Apostles</a>,
+            <a href="/loch-ard-gorge/" class="text-foam/85 hover:text-cliff-300 no-underline"> Loch Ard Gorge</a>,
+            <a href="/towns/port-campbell/" class="text-foam/85 hover:text-cliff-300 no-underline"> Port Campbell</a>,
+            <a href="/towns/warrnambool/" class="text-foam/85 hover:text-cliff-300 no-underline"> Warrnambool</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-12 border-foam/15" />
+
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-small text-foam/70">
+      <p>© {year} {SITE.name}. Independent travel guide.</p>
+      <ul class="flex flex-wrap gap-6">
+        <li><a href="/about/" class="text-foam/85 no-underline hover:text-cliff-300">About</a></li>
+        <li><a href="/contact/" class="text-foam/85 no-underline hover:text-cliff-300">Contact</a></li>
+        <li><a href="/privacy/" class="text-foam/85 no-underline hover:text-cliff-300">Privacy</a></li>
+        <li><a href="/search/" class="text-foam/85 no-underline hover:text-cliff-300">Search all pages</a></li>
+        <li><a href="/sitemap-index.xml" class="text-foam/85 no-underline hover:text-cliff-300">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

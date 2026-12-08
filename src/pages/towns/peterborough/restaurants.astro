@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Peterborough Restaurants & Cafés: The Schomberg & More";
+const description =
+  "Peterborough food guide — the Schomberg pub bistro, café, general store, plus full restaurant options 15 min east in Port Campbell. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where can you eat in Peterborough?",
+    a: "The Schomberg pub for bistro food and craft beer (the village's main dining spot). A small café on the main street for coffee and light meals. Peterborough General Store for groceries and basic café food. For wider restaurant options, drive 15 minutes east to Port Campbell.",
+  },
+  {
+    q: "Is The Schomberg pub good?",
+    a: "Yes — reliable pub bistro food. Counter meals, parmas, fish and chips, kids' menu. Decent craft beer rotation. Family-friendly atmosphere. The village's main social hub. Suits travellers wanting a casual dinner without driving.",
+  },
+  {
+    q: "Where can you get coffee in Peterborough?",
+    a: "The small café on the main street and the General Store both serve coffee. Both open early. The Schomberg also serves café coffee during the day. For specialty coffee, drive 15 minutes east to Forage on the Foreshore in Port Campbell.",
+  },
+  {
+    q: "Are there family-friendly restaurants in Peterborough?",
+    a: "Yes — The Schomberg has a kids' menu and family-friendly bistro. The General Store accommodates families for casual lunch. The town's casual atmosphere works for families overall.",
+  },
+  {
+    q: "Do you need to book restaurants in Peterborough?",
+    a: "Generally no — The Schomberg accepts walk-ins. In summer school holidays it's worth ringing ahead for dinner. Off-peak weekdays you'll always find a table.",
+  },
+  {
+    q: "Where can you self-cater in Peterborough?",
+    a: "Peterborough General Store has groceries for basic self-catering. For wider grocery selection, the Port Campbell IGA Express (15 minutes east) offers more options. Many travellers staying in Peterborough self-cater breakfast and lunch.",
+  },
+  {
+    q: "Is there fresh seafood in Peterborough?",
+    a: "Sometimes — Peterborough has a small working fishing operation. The Schomberg sometimes has local fresh fish on the menu. Direct sales from fishers are sporadic; check at the wharf for current availability. For more reliable fresh seafood, drive to Port Campbell or Apollo Bay.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Peterborough Restaurants & Cafés",
+    description: "Where to eat in Peterborough — the Schomberg pub, small café, general store, plus options in Port Campbell.",
+    url: new URL("/towns/peterborough/restaurants/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/peterborough/restaurants/" ogImage="/images/peterborough-fishing-village.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Peterborough food"
+    heading="Peterborough restaurants & cafés"
+    sub="The Schomberg pub bistro, a single café, the General Store — limited but functional. For more variety, drive 15 minutes east to Port Campbell."
+    image="/images/peterborough-fishing-village.webp"
+    imageAlt="Peterborough fishing village along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/peterborough/where-to-stay/" }}
+    secondaryCta={{ label: "Peterborough overview", href: "/towns/peterborough/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Peterborough", href: "/towns/peterborough/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="peterborough" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The reality</span>
+      <h2 class="text-h2 mt-3">A pub, a café, a store</h2>
+      <p>
+        Peterborough's food scene is small but functional. The Schomberg pub anchors the village's social life with bistro food and craft beer. A small café handles coffee and light meals. The General Store covers groceries and basic snacks. For anything more — proper sit-down dinner, wider café options, fine dining — drive 15 minutes east to Port Campbell.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">The Schomberg</h3>
+          <p class="text-small text-mist mt-1">Pub bistro</p>
+          <p class="mt-4">The village's main dining spot. Pub bistro food (counter meals, parmas, fish and chips), kids' menu, decent craft beer rotation. Family-friendly. Named after the 1855 Schomberg shipwreck.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$24-34.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Peterborough General Store</h3>
+          <p class="text-small text-mist mt-1">Café + groceries</p>
+          <p class="mt-4">Coffee, light café meals (sandwiches, pies), groceries for self-catering. Opens early. The default morning stop for travellers heading out to London Arch or Bay of Islands.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Small café</h3>
+          <p class="text-small text-mist mt-1">Main street · Coffee</p>
+          <p class="mt-4">Independent café on the main street. Coffee, light meals, casual atmosphere. Family-friendly. Useful for breakfast or quick lunch.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Port Campbell options</h3>
+          <p class="text-small text-mist mt-1">15 min east</p>
+          <p class="mt-4">For a fuller restaurant scene, drive 15 minutes east to Port Campbell. Wreck Diver Restaurant, 12 Rocks Beach Bar, Forage on the Foreshore. <a href="/towns/port-campbell/restaurants/">Port Campbell food guide</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Peterborough food FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Eat at the Schomberg, drive to Port Campbell for variety</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/peterborough/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/port-campbell/restaurants/" class="btn-secondary">Port Campbell food</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,119 @@
+{
+  "path": "/itineraries/2-day/",
+  "slug": "itineraries__2-day",
+  "title": "Great Ocean Road 2-Day Itinerary: Weekend Escape Plan",
+  "description": "The complete 2-day Great Ocean Road weekend itinerary — one night in Apollo Bay, full coast in 48 hours, sunset at the Twelve Apostles",
+  "originalTitle": "🚗 Great Ocean Road 2-Day Itinerary: Weekend Escape Plan 🌊✨",
+  "originalDescription": "🚗 The complete 2-day Great Ocean Road weekend itinerary — one night in Apollo Bay, full coast in 48 hours, sunset at the Twelve Apostles 🌊✨",
+  "heading": "2 days on the Great Ocean Road",
+  "canonical": "https://greatoceanroad.com.au/itineraries/2-day/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Itineraries",
+      "url": "https://greatoceanroad.com.au/itineraries/"
+    },
+    {
+      "name": "2-day weekend",
+      "url": "https://greatoceanroad.com.au/itineraries/2-day/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      "name": "Great Ocean Road 2-Day Itinerary",
+      "description": "Weekend Great Ocean Road itinerary — one night in Apollo Bay, full coast in 48 hours, sunset at the Twelve Apostles.",
+      "url": "https://greatoceanroad.com.au/itineraries/2-day/",
+      "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+      "touristType": "Self-drive travellers"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can you do the Great Ocean Road in 2 days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — 2 days is enough to drive the full road from Torquay to the Twelve Apostles, see the major attractions, and time the Twelve Apostles for sunset. You'll miss some Otway forest depth and won't have time at most towns, but the highlights are entirely doable. Better than 1 day; not as good as 3 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should I stay on a 2-day Great Ocean Road trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apollo Bay is the optimal one-night base. It sits at the geographic midpoint of the road, has the best food scene, and positions you well for sunset at the Twelve Apostles on Day 2. Port Campbell is the alternative if you want maximum proximity to the Apostles for sunrise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best 2-day itinerary structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Day 1: Melbourne to Apollo Bay via the Surf Coast — Memorial Arch, Lorne for coffee, cliff section, arrive Apollo Bay mid-afternoon. Day 2: Apollo Bay to Twelve Apostles via Cape Otway koala drive, then sunset at the Apostles, then drive back to Melbourne via Princes Highway (2.5 hours). Long Day 2 but gets you home that night."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 2 days enough for the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's the minimum that lets you actually slow down at the Twelve Apostles. 1 day forces a rush; 2 days gives you the major attractions plus an evening in Apollo Bay. 3 days is the sweet spot if you have it. For weekend escapes from Melbourne, 2 days is the standard format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much driving is in a 2-day trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 600 km total: 190 km Melbourne to Apollo Bay (Day 1, ~3 hours scenic), 100 km Apollo Bay to Twelve Apostles (Day 2 morning, ~1.5 hours), then 270 km Twelve Apostles back to Melbourne (Day 2 evening, ~3 hours via Princes Highway). Day 2 is the longer driving day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you do a 2-day trip with the Twelve Apostles at sunset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — the standard 2-day structure times the Apostles for sunset on Day 2 with the Princes Highway return immediately after. You'll arrive back in Melbourne late evening (~9-10pm). Long day but the sunset photography is the trip's emotional highlight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I skip the Cape Otway koala drive on a 2-day trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — Cape Otway is the highest-value 12 km on the entire road. The detour adds ~90 minutes total to Day 2 but delivers near-guaranteed wild koala sightings plus the historic lightstation. Skip Maits Rest or the Otway Fly if you need to save time, but keep Cape Otway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a 2-day Great Ocean Road trip cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For two adults at mid-range: AU$200-380 for one-night accommodation in Apollo Bay, AU$120-200 for meals (1 dinner, 2 breakfasts, 2 lunches), AU$60-90 for fuel, plus optional extras (Cape Otway entry ~AU$40, helicopter ~AU$330). Total: roughly AU$420-730 for two adults, before whatever your starting accommodation in Melbourne costs."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 942,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Weekend escape</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> 2 days on the Great Ocean Road </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> One night in Apollo Bay, full coast covered, sunset at the Twelve Apostles, return via Princes Highway. The minimum that doesn&#39;t feel like a rush. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/apollo-bay/where-to-stay/\" class=\"btn-primary text-body\"> Where to stay </a> <a href=\"/itineraries/\" class=\"btn-secondary text-body\"> Other itineraries </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/itineraries/\" class=\"text-mist hover:text-cliff-500 no-underline\">Itineraries</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">2-day weekend</span> </li>  </ol> </nav>  <section class=\"container-content mt-10\"> <div class=\"grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf\"> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">~600 km</div><div class=\"text-small text-mist mt-1\">Total driving</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">1 night</div><div class=\"text-small text-mist mt-1\">Apollo Bay</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">$420+</div><div class=\"text-small text-mist mt-1\">Mid-range, two adults</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Apostles</div><div class=\"text-small text-mist mt-1\">At sunset Day 2</div></div> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The shape</span> <h2 class=\"text-h2 mt-3\">Why 2 days works as a weekend escape</h2> <p>\n2 days is the minimum that gives you actual time at the Twelve Apostles instead of a rushed photo stop. Day 1 covers the Surf Coast and gets you to Apollo Bay mid-afternoon for an evening in town. Day 2 does Cape Otway, the Otway forest, the Twelve Apostles at sunset, and gets you home via the Princes Highway by ~10pm.\n</p> <p>\nThe trade-offs vs the 3-day classic: less time at the towns, less time in the Otway hinterland, less time exploring the Shipwreck Coast beyond the Apostles. What you get is the road's headline experiences in 48 hours — perfect for Melbourne weekend escapes.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <span class=\"eyebrow\">Day 1 · Saturday</span> <h2 class=\"text-h2 mt-3 mb-2\">Melbourne → Apollo Bay via Surf Coast</h2> <p class=\"text-h5 text-mist mb-10\">~190 km · 6 hours including stops · Sleep: Apollo Bay</p> <div class=\"grid gap-8 lg:grid-cols-2\"> <div class=\"prose-content\"> <h3 class=\"text-h3\">7:00 — Leave Melbourne</h3> <p>M1 west to Geelong (1 hour), south through Torquay (1.5 hrs total).</p> <h3 class=\"text-h3\">9:00 — Bells Beach + Memorial Arch</h3> <p>Brief 15-min stops. <a href=\"/bells-beach/\">Bells Beach guide</a>. <a href=\"/memorial-arch/\">Memorial Arch</a>.</p> <h3 class=\"text-h3\">10:30 — Lorne coffee</h3> <p>20-min stop on Mountjoy Parade. Walk the pier briefly.</p> </div> <div class=\"prose-content\"> <h3 class=\"text-h3\">12:00 — Drive Lorne → Apollo Bay (1 hr)</h3> <p>The cliff section south of Lorne. Stop at Cape Patton Lookout. Optional Kennett River koala detour.</p> <h3 class=\"text-h3\">14:00 — Check into Apollo Bay</h3> <p>Walk the foreshore. Visit the harbour around 4-5pm. Drink at Apollo Bay Brewing Co.</p> <h3 class=\"text-h3\">19:00 — Dinner</h3> <p>La Bimba (book ahead) or the Fishermen's Co-op. <a href=\"/towns/apollo-bay/restaurants/\">Restaurants guide</a>.</p> </div> </div> </div> </section> <section class=\"section\"> <div class=\"container-content\"> <span class=\"eyebrow\">Day 2 · Sunday</span> <h2 class=\"text-h2 mt-3 mb-2\">Apollo Bay → Apostles → Melbourne</h2> <p class=\"text-h5 text-mist mb-10\">~370 km · the long day · home by 10pm</p> <div class=\"grid gap-8 lg:grid-cols-2\"> <div class=\"prose-content\"> <h3 class=\"text-h3\">7:00 — Sunrise + breakfast</h3> <p>Mariners Lookout 5 min drive uphill. Breakfast at Bay Leaf Café.</p> <h3 class=\"text-h3\">9:00 — Cape Otway drive</h3> <p>Drive Lighthouse Road slowly for koalas. <a href=\"/cape-otway-lightstation/\">Cape Otway guide</a>.</p> <h3 class=\"text-h3\">11:00 — Cape Otway Lightstation</h3> <p>90 minutes at the lightstation precinct.</p> <h3 class=\"text-h3\">12:30 — Lunch</h3> <p>Picnic at the cape, or back in Apollo Bay quickly.</p> </div> <div class=\"prose-content\"> <h3 class=\"text-h3\">14:30 — Maits Rest (optional)</h3> <p>30-min boardwalk loop on the way west.</p> <h3 class=\"text-h3\">16:00 — Loch Ard Gorge</h3> <p>The full circuit. <a href=\"/loch-ard-gorge/\">Loch Ard Gorge guide</a>.</p> <h3 class=\"text-h3\">17:30 — Twelve Apostles sunset</h3> <p>Be at the eastern lookout 90 min before sunset. Stay 30 min after for blue hour. <a href=\"/twelve-apostles/\">Apostles guide</a>.</p> <h3 class=\"text-h3\">19:00 — Drive home via Princes Highway</h3> <p>~3 hours direct to Melbourne. Home by 10pm.</p> </div> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">2-day itinerary FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you do the Great Ocean Road in 2 days?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — 2 days is enough to drive the full road from Torquay to the Twelve Apostles, see the major attractions, and time the Twelve Apostles for sunset. You&#39;ll miss some Otway forest depth and won&#39;t have time at most towns, but the highlights are entirely doable. Better than 1 day; not as good as 3 days.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where should I stay on a 2-day Great Ocean Road trip?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Apollo Bay is the optimal one-night base. It sits at the geographic midpoint of the road, has the best food scene, and positions you well for sunset at the Twelve Apostles on Day 2. Port Campbell is the alternative if you want maximum proximity to the Apostles for sunrise.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the best 2-day itinerary structure?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Day 1: Melbourne to Apollo Bay via the Surf Coast — Memorial Arch, Lorne for coffee, cliff section, arrive Apollo Bay mid-afternoon. Day 2: Apollo Bay to Twelve Apostles via Cape Otway koala drive, then sunset at the Apostles, then drive back to Melbourne via Princes Highway (2.5 hours). Long Day 2 but gets you home that night.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is 2 days enough for the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">It&#39;s the minimum that lets you actually slow down at the Twelve Apostles. 1 day forces a rush; 2 days gives you the major attractions plus an evening in Apollo Bay. 3 days is the sweet spot if you have it. For weekend escapes from Melbourne, 2 days is the standard format.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How much driving is in a 2-day trip?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">About 600 km total: 190 km Melbourne to Apollo Bay (Day 1, ~3 hours scenic), 100 km Apollo Bay to Twelve Apostles (Day 2 morning, ~1.5 hours), then 270 km Twelve Apostles back to Melbourne (Day 2 evening, ~3 hours via Princes Highway). Day 2 is the longer driving day.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you do a 2-day trip with the Twelve Apostles at sunset?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — the standard 2-day structure times the Apostles for sunset on Day 2 with the Princes Highway return immediately after. You&#39;ll arrive back in Melbourne late evening (~9-10pm). Long day but the sunset photography is the trip&#39;s emotional highlight.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Should I skip the Cape Otway koala drive on a 2-day trip?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No — Cape Otway is the highest-value 12 km on the entire road. The detour adds ~90 minutes total to Day 2 but delivers near-guaranteed wild koala sightings plus the historic lightstation. Skip Maits Rest or the Otway Fly if you need to save time, but keep Cape Otway.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How much does a 2-day Great Ocean Road trip cost?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">For two adults at mid-range: AU$200-380 for one-night accommodation in Apollo Bay, AU$120-200 for meals (1 dinner, 2 breakfasts, 2 lunches), AU$60-90 for fuel, plus optional extras (Cape Otway entry ~AU$40, helicopter ~AU$330). Total: roughly AU$420-730 for two adults, before whatever your starting accommodation in Melbourne costs.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">If you can extend to 3 days, do</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/itineraries/3-day/\" class=\"btn-primary\">3-day classic →</a> <a href=\"/itineraries/\" class=\"btn-secondary\">All itineraries</a> </div> </div> </section>"
+}

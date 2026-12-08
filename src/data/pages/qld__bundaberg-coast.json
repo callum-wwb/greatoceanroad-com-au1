@@ -1,0 +1,158 @@
+{
+  "path": "/qld/bundaberg-coast/",
+  "slug": "qld__bundaberg-coast",
+  "title": "Bundaberg Coast: Turtles, Reef & Coral Coast QLD",
+  "description": "Bundaberg Coast guide - Mon Repos turtle encounters, Lady Musgrave Island reef, Bargara beaches and the Bundaberg Rum distillery.",
+  "originalTitle": "Bundaberg Coast: Turtles, Reef & Coral Coast QLD",
+  "originalDescription": "Plan your Bundaberg Coast trip — Mon Repos turtle encounters, Lady Musgrave Island reef, Bargara beaches and Bundaberg Rum. Your guide to Queensland's Coral Coast.",
+  "heading": "Bundaberg Coast",
+  "canonical": "https://greatoceanroad.com.au/qld/bundaberg-coast/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Home",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Queensland",
+      "url": "https://greatoceanroad.com.au/qld/bundaberg-coast/"
+    },
+    {
+      "name": "Bundaberg Coast",
+      "url": "https://greatoceanroad.com.au/qld/bundaberg-coast/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristDestination",
+      "@id": "https://greatoceanroad.com.au/qld/bundaberg-coast/",
+      "name": "Bundaberg Coast",
+      "description": "Queensland's Coral Coast — home to the Mon Repos turtle rookery, gateway to the southern Great Barrier Reef at Lady Musgrave Island, and 140 km of uncrowded beaches centred on Bargara.",
+      "url": "https://greatoceanroad.com.au/qld/bundaberg-coast/",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -24.8661,
+        "longitude": 152.3489
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bundaberg",
+        "addressRegion": "QLD",
+        "postalCode": "4670",
+        "addressCountry": "AU"
+      },
+      "touristType": [
+        "Beach holiday",
+        "Wildlife watching",
+        "Reef snorkelling",
+        "Eco-tourism"
+      ],
+      "includesAttraction": [
+        {
+          "@type": "TouristAttraction",
+          "name": "Mon Repos Turtle Centre",
+          "description": "Largest loggerhead turtle nesting site in the South Pacific"
+        },
+        {
+          "@type": "TouristAttraction",
+          "name": "Lady Musgrave Island",
+          "description": "Pristine coral cay on the southern Great Barrier Reef"
+        },
+        {
+          "@type": "TouristAttraction",
+          "name": "Bundaberg Rum Distillery",
+          "description": "Iconic Australian rum distillery offering tours and tastings"
+        },
+        {
+          "@type": "TouristAttraction",
+          "name": "Bargara Beach",
+          "description": "Main coastal hub with patrolled beaches and esplanade dining"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When is turtle season in Bundaberg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turtle nesting season runs from November to March at Mon Repos Beach. Mother loggerhead turtles come ashore to lay eggs from November to January, and hatchlings emerge from January to late March. Guided turtle encounter tours operate nightly during the season — bookings are essential as they sell out weeks in advance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far is Bundaberg from Brisbane?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bundaberg is approximately 372 km (4.5 hours) north of Brisbane by car via the Bruce Highway. You can also fly direct from Brisbane to Bundaberg in about 45 minutes with Link Airways, or take the Spirit of Queensland train from Roma Street (about 4 hours 40 minutes)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get to Lady Musgrave Island?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lady Musgrave Island is reached by boat from the Town of 1770 (about 1.5 hours south of Bundaberg). Day trips depart early morning and include snorkelling gear, glass-bottom boat tours and lunch on the island. The crossing takes approximately two hours each way. Calm conditions are most reliable from September to January."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best time to visit Bundaberg Coast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Bundaberg region enjoys a subtropical climate with mild winters and warm summers. For turtle encounters visit November to March. For whale watching, June to October is best. Reef trips to Lady Musgrave Island are ideal September to January when seas are calmer. Winter (June to August) offers pleasant daytime temperatures around 22°C with cooler evenings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Bundaberg worth visiting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. Bundaberg Coast offers unique access to the southern Great Barrier Reef, the largest loggerhead turtle rookery in the South Pacific at Mon Repos, 140 km of uncrowded beaches, the famous Bundaberg Rum Distillery, and rich agricultural experiences. It is significantly less crowded than the Whitsundays or Cairns while offering equally memorable reef and wildlife encounters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the best beaches near Bundaberg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bargara is the main beach hub, just 15 minutes from the city centre, with patrolled swimming and beachfront cafes. Other popular beaches include Mon Repos (turtle nesting site), Kellys Beach (calm and sheltered), Elliott Heads (fishing and camping), Innes Park (rockpools and snorkelling), and Woodgate Beach (a quieter stretch backed by national park)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should I stay on the Bundaberg Coast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bargara is the best base for beach access, with resorts, holiday apartments and caravan parks along the esplanade. Bundaberg city centre suits those wanting restaurants and the Rum Distillery within walking distance. For a quieter coastal stay, Elliott Heads and Woodgate offer holiday parks right on the beach. Budget options include backpacker hostels in the city centre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you snorkel or dive at Bundaberg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — Bundaberg is the gateway to the southern Great Barrier Reef. Lady Musgrave Island offers world-class snorkelling in a sheltered lagoon with turtles, manta rays and coral gardens. Lady Elliot Island (accessible by scenic flight) is renowned for manta ray encounters. Closer to shore, the Woongarra Marine Park protects coral outcrops along the coast between Bargara and Mon Repos."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "pt-20",
+  "leaflet": false,
+  "wordCount": 1428,
+  "body": "<section class=\"bg-ocean-900 text-foam pt-28 pb-20 md:pt-36 md:pb-24\"> <div class=\"container-content\"> <span class=\"eyebrow text-cliff-300\">Queensland's Coral Coast</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\">Bundaberg Coast</h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam/90 max-w-3xl text-pretty leading-snug\">\nWhere the Great Barrier Reef begins — Mon Repos turtle encounters, Lady Musgrave Island snorkelling, 140 km of uncrowded beaches, and the home of Bundaberg Rum.\n</p> </div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Home</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Bundaberg Coast</span> </li>  </ol> </nav>  <section class=\"container-content mt-10\"> <div class=\"grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf\"> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">372 km</div><div class=\"text-small text-mist mt-1\">North of Brisbane</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">140 km</div><div class=\"text-small text-mist mt-1\">Of coastline</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Turtles</div><div class=\"text-small text-mist mt-1\">Nesting Nov–Mar</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Reef</div><div class=\"text-small text-mist mt-1\">Southern Great Barrier Reef</div></div> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The destination</span> <h2 class=\"text-h2 mt-3\">Where the reef meets the coast</h2> <p>\nBundaberg Coast sits at the southern gateway to the Great Barrier Reef, roughly four and a half hours north of Brisbane on the Queensland coast. Unlike the heavily touristed reef towns further north, the Bundaberg region offers an uncrowded coastal experience built around genuine natural encounters — nesting sea turtles at Mon Repos, pristine coral cays at Lady Musgrave Island, and 140 kilometres of beaches that locals still have mostly to themselves.\n</p> <p>\nThe coastal hub is Bargara, a relaxed beachside community 15 minutes east of Bundaberg city. A palm-lined esplanade, patrolled swimming beaches, rockpool snorkelling and a growing strip of cafes and restaurants make Bargara the natural base for exploring the region's coast. Bundaberg city itself is the service centre — accommodation, the Rum Distillery, the Botanic Gardens, and the starting point for reef and island day trips.\n</p> <p>\nWhat makes this stretch of coast distinctive is the convergence of reef, turtles and agricultural hinterland in one compact region. You can snorkel a coral lagoon on Lady Musgrave Island in the morning, watch a turtle conservation talk at Mon Repos in the evening, and tour a rum distillery or pick strawberries the next day — all without driving more than an hour.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Wildlife</span> <h2 class=\"text-h2 mt-3\">Mon Repos turtle encounters</h2> <p>\nMon Repos Beach, just east of Bargara, hosts the largest concentration of nesting loggerhead turtles in the South Pacific. Between November and January, female turtles haul themselves up the beach after dark to dig nests and lay clutches of around 125 eggs. From January through March, hatchlings emerge and scramble toward the ocean under ranger supervision.\n</p> <p>\nThe Mon Repos Turtle Centre runs guided encounter tours nightly during the season. Rangers lead small groups onto the beach to observe nesting or hatching at close range — a genuinely moving wildlife experience. Bookings are essential and often sell out weeks ahead; plan early for the peak hatching period in February. The centre also houses interpretive displays on marine turtle biology and conservation.\n</p> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The reef</span> <h2 class=\"text-h2 mt-3\">Lady Musgrave Island and the southern reef</h2> <p>\nLady Musgrave Island is a pristine coral cay sitting 51 nautical miles offshore on the southern tip of the Great Barrier Reef. The island is surrounded by 1,192 hectares of reef lagoon — one of the few navigable lagoons in the entire reef system — where visibility regularly exceeds 15 metres and encounters with green turtles, manta rays and reef sharks are routine.\n</p> <p>\nDay trips depart from the Town of 1770 (about 1.5 hours south of Bundaberg) and include snorkelling, glass-bottom boat tours and island walks. For those wanting an immersive experience, camping is permitted on the island with a limited number of permits. Lady Elliot Island, accessible by scenic flight from Bundaberg, is another southern reef highlight, particularly renowned for its resident manta ray population.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content grid gap-12 lg:grid-cols-2 items-start\"> <div class=\"prose-content\"> <span class=\"eyebrow\">See & do</span> <h2 class=\"text-h2 mt-3 mb-4\">Top experiences</h2> <ul> <li><strong>Mon Repos Turtle Centre</strong> — guided night-time turtle nesting and hatching encounters (Nov–Mar).</li> <li><strong>Lady Musgrave Island</strong> — day trip to a pristine coral cay with snorkelling in a sheltered reef lagoon.</li> <li><strong>Bundaberg Rum Distillery</strong> — behind-the-scenes tours and tastings at Australia's most famous rum distillery.</li> <li><strong>Bargara Esplanade</strong> — beachfront walking, swimming, rockpools and oceanfront cafes.</li> <li><strong>Bundaberg Botanic Gardens</strong> — 27 hectares of gardens, plus the Hinkler Hall of Aviation and sugar history museum.</li> <li><strong>Whale watching</strong> — southern humpback whale migration visible from June to October.</li> <li><strong>HMAS Tobruk dive site</strong> — a 127-metre former navy vessel sunk as an artificial reef in 2018.</li> <li><strong>Tinaberries</strong> — pick-your-own strawberry farm experience, no entry fee.</li> </ul> </div> <div class=\"prose-content\"> <span class=\"eyebrow\">Beaches</span> <h2 class=\"text-h2 mt-3 mb-4\">The coastal stretch</h2> <ul> <li><strong>Bargara Beach</strong> — the main hub, patrolled swimming with esplanade dining.</li> <li><strong>Mon Repos Beach</strong> — turtle nesting site, scenic and quieter by day.</li> <li><strong>Kellys Beach</strong> — calm and sheltered, ideal for families.</li> <li><strong>Elliott Heads</strong> — river mouth beach with fishing and camping.</li> <li><strong>Innes Park</strong> — excellent rockpools and snorkelling at low tide.</li> <li><strong>Woodgate Beach</strong> — a long, quiet stretch backed by Burrum Coast National Park.</li> <li><strong>Moore Park Beach</strong> — wide open sand flats, quieter than Bargara.</li> </ul> </div> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Getting there</span> <h2 class=\"text-h2 mt-3\">How to reach the Bundaberg Coast</h2> <p> <strong>By car:</strong> Bundaberg is 372 km (about 4.5 hours) north of Brisbane via the Bruce Highway — a straightforward, mostly dual-carriageway drive. A car is the most practical way to explore the coast once you arrive, as beaches and attractions are spread across a 40 km coastal strip.\n</p> <p> <strong>By air:</strong> Link Airways operates direct flights from Brisbane to Bundaberg Airport, taking approximately 45 minutes. The airport is 5 km south of the city centre.\n</p> <p> <strong>By rail:</strong> Queensland Rail's Spirit of Queensland and Tilt Train services stop at Bundaberg station on the Brisbane–Rockhampton route, with the journey from Brisbane taking around 4 hours 40 minutes.\n</p> </div> </section> <section class=\"section bg-ocean-700 text-foam\"> <div class=\"container-content\"> <span class=\"eyebrow text-cliff-300\">Where to stay</span> <h2 class=\"text-h2 mt-3 mb-6 text-foam\">Accommodation areas</h2> <div class=\"grid gap-6 md:grid-cols-3 mt-2\"> <div class=\"block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10\"> <h3 class=\"text-h4 text-foam\">Bargara</h3> <p class=\"mt-3 text-foam/85 text-small\">The beach base. Resorts, holiday apartments and caravan parks along the esplanade. Walking distance to swimming, cafes and rockpools.</p> </div> <div class=\"block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10\"> <h3 class=\"text-h4 text-foam\">Bundaberg City</h3> <p class=\"mt-3 text-foam/85 text-small\">Hotels and motels near the Rum Distillery and Botanic Gardens. Best range of restaurants and services. 15 minutes from the coast.</p> </div> <div class=\"block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10\"> <h3 class=\"text-h4 text-foam\">Elliott Heads & Woodgate</h3> <p class=\"mt-3 text-foam/85 text-small\">Quieter holiday parks right on the beach. Ideal for fishing, camping and families wanting to escape the crowds.</p> </div> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Bundaberg Coast FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">When is turtle season in Bundaberg?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Turtle nesting season runs from November to March at Mon Repos Beach. Mother loggerhead turtles come ashore to lay eggs from November to January, and hatchlings emerge from January to late March. Guided turtle encounter tours operate nightly during the season — bookings are essential as they sell out weeks in advance.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How far is Bundaberg from Brisbane?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Bundaberg is approximately 372 km (4.5 hours) north of Brisbane by car via the Bruce Highway. You can also fly direct from Brisbane to Bundaberg in about 45 minutes with Link Airways, or take the Spirit of Queensland train from Roma Street (about 4 hours 40 minutes).</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How do I get to Lady Musgrave Island?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Lady Musgrave Island is reached by boat from the Town of 1770 (about 1.5 hours south of Bundaberg). Day trips depart early morning and include snorkelling gear, glass-bottom boat tours and lunch on the island. The crossing takes approximately two hours each way. Calm conditions are most reliable from September to January.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What is the best time to visit Bundaberg Coast?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The Bundaberg region enjoys a subtropical climate with mild winters and warm summers. For turtle encounters visit November to March. For whale watching, June to October is best. Reef trips to Lady Musgrave Island are ideal September to January when seas are calmer. Winter (June to August) offers pleasant daytime temperatures around 22°C with cooler evenings.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Bundaberg worth visiting?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Absolutely. Bundaberg Coast offers unique access to the southern Great Barrier Reef, the largest loggerhead turtle rookery in the South Pacific at Mon Repos, 140 km of uncrowded beaches, the famous Bundaberg Rum Distillery, and rich agricultural experiences. It is significantly less crowded than the Whitsundays or Cairns while offering equally memorable reef and wildlife encounters.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What are the best beaches near Bundaberg?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Bargara is the main beach hub, just 15 minutes from the city centre, with patrolled swimming and beachfront cafes. Other popular beaches include Mon Repos (turtle nesting site), Kellys Beach (calm and sheltered), Elliott Heads (fishing and camping), Innes Park (rockpools and snorkelling), and Woodgate Beach (a quieter stretch backed by national park).</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where should I stay on the Bundaberg Coast?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Bargara is the best base for beach access, with resorts, holiday apartments and caravan parks along the esplanade. Bundaberg city centre suits those wanting restaurants and the Rum Distillery within walking distance. For a quieter coastal stay, Elliott Heads and Woodgate offer holiday parks right on the beach. Budget options include backpacker hostels in the city centre.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you snorkel or dive at Bundaberg?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — Bundaberg is the gateway to the southern Great Barrier Reef. Lady Musgrave Island offers world-class snorkelling in a sheltered lagoon with turtles, manta rays and coral gardens. Lady Elliot Island (accessible by scenic flight) is renowned for manta ray encounters. Closer to shore, the Woongarra Marine Park protects coral outcrops along the coast between Bargara and Mon Repos.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Start planning your Bundaberg Coast trip</h2> <p class=\"mt-4 text-body text-mist max-w-2xl mx-auto\">\nFrom turtle encounters at Mon Repos to snorkelling the southern Great Barrier Reef — the Bundaberg Coast delivers wildlife experiences that rival anywhere in Queensland, without the crowds.\n</p> </div> </section>"
+}

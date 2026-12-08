@@ -1,0 +1,403 @@
+---
+/**
+ * The document shell for every page.
+ *
+ * Recovered from the previous build's <head>, with the SEO and performance
+ * corrections from the audit applied in one place instead of 121:
+ *
+ * - Fraunces and Inter now actually load. The previous head preloaded a single
+ *   Fraunces .woff2 from fonts.gstatic.com but declared no `@font-face` and
+ *   loaded no font stylesheet, so the preloaded file was downloaded and never
+ *   used, every heading fell back to Georgia, and all body copy to system-ui.
+ *   Both families are self-hosted (see `src/styles/global.css`), so the
+ *   gstatic dns-prefetch/preconnect hints are gone too.
+ * - `og:image:alt` is emitted; it was absent everywhere.
+ * - Organization carries a raster logo. Google ignores an SVG for the logo
+ *   rich-result field, which is all the previous markup offered.
+ * - `dateModified` is attached to the page-level schema entity. The previous
+ *   markup carried no dates at all.
+ * - WebSite declares a SearchAction now that the site has search.
+ * - The `BreadcrumbList` is generated from the same array the visible trail
+ *   renders from, so the two cannot disagree; pages that do not supply one fall
+ *   back to a trail derived from the canonical path.
+ *
+ * Both prop vocabularies are supported: `image`/`imageAlt`/`robots` (used by
+ * the data-driven page route) and `ogImage`/`ogImageAlt`/`noindex` (used by the
+ * hand-written page templates). Neither set of pages had to be rewritten.
+ */
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE, absolute } from '../data/site';
+
+interface Crumb {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  robots?: string;
+  /** Keep utility pages out of the index without blocking crawl. */
+  noindex?: boolean;
+  /** Share image. `ogImage` is the name the page templates use. */
+  image?: string;
+  ogImage?: string;
+  imageWidth?: string | number;
+  imageHeight?: string | number;
+  /** Alt text for the share image. `ogImageAlt` is the page-template name. */
+  imageAlt?: string;
+  ogImageAlt?: string;
+  geo?: { region?: string; placename?: string; position?: string };
+  breadcrumbs?: Crumb[];
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  leaflet?: boolean;
+  /** Extra classes for <main>; five pages pad it to clear the fixed header. */
+  mainClass?: string;
+  /** Full-bleed hero: the header renders transparent and <main> is not padded. */
+  bareTop?: boolean;
+  /** ISO date the page first published. Emitted as schema `datePublished`. */
+  publishedDate?: string;
+  /** ISO date the page was last reviewed. Defaults to the sitewide date. */
+  updatedDate?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  robots: robotsProp,
+  noindex = false,
+  image,
+  ogImage,
+  imageWidth,
+  imageHeight,
+  imageAlt,
+  ogImageAlt,
+  geo,
+  breadcrumbs,
+  schema,
+  leaflet = false,
+  mainClass,
+  bareTop = false,
+  publishedDate,
+  updatedDate = SITE.contentRevised,
+} = Astro.props;
+
+const robots =
+  robotsProp ??
+  (noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+
+const canonical = absolute(path);
+const shareSource = image ?? ogImage ?? '/images/twelve-apostles-aerial-hero.webp';
+const shareImage = absolute(shareSource);
+const rawShareAlt = imageAlt ?? ogImageAlt ?? title;
+// Social-image descriptions should stay descriptive even when a legacy page
+// title uses decorative pictographs. Do not alter the visible/photo alt text.
+const shareAlt = rawShareAlt
+  .replace(/\p{Extended_Pictographic}|\uFE0F/gu, '')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
+
+/** The default share image's intrinsic size, used when a page does not state one. */
+const shareWidth = imageWidth ?? 1344;
+const shareHeight = imageHeight ?? 768;
+
+/** Site-wide geo defaults; a page may narrow them to its own location. */
+const geoRegion = geo?.region ?? 'AU-VIC';
+const geoPlacename = geo?.placename ?? 'Great Ocean Road, Victoria, Australia';
+const geoPosition = geo?.position ?? '-38.6800;143.4350';
+
+/* Hard guards on the title/meta spec. */
+if (title.length > 70) console.warn(`[seo] title >70 chars (${title.length}): ${title}`);
+if (description.length > 160) {
+  console.warn(`[seo] description >160 chars (${description.length}): ${title}`);
+}
+
+/** Page templates pass a single object; the page route passes an array. */
+const schemaArr: Record<string, unknown>[] = schema
+  ? Array.isArray(schema)
+    ? schema
+    : [schema]
+  : [];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: absolute(SITE.logoRaster),
+    width: SITE.logoRasterWidth,
+    height: SITE.logoRasterHeight,
+  },
+  image: absolute(SITE.logoRaster),
+  description: SITE.description,
+  sameAs: SITE.sameAs,
+  areaServed: { '@type': 'AdministrativeArea', name: 'Victoria, Australia' },
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: SITE.locale,
+  publisher: { '@id': `${SITE.url}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE.url}/search/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+/**
+ * Breadcrumb labels are visible in search results, so they need real title
+ * casing rather than Capitalising Every Single Word. Used only for the trail
+ * derived from the path, when the page does not supply its own.
+ */
+const SEGMENT_LABELS: Record<string, string> = {
+  qld: 'Queensland',
+  'pet-friendly': 'Pet-friendly',
+  'dog-friendly': 'Dog-friendly',
+  'with-kids': 'With Kids',
+  faq: 'FAQ',
+};
+const MINOR_WORDS = [
+  'a', 'an', 'and', 'at', 'by', 'for', 'from', 'in',
+  'near', 'of', 'on', 'or', 'the', 'to', 'with',
+];
+
+function humanise(segment: string): string {
+  if (SEGMENT_LABELS[segment]) return SEGMENT_LABELS[segment];
+  return segment
+    .split('-')
+    .map((word, index) =>
+      index > 0 && MINOR_WORDS.includes(word)
+        ? word
+        : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(' ');
+}
+
+function trailFromPath(): Crumb[] {
+  const segments = path.split('/').filter(Boolean);
+  const trail: Crumb[] = [{ name: 'Home', url: `${SITE.url}/` }];
+  segments.forEach((segment, index) => {
+    trail.push({
+      name: humanise(segment),
+      url: absolute(`/${segments.slice(0, index + 1).join('/')}/`),
+    });
+  });
+  return trail;
+}
+
+const trail = breadcrumbs?.length ? breadcrumbs : trailFromPath();
+
+const breadcrumbList =
+  !noindex && trail.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.url,
+        })),
+      }
+    : null;
+
+/**
+ * Attach provenance to the entity that represents the page itself, leaving
+ * FAQPage and ItemList entries alone.
+ */
+const PAGE_ENTITIES = new Set([
+  'WebPage',
+  'Place',
+  'TouristAttraction',
+  'TouristDestination',
+  'TouristTrip',
+]);
+
+/**
+ * Identity and freshness fields, applied either as our own WebPage node or
+ * merged into one the page declares. Page-supplied values always win.
+ */
+const webPageDefaults = {
+  '@id': canonical,
+  url: canonical,
+  inLanguage: SITE.locale,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  primaryImageOfPage: { '@type': 'ImageObject', url: shareImage, caption: shareAlt },
+  ...(publishedDate ? { datePublished: publishedDate } : {}),
+  dateModified: updatedDate,
+  // No named human author exists anywhere in the content set, so the publisher
+  // is credited rather than inventing a byline.
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+
+const pageDeclaresWebPage = schemaArr.some((entry) => entry?.['@type'] === 'WebPage');
+
+const pageSchema = schemaArr.map((entry) => {
+  const type = String(entry?.['@type']);
+  if (type === 'WebPage') {
+    return { '@context': 'https://schema.org', ...webPageDefaults, ...entry };
+  }
+  if (!PAGE_ENTITIES.has(type)) {
+    return { '@context': 'https://schema.org', ...entry };
+  }
+  return {
+    '@context': 'https://schema.org',
+    ...entry,
+    dateModified: updatedDate,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  };
+});
+
+/**
+ * Pages that declare their own WebPage get it enriched above; the rest get one
+ * here, so no URL ends up with two competing WebPage nodes.
+ */
+const webPageSchema = pageDeclaresWebPage
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      ...webPageDefaults,
+    };
+---
+
+<!doctype html>
+<html lang={SITE.locale} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+
+    <meta name="geo.region" content={geoRegion} />
+    <meta name="geo.placename" content={geoPlacename} />
+    <meta name="geo.position" content={geoPosition} />
+    <meta name="ICBM" content={geoPosition.replace(';', ', ')} />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={SITE.ogLocale} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content={String(shareWidth)} />
+    <meta property="og:image:height" content={String(shareHeight)} />
+    <meta property="og:image:alt" content={shareAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    {/* Only the latin subsets are preloaded; latin-ext loads on demand. */}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/fraunces-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin.woff2"
+      crossorigin
+    />
+
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://widget.getyourguide.com" />
+
+    {leaflet && <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script type="application/ld+json" set:html={JSON.stringify(website)} />
+    {
+      webPageSchema && (
+        <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+      )
+    }
+    {
+      breadcrumbList && (
+        <script type="application/ld+json" set:html={JSON.stringify(breadcrumbList)} />
+      )
+    }
+    {
+      pageSchema.map((entry) => (
+        <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+      ))
+    }
+
+    <script
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analyticsId}`}></script>
+    <script is:inline define:vars={{ analyticsId: SITE.analyticsId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+    </script>
+
+    <!-- GetYourGuide Analytics -->
+    <script
+      is:inline
+      async
+      defer
+      src="https://widget.getyourguide.com/dist/pa.umd.production.min.js"
+      data-gyg-partner-id="22VGUPO"></script>
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ocean-700 focus:px-5 focus:py-3 focus:text-small focus:font-semibold focus:text-foam focus:no-underline"
+    >
+      Skip to content
+    </a>
+
+    <SiteHeader path={path} transparent={bareTop} />
+
+    <main id="main" class:list={[mainClass, !mainClass && !bareTop && 'pt-20']}>
+      <slot />
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

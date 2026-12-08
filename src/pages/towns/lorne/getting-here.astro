@@ -1,0 +1,214 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Lorne: Drive, Bus & Parking Guide";
+const description =
+  "Getting to Lorne — drive times from Melbourne, fastest and most scenic routes, V/Line public transport, parking options. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How long does it take to drive from Melbourne to Lorne?",
+    a: "About 2 hours 15 minutes for the 145 km drive via the Great Ocean Road through Geelong, Torquay, Anglesea and Aireys Inlet. The same trip via the inland Princes Highway (Princes Hwy to Winchelsea, then south) takes 2 hours but skips all the scenic stops. Allow 2.5–3 hours if you stop for coffee or photos along the way.",
+  },
+  {
+    q: "What's the fastest route from Melbourne to Lorne?",
+    a: "Princes Highway (M1) west to Geelong, then continue on M1 to the Surf Coast Highway (B100), south through Torquay, then Great Ocean Road through Anglesea and Aireys Inlet to Lorne. Total: 145 km, about 2 hours 15 minutes. The inland alternative via Winchelsea is technically 10 minutes faster but cuts out the entire Surf Coast experience — only worth it on a return trip.",
+  },
+  {
+    q: "Can you take public transport from Melbourne to Lorne?",
+    a: "Yes — V/Line runs a daily coach service from Melbourne to Apollo Bay that stops at Lorne. The trip takes about 3 hours 15 minutes from Melbourne CBD (with the Geelong train + V/Line coach connection). Cost is roughly AU$30–40 one way. The service runs once or twice daily depending on the day; check vline.com.au for current timetables. You'll be car-less in Lorne, which limits things like the Erskine Falls drive.",
+  },
+  {
+    q: "Where can you park in Lorne?",
+    a: "Mountjoy Parade has paid metered parking 9am–5pm in summer (typically AU$3–5 per hour). The side streets one block back are mostly free. Larger free car parks at the eastern (pier) end of Mountjoy and at the surf club. Cumberland River and Lorne Foreshore Caravan Park have their own parking. In peak summer (December–January) Mountjoy fills by 11am — arrive early or park 2 blocks back.",
+  },
+  {
+    q: "Are there EV charging stations in Lorne?",
+    a: "Yes — Tesla Supercharger station at the Lorne Foreshore Reserve (8 stalls). Lorne also has a Chargefox AC charger and a Tesla destination charger at Mantra Lorne. The full Lorne to Apollo Bay stretch has good EV coverage; the Otway region west of Apollo Bay is sparser. EV travellers driving the full road should top up at Lorne or Apollo Bay, not Port Campbell.",
+  },
+  {
+    q: "Is the road from Melbourne to Lorne suitable for a campervan or caravan?",
+    a: "Yes, easily. The Princes Highway and Surf Coast Highway are dual-carriageway and two-lane respectively, with normal speed limits and no tight bends. The only winding section before Lorne is between Anglesea and Aireys Inlet, but it's well-engineered and signed at 80 km/h. Caravan-friendly accommodation in Lorne includes the multiple sections of the Lorne Foreshore Caravan Park.",
+  },
+  {
+    q: "Where can I stop on the drive from Melbourne to Lorne?",
+    a: "Bells Beach (a 6 km detour from Torquay, 15-min stop). Memorial Arch at Eastern View (10-min photo stop). Aireys Inlet — coffee at A La Grecque, plus the Split Point Lighthouse if you have an hour. Anglesea for the kangaroos at the golf course (15-min detour) or the patrolled main beach.",
+  },
+  {
+    q: "Is the drive to Lorne safe at night?",
+    a: "The Princes Highway portion is safe at any time. The Great Ocean Road from Torquay to Lorne is mostly safe but the Anglesea-to-Aireys-Inlet stretch has tight bends with limited night visibility — drive at the limit, watch for kangaroos at dusk, and avoid in heavy rain. After 9pm, fewer cars, but also fewer fuel stations open. Not recommended for first-time visitors after dark.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Lorne",
+    description: "Complete guide to driving and travelling to Lorne — from Melbourne, by V/Line public transport, parking, EV charging.",
+    url: new URL("/towns/lorne/getting-here/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-aerial-winding-coast.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/lorne/getting-here/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Lorne"
+    heading="How to get to Lorne"
+    sub="Drive times, the fastest route, public transport options, parking, and EV charging — everything you need to plan the actual journey."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "Where to stay", href: "/towns/lorne/where-to-stay/" }}
+    secondaryCta={{ label: "Lorne overview", href: "/towns/lorne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Lorne", href: "/towns/lorne/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="lorne" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">145 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2h 15</div><div class="text-small text-mist mt-1">Direct drive time</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">V/Line</div><div class="text-small text-mist mt-1">Bus from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">8 stalls</div><div class="text-small text-mist mt-1">Tesla Supercharger</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">The two routes from Melbourne</h2>
+      <p>
+        From Melbourne, there are two practical routes to Lorne. The scenic coastal route via the Great Ocean Road is what most travellers want to drive. The inland Princes Highway is a faster alternative useful for return legs or when you're short on time.
+      </p>
+      <p>
+        <strong>Route 1: Coastal (recommended for the trip out)</strong>. M1 west out of Melbourne to Geelong (~1 hour). Continue M1 south past Geelong onto the Surf Coast Highway (B100) through Torquay (1.5 hours total from Melbourne). From Torquay, follow the Great Ocean Road through Bells Beach, Anglesea, Aireys Inlet, then into Lorne (2 hours 15 minutes total). This is the route that includes Memorial Arch and Split Point Lighthouse — the actual journey, not just the destination.
+      </p>
+      <p>
+        <strong>Route 2: Inland (useful for return)</strong>. M1 west to Geelong, continue Princes Highway (A1) west to Winchelsea, then south on the C151 (Winchelsea–Deans Marsh Road) directly to Lorne. Total: about 2 hours, no scenic stops. Use this on the way home from a multi-day trip when you've already driven the coast.
+      </p>
+      <p>
+        The coast route adds 15 minutes of driving time but adds the entire Surf Coast — Bells Beach, the surfing museum at Torquay, the Memorial Arch, the lighthouse at Aireys Inlet, the kangaroo paddocks at Anglesea Golf Course. For first-timers, the choice is obvious.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distance markers</span>
+        <h2 class="text-h2 mt-3 mb-6">Distances along the way</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Geelong:</strong> 75 km, 1 hour</li>
+          <li><strong>Geelong → Torquay:</strong> 25 km, 25 minutes</li>
+          <li><strong>Torquay → Bells Beach:</strong> 6 km, 10 min (detour)</li>
+          <li><strong>Torquay → Anglesea:</strong> 10 km, 12 min</li>
+          <li><strong>Anglesea → Aireys Inlet:</strong> 15 km, 18 min</li>
+          <li><strong>Aireys Inlet → Lorne:</strong> 20 km, 25 min</li>
+          <li><strong>Lorne → Apollo Bay:</strong> 45 km, 1 hour</li>
+        </ul>
+        <p>
+          Realistic Melbourne-to-Lorne with stops: 3–4 hours including coffee and photos.
+        </p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stops to consider</span>
+        <h2 class="text-h2 mt-3 mb-6">Worth stopping for on the way</h2>
+        <ul>
+          <li><strong>Bells Beach</strong> — 6 km detour from Torquay, 15-min cliff-top stop. <a href="/bells-beach/">Bells Beach guide</a>.</li>
+          <li><strong>Anglesea Golf Course</strong> — wild kangaroos on the fairways, free to view from the road.</li>
+          <li><strong>Memorial Arch</strong> — 10-min photo stop at Eastern View. <a href="/memorial-arch/">Memorial Arch guide</a>.</li>
+          <li><strong>Split Point Lighthouse</strong> — Aireys Inlet headland, 45-min walking loop, optional tower tour. <a href="/split-point-lighthouse/">Lighthouse guide</a>.</li>
+          <li><strong>A La Grecque</strong> (Aireys Inlet) — coffee/lunch, the best non-Lorne café on this stretch.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By bus</span>
+      <h2 class="text-h2 mt-3">V/Line public transport</h2>
+      <p>
+        V/Line operates a daily coach from Melbourne to Apollo Bay via Lorne. It's the only practical public transport option for reaching Lorne without a car. The trip is a combination of train (Southern Cross to Geelong) plus coach (Geelong to Apollo Bay) — typically two changes in total, ~3 hours 15 minutes door to door.
+      </p>
+      <p>
+        Booking is via vline.com.au or the V/Line app. Cost is around AU$30–40 one way. The frequency depends on the day — typically 1–2 services per day. Verify the current timetable before booking; services occasionally don't run on Sundays or public holidays.
+      </p>
+      <p>
+        The downside of V/Line is that you arrive in Lorne without a vehicle. Erskine Falls (10 km inland) and Teddy's Lookout (3 km west) are not reachable on foot from town. You can taxi or rideshare those if needed, but the practical implication is that bus travellers should plan around staying in town. If you want the full Otway experience, drive.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">Parking</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Where to park in Lorne</h2>
+        <p class="text-foam/90">
+          Lorne has a mix of paid metered parking on the main strip and free parking on side streets and at larger lots.
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Mountjoy Parade</strong> — paid 9am–5pm summer (~AU$3–5/hr), free outside those hours and outside summer.</li>
+          <li><strong>Side streets one block back</strong> — Otway Street, Smith Street, Williams Street — mostly free, close walk to everything.</li>
+          <li><strong>Pier end car park</strong> — large free lot at the eastern end of the foreshore.</li>
+          <li><strong>Surf club car park</strong> — free, close to main beach access.</li>
+          <li><strong>Foreshore caravan park</strong> — visitor parking available; check signage.</li>
+        </ul>
+        <p class="text-foam/90">
+          In peak summer (December–January), Mountjoy fills by 11am. Arrive early or use a side street.
+        </p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">EV charging</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Charging in Lorne</h2>
+        <p class="text-foam/90">
+          Lorne is well-equipped for EVs.
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Tesla Supercharger</strong> — Lorne Foreshore Reserve, 8 stalls. Fast DC charging.</li>
+          <li><strong>Chargefox AC</strong> — Lorne foreshore, slower (use overnight or for top-ups).</li>
+          <li><strong>Mantra Lorne</strong> — Tesla Destination Charger, available to guests.</li>
+        </ul>
+        <p class="text-foam/90">
+          For EV travellers driving the full road: top up at Lorne or Apollo Bay, not Port Campbell. The Otway and Shipwreck Coast sections have sparser charging infrastructure than the Surf Coast.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Lorne FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now book accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/lorne/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/lorne/" class="btn-secondary">Lorne overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

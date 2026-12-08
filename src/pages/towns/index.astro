@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { TOWNS, SITE } from "../../data/site";
+
+const title = "Great Ocean Road Towns: Where to Stay, Eat & Explore";
+const description =
+  "Every town along the Great Ocean Road — Torquay, Lorne, Apollo Bay, Port Campbell, Warrnambool — with food, accommodation. Compare areas and book your stay.";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Great Ocean Road Towns",
+    description: "All towns along Australia's Great Ocean Road, from Torquay in the east to Port Fairy in the west.",
+    url: new URL("/towns/", SITE.url).toString(),
+    itemListElement: TOWNS.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.title,
+      url: new URL(t.href, SITE.url).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/" ogImage="/images/apollo-bay-aerial-coastal-town.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The full list"
+    heading="Towns along the road"
+    sub="Each town has a different character — pick wisely. Your accommodation choice shapes the whole trip."
+    image="/images/apollo-bay-aerial-coastal-town.webp"
+    imageAlt="Aerial view of Apollo Bay coastal town with crescent beach and Otway hills"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Compare itineraries", href: "/itineraries/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">How to use this page</span>
+      <h2 class="text-h2 mt-3">From Torquay in the east to Port Fairy in the west</h2>
+      <p>
+        The towns along the Great Ocean Road run east to west: <strong>Torquay → Anglesea → Aireys Inlet → Lorne → Apollo Bay → Princetown → Port Campbell → Warrnambool → Port Fairy</strong>. They differ wildly in size and character — Torquay is a 18,000-person surf city; Princetown has barely 100 residents.
+      </p>
+      <p>
+        For a single-night trip, base in Apollo Bay (food + Otways) or Lorne (pier + Surf Coast). For a two-night trip, do one night in each. For a three-night trip, add Port Campbell to be near the Twelve Apostles for sunrise + sunset. For longer trips, add Port Fairy for the western end.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-10">Towns east to west</h2>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {TOWNS.map((t) => (
+          <a href={t.href} class="card group block no-underline">
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img
+                src={t.image}
+                alt={t.alt}
+                width="1344"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              />
+              <span class="absolute left-4 top-4 chip-cliff backdrop-blur bg-foam/90">{t.distanceFromMelbourneKm} km from Melbourne</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-h4 font-bold text-ocean-700 group-hover:text-cliff-500 transition">
+                {t.title}
+              </h3>
+              <p class="mt-3 text-body text-mist">{t.blurb}</p>
+              {t.population && (
+                <p class="mt-4 text-small text-mist">Pop: {t.population.toLocaleString()}</p>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Quick comparison</span>
+      <h2 class="text-h2 mt-3">Which town for which trip?</h2>
+      <ul>
+        <li><strong>Best food + Otways:</strong> <a href="/towns/apollo-bay/">Apollo Bay</a>. The midpoint, the strongest restaurant strip, the gateway to Cape Otway.</li>
+        <li><strong>Best beach + cafés:</strong> <a href="/towns/lorne/">Lorne</a>. Crescent bay, pier, the road's prettiest town.</li>
+        <li><strong>Closest to Twelve Apostles:</strong> <a href="/towns/port-campbell/">Port Campbell</a>. 12 minutes from the lookout. Strategic stop.</li>
+        <li><strong>Surf capital:</strong> <a href="/towns/torquay/">Torquay</a>. Bells Beach, Australian Surfing Museum, official road's start.</li>
+        <li><strong>Quiet alternative to Lorne:</strong> <a href="/towns/aireys-inlet/">Aireys Inlet</a>. Lighthouse town, less crowded.</li>
+        <li><strong>Family friendly:</strong> <a href="/towns/anglesea/">Anglesea</a>. Patrolled beach, kangaroos at the golf course.</li>
+        <li><strong>Whales + western end:</strong> <a href="/towns/warrnambool/">Warrnambool</a>. Logans Beach for southern right whales, larger town with full facilities.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content text-center">
+      <h2 class="text-h2 text-foam max-w-3xl mx-auto text-balance">Pick a town and start planning</h2>
+      <p class="mt-5 text-h5 text-foam/85 max-w-2xl mx-auto">
+        The 3-day classic itinerary uses Apollo Bay and Port Campbell — the strategic two-night setup most travellers should book.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/attractions/" class="btn-ghost">All attractions</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

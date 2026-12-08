@@ -1,0 +1,156 @@
+{
+  "path": "/plan/",
+  "slug": "plan",
+  "title": "Plan Your Great Ocean Road Trip: Days, Dates & Drives",
+  "description": "Plan your Great Ocean Road trip — how many days, when to visit, direction, dog-friendly, family, EV, road conditions and Melbourne logistics",
+  "originalTitle": "🗺️ Plan Your Great Ocean Road Trip: Days, Dates & Drives 🚗✨",
+  "originalDescription": "🗺️ Plan your Great Ocean Road trip — how many days, when to visit, direction, dog-friendly, family, EV, road conditions and Melbourne logistics 🚗✨",
+  "heading": "Plan your Great Ocean Road trip",
+  "canonical": "https://greatoceanroad.com.au/plan/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Plan",
+      "url": "https://greatoceanroad.com.au/plan/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Plan Your Great Ocean Road Trip: Days, Dates & Drives",
+      "description": "Plan your Great Ocean Road trip — how many days, when to visit, direction, dog-friendly, family, EV, road conditions and Melbourne logistics",
+      "url": "https://greatoceanroad.com.au/plan/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Great Ocean Road Guide",
+        "url": "https://greatoceanroad.com.au"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How far in advance should I plan a Great Ocean Road trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For peak season (December–February, Easter, school holidays), book 6+ months ahead — accommodation in Apollo Bay, Lorne and Port Campbell sells out completely. Shoulder season (March–May, September–November) needs 6–10 weeks of lead time. Off-peak (June–August) can be planned 2–4 weeks out, but rules change for Saturday nights when locals book away weekends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the ideal length for a Great Ocean Road trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three days is the sweet spot for first-time visitors: Day 1 Melbourne to Lorne, Day 2 Lorne to Port Campbell via the Otways, Day 3 Twelve Apostles + return to Melbourne. One day is doable but exhausting and rushed; seven days is the deep-dive option that includes the Great Ocean Walk, wildlife, and the lesser-known Shipwreck Coast endings beyond Port Campbell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the cheapest way to do the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Self-drive in shoulder or off-peak season with one mid-range accommodation in Apollo Bay (~AU$180/night) plus self-catering for breakfasts and a couple of pub-meal dinners. Total per couple over three days: around AU$600 including fuel, food and accommodation. Bus tours cost AU$170–250 per person but lock you into the operator's schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to book accommodation in advance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for peak and shoulder season. Apollo Bay, Lorne and Port Campbell are the three main overnight bases — they all sell out 6+ months ahead for summer and Easter. For walk-up flexibility, base in Warrnambool (more capacity, often last-minute availability) or Geelong (cheaper, more options, but adds 1.5 hours daily to your driving)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I drive or take a tour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drive if you're confident on winding coastal roads, want flexibility for sunrise/sunset stops, or are travelling with kids who need bathroom and snack breaks. Take a tour if you're solo, want to drink at lunch, are not used to driving on the left, or specifically want photography stops you can't easily find yourself. Both work — the road has good infrastructure for both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Great Ocean Road good for families?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 3-day classic itinerary suits families well: short driving days, frequent attraction stops, walk-friendly viewpoints, and the wildlife encounters (koalas at Cape Otway, kangaroos at Anglesea Golf Club) are reliable hits with kids. The Twelve Apostles, Otway Fly treetop walk and Aireys Inlet's Split Point Lighthouse all deliver for families. Avoid the Great Ocean Walk and very long Otway loops with younger children."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How far in advance should I plan a Great Ocean Road trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For peak season (December–February, Easter, school holidays), book 6+ months ahead — accommodation in Apollo Bay, Lorne and Port Campbell sells out completely. Shoulder season (March–May, September–November) needs 6–10 weeks of lead time. Off-peak (June–August) can be planned 2–4 weeks out, but rules change for Saturday nights when locals book away weekends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the ideal length for a Great Ocean Road trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three days is the sweet spot for first-time visitors: Day 1 Melbourne to Lorne, Day 2 Lorne to Port Campbell via the Otways, Day 3 Twelve Apostles + return to Melbourne. One day is doable but exhausting and rushed; seven days is the deep-dive option that includes the Great Ocean Walk, wildlife, and the lesser-known Shipwreck Coast endings beyond Port Campbell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the cheapest way to do the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Self-drive in shoulder or off-peak season with one mid-range accommodation in Apollo Bay (~AU$180/night) plus self-catering for breakfasts and a couple of pub-meal dinners. Total per couple over three days: around AU$600 including fuel, food and accommodation. Bus tours cost AU$170–250 per person but lock you into the operator's schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to book accommodation in advance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for peak and shoulder season. Apollo Bay, Lorne and Port Campbell are the three main overnight bases — they all sell out 6+ months ahead for summer and Easter. For walk-up flexibility, base in Warrnambool (more capacity, often last-minute availability) or Geelong (cheaper, more options, but adds 1.5 hours daily to your driving)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I drive or take a tour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drive if you're confident on winding coastal roads, want flexibility for sunrise/sunset stops, or are travelling with kids who need bathroom and snack breaks. Take a tour if you're solo, want to drink at lunch, are not used to driving on the left, or specifically want photography stops you can't easily find yourself. Both work — the road has good infrastructure for both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Great Ocean Road good for families?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 3-day classic itinerary suits families well: short driving days, frequent attraction stops, walk-friendly viewpoints, and the wildlife encounters (koalas at Cape Otway, kangaroos at Anglesea Golf Club) are reliable hits with kids. The Twelve Apostles, Otway Fly treetop walk and Aireys Inlet's Split Point Lighthouse all deliver for families. Avoid the Great Ocean Walk and very long Otway loops with younger children."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 676,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the winding Great Ocean Road along the southern Victorian coastline\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Trip planning hub</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Plan your Great Ocean Road trip </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Eight planning angles in one place — duration, season, direction, family, dog-friendly, EV, conditions, and the interactive map. Pick your starting question. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/plan/how-many-days/\" class=\"btn-primary text-body\"> How many days? </a> <a href=\"/plan/when-to-visit/\" class=\"btn-secondary text-body\"> When to visit </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Plan</span> </li>  </ol> </nav>  <section class=\"container-content section\"> <div class=\"max-w-3xl\"> <span class=\"eyebrow\">Eight planning angles</span> <h2 class=\"text-h2 mt-3\">Pick your question, follow the thread</h2> <p class=\"text-h5 text-mist mt-4\">\nEvery Great Ocean Road plan starts with one of these decisions. Pick the question that matches your situation and follow it through to the practical answers.\n</p> </div> <div class=\"mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3\"> <a href=\"/plan/how-many-days/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">📅</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">How many days?</h3> <p class=\"mt-3 text-body text-kelp\">1-day blitz vs 3-day classic vs 7-day deep dive — what each duration actually delivers, and which travellers should pick which.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/plan/when-to-visit/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">🌤️</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">When to visit</h3> <p class=\"mt-3 text-body text-kelp\">Month-by-month breakdown of weather, crowds, prices, wildlife and the best window for photography.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/plan/from-melbourne/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">🏙️</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">From Melbourne</h3> <p class=\"mt-3 text-body text-kelp\">How to get there, departure timing, day-trip vs overnight, public transport options, V/Line trains and tour pickups.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/plan/dog-friendly/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">🐕</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">Dog-friendly trip</h3> <p class=\"mt-3 text-body text-kelp\">Where dogs are welcome, where they&#39;re not (national parks), dog beaches, pet-friendly accommodation, and trip-planning tips.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/drive/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">🚗</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">Driving guide</h3> <p class=\"mt-3 text-body text-kelp\">Best direction, road conditions, mobile black spots, caravan tips and the case for the Princes Highway alternative.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/drive/conditions/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">⚠️</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">Road conditions</h3> <p class=\"mt-3 text-body text-kelp\">Live conditions, seasonal closures, fire-season checks, fog and storm advice, and where to look before you drive.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/wildlife/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">🐨</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">Wildlife planning</h3> <p class=\"mt-3 text-body text-kelp\">Where to see koalas, whales, kangaroos, echidnas and platypus — and the best months and times of day for each.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a><a href=\"/map/\" class=\"card p-6 md:p-7 group block\"> <div class=\"text-4xl\">🗺️</div> <h3 class=\"text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition\">Interactive map</h3> <p class=\"mt-3 text-body text-kelp\">Every major stop plotted at real coordinates with popups linking to the full guide for each one.</p> <span class=\"mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all\">\nOpen\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg> </span> </a> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Trip planning FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How far in advance should I plan a Great Ocean Road trip?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">For peak season (December–February, Easter, school holidays), book 6+ months ahead — accommodation in Apollo Bay, Lorne and Port Campbell sells out completely. Shoulder season (March–May, September–November) needs 6–10 weeks of lead time. Off-peak (June–August) can be planned 2–4 weeks out, but rules change for Saturday nights when locals book away weekends.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the ideal length for a Great Ocean Road trip?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Three days is the sweet spot for first-time visitors: Day 1 Melbourne to Lorne, Day 2 Lorne to Port Campbell via the Otways, Day 3 Twelve Apostles + return to Melbourne. One day is doable but exhausting and rushed; seven days is the deep-dive option that includes the Great Ocean Walk, wildlife, and the lesser-known Shipwreck Coast endings beyond Port Campbell.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the cheapest way to do the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Self-drive in shoulder or off-peak season with one mid-range accommodation in Apollo Bay (~AU$180/night) plus self-catering for breakfasts and a couple of pub-meal dinners. Total per couple over three days: around AU$600 including fuel, food and accommodation. Bus tours cost AU$170–250 per person but lock you into the operator&#39;s schedule.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Do I need to book accommodation in advance?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes for peak and shoulder season. Apollo Bay, Lorne and Port Campbell are the three main overnight bases — they all sell out 6+ months ahead for summer and Easter. For walk-up flexibility, base in Warrnambool (more capacity, often last-minute availability) or Geelong (cheaper, more options, but adds 1.5 hours daily to your driving).</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Should I drive or take a tour?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Drive if you&#39;re confident on winding coastal roads, want flexibility for sunrise/sunset stops, or are travelling with kids who need bathroom and snack breaks. Take a tour if you&#39;re solo, want to drink at lunch, are not used to driving on the left, or specifically want photography stops you can&#39;t easily find yourself. Both work — the road has good infrastructure for both.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is the Great Ocean Road good for families?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes. The 3-day classic itinerary suits families well: short driving days, frequent attraction stops, walk-friendly viewpoints, and the wildlife encounters (koalas at Cape Otway, kangaroos at Anglesea Golf Club) are reliable hits with kids. The Twelve Apostles, Otway Fly treetop walk and Aireys Inlet&#39;s Split Point Lighthouse all deliver for families. Avoid the Great Ocean Walk and very long Otway loops with younger children.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Already know how long you've got?</h2> <p class=\"mt-5 text-h5 text-mist max-w-2xl mx-auto\">\nJump straight to the itinerary that matches your trip length.\n</p> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/itineraries/1-day/\" class=\"btn-secondary\">1-day blitz</a> <a href=\"/itineraries/3-day/\" class=\"btn-primary\">3-day classic</a> <a href=\"/itineraries/7-day/\" class=\"btn-secondary\">7-day deep dive</a> </div> </div> </section>"
+}

@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Princetown Restaurants & Cafés: Where to Eat";
+const description =
+  "Princetown food guide — limited options in town, full restaurant scenes 10 minutes east in Port Campbell or 90 minutes east in. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where can you eat in Princetown?",
+    a: "Limited options. The Princetown General Store offers basic café food (sandwiches, pies, coffee) and groceries. There's no proper restaurant in the village. For dinner, drive 10 minutes east to Port Campbell or 90 minutes east to Apollo Bay for full restaurant scenes.",
+  },
+  {
+    q: "Is there a pub in Princetown?",
+    a: "No proper pub in the village. The closest pub is the Port Campbell Hotel (10 minutes east). Most travellers staying in Princetown drive into Port Campbell for evening meals and pub atmosphere.",
+  },
+  {
+    q: "Can you self-cater in Princetown?",
+    a: "Yes — the Princetown General Store has groceries for basic self-catering. For wider grocery selection, the Port Campbell IGA Express (10 minutes east) offers more options. Many Princetown travellers self-cater at their accommodation.",
+  },
+  {
+    q: "Where can you get coffee in Princetown?",
+    a: "Princetown General Store opens early and serves coffee. Otherwise, drive 10 minutes east to Forage on the Foreshore in Port Campbell, or 15 minutes east to the Twelve Apostles visitor centre for café-style coffee.",
+  },
+  {
+    q: "Is there breakfast available in Princetown?",
+    a: "The Princetown General Store offers basic breakfast options (sandwiches, pastries, coffee). For proper sit-down breakfast, drive to Port Campbell — Forage on the Foreshore opens early. Self-catered breakfast at accommodation is often the most practical option for travellers.",
+  },
+  {
+    q: "Where's the closest restaurant to Princetown?",
+    a: "Wreck Diver Restaurant at the Best Western in Port Campbell (12 km / 12 minutes west) — the closest proper sit-down dinner option. 12 Rocks Beach Bar Cafe in Port Campbell is another close alternative for casual meals.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Princetown Restaurants & Cafés",
+    description: "Where to eat in Princetown — General Store, plus restaurant options 10 minutes east in Port Campbell.",
+    url: new URL("/towns/princetown/restaurants/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/princetown/restaurants/" ogImage="/images/princetown-village-gellibrand-river.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Princetown food"
+    heading="Princetown restaurants & cafés"
+    sub="Limited in-town food — but proper restaurant options 10 minutes east in Port Campbell. Self-cater for breakfast, drive for dinner."
+    image="/images/princetown-village-gellibrand-river.webp"
+    imageAlt="Princetown village and Gellibrand River near the Twelve Apostles"
+    primaryCta={{ label: "Where to stay", href: "/towns/princetown/where-to-stay/" }}
+    secondaryCta={{ label: "Princetown overview", href: "/towns/princetown/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Princetown", href: "/towns/princetown/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="princetown" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The reality</span>
+      <h2 class="text-h2 mt-3">Plan to eat elsewhere</h2>
+      <p>
+        Princetown has one general store and no restaurants. For a proper meal, you'll drive 10 minutes east to <a href="/towns/port-campbell/restaurants/">Port Campbell</a> or self-cater at your accommodation. Most travellers staying in Princetown plan accordingly: pack lunch supplies, drive to Port Campbell for dinner, and use the General Store for emergencies.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">In Princetown</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Princetown General Store</h3>
+          <p class="text-small text-mist mt-1">Café + groceries</p>
+          <p class="mt-4 text-small">Basic café food (sandwiches, pies, coffee) plus groceries for self-catering. Opens early. The only food option in the village.</p>
+        </article>
+      </div>
+
+      <h2 class="text-h2 mb-6 mt-12">Within 15 minutes' drive</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Port Campbell options</h3>
+          <p class="text-small text-mist mt-1">10 min west · Wreck Diver, 12 Rocks, Forage</p>
+          <p class="mt-4 text-small">Full restaurant strip. Wreck Diver Restaurant at the Best Western for sit-down dinner. 12 Rocks Beach Bar Cafe for casual harbour-view meals. Forage on the Foreshore for breakfast and brunch.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Twelve Apostles café</h3>
+          <p class="text-small text-mist mt-1">15 min east · Visitor centre</p>
+          <p class="mt-4 text-small">Basic café-style food at the Twelve Apostles visitor centre. Coffee, sandwiches, snacks. Useful for travellers timing the Apostles for sunset and wanting a quick meal nearby.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Princetown food FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Drive to Port Campbell for dinner</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-campbell/restaurants/" class="btn-primary">Port Campbell restaurants →</a>
+        <a href="/towns/princetown/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

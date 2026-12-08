@@ -1,0 +1,182 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Luxury Accommodation: Best Premium Stays";
+const description =
+  "Great Ocean Road luxury accommodation — beachfront resorts, fine-dining hotels, boutique heritage stays. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the most luxurious accommodation on the Great Ocean Road?",
+    a: "Chris's Beacon Point in Apollo Bay (cabins + on-site fine dining), Mantra Lorne (full beachfront resort with multiple amenities), Merrijig Inn in Port Fairy (heritage award-winner), RACV Torquay Resort (golf course resort), and various premium private clifftop rentals on the headlands at Lorne and Aireys Inlet. Each delivers different luxury — resort scale, heritage character, fine dining, or pure setting.",
+  },
+  {
+    q: "How much does luxury accommodation on the Great Ocean Road cost?",
+    a: "Premium hotels and resorts: AU$500-950/night summer weekends, AU$340-580 midweek off-peak. Boutique heritage stays: AU$340-650/night. Premium private rentals (3-4 BR, 4-8 people): AU$600-1,200/night. Helicopter transfers and chef-meals add significantly to the cost. Compared to luxury accommodation in Sydney or Melbourne, Great Ocean Road luxury is similar pricing for distinctly different experience.",
+  },
+  {
+    q: "When should I book luxury accommodation?",
+    a: "12+ months ahead for January, Easter, and Folk Festival weekend. 6+ months ahead for any summer weekend. 3+ months ahead for autumn shoulder weekends. Off-peak weekdays you can occasionally book within 4-6 weeks but the best properties (Beacon Point, Merrijig Inn, hilltop rentals) book out further in advance.",
+  },
+  {
+    q: "What's the most romantic Great Ocean Road accommodation?",
+    a: "Chris's Beacon Point cabins (private hillside cabins with the road's best fine-dining restaurant on-site). Merrijig Inn (1840s heritage hotel with one of regional Victoria's most-awarded restaurants). Lighthouse Keepers Cottages (the actual Aireys Inlet lighthouse cottages, sleeping up to 6, romantic for couples wanting the heritage experience). Cumberland Lorne or Mantra Lorne (resort scale with private balconies overlooking the bay).",
+  },
+  {
+    q: "Are there spa retreats on the Great Ocean Road?",
+    a: "Yes — multiple. RACV Torquay Resort has a day spa. Peppers The Sands has spa services. Merrijig Inn in Port Fairy offers spa packages. Several Otway-area boutique stays offer in-room massage and wellness experiences. The road isn't traditionally a spa-retreat destination, but options exist for travellers wanting to combine coastal luxury with wellness.",
+  },
+  {
+    q: "Can you find premium private rentals on the Great Ocean Road?",
+    a: "Yes — multiple high-end private rentals on the cliff streets at Lorne, Aireys Inlet, and Apollo Bay. 3-5 bedroom homes with full ocean views, private decks, premium kitchens. Cost AU$650-1,200/night, suitable for groups of 6-10. Best value per person for groups vs. equivalent hotel rooms. Search Stayz and Airbnb for 'cliff' or 'hilltop' rentals in the major towns.",
+  },
+  {
+    q: "Is helicopter access available to luxury accommodation?",
+    a: "Some properties arrange helicopter transfers from Melbourne for premium clientele. Cost is significant (typically AU$2,000-4,000 each way for 4 passengers) but available. Most travellers self-drive or take the V/Line train to Warrnambool with operator pickup. Helicopter access is a luxury add-on rather than a standard service.",
+  },
+  {
+    q: "What luxury experiences pair with luxury accommodation?",
+    a: "Twelve Apostles helicopter scenic flights (~AU$165-450/person). Private guided tours (~AU$1,500-3,500/day). Private fishing charters from Apollo Bay. In-room chef experiences at premium rentals. Photography sessions with local pros. Food and wine tours through the Otway region. Combined: a full luxury Great Ocean Road experience runs AU$5,000-15,000 for a couple over 3-5 nights.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Great Ocean Road Luxury Accommodation",
+    description: "Luxury accommodation guide — beachfront resorts, heritage hotels, boutique stays, premium clifftop rentals along the Great Ocean Road.",
+    url: new URL("/accommodation/luxury/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-luxury-suite-interior.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/accommodation/luxury/" ogImage="/images/great-ocean-road-luxury-suite-interior.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Premium accommodation"
+    heading="Luxury Great Ocean Road stays"
+    sub="Beachfront resorts, fine-dining hotels, heritage award-winners, premium clifftop rentals — the road's best at every region, ranked."
+    image="/images/great-ocean-road-luxury-suite-interior.webp"
+    imageAlt="Luxury beachfront accommodation suite along the Great Ocean Road"
+    primaryCta={{ label: "All accommodation", href: "/accommodation/" }}
+    secondaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Accommodation", href: "/accommodation/" },
+    { label: "Luxury" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The luxury options</span>
+      <h2 class="text-h2 mt-3">Three different kinds of premium</h2>
+      <p>
+        Great Ocean Road luxury accommodation breaks into three distinct experiences. <strong>Resort luxury</strong> (Mantra Lorne, RACV Torquay, Peppers The Sands) offers full-service hotel scale with multiple amenities — pools, restaurants, golf, spa. <strong>Boutique heritage</strong> (Merrijig Inn, Lighthouse Keepers Cottages, Drift House Port Fairy) delivers character through restored 19th-century buildings with smaller-scale, more personal hospitality. <strong>Private premium rentals</strong> (cliff-top homes at Lorne, Aireys Inlet, Apollo Bay) offer space, privacy, and ocean views in 3-5 bedroom homes suitable for groups.
+      </p>
+      <p>
+        Each suits different traveller types. Resort luxury for travellers wanting amenities-on-demand. Heritage boutique for couples wanting character and proper fine dining. Private rentals for groups of 4+ or multi-night stays where amortising the cost across more people makes premium tier accessible.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/great-ocean-road-luxury-suite-interior.webp"
+      alt="Luxury beachfront accommodation suite along the Great Ocean Road"
+      caption="Premium beachfront accommodation along the Great Ocean Road. The combination of ocean views, modern coastal design, and heritage materials defines the road's luxury aesthetic."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">The luxury shortlist</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Best fine dining stay</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Chris's Beacon Point</h3>
+          <p class="text-small text-mist mt-1">Apollo Bay · Cabins + restaurant</p>
+          <p class="mt-4">Hillside cabins 5 km west of Apollo Bay with sweeping ocean views, plus one of regional Victoria's most-awarded fine-dining restaurants on-site. Best for special occasions.</p>
+          <p class="mt-4 text-small text-mist">From AU$340/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <span class="chip-cliff">Best resort</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Mantra Lorne</h3>
+          <p class="text-small text-mist mt-1">Lorne · 100-acre beachfront resort</p>
+          <p class="mt-4">The road's biggest resort. Built on the original 1880s Erskine House site. Multiple pools, tennis, restaurants, direct beach access. Suits couples and families on multi-night stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <span class="chip-cliff">Best heritage</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Merrijig Inn</h3>
+          <p class="text-small text-mist mt-1">Port Fairy · 1840s heritage</p>
+          <p class="mt-4">Restored 1840s coaching inn with one of regional Victoria's most-awarded restaurants. Multiple awards. The premium heritage stay on the western end.</p>
+          <p class="mt-4 text-small text-mist">From AU$340/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lighthouse Keepers Cottages</h3>
+          <p class="text-small text-mist mt-1">Split Point Aireys Inlet · Heritage</p>
+          <p class="mt-4">Restored 19th-century cottages at the actual lighthouse precinct. Self-contained, sleep up to 6. The most atmospheric stay on the Surf Coast — you have the lighthouse to yourself after day visitors leave.</p>
+          <p class="mt-4 text-small text-mist">From AU$420/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">RACV Torquay Resort</h3>
+          <p class="text-small text-mist mt-1">Torquay · Golf resort</p>
+          <p class="mt-4">Hotel built around an 18-hole golf course. Multiple restaurants, pools, gym, spa. Slight remove from Front Beach. Best for golf-focused luxury travellers.</p>
+          <p class="mt-4 text-small text-mist">From AU$340/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Drift House Port Fairy</h3>
+          <p class="text-small text-mist mt-1">Port Fairy · Boutique design</p>
+          <p class="mt-4">Modern boutique design hotel within a restored heritage shell. Architect-designed rooms, contemporary fit-out. For couples wanting modern amenities with heritage character.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Premium clifftop rentals</h3>
+          <p class="text-small text-mist mt-1">Lorne / Aireys Inlet / Apollo Bay</p>
+          <p class="mt-4">3-5 bedroom private homes on the cliff streets above the Surf Coast towns. Full ocean views, private decks, premium kitchens. Best value for groups of 6+.</p>
+          <p class="mt-4 text-small text-mist">From AU$600/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Peppers The Sands</h3>
+          <p class="text-small text-mist mt-1">Torquay · Beachfront family resort</p>
+          <p class="mt-4">Premium beachfront resort with multiple pools, kids' club, spa, restaurant. Best family-luxury option on the road.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Luxury accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair luxury with the right itinerary</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/accommodation/" class="btn-secondary">All accommodation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

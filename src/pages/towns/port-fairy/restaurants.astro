@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Port Fairy Restaurants: Merrijig Inn, Coffin Sally & Stump";
+const description =
+  "Port Fairy restaurants — Merrijig Inn fine dining, Coffin Sally pizza, the Stump pub, Bank St Bistro, the western Great Ocean Road. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the best restaurants in Port Fairy?",
+    a: "Merrijig Inn for fine dining (regional Victoria's most awarded restaurant), Coffin Sally for wood-fired pizza in a heritage building, the Stump for pub food and craft beer, Bank St Bistro for modern Australian, Conlan's Wine Store for natural wine and small plates, Time and Tide for the best coffee in town. Port Fairy's food scene punches well above its size.",
+  },
+  {
+    q: "Is Merrijig Inn worth booking?",
+    a: "Yes — for fine dining travellers, Merrijig Inn is one of the most-awarded restaurants in regional Victoria. Set in a restored 1840s coaching inn with character dining rooms. Booking 3-6 months ahead for weekends; the standard tasting menu is the move. Mains around AU$48–65; tasting menu AU$140-180.",
+  },
+  {
+    q: "Where can you get coffee in Port Fairy?",
+    a: "Time and Tide is the local benchmark for coffee. Bank St Bistro serves café coffee during the day. Multiple smaller cafés along Bank Street and Sackville Street. The town opens early to feed wharf workers and travellers heading out on Griffiths Island walks.",
+  },
+  {
+    q: "What's special about Coffin Sally?",
+    a: "Coffin Sally is a pizza restaurant in a restored 1840s coffin-makers' workshop on Sackville Street. Wood-fired Neapolitan pizzas, casual atmosphere, family-friendly. The combination of heritage building and contemporary pizza is iconic for the town.",
+  },
+  {
+    q: "Do you need to book restaurants in Port Fairy?",
+    a: "In summer, over Folk Festival weekend, and over public holidays — yes, book 1–2 weeks ahead for Merrijig Inn, 1–2 days for Bank St Bistro and Coffin Sally. Off-peak weekdays you can usually walk in everywhere. The Stump always has counter dining without booking.",
+  },
+  {
+    q: "Where can you get fresh seafood in Port Fairy?",
+    a: "Most restaurants source from the local fishing fleet. The Wharf Seafood Co. and the Port Fairy Co-op both offer fresh fish to take home or have cooked. Crayfish, snapper, and tuna are typical. Specific seafood-focused restaurants change menus daily based on the catch.",
+  },
+  {
+    q: "Are there family restaurants in Port Fairy?",
+    a: "Yes. Coffin Sally is family-friendly. The Stump has a family bistro section. Time and Tide café welcomes families. Bank St Bistro accommodates kids at off-peak times. Most of the dining strip works for families; only Merrijig Inn is more strictly adult-focused at peak dinner times.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Port Fairy Restaurants",
+    description: "Port Fairy restaurants — Merrijig Inn fine dining, Coffin Sally pizza, the Stump pub, Bank St Bistro, the western GOR's premier food scene.",
+    url: new URL("/towns/port-fairy/restaurants/", SITE.url).toString(),
+    image: new URL("/images/port-fairy-historic-harbour.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-fairy/restaurants/" ogImage="/images/port-fairy-historic-harbour.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Fairy dining"
+    heading="Port Fairy restaurants & cafés"
+    sub="Fine dining at Merrijig Inn, wood-fired pizza in a heritage coffin-makers' workshop, fresh-off-the-boat seafood — character at every meal."
+    image="/images/port-fairy-historic-harbour.webp"
+    imageAlt="Port Fairy historic harbour with fishing boats and bluestone buildings"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-fairy/where-to-stay/" }}
+    secondaryCta={{ label: "Port Fairy overview", href: "/towns/port-fairy/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Fairy", href: "/towns/port-fairy/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-fairy" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The food story</span>
+      <h2 class="text-h2 mt-3">Heritage character meets fresh-off-the-boat seafood</h2>
+      <p>
+        Port Fairy's food scene is character-driven in a way few other towns can match. Most restaurants occupy restored 19th-century buildings — Merrijig Inn in an 1840s coaching inn, Coffin Sally in an 1840s coffin-makers' workshop, the Stump in a heritage hotel. The combination of heritage architecture and the steady supply of fresh seafood from the working harbour produces a dining scene that feels distinct rather than imported.
+      </p>
+      <p>
+        Merrijig Inn is the headline. Among the most-awarded restaurants in regional Victoria, with a tasting menu approach focused on local ingredients. Coffin Sally pizza is the iconic casual option. The Stump handles pub bistro. Bank St Bistro is the modern Australian alternative. Multiple smaller cafés cover breakfast and lunch. For a town of 3,500, this is exceptional density.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <span class="chip-cliff">Top dinner</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Merrijig Inn</h3>
+          <p class="text-small text-mist mt-1">Fine dining</p>
+          <p class="mt-3 text-small">Regional Victoria's most-awarded restaurant. Tasting menu, exceptional wine list. 1840s heritage setting.</p>
+          <p class="mt-3 text-small text-mist">Tasting AU$140–180; mains AU$48–65.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Coffin Sally</h3>
+          <p class="text-small text-mist mt-1">Wood-fired pizza · Heritage building</p>
+          <p class="mt-3 text-small">Iconic pizza restaurant in a restored 1840s coffin-makers' workshop. Wood-fired Neapolitan, casual, family-friendly.</p>
+          <p class="mt-3 text-small text-mist">Pizza AU$24–32.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bank St Bistro</h3>
+          <p class="text-small text-mist mt-1">Modern Australian</p>
+          <p class="mt-3 text-small">Modern Australian bistro on the heritage strip. Strong wine list, seafood focus, lunch and dinner.</p>
+          <p class="mt-3 text-small text-mist">Mains AU$34–48.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Stump</h3>
+          <p class="text-small text-mist mt-1">Pub bistro</p>
+          <p class="mt-3 text-small">Heritage pub with bistro food, craft beer rotation, family-friendly section. Reliable for casual dinners.</p>
+          <p class="mt-3 text-small text-mist">Mains AU$26–38.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Conlan's Wine Store</h3>
+          <p class="text-small text-mist mt-1">Wine bar + small plates</p>
+          <p class="mt-3 text-small">Natural wine bar with small plates. The pre-dinner drinks spot. Small but consistently strong.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Time and Tide</h3>
+          <p class="text-small text-mist mt-1">Best coffee</p>
+          <p class="mt-3 text-small">Strong coffee, good breakfast and brunch menu. Local benchmark for café culture.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Fairy restaurants FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">End the road trip with dinner at Merrijig Inn</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-fairy/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/port-fairy/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

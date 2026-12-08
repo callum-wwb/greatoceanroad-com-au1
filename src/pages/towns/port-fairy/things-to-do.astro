@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Port Fairy: Wharf, Griffiths Island & Folk";
+const description =
+  "Things to do in Port Fairy — the working wharf, Griffiths Island shearwater colony, heritage streets, the Folk Festival. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Port Fairy?",
+    a: "Walk the Moyne River wharf, walk Griffiths Island for the shearwater colony at dusk, browse the heritage streets and bluestone cottages, swim at Pea Soup beach or East Beach, eat at Merrijig Inn or Coffin Sally, visit during the Folk Festival in March if possible. The town packs a lot into a small footprint.",
+  },
+  {
+    q: "What is Griffiths Island in Port Fairy?",
+    a: "An island connected to the mainland by a causeway, just east of the town centre. Home to a major short-tailed shearwater (mutton bird) colony — hundreds of thousands of birds breed there from September to April. The 3 km walking circuit takes you through the colony; visit at sunset for the dramatic mass return to burrows.",
+  },
+  {
+    q: "When is the Port Fairy Folk Festival?",
+    a: "Held annually on the Labour Day long weekend in early March. Four days of folk music, world music, comedy, and arts. One of Australia's biggest folk festivals, attracting 60,000+ visitors. Single-day and multi-day festival passes available; book accommodation 12+ months ahead.",
+  },
+  {
+    q: "Are there walking tours in Port Fairy?",
+    a: "Yes. The Port Fairy Heritage Walk is a self-guided trail through the historic streets, marked by signage at significant buildings. Free; allow 90 minutes. The Battery Point walking trail along the Moyne River wharf is shorter (45 minutes). Guided history walks operate occasionally through the visitor centre.",
+  },
+  {
+    q: "Can you swim at Port Fairy?",
+    a: "Yes. East Beach is the main town beach, patrolled in summer with full foreshore facilities. Pea Soup is a small protected sheltered beach popular with families. The Moyne River mouth provides additional calm-water swimming. Multiple beach options for different swimming abilities.",
+  },
+  {
+    q: "Is Port Fairy good for kids?",
+    a: "Yes. Family-friendly accommodation at East Beach Caravan Park. Sheltered swimming at Pea Soup. The Griffiths Island walk is easy and engaging (kids love the burrow-system). The wharf with working fishing boats fascinates children. Multiple playgrounds along the foreshore.",
+  },
+  {
+    q: "Can you fish in Port Fairy?",
+    a: "Yes. The Moyne River wharf is popular for land-based fishing — bream, mullet, salmon. Boat charters operate from the harbour for snapper, gummy shark, and bluefin tuna in season. Surf fishing on East Beach. Local tackle shops on Bank Street.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Port Fairy",
+    description: "Things to do in Port Fairy — wharf walk, Griffiths Island shearwater colony, heritage streets, Folk Festival, East Beach.",
+    url: new URL("/towns/port-fairy/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/port-fairy-historic-harbour.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-fairy/things-to-do/" ogImage="/images/port-fairy-historic-harbour.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Fairy activities"
+    heading="Things to do in Port Fairy"
+    sub="The working wharf, Griffiths Island shearwater colony, the heritage streets full of bluestone cottages, the East Beach foreshore, and the Folk Festival in March."
+    image="/images/port-fairy-historic-harbour.webp"
+    imageAlt="Port Fairy historic harbour with fishing boats and bluestone buildings"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-fairy/where-to-stay/" }}
+    secondaryCta={{ label: "Port Fairy overview", href: "/towns/port-fairy/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Fairy", href: "/towns/port-fairy/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-fairy" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>
+        Port Fairy's appeal concentrates around three experiences: the working harbour and heritage streetscape, Griffiths Island's shearwater colony, and the food-and-folk-music scene. The town is small enough that everything is within 15 minutes' walk of central accommodation.
+      </p>
+      <ol>
+        <li><strong>Moyne River wharf walk</strong> — free, 30 min, takes you past the working fishing fleet and historic warehouses.</li>
+        <li><strong>Griffiths Island</strong> — 3 km walking loop, sunset shearwater spectacle Sep–Apr.</li>
+        <li><strong>Heritage Walk</strong> — self-guided 90-min circuit through the town's 50+ heritage-listed buildings.</li>
+        <li><strong>East Beach</strong> — patrolled foreshore, family-friendly, multiple access points.</li>
+        <li><strong>Pea Soup beach</strong> — small protected beach for very young children.</li>
+        <li><strong>Merrijig Inn</strong> — fine dining at the heritage hotel, the road's premier western dinner table.</li>
+        <li><strong>Folk Festival</strong> (March only) — one of Australia's biggest.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Walking distance</h2>
+        <ul>
+          <li><strong>Moyne River wharf</strong> — working harbour walk.</li>
+          <li><strong>Griffiths Island walking loop</strong> — 3 km, shearwaters Sep–Apr.</li>
+          <li><strong>Port Fairy Heritage Walk</strong> — 90-min self-guided circuit.</li>
+          <li><strong>East Beach foreshore</strong> — patrolled summer.</li>
+          <li><strong>Pea Soup beach</strong> — sheltered family swim.</li>
+          <li><strong>Battery Point Reserve</strong> — historic fortifications and lookout.</li>
+          <li><strong>Bank Street</strong> — heritage main street with shops, cafés, restaurants.</li>
+          <li><strong>Mott's Cottage</strong> — restored 1840s heritage cottage open to public.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Day-trip</span>
+        <h2 class="text-h2 mt-3 mb-6">Within 30 minutes</h2>
+        <ul>
+          <li><strong>Tower Hill Wildlife Reserve</strong> — 15 min east, drive among kangaroos.</li>
+          <li><strong>Logans Beach Whale Nursery</strong> — 35 min east. <a href="/wildlife/whales/">Whales guide</a>.</li>
+          <li><strong>Mt Eccles National Park</strong> — 45 min north, volcanic crater walking.</li>
+          <li><strong>Yambuk Beach</strong> — 25 min west, surf and walking.</li>
+          <li><strong>Cape Bridgewater</strong> — 1h west, dramatic cliffs and seal colony.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Fairy things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a Port Fairy stay around Griffiths Island sunset</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-fairy/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

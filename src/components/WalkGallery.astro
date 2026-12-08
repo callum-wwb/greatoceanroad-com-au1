@@ -1,0 +1,145 @@
+---
+// Image mosaic gallery with lightbox.
+// - Mosaic grid (2x3 on desktop, 1x6 on mobile, mixed sizes)
+// - Click any tile to open a lightbox with arrow nav + caption + close
+// - Pure HTML/CSS/JS, no deps; respects prefers-reduced-motion
+
+export interface Props {
+  images: { src: string; alt: string; caption?: string }[];
+  /** Heading shown above the gallery (optional). */
+  heading?: string;
+  /** Eyebrow text above heading (optional). */
+  eyebrow?: string;
+}
+
+const { images, heading, eyebrow } = Astro.props;
+---
+
+<section class="container-content">
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  {heading && <h2 class="text-h2 mt-3 mb-8 max-w-3xl">{heading}</h2>}
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 walk-gallery" data-walk-gallery>
+    {images.map((img, i) => {
+      // Mosaic spans: feature 1st and 4th tiles wider, others standard
+      const spanClass =
+        i === 0 ? "md:col-span-2 md:row-span-2" :
+        i === 3 ? "md:col-span-2" :
+        "";
+      return (
+        <button
+          type="button"
+          class={`relative group overflow-hidden rounded-2xl ring-1 ring-surf shadow-card hover:shadow-elev focus:outline-none focus-visible:ring-2 focus-visible:ring-cliff-400 focus-visible:ring-offset-2 transition aspect-[4/3] ${spanClass}`}
+          data-gallery-tile
+          data-src={img.src}
+          data-alt={img.alt}
+          data-caption={img.caption || img.alt}
+          aria-label={`Open larger view: ${img.alt}`}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-[1.04]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+          {img.caption && (
+            <div class="absolute left-3 right-3 bottom-3 text-foam text-small font-medium opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition">
+              {img.caption}
+            </div>
+          )}
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-foam/90 text-ocean-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M9 21H3v-6"/><path d="M14 10L3 21"/></svg>
+          </div>
+        </button>
+      );
+    })}
+  </div>
+</section>
+
+{/* Lightbox overlay */}
+<div
+  data-walk-lightbox
+  class="fixed inset-0 z-[1000] hidden items-center justify-center bg-ocean-900/95 p-4 md:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Image gallery"
+>
+  <button
+    type="button"
+    class="absolute top-4 right-4 w-12 h-12 rounded-full bg-foam/15 hover:bg-foam/25 text-foam flex items-center justify-center transition"
+    data-lightbox-close
+    aria-label="Close gallery"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <button
+    type="button"
+    class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-foam/15 hover:bg-foam/25 text-foam flex items-center justify-center transition"
+    data-lightbox-prev
+    aria-label="Previous image"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button
+    type="button"
+    class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-foam/15 hover:bg-foam/25 text-foam flex items-center justify-center transition"
+    data-lightbox-next
+    aria-label="Next image"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <figure class="max-w-6xl w-full">
+    <img data-lightbox-img class="w-full max-h-[80vh] object-contain rounded-2xl shadow-elev" alt="" />
+    <figcaption data-lightbox-caption class="mt-4 text-foam/90 text-center text-body"></figcaption>
+  </figure>
+</div>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const tiles = Array.from(document.querySelectorAll('[data-gallery-tile]'));
+    if (!tiles.length) return;
+    const lb = document.querySelector('[data-walk-lightbox]');
+    const lbImg = lb.querySelector('[data-lightbox-img]');
+    const lbCap = lb.querySelector('[data-lightbox-caption]');
+    let idx = 0;
+
+    const items = tiles.map((t) => ({
+      src: t.getAttribute('data-src'),
+      alt: t.getAttribute('data-alt'),
+      caption: t.getAttribute('data-caption'),
+    }));
+
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      lbImg.src = items[idx].src;
+      lbImg.alt = items[idx].alt;
+      lbCap.textContent = items[idx].caption || '';
+    }
+    function open(i) {
+      show(i);
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    tiles.forEach((t, i) => t.addEventListener('click', () => open(i)));
+    lb.querySelector('[data-lightbox-close]').addEventListener('click', close);
+    lb.querySelector('[data-lightbox-next]').addEventListener('click', () => show(idx + 1));
+    lb.querySelector('[data-lightbox-prev]').addEventListener('click', () => show(idx - 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+  });
+</script>

@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Warrnambool Restaurants: Pickled Pig, Standard Dave & More";
+const description =
+  "Warrnambool restaurants — Pickled Pig modern Australian, Standard Dave bistro, Bohemia Cafe. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the best restaurants in Warrnambool?",
+    a: "Pickled Pig for the headline modern Australian dinner, Standard Dave for casual modern bistro, Bohemia Cafe for regional brunch, Brown's of Warrnambool for casual coffee and lunch, The Whaler's Inn for pub bistro, Hotel Warrnambool for heritage-pub atmosphere. The strongest regional dining strip on the entire Great Ocean Road outside Apollo Bay.",
+  },
+  {
+    q: "Is Pickled Pig worth booking?",
+    a: "Yes — particularly for travellers ending a Great Ocean Road trip in Warrnambool. Pickled Pig is consistently rated among the best regional Victorian restaurants. Modern Australian menu, exceptional wine list, proper plating. Book 1–2 weeks ahead in summer and over whale season weekends. Mains around AU$38–55.",
+  },
+  {
+    q: "Where can you get coffee in Warrnambool?",
+    a: "Bohemia Cafe is the local benchmark — strong coffee, all-day brunch menu, busy on weekends. Brown's of Warrnambool for casual lunch coffee. Multiple specialty cafés along Liebig Street. Warrnambool's larger size supports more independent coffee shops than the smaller resort towns.",
+  },
+  {
+    q: "Do you need to book restaurants in Warrnambool?",
+    a: "In summer, over the May Race weekend, and during peak whale season — yes, book 1–2 days ahead for Pickled Pig and Standard Dave. Off-peak weekdays you can usually walk in everywhere. The Whaler's Inn and Hotel Warrnambool always have counter dining.",
+  },
+  {
+    q: "Is there fine dining in Warrnambool?",
+    a: "Pickled Pig is the closest equivalent — modern Australian with serious technique. Beyond that, the dining scene is strong but not strictly fine-dining. Some hotel restaurants (Mid City) and a few private rentals with chef-meal options exist for special-occasion travellers. For more formal fine dining, drive to Port Fairy (30 min west) for Merrijig Inn.",
+  },
+  {
+    q: "Where can you get craft beer in Warrnambool?",
+    a: "The Whaler's Inn has a strong rotation of local Victorian craft beers. Hotel Warrnambool serves boutique Australian beers. There's no large dedicated brewery in town, but Forrest Brewing in the Otways is the closest brewery to visit (1 hour east).",
+  },
+  {
+    q: "Are there family-friendly restaurants in Warrnambool?",
+    a: "Yes. Hotel Warrnambool has a family bistro with kids' menu. The Whaler's Inn welcomes families. Bohemia Cafe is family-friendly. Brown's of Warrnambool is casual and accommodates kids. Most of the regional-city dining caters to families more than the smaller resort towns do.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Warrnambool Restaurants",
+    description: "Warrnambool restaurants and cafés — Pickled Pig, Standard Dave, Bohemia, Brown's, the Great Ocean Road's regional dining hub.",
+    url: new URL("/towns/warrnambool/restaurants/", SITE.url).toString(),
+    image: new URL("/images/warrnambool-coastal-aerial.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/warrnambool/restaurants/" ogImage="/images/warrnambool-coastal-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Warrnambool dining"
+    heading="Warrnambool restaurants & cafés"
+    sub="The strongest regional dining scene on the western Great Ocean Road — Pickled Pig leads the dinner table, Standard Dave handles casual, Bohemia owns brunch."
+    image="/images/warrnambool-coastal-aerial.webp"
+    imageAlt="Aerial view of Warrnambool coastal town and Lady Bay"
+    primaryCta={{ label: "Where to stay", href: "/towns/warrnambool/where-to-stay/" }}
+    secondaryCta={{ label: "Warrnambool overview", href: "/towns/warrnambool/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Warrnambool", href: "/towns/warrnambool/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="warrnambool" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The food story</span>
+      <h2 class="text-h2 mt-3">Regional-city scale, regional-city quality</h2>
+      <p>
+        Warrnambool's 35,000-person population supports a year-round restaurant scene that smaller resort towns can't match. The dining strip on Liebig Street and surrounding streets has more independent restaurants than Lorne, Apollo Bay, or any other Great Ocean Road town outside Geelong. Most operate year-round; many serve a primarily local audience rather than tourists.
+      </p>
+      <p>
+        Pickled Pig is the headline restaurant — consistently ranked among the best in regional Victoria. Standard Dave provides excellent casual modern bistro. Bohemia Cafe handles brunch. Multiple café options run year-round on Liebig Street. Together they form the strongest regional dining scene anywhere along the Great Ocean Road outside Apollo Bay's seafood-focused cluster.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <span class="chip-cliff">Top dinner</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Pickled Pig</h3>
+          <p class="text-small text-mist mt-1">Modern Australian</p>
+          <p class="mt-3 text-small">Headline regional restaurant. Refined modern Australian, exceptional wine list. Book ahead for summer.</p>
+          <p class="mt-3 text-small text-mist">Mains AU$38–55.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Standard Dave</h3>
+          <p class="text-small text-mist mt-1">Modern bistro</p>
+          <p class="mt-3 text-small">Casual modern bistro. Strong second pick for dinner. Less formal than Pickled Pig but consistently excellent.</p>
+          <p class="mt-3 text-small text-mist">Mains AU$32–45.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bohemia Cafe</h3>
+          <p class="text-small text-mist mt-1">Best brunch</p>
+          <p class="mt-3 text-small">Local brunch benchmark. Strong coffee, full breakfast and lunch menu. Busy on weekends.</p>
+          <p class="mt-3 text-small text-mist">Brunch AU$22–32.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Brown's of Warrnambool</h3>
+          <p class="text-small text-mist mt-1">Casual café + lunch</p>
+          <p class="mt-3 text-small">Casual café with strong coffee, light lunch menu. Family-friendly. Reliable for travellers between attractions.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Whaler's Inn</h3>
+          <p class="text-small text-mist mt-1">Pub bistro</p>
+          <p class="mt-3 text-small">Pub with strong bistro menu. Counter meals, kids' menu, craft beer rotation. Reliable family option.</p>
+          <p class="mt-3 text-small text-mist">Mains AU$26–38.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Hotel Warrnambool</h3>
+          <p class="text-small text-mist mt-1">Heritage pub</p>
+          <p class="mt-3 text-small">Heritage hotel on Liebig Street. Lively bar atmosphere, pub food, live music weekends. Family-friendly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Warrnambool restaurants FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">End the road trip with dinner at Pickled Pig</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/warrnambool/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/warrnambool/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

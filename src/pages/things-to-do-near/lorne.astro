@@ -1,0 +1,88 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Things to Do Near Lorne: Erskine Falls, Apollo Bay & More";
+const description =
+  "Things to do near Lorne — Erskine Falls, Teddy. Plan your visit with local tips. Independent Great Ocean Road tips for stops, drive times and tour options.";
+
+const FAQS: FAQ[] = [
+  { q: "What can you do near Lorne?", a: "Erskine Falls (15 min inland — the most accessible Otway waterfall), Teddy's Lookout (3 km west), Aireys Inlet and Split Point Lighthouse (25 min north), Memorial Arch (12 min north), Anglesea kangaroos (45 min north), Apollo Bay and Cape Otway (1-1.5 hours south). Strong central position with attractions in every direction." },
+  { q: "How far is Lorne from Apollo Bay?", a: "45 km / about 1 hour south via the Great Ocean Road. The drive is the cliff section south of Lorne — the most scenic 45 km on the entire road. Plenty of pull-off opportunities. With stops, allow 1.5-2 hours." },
+  { q: "Is Erskine Falls worth visiting from Lorne?", a: "Yes — 10 km / 15 minutes inland from Lorne via Erskine Falls Road. The 230-step descent into a tree-fern gully is the cleanest waterfall experience on the Great Ocean Road. Allow 90 minutes including the drive. Best after rain." },
+  { q: "Can you see kangaroos near Lorne?", a: "Anglesea Golf Course (45 min north) is the closest reliable kangaroo spotting. Kennett River (30 min south) has koalas reliably and occasional kangaroo sightings. For wildlife in volume, drive south to Cape Otway or north to Anglesea/Tower Hill." },
+  { q: "How long does it take to drive to the Twelve Apostles from Lorne?", a: "About 2.5 hours one way (135 km via the Great Ocean Road). Day trips from Lorne to the Apostles work but make a long day. For the Apostles specifically, an overnight at Apollo Bay or Port Campbell is more practical." },
+  { q: "Are there walks near Lorne?", a: "Many. Erskine Falls trail. Sheoak Falls and Sheoak River walks. Cora Lynn Cascades (12 km return). Teddy's Lookout cliff path. Sections of the Great Ocean Walk. The Otway hinterland behind Lorne is rich in walking trails." },
+  { q: "Is Lorne a good base for the whole Great Ocean Road?", a: "It's a good base for the eastern Great Ocean Road — Surf Coast attractions and the Lorne hinterland are all within an hour. For the western half (Apostles, Loch Ard Gorge, Shipwreck Coast), Lorne is too far east. Most travellers split overnight stays — Lorne first, then Apollo Bay or Port Campbell west." },
+];
+
+const schema = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Things to Do Near Lorne", description: "Things to do near Lorne — Erskine Falls, Teddy's Lookout, Aireys Inlet, Apollo Bay.", url: new URL("/things-to-do-near/lorne/", SITE.url).toString() }];
+
+const NEARBY = [
+  { title: "Erskine Falls", blurb: "30-metre Otway waterfall, 230-step descent.", href: "/erskine-falls/", distance: "10 km · 15 min" },
+  { title: "Teddy's Lookout", blurb: "Cliff-top river-mouth view 3 km west of Lorne.", href: "/towns/lorne/things-to-do/", distance: "3 km · 5 min" },
+  { title: "Memorial Arch", blurb: "Wooden gateway marking the road's start.", href: "/memorial-arch/", distance: "12 km · 12 min" },
+  { title: "Split Point Lighthouse", blurb: "1891 'White Queen' on the Aireys Inlet headland.", href: "/split-point-lighthouse/", distance: "12 km · 25 min" },
+  { title: "Apollo Bay", blurb: "Midpoint town with the road's best food scene.", href: "/towns/apollo-bay/", distance: "45 km · 1h" },
+  { title: "Cape Otway koalas", blurb: "Reliable wild koala viewing on the lighthouse drive.", href: "/cape-otway-lightstation/", distance: "60 km · 1h 20min" },
+];
+---
+
+<BaseLayout title={title} description={description} path="/things-to-do-near/lorne/" ogImage="/images/lorne-pier-sunrise-loutit-bay.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Day-trip ideas"
+    heading="Things to do near Lorne"
+    sub="Erskine Falls 15 minutes inland, Teddy's Lookout 5 minutes west, Aireys Inlet north, Apollo Bay south. Lorne's central position makes day trips to most major attractions easy."
+    image="/images/lorne-pier-sunrise-loutit-bay.webp"
+    imageAlt="Lorne pier at sunrise over calm Loutit Bay along the Great Ocean Road"
+    primaryCta={{ label: "Lorne base", href: "/towns/lorne/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "Things to do near...", href: "/things-to-do/" }, { label: "Lorne" }]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <p>Explore the Surf Coast from Lorne, with Erskine Falls inland and beaches, lookouts and coastal towns along the Great Ocean Road. Check tour availability below before planning your day.</p>
+      <TourAvailability tourId="1074046" />
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Top things to do near Lorne</h2>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {NEARBY.map((s) => (
+          <a href={s.href} class="card group block no-underline p-5">
+            <h3 class="text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight">{s.title}</h3>
+            <p class="mt-2 text-small text-mist leading-snug">{s.blurb}</p>
+            <span class="mt-3 chip-cliff">{s.distance}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Things to do near Lorne FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lorne base for the central Surf Coast</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/lorne/" class="btn-primary">Lorne overview →</a>
+        <a href="/towns/lorne/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

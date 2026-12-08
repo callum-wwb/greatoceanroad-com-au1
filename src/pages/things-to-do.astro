@@ -1,0 +1,313 @@
+---
+import GreatOceanRoadActivities from "../components/GreatOceanRoadActivities.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Things to Do on the Great Ocean Road: Activities & Tips";
+const description =
+  "Things to do on the Great Ocean Road — walks, wildlife, surfing, photography, food, family activities, helicopter flights. Find the best places to eat.";
+
+// Modular activity data — each block becomes a card
+type Activity = {
+  title: string;
+  blurb: string;
+  href: string;
+  category: "walks" | "wildlife" | "water" | "photography" | "food" | "family" | "adventure";
+};
+
+const ACTIVITIES_BY_CATEGORY: Record<string, { heading: string; intro: string; activities: Activity[] }> = {
+  walks: {
+    heading: "Walks & hikes",
+    intro: "From 30-minute boardwalks to a 110 km thru-hike — the road has walks for every fitness level.",
+    activities: [
+      { title: "Maits Rest Rainforest Walk", blurb: "30-min boardwalk loop through tree-fern gully near Apollo Bay. Step-free.", href: "/great-otway-national-park/", category: "walks" },
+      { title: "Erskine Falls", blurb: "230 wooden steps to the base of a 30-metre cascade behind Lorne.", href: "/erskine-falls/", category: "walks" },
+      { title: "Gibson Steps beach descent", blurb: "86 steps to the only beach access beneath the Twelve Apostles.", href: "/gibson-steps/", category: "walks" },
+      { title: "Loch Ard Gorge full circuit", blurb: "Six-stop walking circuit including beach descent and cemetery walk.", href: "/loch-ard-gorge/", category: "walks" },
+      { title: "Split Point cliff walk", blurb: "2 km loop linking the lighthouse, Eagle Rock and Pulpit Rock.", href: "/split-point-lighthouse/", category: "walks" },
+      { title: "Great Ocean Walk", blurb: "110 km long-distance trail, Apollo Bay to Twelve Apostles. Day sections from town.", href: "/towns/apollo-bay/things-to-do/", category: "walks" },
+    ],
+  },
+  wildlife: {
+    heading: "Wildlife experiences",
+    intro: "One of the few coastal regions in Australia where you can reliably see koalas, kangaroos and southern right whales — all within an hour's drive.",
+    activities: [
+      { title: "Cape Otway koala drive", blurb: "12 km of manna gum forest with near-guaranteed wild koala sightings.", href: "/cape-otway-lightstation/", category: "wildlife" },
+      { title: "Kennett River koalas", blurb: "Drive Grey River Road slowly. Most reliable koala spot on the Surf Coast.", href: "/wildlife/koalas/", category: "wildlife" },
+      { title: "Logans Beach whale watching", blurb: "Southern right whales calve in the shallows June to September. Cliff-top platform.", href: "/wildlife/whales/", category: "wildlife" },
+      { title: "Anglesea Golf Course kangaroos", blurb: "Wild kangaroos graze the fairways. Free to view from the road.", href: "/towns/anglesea/", category: "wildlife" },
+      { title: "Tower Hill Wildlife Reserve", blurb: "Drive among kangaroos and emus inside an extinct volcano crater.", href: "/great-otway-national-park/", category: "wildlife" },
+      { title: "Melba Gully glow worms", blurb: "Largest glow worm population in Australia, best viewed at night with a torch.", href: "/great-otway-national-park/", category: "wildlife" },
+    ],
+  },
+  water: {
+    heading: "Water & beaches",
+    intro: "Sheltered swimming bays at Lorne, Apollo Bay and Port Campbell, world-class surf at Bells, plus paddleboarding, kayaking and fishing charters.",
+    activities: [
+      { title: "Surf at Bells Beach", blurb: "Australia's most famous reef break — best for intermediate-and-up surfers.", href: "/bells-beach/", category: "water" },
+      { title: "Swim at Loutit Bay (Lorne)", blurb: "Patrolled in summer, sheltered, the road's prettiest swimming bay.", href: "/towns/lorne/beaches/", category: "water" },
+      { title: "Stand-up paddleboard at Apollo Bay", blurb: "Calm bay water, board hire on the foreshore in summer.", href: "/towns/apollo-bay/things-to-do/", category: "water" },
+      { title: "Fishing charter from Apollo Bay", blurb: "Half- and full-day charters for snapper, gummy shark, tuna in season.", href: "/towns/apollo-bay/things-to-do/", category: "water" },
+      { title: "Lorne Pier to Pub swim", blurb: "1.2 km open-water swim race in early January — book accommodation 12+ months ahead.", href: "/towns/lorne/things-to-do/", category: "water" },
+      { title: "Surf lesson at Torquay", blurb: "Multiple operators run beginner lessons at Torquay Front Beach and Jan Juc.", href: "/towns/torquay/", category: "water" },
+    ],
+  },
+  photography: {
+    heading: "Photography & viewpoints",
+    intro: "Every major lookout, every blue-hour spot, every photogenic angle — the road's been shot millions of times but still rewards going early or late.",
+    activities: [
+      { title: "Twelve Apostles at sunset", blurb: "The signature shot. Arrive 90 min before sunset, stay 30 min after for blue hour.", href: "/twelve-apostles/", category: "photography" },
+      { title: "Loch Ard Gorge mid-morning", blurb: "Sun lights up the turquoise cove water. Avoid late afternoon when it's in shadow.", href: "/loch-ard-gorge/", category: "photography" },
+      { title: "Mariners Lookout sunrise", blurb: "Aerial-style view over Apollo Bay. Five minutes' drive uphill from town.", href: "/towns/apollo-bay/things-to-do/", category: "photography" },
+      { title: "Lorne pier sunrise", blurb: "Bay is mirror-flat in the first 30 minutes after dawn.", href: "/towns/lorne/things-to-do/", category: "photography" },
+      { title: "Teddy's Lookout (Lorne)", blurb: "Cliff-top river-mouth view 3 km west of Lorne. Best in late afternoon.", href: "/towns/lorne/things-to-do/", category: "photography" },
+      { title: "Cape Patton Lookout", blurb: "Best cliff-top panorama between Lorne and Apollo Bay. Often empty.", href: "/towns/apollo-bay/", category: "photography" },
+    ],
+  },
+  food: {
+    heading: "Food & drink",
+    intro: "Apollo Bay has the road's best food scene; Lorne has the densest café strip; Port Campbell has the strategic dinner. Plus craft breweries and fresh-off-the-boat seafood.",
+    activities: [
+      { title: "Apollo Bay Fishermen's Co-op", blurb: "Australia's best fish and chips — owned by the local fishermen.", href: "/towns/apollo-bay/restaurants/", category: "food" },
+      { title: "La Bimba (Apollo Bay)", blurb: "Upstairs Italian with bay views — the road's flagship dinner table.", href: "/towns/apollo-bay/restaurants/", category: "food" },
+      { title: "Ipsos Lorne", blurb: "Modern Greek dinner on Mountjoy Parade. Book 1-2 weeks ahead in summer.", href: "/towns/lorne/restaurants/", category: "food" },
+      { title: "Apollo Bay Brewing Co", blurb: "Local craft beer brewed on-site. Tasting paddles and bistro food.", href: "/towns/apollo-bay/things-to-do/", category: "food" },
+      { title: "Wreck Diver Restaurant (Port Campbell)", blurb: "Best dinner option close to the Twelve Apostles. Book 1-2 days ahead.", href: "/towns/port-campbell/restaurants/", category: "food" },
+      { title: "Forrest Brewing", blurb: "Craft brewery in the Otway hinterland — 30 min inland from Apollo Bay.", href: "/great-otway-national-park/", category: "food" },
+    ],
+  },
+  family: {
+    heading: "Family-friendly activities",
+    intro: "The road handles kids well — short walks, sheltered swimming, accessible attractions, drive-among-kangaroos wildlife reserves.",
+    activities: [
+      { title: "Otway Fly Treetop Walk", blurb: "600-metre canopy walkway plus a spiral lookout tower. Mostly accessible.", href: "/otway-fly/", category: "family" },
+      { title: "Tower Hill drive among kangaroos", blurb: "Drive into an extinct volcano crater with wandering kangaroos and emus.", href: "/great-otway-national-park/", category: "family" },
+      { title: "Maits Rest 30-min boardwalk", blurb: "Easy step-free rainforest loop suitable for prams and small children.", href: "/great-otway-national-park/", category: "family" },
+      { title: "Port Campbell harbour beach", blurb: "Safest swimming on the Shipwreck Coast — protected bay, gentle gradient.", href: "/towns/port-campbell/beaches/", category: "family" },
+      { title: "Apollo Bay foreshore playground", blurb: "Big playground, BBQ areas, walking distance to fish and chips.", href: "/towns/apollo-bay/", category: "family" },
+      { title: "Helicopter flight over the Apostles", blurb: "15-minute scenic flight from the Twelve Apostles helipad. Most kids love it.", href: "/twelve-apostles/", category: "family" },
+    ],
+  },
+  adventure: {
+    heading: "Adventure activities",
+    intro: "Helicopter flights, ziplines, surf charters, sea kayaking, hang-gliding off Aireys Inlet — the adrenaline shortlist.",
+    activities: [
+      { title: "Twelve Apostles helicopter flight", blurb: "15-min scenic flight, ~AU$165/person. Books out in summer; reserve ahead.", href: "/twelve-apostles/", category: "adventure" },
+      { title: "Otway Fly Zipline Tours", blurb: "2.5-hour guided zipline experience through the rainforest canopy. ~AU$120/person.", href: "/otway-fly/", category: "adventure" },
+      { title: "Sea kayak Apollo Bay", blurb: "Paddle out to the Marengo seal colony with a guided kayak tour.", href: "/towns/apollo-bay/things-to-do/", category: "adventure" },
+      { title: "Hang-glide Eagle Rock", blurb: "Tandem hang-gliding from the cliffs at Aireys Inlet. Operator-dependent.", href: "/split-point-lighthouse/", category: "adventure" },
+      { title: "Surf charter Bells Beach", blurb: "Local guides take you to the right break for the day's swell.", href: "/bells-beach/", category: "adventure" },
+      { title: "Mountain biking the Otways", blurb: "Forrest Mountain Bike Park has a network of single-track in the Otway hinterland.", href: "/great-otway-national-park/", category: "adventure" },
+    ],
+  },
+};
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the most popular thing to do on the Great Ocean Road?",
+    a: "Visit the Twelve Apostles at sunset. By a wide margin, this is what most travellers come for. Roughly 70% of all Great Ocean Road searches and visits centre on the Apostles. Beyond that, the most popular activities cluster around: koala spotting at Cape Otway and Kennett River, walking the Lorne pier, eating at Apollo Bay, and seeing Loch Ard Gorge.",
+  },
+  {
+    q: "What can you do on the Great Ocean Road for free?",
+    a: "Almost everything. Free to visit: Twelve Apostles, Loch Ard Gorge, Memorial Arch, Bells Beach lookout, every viewpoint along the road, every town beach (some patrolled in summer), Erskine Falls, Gibson Steps, London Arch, The Grotto, Bay of Islands, and most walking trails. Paid: Cape Otway Lightstation precinct (~AU$20), Otway Fly (~AU$30), Split Point Lighthouse tower tour (~AU$20), helicopter flights (~AU$165).",
+  },
+  {
+    q: "What can you do on the Great Ocean Road in one day?",
+    a: "Realistically: Memorial Arch, a brief Lorne stop, Apollo Bay drive-through, Twelve Apostles, Loch Ard Gorge, and one optional Shipwreck Coast formation (London Arch or Gibson Steps). Plus the drive itself. That's a 12-hour day from Melbourne and you'll be rushing every stop. For more, see the 1-day itinerary.",
+  },
+  {
+    q: "What can you do on the Great Ocean Road with kids?",
+    a: "The Otway Fly Treetop Walk is a major kid hit. Cape Otway koala spotting reliably delivers wildlife. Tower Hill lets kids drive among kangaroos. Apollo Bay's beach and harbour fill an afternoon. The Otway rainforest walks (Maits Rest, Erskine Falls) are accessible. The Twelve Apostles helicopter flight is the special-occasion option. Avoid the longer hikes (Great Ocean Walk sections) and the steep waterfall descents (Hopetoun Falls) with very young children.",
+  },
+  {
+    q: "What's the best time of year for activities on the Great Ocean Road?",
+    a: "Autumn (March–May) is the optimal all-rounder — mild weather, fewer crowds, good for walking, photography, and most wildlife (except whales). Spring is strong for wildflowers and baby koalas. Winter is best for whale watching at Logans Beach (June–Sept) but limits walking and outdoor activities. Summer is busy and hot but best for swimming and water activities.",
+  },
+  {
+    q: "Are most Great Ocean Road activities suitable for non-drivers?",
+    a: "Self-drive is the most practical option for most activities. V/Line bus from Melbourne can get you to Apollo Bay or further west, and from there guided tours cover the major attractions. Cape Otway and the Otway Fly are difficult to reach without a car. For a non-driver-friendly trip, base in Apollo Bay and use the V/Line + day-tour combination.",
+  },
+  {
+    q: "What's the best activity at the Twelve Apostles?",
+    a: "Watch sunset from the eastern viewpoint, then stay for blue hour 30 minutes after. The seaward face of the stacks lights up amber, then the sky deepens to cobalt while the limestone glows in residual warm light. Bring a tripod for blue hour. For a different angle, descend Gibson Steps to the beach and look up at the stacks from sea level — the only place where you stand among them.",
+  },
+  {
+    q: "Are there any activities for travellers with mobility needs?",
+    a: "Yes — many of the best Great Ocean Road experiences are accessible. Step-free options include: Twelve Apostles cliff-top boardwalk, Loch Ard Gorge upper viewpoint, London Arch viewing platforms, Memorial Arch photo stop, Maits Rest rainforest boardwalk, Otway Fly walkway (mostly accessible), Cape Otway Lightstation grounds, and most town foreshores. The waterfall descents and the Great Ocean Walk hiking sections are not accessible.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to do on the Great Ocean Road",
+    description: "Comprehensive guide to activities along Australia's Great Ocean Road — walks, wildlife, water sports, photography, food, family experiences and adventure activities.",
+    url: new URL("/things-to-do/", SITE.url).toString(),
+  },
+];
+
+const categoryOrder = ["walks", "wildlife", "water", "photography", "food", "family", "adventure"];
+
+const CATEGORY_ICONS: Record<string, string> = {
+  walks: "M5 21l4-12 4 4 4-8 4 16",
+  wildlife: "M12 5c-3 0-5 2-5 5 0 3 2 6 5 9 3-3 5-6 5-9 0-3-2-5-5-5zM10 9h.01M14 9h.01",
+  water: "M3 12c4 0 4-3 8-3s4 3 8 3M3 16c4 0 4-3 8-3s4 3 8 3M3 20c4 0 4-3 8-3s4 3 8 3",
+  photography: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 1 0-8 4 4 0 0 1 0 8z",
+  food: "M3 11l3-8 3 8M6 11v10M14 3v10c0 1.1.9 2 2 2s2-.9 2-2V3M14 21h4",
+  family: "M9 9h.01M15 9h.01M9 15c1 1 2 1.5 3 1.5s2-.5 3-1.5M5 12c0-3.866 3.134-7 7-7s7 3.134 7 7-3.134 7-7 7-7-3.134-7-7z",
+  adventure: "M14 11l-2 2 2 2M3 21l4-4 4 4M16 7l3 3-9 9-3-3 9-9z",
+};
+---
+
+<BaseLayout title={title} description={description} path="/things-to-do/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The complete activities guide"
+    heading="Things to do on the Great Ocean Road"
+    sub="Walks, wildlife, water sports, food, photography, family activities and adrenaline experiences — every activity along the 243 km of the road, organised by category."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All stops mapped", href: "/great-ocean-road-stops/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">7 categories</div><div class="text-small text-mist mt-1">From walks to adventure</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">40+ activities</div><div class="text-small text-mist mt-1">Each linked to its full guide</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3–7 days</div><div class="text-small text-mist mt-1">To experience them all</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Most free</div><div class="text-small text-mist mt-1">Park entries, viewpoints, beaches</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">How to use this page</span>
+      <h2 class="text-h2 mt-3">Activities, not just places</h2>
+      <p>
+        The <a href="/great-ocean-road-stops/">stops page</a> answers the question "where should I pull off?". This page answers "what should I actually do?". The two overlap — a viewpoint is both a stop and an activity — but most of the road's value lives in experiences that don't fit on a list of named landmarks: surfing lessons, fishing charters, koala drives, café crawls, sunset photography sessions, family beach days.
+      </p>
+      <p>
+        We've sorted everything by category. Walks and hikes for fitness-first travellers. Wildlife experiences for nature-focused trips. Water and beach activities for summer. Photography for visual travellers. Food and drink for the road's increasingly serious culinary scene. Family-friendly activities. And adventure activities for adrenaline-focused trips. Each category has six or seven shortlist activities, each linked to its full guide.
+      </p>
+      <p>
+        Most travellers won't fit every category into a trip. A 3-day trip realistically covers two or three categories well. A 7-day trip covers most. Pick the categories that match your group's interests rather than trying to do everything — the road rewards depth more than breadth.
+      </p>
+    </div>
+  </section>
+
+  <GreatOceanRoadActivities />
+
+  {/* Modular activity sections */}
+  {categoryOrder.map((cat) => {
+    const data = ACTIVITIES_BY_CATEGORY[cat];
+    return (
+      <section class="section" data-category={cat}>
+        <div class="container-content">
+          <div class="flex items-start gap-5 mb-8 max-w-3xl">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cliff-50 text-cliff-500">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d={CATEGORY_ICONS[cat]} />
+              </svg>
+            </span>
+            <div>
+              <h2 class="text-h2">{data.heading}</h2>
+              <p class="text-h5 text-mist mt-3">{data.intro}</p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {data.activities.map((a) => (
+              <a href={a.href} class="card group block no-underline p-5">
+                <h3 class="text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight">{a.title}</h3>
+                <p class="mt-2 text-small text-mist leading-snug">{a.blurb}</p>
+                <span class="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500">
+                  Read the guide
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  {/* Drive narrative */}
+  <section class="section bg-sand/40">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The bigger picture</span>
+      <h2 class="text-h2 mt-3">The road itself is the activity</h2>
+      <p>
+        Worth saying outright: driving the Great Ocean Road is one of the activities. The 45-kilometre cliff-side stretch between Lorne and Apollo Bay is one of the most cinematic stretches of road on the planet, and 99% of travellers' time on it is spent inside their car. That's not a failure of imagination — it's the point. The road is a continuous viewing platform, with the Southern Ocean directly below your left side and the Otway Ranges climbing on your right.
+      </p>
+      <p>
+        Even on a busy schedule with planned stops, build in unscheduled pull-offs. The labelled lookouts (Cape Patton, Kennett River, Mount Defiance) are excellent, but so are the unmarked widenings of road where you can pull off, get out, and look at the coast for ten minutes without an interpretation board explaining why it's special.
+      </p>
+      <p>
+        For a slower, deeper version of the same experience: drive sections of the road eastbound on the way out and westbound on the way back. The light hits each viewpoint differently. The same cliff stretch you photographed at midday from one direction looks completely different at 5pm from the other.
+      </p>
+    </div>
+  </section>
+
+  {/* Itineraries CTA */}
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl mb-10">
+        <span class="eyebrow text-cliff-300">Plan your trip</span>
+        <h2 class="text-h2 text-foam mt-3">Three itineraries that combine these activities</h2>
+        <p class="text-h5 text-foam/85 mt-4">
+          The right activities depend on the trip length. Pick an itinerary that matches your time, then layer in activities from the categories above.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <a href="/itineraries/1-day/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <span class="chip-cliff">1 day</span>
+          <h3 class="text-h4 text-foam mt-4">The Apostles dash</h3>
+          <p class="mt-2 text-foam/85 text-small">Highlights only. 12-hour return from Melbourne.</p>
+        </a>
+        <a href="/itineraries/3-day/" class="block rounded-2xl bg-cliff-400 text-foam p-6 hover:bg-cliff-500 transition no-underline shadow-elev">
+          <span class="chip backdrop-blur bg-foam/20 text-foam">3 days · Recommended</span>
+          <h3 class="text-h4 text-foam mt-4">The classic loop</h3>
+          <p class="mt-2 text-foam/90 text-small">Full coast, two nights, every major activity at the right time of day.</p>
+        </a>
+        <a href="/itineraries/7-day/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <span class="chip-cliff">7 days</span>
+          <h3 class="text-h4 text-foam mt-4">The deep dive</h3>
+          <p class="mt-2 text-foam/85 text-small">Otway Fly, every waterfall, Great Ocean Walk sections, Port Fairy.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now plan a trip that fits the activities you want</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/great-ocean-road-stops/" class="btn-secondary">All stops mapped</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import AlsoPopularTours from "./AlsoPopularTours.astro";
+import { affiliateDisclosure, featuredTourPath, tourAffiliateUrl, tourCampaign } from "../data/tour-affiliates";
+
+const tourUrl = tourAffiliateUrl(featuredTourPath, tourCampaign(Astro.url.pathname, "primary"));
+---
+
+<section class="py-6 lg:py-10" aria-labelledby="featured-tour-heading">
+  <div class="container-content">
+    <div class="overflow-hidden rounded-3xl bg-ocean-700 text-foam shadow-card ring-1 ring-ocean-800/20">
+      <div class="p-5 md:p-8">
+        <p class="hidden md:block text-small font-semibold uppercase tracking-[0.18em] text-cliff-200">
+          Independently selected · Booking via GetYourGuide
+        </p>
+        <h2 id="featured-tour-heading" class="mt-3 max-w-3xl text-h4 md:text-h2 text-foam text-balance">
+          Staying in Melbourne without a car?
+        </h2>
+        <p class="mt-3 max-w-2xl text-small md:text-body leading-relaxed text-foam/85">
+          Small-group day trip: Great Ocean Road Boutique Tour in Reverse, departing Melbourne.
+        </p>
+        <a
+          href={tourUrl}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="btn-primary mt-4 flex min-h-12 w-full sm:inline-flex sm:w-auto"
+          aria-label="Check availability for From Melbourne: Great Ocean Road Boutique Tour in Reverse on GetYourGuide (opens in a new tab)"
+        >
+          Check dates &amp; book
+        </a>
+      </div>
+    </div>
+    <p class="mt-2 text-small text-mist">{affiliateDisclosure}</p>
+
+    <div class="mt-5 overflow-hidden rounded-2xl bg-foam p-4 shadow-card ring-1 ring-surf sm:p-6">
+      <p class="mb-4 font-display text-h5 font-bold text-ocean-700">Live availability</p>
+      <div
+        data-gyg-href="https://widget.getyourguide.com/default/availability.frame"
+        data-gyg-tour-id="436239"
+        data-gyg-locale-code="en-AU"
+        data-gyg-currency="AUD"
+        data-gyg-widget="availability"
+        data-gyg-variant="horizontal"
+        data-gyg-partner-id="22VGUPO"
+        data-gyg-cmp={tourCampaign(Astro.url.pathname, "avail")}
+      ></div>
+    </div>
+    <p class="mt-2 text-small text-mist">{affiliateDisclosure}</p>
+
+    <AlsoPopularTours />
+  </div>
+</section>

@@ -1,0 +1,136 @@
+{
+  "path": "/the-grotto/",
+  "slug": "the-grotto",
+  "title": "The Grotto: Sea Arch & Natural Pool on the GOR",
+  "description": "The Grotto guide — sea-carved limestone arch with natural pool that sits below sea level at high tide, walking access, photography tips, Shipwreck Coast",
+  "originalTitle": "🌊 The Grotto: Sea Arch & Natural Pool on the GOR 📍✨",
+  "originalDescription": "🌊 The Grotto guide — sea-carved limestone arch with natural pool that sits below sea level at high tide, walking access, photography tips, Shipwreck Coast 📍✨",
+  "heading": "The Grotto",
+  "canonical": "https://greatoceanroad.com.au/the-grotto/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/the-grotto-sea-arch-pool.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Attractions",
+      "url": "https://greatoceanroad.com.au/attractions/"
+    },
+    {
+      "name": "The Grotto",
+      "url": "https://greatoceanroad.com.au/the-grotto/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristAttraction",
+      "name": "The Grotto",
+      "description": "Sea-carved limestone arch with a natural pool in Port Campbell National Park, along Australia's Great Ocean Road Shipwreck Coast.",
+      "url": "https://greatoceanroad.com.au/the-grotto/",
+      "image": "https://greatoceanroad.com.au/images/the-grotto-sea-arch-pool.webp",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -38.6193,
+        "longitude": 142.9097
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Port Campbell",
+        "addressRegion": "VIC",
+        "addressCountry": "AU"
+      },
+      "isAccessibleForFree": true,
+      "publicAccess": true,
+      "containedInPlace": {
+        "@type": "TouristDestination",
+        "name": "Great Ocean Road",
+        "url": "https://greatoceanroad.com.au"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where is The Grotto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Grotto is in Port Campbell National Park, about 12 kilometres west of Port Campbell town and 20 kilometres west of the Twelve Apostles. It's signposted from both directions on the Great Ocean Road. There's a free car park with paved paths leading to multiple viewpoints and a stairway descending to the formation itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is The Grotto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Grotto is a partially-collapsed sea cave that has eroded into a natural arch with a small pool of seawater at its base. It sits where the Southern Ocean has carved through the limestone cliff to create an enclosed sandstone amphitheatre with a viewing platform near sea level. At high tide the pool fills with churning water; at low tide you can see the arch's full structure clearly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you swim at The Grotto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The pool fills and empties with the tide, currents are strong, and the rocks are sharp. Swimming is unsafe and not permitted. The viewing platform exists for looking, not entering the water. Stay above the wet rock line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to visit The Grotto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30 minutes for the descent, the arch viewing, and the climb back up. Allow longer (45–60 min) at low tide for photography or if you want to walk the surrounding cliff-top trails. The descent is about 40 wooden steps — manageable for most fitness levels but not wheelchair accessible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is The Grotto worth visiting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — particularly as part of a Shipwreck Coast loop combining London Arch, The Grotto, and Bay of Islands. It's quieter than the Twelve Apostles, more interactive (you descend into the formation rather than looking from above), and photogenic in a different way. Most travellers spend 30 minutes here. Combine with neighbouring stops for a 90-minute western circuit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best time to photograph The Grotto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Low tide for the clearest view of the arch structure. Mid-afternoon for warm side light on the limestone. The formation faces roughly south, so direct sunlight reaches the inner pool only briefly each day. Cloudy weather actually photographs well at The Grotto — diffused light reduces the contrast between the bright sky outside the arch and the shaded pool inside."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is The Grotto accessible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The cliff-top viewpoint is step-free and accessible. The descent to the pool involves about 40 wooden steps and is not wheelchair accessible. Visitors with mobility needs still get a strong viewing experience from the upper viewpoint, which shows the full arch structure from above."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there facilities at The Grotto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free car park with about 30 spaces. No toilets on-site — closest are at Port Campbell town (12 km east) or the Twelve Apostles visitor centre (20 km east). No food or shelter. Bring water and sun protection."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 1190,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"The Grotto sea-carved limestone arch with natural pool along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Shipwreck Coast</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> The Grotto </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> A sea-carved limestone arch with a natural pool that the Southern Ocean fills and empties twice a day — descend the steps and stand at sea level inside the Shipwreck Coast cliffs. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/itineraries/3-day/\" class=\"btn-primary text-body\"> Plan a 3-day trip </a> <a href=\"/towns/port-campbell/\" class=\"btn-secondary text-body\"> Port Campbell base </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/attractions/\" class=\"text-mist hover:text-cliff-500 no-underline\">Attractions</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">The Grotto</span> </li>  </ol> </nav>  <section class=\"container-content mt-10\"> <div class=\"grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf\"> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">12 km</div><div class=\"text-small text-mist mt-1\">West of Port Campbell</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">~40 steps</div><div class=\"text-small text-mist mt-1\">To the pool platform</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">30 min</div><div class=\"text-small text-mist mt-1\">Recommended visit</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Free</div><div class=\"text-small text-mist mt-1\">Entry, parking, viewing</div></div> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The setting</span> <h2 class=\"text-h2 mt-3\">A formation you descend into rather than look down at</h2> <p>\nMost stops along the Shipwreck Coast involve looking down — you stand on the cliff-top, the limestone formations rise from the surf below, and the relationship is observational. The Grotto is different. It's a partially-collapsed sea cave that has eroded into an enclosed sandstone amphitheatre, with a wooden staircase that descends from the cliff-top to a viewing platform near sea level. From the platform, you look out through a natural arch toward the open Southern Ocean, with a pool of seawater at your feet.\n</p> <p>\nThat descent transforms the experience. At cliff-top level, The Grotto looks ordinary — a small bowl in the limestone with a viewing rail at the edge. At platform level, the proportions shift completely: the cliff walls rise around you, the arch frames a slice of ocean horizon, and the pool reflects the sky in calm conditions or churns with surge in active surf.\n</p> <p>\nTide matters here more than at any other stop on the road. At high tide, the pool fills with seawater driven through the arch by surge — sometimes deep enough to flood the lower platform. At low tide, the structure of the arch becomes clearer and you can see the wave-cut features in the rock that drove the formation. Time your visit for low or mid-tide when possible.\n</p> </div> </section> <section class=\"container-content\"> <figure class=\"my-10\"> <img src=\"/.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/the-grotto-sea-arch-pool.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w\" sizes=\"(min-width: 1280px) 1216px, 100vw\" alt=\"The Grotto sea-carved limestone arch with natural pool along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"w-full h-auto rounded-2xl shadow-card\" loading=\"lazy\" decoding=\"async\"> <figcaption class=\"mt-3 text-small text-mist italic\"> The Grotto from the lower viewing platform. The natural pool fills and empties twice daily with the tide. </figcaption> </figure> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content grid gap-12 lg:grid-cols-3\"> <div class=\"lg:col-span-2 prose-content\"> <span class=\"eyebrow\">How to visit</span> <h2 class=\"text-h2 mt-3\">Cliff-top, descent, and the western circuit</h2> <p>\nPark at the signposted free car park (about 30 spaces). From the car park, paved paths lead to two viewpoints. The cliff-top viewpoint is step-free and shows the full Grotto structure from above. From there, the wooden staircase descends about 40 steps to the lower viewing platform near sea level.\n</p> <p>\nThe descent takes 2–3 minutes; the climb back up takes 4–5. The lower platform has a railing — stay behind it. The wet limestone is slippery and the pool currents are strong. On big-swell days, surge can flood the lower platform; come back at low tide if it's submerged.\n</p> <p>\nThe Grotto is one stop in the Shipwreck Coast western circuit. Combine with <a href=\"/london-arch/\">London Arch</a> (4 km east), <a href=\"/bay-of-islands/\">Bay of Islands</a> (8 km west), and Bay of Martyrs (3 km west) for a 90-minute four-stop loop. Most travellers do this loop either as a morning circuit before sunset at the Twelve Apostles, or as a sunrise circuit before driving home via the inland Princes Highway.\n</p> </div> <aside class=\"rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit\"> <h3 class=\"text-h5 text-ocean-700 mb-4\">Quick visitor info</h3> <dl class=\"space-y-3 text-small\"> <div><dt class=\"font-semibold text-ocean-700\">Address</dt><dd class=\"text-mist\">Great Ocean Rd, Peterborough VIC 3270</dd></div> <div><dt class=\"font-semibold text-ocean-700\">Open</dt><dd class=\"text-mist\">24 hours, free entry</dd></div> <div><dt class=\"font-semibold text-ocean-700\">Parking</dt><dd class=\"text-mist\">Free, ~30 spaces</dd></div> <div><dt class=\"font-semibold text-ocean-700\">Best time</dt><dd class=\"text-mist\">Low tide + mid-afternoon</dd></div> <div><dt class=\"font-semibold text-ocean-700\">Visit length</dt><dd class=\"text-mist\">30 minutes</dd></div> <div><dt class=\"font-semibold text-ocean-700\">Toilets</dt><dd class=\"text-mist\">No — at Port Campbell 12 km east</dd></div> <div><dt class=\"font-semibold text-ocean-700\">Accessibility</dt><dd class=\"text-mist\">Cliff-top step-free; descent has 40 steps</dd></div> </dl> </aside> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Photography</span> <h2 class=\"text-h2 mt-3\">Strong angles and tide timing</h2> <ul> <li><strong>Lower platform looking out</strong> — frame the arch with the pool in the foreground and the open ocean visible through the arch. 24mm wide-angle works.</li> <li><strong>Long exposure (1–4 sec)</strong> — smooths the surge inside the pool and pulls out the layered rock textures of the cliff. Use a tripod and ND filter for daylight long exposures.</li> <li><strong>Cliff-top looking down</strong> — alternate composition showing the full structure of the formation in context. Less dramatic but useful for orientation.</li> <li><strong>Low tide</strong> — the most photogenic state. The arch structure is clearest, the rock textures are exposed, and the pool surface is calm enough to reflect the sky.</li> <li><strong>Cloudy weather</strong> — diffused light reduces the contrast between bright outdoor sky and shaded interior. Better for the platform composition than direct sun.</li> </ul> </div> </section> <section class=\"section bg-ocean-700 text-foam\"> <div class=\"container-content\"> <div class=\"max-w-3xl\"> <span class=\"eyebrow text-cliff-300\">Continue exploring</span> <h2 class=\"text-h2 text-foam mt-3 mb-6\">The Shipwreck Coast western circuit</h2> </div> <div class=\"grid gap-6 md:grid-cols-3 mt-10\"> <a href=\"/london-arch/\" class=\"block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline\"> <h3 class=\"text-h4 text-foam\">London Arch</h3> <p class=\"mt-3 text-foam/85 text-small\">4 km east. Formerly London Bridge — the inland span collapsed in 1990.</p> </a> <a href=\"/bay-of-islands/\" class=\"block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline\"> <h3 class=\"text-h4 text-foam\">Bay of Islands</h3> <p class=\"mt-3 text-foam/85 text-small\">8 km west. Wide stretch of offshore sea stacks. Often empty.</p> </a> <a href=\"/twelve-apostles/\" class=\"block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline\"> <h3 class=\"text-h4 text-foam\">Twelve Apostles</h3> <p class=\"mt-3 text-foam/85 text-small\">20 km east. The signature stop. Time it for sunset.</p> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">The Grotto FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where is The Grotto?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The Grotto is in Port Campbell National Park, about 12 kilometres west of Port Campbell town and 20 kilometres west of the Twelve Apostles. It&#39;s signposted from both directions on the Great Ocean Road. There&#39;s a free car park with paved paths leading to multiple viewpoints and a stairway descending to the formation itself.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What is The Grotto?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The Grotto is a partially-collapsed sea cave that has eroded into a natural arch with a small pool of seawater at its base. It sits where the Southern Ocean has carved through the limestone cliff to create an enclosed sandstone amphitheatre with a viewing platform near sea level. At high tide the pool fills with churning water; at low tide you can see the arch&#39;s full structure clearly.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you swim at The Grotto?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No. The pool fills and empties with the tide, currents are strong, and the rocks are sharp. Swimming is unsafe and not permitted. The viewing platform exists for looking, not entering the water. Stay above the wet rock line.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How long does it take to visit The Grotto?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">30 minutes for the descent, the arch viewing, and the climb back up. Allow longer (45–60 min) at low tide for photography or if you want to walk the surrounding cliff-top trails. The descent is about 40 wooden steps — manageable for most fitness levels but not wheelchair accessible.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is The Grotto worth visiting?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — particularly as part of a Shipwreck Coast loop combining London Arch, The Grotto, and Bay of Islands. It&#39;s quieter than the Twelve Apostles, more interactive (you descend into the formation rather than looking from above), and photogenic in a different way. Most travellers spend 30 minutes here. Combine with neighbouring stops for a 90-minute western circuit.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the best time to photograph The Grotto?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Low tide for the clearest view of the arch structure. Mid-afternoon for warm side light on the limestone. The formation faces roughly south, so direct sunlight reaches the inner pool only briefly each day. Cloudy weather actually photographs well at The Grotto — diffused light reduces the contrast between the bright sky outside the arch and the shaded pool inside.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is The Grotto accessible?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The cliff-top viewpoint is step-free and accessible. The descent to the pool involves about 40 wooden steps and is not wheelchair accessible. Visitors with mobility needs still get a strong viewing experience from the upper viewpoint, which shows the full arch structure from above.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there facilities at The Grotto?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Free car park with about 30 spaces. No toilets on-site — closest are at Port Campbell town (12 km east) or the Twelve Apostles visitor centre (20 km east). No food or shelter. Bring water and sun protection.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Build The Grotto into your western circuit</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/itineraries/3-day/\" class=\"btn-primary\">3-day itinerary →</a> <a href=\"/towns/port-campbell/\" class=\"btn-secondary\">Port Campbell base</a> </div> </div> </section>"
+}

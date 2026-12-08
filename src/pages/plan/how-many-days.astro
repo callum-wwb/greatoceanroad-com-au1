@@ -1,0 +1,312 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "How Many Days for the Great Ocean Road? Honest Answer";
+const description =
+  "How many days you actually need for the Great Ocean Road — honest comparison of 1, 2, 3, 4 and 7-day trips with what each delivers. Find the best places to eat.";
+
+const DURATIONS = [
+  {
+    days: "1 day",
+    verdict: "Doable, exhausting, not recommended",
+    score: 4,
+    summary: "12-hour day from Melbourne. Reach the Twelve Apostles by mid-afternoon, pivot home immediately. Inland return via Princes Highway saves 90 minutes.",
+    delivers: [
+      "Twelve Apostles photo stop (15 min)",
+      "Loch Ard Gorge or Gibson Steps",
+      "One quick coastal town stop (Apollo Bay)",
+    ],
+    misses: [
+      "Otway forest and waterfalls",
+      "Wildlife — koalas, kangaroos, whales",
+      "Dawn or sunset light at the Apostles",
+      "Any Shipwreck Coast attractions west of the Apostles",
+    ],
+    bestFor: "Time-poor visitors with a strict one-day window",
+    color: "wave",
+    image: "/images/great-ocean-road-driving-curve.webp",
+  },
+  {
+    days: "2 days",
+    verdict: "Acceptable, still rushed",
+    score: 6,
+    summary: "Overnight in Apollo Bay. Half a real day at the Apostles plus drive time. Best done with the inland Princes Highway return on Day 2.",
+    delivers: [
+      "Twelve Apostles in good late afternoon light",
+      "Loch Ard Gorge, Gibson Steps, London Arch",
+      "One Otway short walk (Maits Rest)",
+      "Apollo Bay overnight + harbour fish dinner",
+    ],
+    misses: [
+      "Cape Otway koalas",
+      "Erskine Falls / Otway Fly",
+      "Surf Coast — Bells Beach, Aireys Inlet",
+      "Shipwreck Coast west of Twelve Apostles",
+    ],
+    bestFor: "Couples with a tight weekend window who can't add Sunday night",
+    color: "cliff",
+    image: "/images/apollo-bay-foreshore-sunset.webp",
+  },
+  {
+    days: "3 days",
+    verdict: "The sweet spot — recommended",
+    score: 9,
+    summary: "Day 1 Melbourne to Lorne. Day 2 Lorne to Port Campbell via Otways. Day 3 Twelve Apostles + Shipwreck Coast + return. Hits 90% of the trip's value.",
+    delivers: [
+      "All Surf Coast highlights (Bells, Aireys Inlet)",
+      "Otway forest + Cape Otway koalas",
+      "Twelve Apostles in golden hour twice",
+      "Loch Ard Gorge walking trails properly",
+      "Port Campbell harbour overnight",
+      "Shipwreck Coast western attractions",
+    ],
+    misses: [
+      "Warrnambool whales (May–Oct only)",
+      "Great Ocean Walk sections",
+      "Inland waterfalls deep cuts",
+    ],
+    bestFor: "First-time visitors, couples, families — the recommended trip",
+    color: "otway",
+    image: "/images/loch-ard-gorge-turquoise-cove.webp",
+  },
+  {
+    days: "4 days",
+    verdict: "Adds depth, especially for families",
+    score: 8,
+    summary: "The 3-day classic plus a dedicated Otway day — Otway Fly, Erskine Falls, Triplet Falls and a slower Cape Otway koala-spotting afternoon.",
+    delivers: [
+      "Everything in the 3-day classic",
+      "Full Otway day (waterfalls, Otway Fly)",
+      "Slower pace — kid-friendly",
+      "Surf lesson at Torquay (optional)",
+      "More photography time",
+    ],
+    misses: [
+      "Warrnambool whales (still need 7-day)",
+      "Great Ocean Walk thru-hike",
+    ],
+    bestFor: "Families with kids, photographers, slow travellers",
+    color: "cliff",
+    image: "/images/erskine-falls-otway-rainforest.webp",
+  },
+  {
+    days: "5–7 days",
+    verdict: "The deep dive — strongly recommended for second-time visitors",
+    score: 10,
+    summary: "The full coast end-to-end including Warrnambool, Port Fairy and the Shipwreck Coast endings west of the Apostles. Adds Great Ocean Walk sections.",
+    delivers: [
+      "Everything in shorter trips, with breathing space",
+      "Warrnambool whale watching (May–Oct)",
+      "Port Fairy heritage village",
+      "Bay of Islands, The Grotto, London Arch",
+      "Day-section Great Ocean Walk pieces",
+      "Logans Beach, Tower Hill, the western finish",
+      "Stormy stops without rushing",
+    ],
+    misses: [
+      "Almost nothing — this is the complete trip",
+    ],
+    bestFor: "Photographers, repeat visitors, hikers, slow travellers, retirees",
+    color: "otway",
+    image: "/images/twelve-apostles-aerial-hero.webp",
+  },
+];
+
+const FAQS: FAQ[] = [
+  {
+    q: "Can you do the Great Ocean Road in one day?",
+    a: "Yes, but you shouldn't. A one-day round trip from Melbourne to the Twelve Apostles is 12 hours of which 8 are driving, leaving 4 hours of actual sightseeing. You'll see the Apostles, maybe Loch Ard Gorge, and one coastal town — and you'll be exhausted. If your only option is one day, take the inland Princes Highway out to save time and drive the coastal road back from Port Campbell, arriving at the Apostles for late afternoon light.",
+  },
+  {
+    q: "Is two days enough for the Great Ocean Road?",
+    a: "Two days is acceptable but still rushed. You'll overnight in Apollo Bay and have a half-day at the main Shipwreck Coast attractions. You'll miss Cape Otway koalas, the Otway Fly, and the Surf Coast (Bells Beach, Aireys Inlet) unless you cut something else. Two days works if you're a couple on a strict weekend window. Three days is the markedly better choice if you can find one more night.",
+  },
+  {
+    q: "What's the ideal length for the Great Ocean Road?",
+    a: "Three days. Day 1 Melbourne to Lorne via the Surf Coast, Day 2 Lorne to Port Campbell through the Otways, Day 3 Twelve Apostles plus Shipwreck Coast and return to Melbourne. You hit every major highlight, see the Apostles in golden hour at least once, and have time for one or two short walks without feeling rushed. This is the recommended itinerary for first-time visitors.",
+  },
+  {
+    q: "Is a week too long for the Great Ocean Road?",
+    a: "Not at all. Seven days lets you do the coast as a pace-of-life experience rather than a tick-list. You can include Warrnambool's whale-watching (May–October), Port Fairy's heritage streets, the western Shipwreck Coast (Bay of Islands, The Grotto), Otway waterfall day-trips, day sections of the Great Ocean Walk, and storm-watching stops without compressing anything. Seven days is the strong choice for second-time visitors and photographers.",
+  },
+  {
+    q: "How many days do you need to drive the Great Ocean Road properly?",
+    a: "Three days minimum to do it 'properly' — meaning you see the major attractions in good light without compressing the experience. Two days is rushed; one day is a flying visit. Four to five days is the comfortable expanded version with Otway depth. Seven days is the complete experience including the western Shipwreck Coast and whale season.",
+  },
+  {
+    q: "Can you do the Great Ocean Road with kids in three days?",
+    a: "Yes, three days is a strong family choice. Daily driving is short (1.5–2.5 hours each day), there are frequent attraction stops with bathrooms and food nearby, and the Twelve Apostles, Cape Otway koalas, Otway Fly treetop walk and Aireys Inlet lighthouse all deliver well for kids. Avoid the Great Ocean Walk thru-hike and very long Otway loops with younger children.",
+  },
+  {
+    q: "How long does it take to drive the Great Ocean Road end-to-end?",
+    a: "The Great Ocean Road from Torquay to Allansford is 243 km, taking about 4.5 hours of pure driving without any stops. The cliff section between Lorne and Apollo Bay is the slowest part (signed at 80 km/h, you'll average 50–60 due to the bends). With reasonable photo stops, plan 6–8 hours minimum for the drive itself. Most travellers spread it across 2–3 days for the proper experience.",
+  },
+  {
+    q: "Should I do the Great Ocean Road as a day trip or stay overnight?",
+    a: "Stay overnight. A day trip has you spending 8 of your 12 hours in the car — exhausting, and you miss the best light. Even one night in Apollo Bay or Port Campbell transforms the trip: golden hour at the Apostles, dinner by the harbour, sunrise the next morning, less driving fatigue. Two nights is even better — that's the 3-day classic everyone recommends.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: new URL("/plan/how-many-days/", SITE.url).toString(),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/plan/how-many-days/" schema={schema} bareTop>
+  <Hero
+    eyebrow="Trip duration"
+    heading="How many days for the Great Ocean Road?"
+    sub="The honest answer: three days is the sweet spot. One day is a rush, two days is rushed-but-doable, four-plus days unlocks the deep cuts. Here's what each duration actually delivers."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Sweeping curve of the Great Ocean Road heading west along the coast"
+    primaryCta={{ label: "Jump to 3-day classic", href: "#days-3" }}
+    secondaryCta={{ label: "Compare all", href: "#compare" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Plan", href: "/plan/" },
+    { label: "How many days?" },
+  ]} />
+
+  {/* TLDR */}
+  <section class="container-content mt-12">
+    <div class="rounded-3xl bg-ocean-700 text-foam p-8 md:p-10 grid gap-6 md:grid-cols-3 items-center">
+      <div class="md:col-span-2">
+        <span class="eyebrow text-cliff-300">TLDR</span>
+        <h2 class="text-h3 text-foam mt-2">Three days. If you only have time to read one line, that's it.</h2>
+        <p class="mt-4 text-foam/85 text-body">
+          Three days hits 90% of the trip's value with comfortable pacing. One day is exhausting and misses the inland Otways. Seven days is the deep dive for second-time visitors. Anything between scales gracefully.
+        </p>
+      </div>
+      <div>
+        <a href="/itineraries/3-day/" class="btn-primary inline-flex">3-day classic →</a>
+      </div>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  {/* Comparison cards */}
+  <section id="compare" class="section">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Side by side</span>
+        <h2 class="text-h2 mt-3">Five trip lengths compared honestly</h2>
+        <p class="text-h5 text-mist mt-4">
+          What each duration delivers, what each one misses, and the verdict.
+        </p>
+      </div>
+
+      <div class="mt-14 space-y-12">
+        {DURATIONS.map((d, i) => {
+          const colorMap = {
+            otway: "bg-otway-400/15 text-otway-500",
+            cliff: "bg-cliff-50 text-cliff-600",
+            wave: "bg-wave-50 text-wave-600",
+          };
+          const idTag = `days-${d.days.match(/^\d+/)?.[0] || i}`;
+          return (
+            <article id={idTag} class="card p-0 overflow-hidden scroll-mt-24">
+              <div class="grid lg:grid-cols-12 gap-0">
+                <div class="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto min-h-[280px]">
+                  <img src={d.image} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/65 to-transparent"></div>
+                  <div class="absolute bottom-5 left-5 right-5">
+                    <div class="text-foam text-h2 font-display font-extrabold leading-none">{d.days}</div>
+                    <div class="mt-2 text-foam/85 text-small">Score: {"★".repeat(Math.round(d.score / 2))}{"☆".repeat(5 - Math.round(d.score / 2))} ({d.score}/10)</div>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 p-6 md:p-8">
+                  <span class={`inline-block rounded-full px-3 py-1 text-small font-semibold ${colorMap[d.color]}`}>{d.verdict}</span>
+                  <p class="mt-4 text-body text-kelp">{d.summary}</p>
+
+                  <div class="mt-6 grid sm:grid-cols-2 gap-6">
+                    <div>
+                      <h4 class="text-small font-semibold uppercase tracking-[0.18em] text-otway-500 mb-2">What you'll see</h4>
+                      <ul class="space-y-1.5">
+                        {d.delivers.map((x) => (
+                          <li class="text-small text-kelp flex items-start gap-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-otway-500 shrink-0 mt-1"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>{x}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 class="text-small font-semibold uppercase tracking-[0.18em] text-wave-500 mb-2">What you'll miss</h4>
+                      <ul class="space-y-1.5">
+                        {d.misses.map((x) => (
+                          <li class="text-small text-mist flex items-start gap-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-wave-500 shrink-0 mt-1"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            <span>{x}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 pt-5 border-t border-surf">
+                    <h4 class="text-small font-semibold uppercase tracking-[0.18em] text-mist mb-1.5">Best for</h4>
+                    <p class="text-body text-kelp">{d.bestFor}</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/twelve-apostles-sunset-viewpoint.webp"
+      alt="The Twelve Apostles at sunset"
+      caption="The Twelve Apostles at sunset — the strongest light of the day. A 1-day trip arrives mid-afternoon at best; a 2+ day trip lets you wait for golden hour."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Trip duration FAQs</h2>
+      <FAQAccordion items={FAQS} schema={false} />
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pick your itinerary and start booking</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/1-day/" class="btn-secondary">1-day blitz</a>
+        <a href="/itineraries/2-day/" class="btn-secondary">2-day weekend</a>
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic</a>
+        <a href="/itineraries/4-day/" class="btn-secondary">4-day relaxed</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day deep dive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

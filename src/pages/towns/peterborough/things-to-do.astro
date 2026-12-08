@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Peterborough: London Arch & Bay of Islands";
+const description =
+  "Things to do in Peterborough — London Arch, The Grotto, Bay of Islands, Bay of Martyrs, sheltered swim cove, fishing. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Peterborough?",
+    a: "Visit London Arch (5 km east), The Grotto (3 km east), Bay of Islands (5 km west), and Bay of Martyrs (3 km west) — all within 5-10 minutes of the village. Swim in the sheltered harbour cove. Fish from the local pier and rocks. Walk the foreshore. The strongest concentration of Shipwreck Coast viewpoints anywhere on the road.",
+  },
+  {
+    q: "Can you swim at Peterborough?",
+    a: "Yes — Peterborough has one of the few sheltered swimming coves on the Shipwreck Coast. The harbour beach is protected by sandstone cliffs and offers calm-water swimming on most days. Not patrolled, but the geometry makes it the safest swim option west of Port Campbell. Stay near the beach; currents at the cove mouth.",
+  },
+  {
+    q: "What's the difference between Bay of Islands and Bay of Martyrs?",
+    a: "Both are stretches of offshore limestone sea stacks west of Peterborough. Bay of Islands (5 km west) is the wider, more famous formation. Bay of Martyrs (3 km west) is closer to Peterborough and has a smaller cluster of stacks. Both have free clifftop viewpoints with paved access.",
+  },
+  {
+    q: "Can you fish at Peterborough?",
+    a: "Yes — the local pier and the rocky headlands around the protected cove are popular fishing spots. Bream, salmon, and snapper are common. Some boat charter operators run from Peterborough. The harbour-side cleaning station is a working facility for both locals and visitors.",
+  },
+  {
+    q: "Are there walking trails in Peterborough?",
+    a: "Yes — short cliff-top trails connect viewpoints around the village and link to the Bay of Martyrs lookout. Sections of the Surf Coast walking network pass through. Most trails are short (30-60 minutes); for longer hikes, the Great Ocean Walk's western terminus is 30 minutes east at Princetown.",
+  },
+  {
+    q: "Can you take helicopter tours from Peterborough?",
+    a: "Helicopter scenic flights operate from the Twelve Apostles helipad (30 km east). 25-minute flights extend west to London Arch and Bay of Islands and could be timed from a Peterborough base. Cost ~AU$280/person for the longer flights.",
+  },
+  {
+    q: "What's the Schomberg connection?",
+    a: "The Schomberg was a clipper ship that wrecked off Peterborough in 1855 with 600 emigrants on board (all rescued). The local pub is named after the wreck. The Schomberg cannon is preserved at Flagstaff Hill Maritime Village in Warrnambool. Multiple historical signs around Peterborough tell the wreck story.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Peterborough",
+    description: "Things to do in Peterborough — London Arch, The Grotto, Bay of Islands, Bay of Martyrs, sheltered swim cove, fishing.",
+    url: new URL("/towns/peterborough/things-to-do/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/peterborough/things-to-do/" ogImage="/images/peterborough-fishing-village.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Peterborough activities"
+    heading="Things to do in Peterborough"
+    sub="London Arch and The Grotto 5 km east, Bay of Islands and Bay of Martyrs 5 km west, plus a protected swimming cove and a working fishing pier — the western Shipwreck Coast in concentrated form."
+    image="/images/peterborough-fishing-village.webp"
+    imageAlt="Peterborough fishing village along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/peterborough/where-to-stay/" }}
+    secondaryCta={{ label: "Peterborough overview", href: "/towns/peterborough/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Peterborough", href: "/towns/peterborough/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="peterborough" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>Peterborough's activity list is dominated by what's nearby — four major Shipwreck Coast attractions all within 5-10 minutes of the village.</p>
+      <ol>
+        <li><strong>London Arch</strong> (5 km east) — formerly London Bridge. <a href="/london-arch/">London Arch guide</a>.</li>
+        <li><strong>The Grotto</strong> (3 km east) — sea-arch viewing platform near sea level. <a href="/the-grotto/">The Grotto guide</a>.</li>
+        <li><strong>Bay of Islands</strong> (5 km west) — wider quieter sea-stack panorama. <a href="/bay-of-islands/">Bay of Islands guide</a>.</li>
+        <li><strong>Bay of Martyrs</strong> (3 km west) — secondary stack cluster, often empty.</li>
+        <li><strong>Peterborough cove swim</strong> — sheltered harbour swimming.</li>
+        <li><strong>Pier fishing</strong> — local working pier.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In and around town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within walking or short drive</h2>
+        <ul>
+          <li><strong>Peterborough cove swim</strong> — sheltered harbour beach.</li>
+          <li><strong>Pier fishing</strong> — bream, salmon, snapper.</li>
+          <li><strong>Foreshore walks</strong> — village clifftop circuits.</li>
+          <li><strong>Schomberg historical signs</strong> — 1855 shipwreck story.</li>
+          <li><strong>Bay of Martyrs</strong> (3 km west) — short clifftop walk.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Day-trip</span>
+        <h2 class="text-h2 mt-3 mb-6">Within 30 minutes' drive</h2>
+        <ul>
+          <li><strong>London Arch + The Grotto</strong> — east, 5-10 min.</li>
+          <li><strong>Bay of Islands</strong> — west, 5 min.</li>
+          <li><strong>Port Campbell</strong> — 15 min east, restaurants and amenities.</li>
+          <li><strong>Twelve Apostles + Loch Ard Gorge</strong> — 30 min east.</li>
+          <li><strong>Warrnambool</strong> — 30 min west, whales in season.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Peterborough things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Base in Peterborough for the western Shipwreck Coast circuit</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/peterborough/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

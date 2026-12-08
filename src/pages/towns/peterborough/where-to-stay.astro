@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Peterborough: Caravan Park & Cabins";
+const description =
+  "Where to stay in Peterborough — Peterborough Caravan Park, Schomberg pub accommodation, B&Bs near London Arch. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best place to stay in Peterborough?",
+    a: "Peterborough Caravan Park for sites and cabins. The Schomberg pub for pub-attached rooms. Small B&Bs and cottage rentals on residential streets. Bigger accommodation pool than Princetown but smaller than Port Campbell — a sensible middle ground for the western Shipwreck Coast.",
+  },
+  {
+    q: "How much does Peterborough accommodation cost?",
+    a: "Caravan park sites: AU$45-90/night. Cabins from AU$170. Pub rooms at the Schomberg: AU$140-200/night. B&Bs: AU$200-350/night. Generally cheaper than Port Campbell — Peterborough is less commercially developed.",
+  },
+  {
+    q: "When should I book Peterborough accommodation?",
+    a: "Limited supply means peak season (December-January, Easter) needs 4+ months ahead. Off-peak weekdays you can usually find something within 1-2 weeks. The caravan park fills earliest in summer.",
+  },
+  {
+    q: "Can you camp in Peterborough?",
+    a: "Yes — Peterborough Caravan Park has powered and unpowered sites plus cabins. Sites are budget-friendly and the position near the protected swimming cove makes it a strong family pick. Free camping isn't permitted within the village.",
+  },
+  {
+    q: "Is Peterborough or Port Campbell better as a base?",
+    a: "Depends on priorities. Peterborough is closer to London Arch, The Grotto, and Bay of Islands — better for the western Shipwreck Coast circuit. Port Campbell has more restaurants, a wider accommodation pool, and is closer to the Twelve Apostles. For most travellers Port Campbell wins; for dedicated western-coast explorers Peterborough is the better pick.",
+  },
+  {
+    q: "Are there pet-friendly stays in Peterborough?",
+    a: "Yes. Peterborough Caravan Park has dog-friendly sites and selected dog-friendly cabins. Some private rentals accept pets. The Peterborough beach has dog-friendly hours; check current Moyne Shire signage.",
+  },
+  {
+    q: "What family-friendly accommodation exists in Peterborough?",
+    a: "Peterborough Caravan Park is the main family option — sites, cabins, playground, walking distance to the protected swimming cove. The Schomberg pub has family-friendly rooms. Multiple holiday rentals on residential streets accommodate families with kitchens.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Peterborough",
+    description: "Peterborough accommodation guide — caravan park, pub rooms, B&Bs and cottage rentals on the Shipwreck Coast.",
+    url: new URL("/towns/peterborough/where-to-stay/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/peterborough/where-to-stay/" ogImage="/images/peterborough-fishing-village.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Peterborough accommodation"
+    heading="Where to stay in Peterborough"
+    sub="Caravan park sites and cabins, pub rooms at the Schomberg, B&Bs and cottage rentals — a sensible middle ground between Port Campbell's bigger pool and Princetown's tiny one."
+    image="/images/peterborough-fishing-village.webp"
+    imageAlt="Peterborough fishing village along the Great Ocean Road"
+    primaryCta={{ label: "All towns", href: "/towns/" }}
+    secondaryCta={{ label: "Peterborough overview", href: "/towns/peterborough/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Peterborough", href: "/towns/peterborough/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="peterborough" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic answer</span>
+      <h2 class="text-h2 mt-3">A practical middle-ground accommodation pool</h2>
+      <p>
+        Peterborough's accommodation pool is bigger than Princetown's and smaller than Port Campbell's — which makes it the practical middle-ground stop for the western Shipwreck Coast. The caravan park is the volume option; the Schomberg pub provides simple rooms; small B&Bs and cottage rentals fill the boutique slot.
+      </p>
+      <p>
+        For travellers wanting to focus on the western Shipwreck Coast attractions (London Arch, The Grotto, Bay of Islands), Peterborough's position 5 km from each beats Port Campbell's 15-25 minute drive. For travellers prioritising restaurants and amenities, Port Campbell remains the better choice.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to stay</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Peterborough Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Sites + cabins</p>
+          <p class="mt-4">The town's main accommodation. Powered and unpowered sites, cabin range from basic to family deluxe. Walking distance to the protected swimming cove. Dog-friendly sections.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45-90, cabins from AU$170.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Schomberg</h3>
+          <p class="text-small text-mist mt-1">Pub accommodation</p>
+          <p class="mt-4">Pub-attached rooms in the village's main hotel. Simple, affordable, with bistro on-site. Best for travellers wanting basic comfort plus walk-to-dinner convenience.</p>
+          <p class="mt-4 text-small text-mist">From AU$140/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Peterborough B&Bs</h3>
+          <p class="text-small text-mist mt-1">Boutique cottages</p>
+          <p class="mt-4">Small B&Bs and cottage rentals on residential streets. Limited inventory; book ahead. Suits couples wanting more privacy than the caravan park.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals</h3>
+          <p class="text-small text-mist mt-1">Airbnb / Stayz</p>
+          <p class="mt-4">A handful of 2-3 bedroom houses on residential streets. Best value for families and groups of 4+ on multi-night stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Peterborough accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Stay between London Arch and Bay of Islands</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/7-day/" class="btn-primary">7-day itinerary →</a>
+        <a href="/towns/peterborough/" class="btn-secondary">Peterborough overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

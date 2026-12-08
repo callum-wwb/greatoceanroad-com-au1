@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Warrnambool Beaches: Lady Bay, Logans Beach & Family Swim";
+const description =
+  "Warrnambool beaches — patrolled Lady Bay, Logans Beach Whale Nursery, Pertobe Beach, Stingray Bay, swim safety and surf spots. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best beach in Warrnambool?",
+    a: "Lady Bay for swimming — patrolled in summer, gentle waves, family-friendly with full foreshore facilities. Logans Beach for the whale viewing platform (June–October). Pertobe Beach for sheltered family swimming. Stingray Bay for a quieter alternative. The town has more beach options than smaller Great Ocean Road towns.",
+  },
+  {
+    q: "Is Lady Bay safe for swimming?",
+    a: "Yes — patrolled in summer (typically late November to Easter, 10am–5pm). The bay's geometry provides partial shelter from the heaviest swells. Sand-bottom, gentle waves, suitable for all swimming abilities. Multiple beach-access points along the foreshore.",
+  },
+  {
+    q: "Can you swim at Logans Beach?",
+    a: "Generally not recommended. Logans Beach is more exposed than Lady Bay and not patrolled. The cliff above is the famous whale-viewing platform, but the beach itself isn't a swimming destination. Use Lady Bay or Pertobe for swimming.",
+  },
+  {
+    q: "Are dogs allowed on Warrnambool beaches?",
+    a: "Yes, with restrictions. Designated dog-friendly zones at Lady Bay outside summer patrol hours, and at specific stretches year-round. Always check current Warrnambool City Council signage. The Pertobe Reserve has additional dog-friendly walking areas.",
+  },
+  {
+    q: "Can you surf at Warrnambool?",
+    a: "Yes. Logans Beach has rideable waves on smaller days. Levy's Beach is more consistent. Local surf shops hire boards. The water is cool year-round (12–18°C); wetsuits essential outside high summer.",
+  },
+  {
+    q: "Where can you whale watch in Warrnambool?",
+    a: "Logans Beach Whale Nursery, on the eastern edge of town. Free public viewing platform on the cliff above the beach. Southern right whales calve in the shallows June to October. See our full whale watching guide.",
+  },
+  {
+    q: "What's Pertobe Reserve?",
+    a: "A foreshore reserve at the western end of Lady Bay with playground, BBQ areas, picnic facilities, and protected swimming. Family-focused. Walking distance from town centre. Free.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Warrnambool Beaches",
+    description: "Warrnambool beach guide — Lady Bay, Logans Beach Whale Nursery, Pertobe Beach, surf spots, family swimming.",
+    url: new URL("/towns/warrnambool/beaches/", SITE.url).toString(),
+    image: new URL("/images/warrnambool-coastal-aerial.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/warrnambool/beaches/" ogImage="/images/warrnambool-coastal-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Warrnambool beaches"
+    heading="Lady Bay and Logans Beach"
+    sub="The patrolled main beach for swimming, the famous Logans Beach for whales, plus quieter coves at Stingray Bay and the Pertobe family reserve."
+    image="/images/warrnambool-coastal-aerial.webp"
+    imageAlt="Aerial view of Warrnambool coastal town and Lady Bay"
+    primaryCta={{ label: "Where to stay", href: "/towns/warrnambool/where-to-stay/" }}
+    secondaryCta={{ label: "Warrnambool overview", href: "/towns/warrnambool/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Warrnambool", href: "/towns/warrnambool/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="warrnambool" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">Two famous beaches plus the family alternatives</h2>
+      <p>
+        Warrnambool's coast splits into two distinct experiences. <strong>Lady Bay</strong> is the central town beach — sheltered, patrolled in summer, family-friendly. <strong>Logans Beach</strong> on the eastern edge is exposed and dramatic, with the famous whale-viewing platform on the cliff above (free, June–October calving season). Both are within a 10-minute drive of the city centre; most travellers visit both during a stay.
+      </p>
+      <p>
+        Beyond these two anchors, Pertobe Reserve offers protected family swimming with playground and BBQ facilities, while Stingray Bay and Levy's Beach provide quieter alternatives for travellers wanting more space. Warrnambool's beaches collectively offer more variety than any other Great Ocean Road town.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Beaches in detail</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Patrolled</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Lady Bay</h3>
+          <p class="text-small text-mist mt-1">Main town beach</p>
+          <p class="mt-4 text-small">The sheltered main beach. Patrolled summer, gentle waves, family-friendly. Walking distance from CBD. Multiple access points and beach amenities.</p>
+        </article>
+
+        <article class="card p-6">
+          <span class="chip-cliff">Whales</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Logans Beach</h3>
+          <p class="text-small text-mist mt-1">Eastern edge · Whale nursery</p>
+          <p class="mt-4 text-small">The famous whale-viewing beach. Cliff-top platform free year-round, prime calving season June–October. Beach below is exposed; not for swimming.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Pertobe Reserve</h3>
+          <p class="text-small text-mist mt-1">Family reserve</p>
+          <p class="mt-4 text-small">Foreshore reserve at the western end of Lady Bay. Playground, BBQs, picnic areas, sheltered swimming. Family standout.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Stingray Bay</h3>
+          <p class="text-small text-mist mt-1">Quieter alternative</p>
+          <p class="mt-4 text-small">Smaller, quieter beach popular with locals. Walk-down access. Not patrolled. Better for solitude than swimming with kids.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Levy's Beach</h3>
+          <p class="text-small text-mist mt-1">Surf break</p>
+          <p class="mt-4 text-small">Local surf break. Rideable waves on south swell. Intermediate level. Less crowded than Bells.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Hopkins River mouth</h3>
+          <p class="text-small text-mist mt-1">Calmer family option</p>
+          <p class="mt-4 text-small">Where the Hopkins River meets the ocean. Calm sheltered swimming for very young children. Walk-from-town access.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Warrnambool beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Combine beach time with whale watching in winter</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/wildlife/whales/" class="btn-primary">Whales guide →</a>
+        <a href="/towns/warrnambool/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

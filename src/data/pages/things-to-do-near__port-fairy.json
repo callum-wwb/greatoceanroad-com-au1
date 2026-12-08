@@ -1,0 +1,109 @@
+{
+  "path": "/things-to-do-near/port-fairy/",
+  "slug": "things-to-do-near__port-fairy",
+  "title": "Things to Do Near Port Fairy: Tower Hill & Cape Bridgewater",
+  "description": "Things to do near Port Fairy — Tower Hill, Cape Bridgewater seal colony, Mt Eccles, Warrnambool whales, the western Victoria heritage region",
+  "originalTitle": "🏛️ Things to Do Near Port Fairy: Tower Hill & Cape Bridgewater 🌊✨",
+  "originalDescription": "🏛️ Things to do near Port Fairy — Tower Hill, Cape Bridgewater seal colony, Mt Eccles, Warrnambool whales, the western Victoria heritage region 🌊✨",
+  "heading": "Things to do near Port Fairy",
+  "canonical": "https://greatoceanroad.com.au/things-to-do-near/port-fairy/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/port-fairy-historic-harbour.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Things to do near...",
+      "url": "https://greatoceanroad.com.au/things-to-do/"
+    },
+    {
+      "name": "Port Fairy",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/port-fairy/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Things to Do Near Port Fairy",
+      "description": "Things to do near Port Fairy — Tower Hill, Cape Bridgewater, Mt Eccles, Warrnambool whales.",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/port-fairy/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can you do near Port Fairy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tower Hill (35 minutes east), Logans Beach Whale Nursery in Warrnambool (30 min east), Mt Eccles National Park (45 min north), Cape Bridgewater seal colony (1 hour west), Yambuk Beach (25 min west), Bay of Islands (1 hour east). Western Victoria heritage and nature attractions in every direction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Cape Bridgewater worth visiting from Port Fairy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — about 1 hour west. Dramatic 130-metre cliffs (Australia's highest sea cliffs), the famous Cape Bridgewater Seal Walk (5 km return cliff walk to a fur seal colony), and Bridgewater Lakes nearby. A genuine day-trip experience for travellers willing to drive further west."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far is Warrnambool from Port Fairy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30 km / 30 minutes east via the Princes Highway. The natural day-trip — Tower Hill on the way (15 minutes from Warrnambool), Logans Beach for whales in season, Flagstaff Hill Maritime Village. Combined: a strong day-trip from Port Fairy accommodation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Twelve Apostles a day trip from Port Fairy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Possible but a long day. About 95 km / 1 hour 30 minutes east. For a quick visit (Apostles + Loch Ard Gorge in 2-3 hours), it works as a day trip from Port Fairy. For sunset photography, consider overnighting at Port Campbell instead — the return drive at night from Port Fairy is long."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's at Mt Eccles National Park?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An extinct volcano with a lake, walking trails, and Aboriginal cultural sites at Budj Bim (the wider region — UNESCO World Heritage listed for ancient Aboriginal aquaculture systems). 45 minutes north of Port Fairy. A different experience from the coastal attractions; suits travellers wanting to explore inland Victoria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there beaches near Port Fairy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. East Beach and Pea Soup in Port Fairy itself. Yambuk Beach (25 min west, surf coast). The Discovery Bay beaches further west toward Cape Bridgewater. Most aren't patrolled outside town beaches; suit walkers and beachcombers more than swimmers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you do day trips from Port Fairy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. East to Warrnambool + Tower Hill + Logans Beach. West to Yambuk + Cape Bridgewater. North to Mt Eccles. The Twelve Apostles area for ambitious day trips. Port Fairy's position on the western edge of the Great Ocean Road region opens up day trips to wider western Victoria."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 539,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/port-fairy-historic-harbour.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Port Fairy historic harbour with fishing boats and bluestone buildings\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day-trip ideas</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Things to do near Port Fairy </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Tower Hill kangaroos 35 minutes east, Cape Bridgewater seals 1 hour west, Mt Eccles National Park inland — Port Fairy unlocks western Victoria&#39;s heritage and nature. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/port-fairy/\" class=\"btn-primary text-body\"> Port Fairy base </a> <a href=\"/attractions/\" class=\"btn-secondary text-body\"> All attractions </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/things-to-do/\" class=\"text-mist hover:text-cliff-500 no-underline\">Things to do near...</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Port Fairy</span> </li>  </ol> </nav>  <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Top things to do near Port Fairy</h2> <div class=\"grid gap-5 md:grid-cols-2 lg:grid-cols-3\"> <a href=\"/great-otway-national-park/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Tower Hill</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Drive among kangaroos in an extinct volcano.</p> <span class=\"mt-3 chip-cliff\">30 km · 35 min</span> </a><a href=\"/wildlife/whales/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Logans Beach Whales</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Free whale-viewing platform in Warrnambool.</p> <span class=\"mt-3 chip-cliff\">32 km · 35 min</span> </a><a href=\"/towns/warrnambool/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Warrnambool</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Regional dining, Flagstaff Hill, Lady Bay.</p> <span class=\"mt-3 chip-cliff\">30 km · 30 min</span> </a><a href=\"/wildlife/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Cape Bridgewater seals</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Australia&#39;s highest sea cliffs + fur seal colony.</p> <span class=\"mt-3 chip-cliff\">60 km · 1h</span> </a><a href=\"/bay-of-islands/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Bay of Islands</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Wider sea-stack panorama on the Shipwreck Coast.</p> <span class=\"mt-3 chip-cliff\">60 km · 1h</span> </a><a href=\"/twelve-apostles/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Twelve Apostles</h3> <p class=\"mt-2 text-small text-mist leading-snug\">The signature stop — long day trip.</p> <span class=\"mt-3 chip-cliff\">95 km · 1h 30min</span> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Things to do near Port Fairy FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What can you do near Port Fairy?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Tower Hill (35 minutes east), Logans Beach Whale Nursery in Warrnambool (30 min east), Mt Eccles National Park (45 min north), Cape Bridgewater seal colony (1 hour west), Yambuk Beach (25 min west), Bay of Islands (1 hour east). Western Victoria heritage and nature attractions in every direction.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Cape Bridgewater worth visiting from Port Fairy?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — about 1 hour west. Dramatic 130-metre cliffs (Australia&#39;s highest sea cliffs), the famous Cape Bridgewater Seal Walk (5 km return cliff walk to a fur seal colony), and Bridgewater Lakes nearby. A genuine day-trip experience for travellers willing to drive further west.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How far is Warrnambool from Port Fairy?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">30 km / 30 minutes east via the Princes Highway. The natural day-trip — Tower Hill on the way (15 minutes from Warrnambool), Logans Beach for whales in season, Flagstaff Hill Maritime Village. Combined: a strong day-trip from Port Fairy accommodation.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is the Twelve Apostles a day trip from Port Fairy?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Possible but a long day. About 95 km / 1 hour 30 minutes east. For a quick visit (Apostles + Loch Ard Gorge in 2-3 hours), it works as a day trip from Port Fairy. For sunset photography, consider overnighting at Port Campbell instead — the return drive at night from Port Fairy is long.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s at Mt Eccles National Park?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">An extinct volcano with a lake, walking trails, and Aboriginal cultural sites at Budj Bim (the wider region — UNESCO World Heritage listed for ancient Aboriginal aquaculture systems). 45 minutes north of Port Fairy. A different experience from the coastal attractions; suits travellers wanting to explore inland Victoria.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there beaches near Port Fairy?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes. East Beach and Pea Soup in Port Fairy itself. Yambuk Beach (25 min west, surf coast). The Discovery Bay beaches further west toward Cape Bridgewater. Most aren&#39;t patrolled outside town beaches; suit walkers and beachcombers more than swimmers.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you do day trips from Port Fairy?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes. East to Warrnambool + Tower Hill + Logans Beach. West to Yambuk + Cape Bridgewater. North to Mt Eccles. The Twelve Apostles area for ambitious day trips. Port Fairy&#39;s position on the western edge of the Great Ocean Road region opens up day trips to wider western Victoria.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Port Fairy base for the western Victoria region</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/towns/port-fairy/\" class=\"btn-primary\">Port Fairy overview →</a> <a href=\"/towns/port-fairy/where-to-stay/\" class=\"btn-secondary\">Where to stay</a> </div> </div> </section> <section class=\"section pt-0\"> <div class=\"container-content\"> <div class=\"rounded-3xl bg-sand ring-1 ring-surf p-6 md:p-8\"> <p class=\"eyebrow\">Keep reading</p> <h2 class=\"mt-2 font-display text-h3 font-bold text-ocean-700\">Things to do in Port Fairy itself</h2> <p class=\"mt-3 text-body text-kelp max-w-2xl\">This page covers the day-trip radius. For the walks, beaches and places inside Port Fairy, the town guide goes deeper.</p> <a href=\"/towns/port-fairy/things-to-do/\" class=\"btn-secondary mt-6 text-body\">Things to do in Port Fairy</a> </div> </div> </section>"
+}

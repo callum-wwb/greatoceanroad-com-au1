@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Princetown: Twelve Apostles Base Activities";
+const description =
+  "Things to do in Princetown — the Twelve Apostles, Gibson Steps, Loch Ard Gorge, Gellibrand wetlands, Great Ocean Walk endpoint. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Princetown?",
+    a: "Visit the Twelve Apostles (10 minutes east), Gibson Steps (5 km east), Loch Ard Gorge (15 minutes west), walk the Gellibrand River wetlands and estuary, walk a section of the Great Ocean Walk's western end, watch sunrise at the Apostles. The town's appeal is what's nearby rather than what's in town.",
+  },
+  {
+    q: "Is Princetown worth visiting beyond the Apostles?",
+    a: "For nature-focused travellers — yes. The Gellibrand River wetlands have strong birdlife (waterbirds, wading birds, occasional rarities). The Great Ocean Walk's final section ends here. The estuary at low tide is photogenic. Beyond these natural draws, the village itself has minimal traveller activity.",
+  },
+  {
+    q: "Can you walk to the Twelve Apostles from Princetown?",
+    a: "Technically yes — it's the final 5-7 km stretch of the Great Ocean Walk. Most thru-hikers walk Princetown to the Apostles on Day 8. For non-hikers, the walk is sometimes done as a one-way day section with shuttle pickup. Allow 2-3 hours one-way for fit walkers; the trail is moderate.",
+  },
+  {
+    q: "Are there walking trails in Princetown?",
+    a: "Yes — the Gellibrand River wetland trails offer easy walking with bird-watching opportunities. The Great Ocean Walk's western terminus passes through. Most trails are short (30-60 minutes) — the longer hikes happen further east on the GOW.",
+  },
+  {
+    q: "Can you see kangaroos in Princetown?",
+    a: "Sometimes, in the surrounding farmland and wetland margins. Not as reliable as Anglesea Golf Course or Tower Hill (15 minutes west). Best at dawn and dusk. The Princetown Recreation Reserve sometimes has kangaroos at evening.",
+  },
+  {
+    q: "What's there to do in Princetown for kids?",
+    a: "Limited within the village. The wetland walks are short and child-friendly; the river estuary engages some kids. The proximity to the Twelve Apostles and Gibson Steps fills daytime activity. For dedicated family activities, drive 10 minutes east to Port Campbell or 90 minutes east to Apollo Bay (Otway Fly, Maits Rest).",
+  },
+  {
+    q: "Is Princetown a good base for Great Ocean Walk hikers?",
+    a: "Yes for the western end specifically. Princetown is the natural finishing point for thru-hikers walking 16 km from Devils Kitchen on Day 8. From Princetown, you can either continue 5-7 km to the Twelve Apostles (true trail end) or shuttle out. Some hikers stay overnight in Princetown to celebrate the trail completion.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Princetown",
+    description: "Things to do in Princetown — Twelve Apostles, Gibson Steps, Loch Ard Gorge, Gellibrand wetlands, Great Ocean Walk endpoint.",
+    url: new URL("/towns/princetown/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/princetown-village-gellibrand-river.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/princetown/things-to-do/" ogImage="/images/princetown-village-gellibrand-river.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Princetown activities"
+    heading="Things to do in Princetown"
+    sub="The Twelve Apostles 10 minutes east, Loch Ard Gorge 15 minutes west, the Gellibrand wetlands at the village edge, and the Great Ocean Walk's quiet western terminus."
+    image="/images/princetown-village-gellibrand-river.webp"
+    imageAlt="Princetown village and Gellibrand River near the Twelve Apostles"
+    primaryCta={{ label: "Where to stay", href: "/towns/princetown/where-to-stay/" }}
+    secondaryCta={{ label: "Princetown overview", href: "/towns/princetown/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Princetown", href: "/towns/princetown/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="princetown" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>Princetown's activity list is mostly about what's nearby. The village itself has minimal traveller activity, but its position 10 km from the Twelve Apostles makes it a strategic base.</p>
+      <ol>
+        <li><strong>Twelve Apostles</strong> (10 min east) — the signature stop. <a href="/twelve-apostles/">Apostles guide</a>.</li>
+        <li><strong>Gibson Steps</strong> (5 km east) — beach access beneath the Apostles. <a href="/gibson-steps/">Gibson Steps guide</a>.</li>
+        <li><strong>Loch Ard Gorge</strong> (15 min west) — turquoise cove, beach descent. <a href="/loch-ard-gorge/">Loch Ard guide</a>.</li>
+        <li><strong>Gellibrand River wetlands</strong> — birdwatching, estuary walks at the village edge.</li>
+        <li><strong>Great Ocean Walk's western end</strong> — the trail finishes here.</li>
+        <li><strong>Sunrise at the Apostles</strong> — Princetown's proximity makes this practical.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In and around town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within walking or short drive</h2>
+        <ul>
+          <li><strong>Princetown wetlands trails</strong> — short estuary loops, birdwatching.</li>
+          <li><strong>Gellibrand River walks</strong> — short trails along the river edge.</li>
+          <li><strong>Great Ocean Walk terminus</strong> — short walk to the official trail's end point.</li>
+          <li><strong>Princetown Recreation Reserve</strong> — picnic, evening walks.</li>
+          <li><strong>The Twelve Apostles drive</strong> — 10 min east at any time of day.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Day-trip</span>
+        <h2 class="text-h2 mt-3 mb-6">Within 30 minutes' drive</h2>
+        <ul>
+          <li><strong>Twelve Apostles + Loch Ard Gorge + Gibson Steps</strong> — the main Shipwreck Coast stops.</li>
+          <li><strong>London Arch + The Grotto</strong> — 25 min west.</li>
+          <li><strong>Port Campbell</strong> — 12 min west for restaurants and amenities.</li>
+          <li><strong>Bay of Islands</strong> — 30 min west.</li>
+          <li><strong>Cape Otway Lightstation</strong> — 1h east, koala drive.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Princetown things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Visit the Apostles at sunrise from Princetown</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/princetown/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/twelve-apostles/" class="btn-secondary">Twelve Apostles guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

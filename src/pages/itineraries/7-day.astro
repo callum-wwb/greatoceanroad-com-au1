@@ -1,0 +1,227 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road 7-Day Itinerary: The Deep Dive";
+const description =
+  "The complete 7-day Great Ocean Road itinerary — Otway Fly, Tower Hill, Port Fairy, every waterfall, every hidden beach. Plan your trip and book tours.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is 7 days too long for the Great Ocean Road?",
+    a: "Not for what's actually there. The road itself is 243 km but the surrounding region — the Otway forest, the Shipwreck Coast, the towns west of Warrnambool, the Twelve Apostles, and adjacent hinterland — easily fills a week. Three days hits the highlights; seven days lets you walk sections of the Great Ocean Walk, see waterfalls properly, do the Otway Fly, explore Port Fairy, and not feel like every stop is a checklist item.",
+  },
+  {
+    q: "Should I drive 7 days or split it across multiple trips?",
+    a: "Drive it as one trip if you can. The 7-day itinerary works because you build up rhythm — slower mornings, longer walks, repeat visits to attractions in different light. Splitting it across short trips means you spend a lot of time getting in and out of the region. If you only have 2–3 days at a time, the 3-day classic is the better fit.",
+  },
+  {
+    q: "What's the best base for a 7-day trip?",
+    a: "Multiple bases. Three nights in Apollo Bay gets you the Surf Coast, Otways, and Cape Otway. Two nights in Port Campbell gets the Twelve Apostles in multiple lights and the Shipwreck Coast properly. One night in Port Fairy gets you the western end and the historic harbour town vibe. Plus optional first night in Lorne if you want to slow into the trip from Melbourne.",
+  },
+  {
+    q: "Is 7 days enough for the Great Ocean Walk?",
+    a: "The full Great Ocean Walk is 110 km and takes 8 days end-to-end as a thru-hike. On a 7-day road-trip itinerary you can comfortably do 2–3 day sections — the Apollo Bay to Cape Otway section (32 km, 2 days) is the most popular. If you want to thru-hike the full walk, that's a separate trip — see our Great Ocean Walk planning guide.",
+  },
+  {
+    q: "What does a 7-day trip cost?",
+    a: "For two adults at mid-range: roughly AU$2,000–3,500 in accommodation, AU$700–1,200 in food, AU$300 in fuel, plus optional tours and entries (Otway Fly, Cape Otway Lightstation, helicopter, etc.). Total: AU$3,000–5,500 for two. Premium rentals + fine dining doubles it; caravan/self-cater halves it. The week-long approach is more cost-efficient per day than a 2- or 3-night trip because you settle in and don't pay tour markups.",
+  },
+  {
+    q: "When is the best time of year for a 7-day trip?",
+    a: "Autumn (March to May) is the sweet spot. The weather is settled, walking trails are dry, water temperatures still bearable for swimming, and accommodation availability is realistic. Spring (September–November) is a strong second. Summer is hot, busy and expensive. Winter has some of the strongest dramatic weather but short days limit how much you can do.",
+  },
+  {
+    q: "Can you do a 7-day Great Ocean Road trip with kids?",
+    a: "Easily. Spread the longer drives across days, build in beach time at Apollo Bay and Lorne, and include kid-friendly stops like the Otway Fly, Tower Hill (drive among kangaroos), Cape Otway koalas, and the Twelve Apostles helipad. The seven days actually makes a kids' trip easier — you don't try to cram things in, and they get the slower mornings they need.",
+  },
+  {
+    q: "Should I rent a car or take a campervan for a 7-day trip?",
+    a: "If you want flexibility on accommodation, rent a car. If you want to be self-contained and don't mind caravan parks, a campervan or motorhome makes sense — there are excellent caravan parks at Lorne, Apollo Bay, Port Campbell, Warrnambool and Port Fairy, so you can move freely. Campervans cost more upfront but eliminate accommodation costs.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: "Great Ocean Road 7-Day Deep Dive Itinerary",
+    description:
+      "The complete 7-day Great Ocean Road itinerary including the Otway Fly, sections of the Great Ocean Walk, Cape Otway koalas, Twelve Apostles in multiple lights, and Port Fairy.",
+    url: new URL("/itineraries/7-day/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-aerial-winding-coast.webp", SITE.url).toString(),
+    touristType: "Self-drive travellers",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/itineraries/7-day/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The complete trip"
+    heading="7 days on the Great Ocean Road"
+    sub="The deep dive — Otway Fly, sections of the Great Ocean Walk, every waterfall, Cape Otway koalas, the Twelve Apostles in multiple lights, and Port Fairy at the western end."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "See the map", href: "/map/" }}
+    secondaryCta={{ label: "All itineraries", href: "/itineraries/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Itineraries", href: "/itineraries/" },
+    { label: "7-day deep dive" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">~900 km</div><div class="text-small text-mist mt-1">Total driving</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">6 nights</div><div class="text-small text-mist mt-1">Across 4 towns</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">$3,000+</div><div class="text-small text-mist mt-1">Mid-range, two adults</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">25+ stops</div><div class="text-small text-mist mt-1">Major attractions</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shape</span>
+      <h2 class="text-h2 mt-3">Why seven days is the right answer if you can spare it</h2>
+      <p>
+        The 3-day classic itinerary covers the highlights well, but it leaves out everything that gives the Great Ocean Road its texture: the Otway rainforest in slow time, sections of the Great Ocean Walk, the Otway Fly Treetop Walk, every waterfall (not just the famous ones), Tower Hill Wildlife Reserve, Port Fairy at the western end, and the rare luxury of being at major attractions in the right light without a stopwatch ticking.
+      </p>
+      <p>
+        Seven days lets you do what 3-day travellers can't: stay two nights in the same place. That single change shifts the whole trip. You unpack. You find the local café. You go back to a viewpoint at a different time of day. You take the longer walk because you don't have to drive 200 km in the afternoon. The pace alone is worth the extra time.
+      </p>
+      <p>
+        This itinerary uses four bases (Lorne, Apollo Bay, Port Campbell, Port Fairy) and is built for couples, photography-focused travellers, or families who want a real holiday rather than a sightseeing rush. It assumes a Sunday start; adjust the days as needed.
+      </p>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  {/* Day-by-day */}
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Day 1 · Sunday</span>
+      <h2 class="text-h2 mt-3 mb-2">Melbourne → Lorne via the Surf Coast</h2>
+      <p class="text-h5 text-mist mb-8">~145 km · easy day · sleep: Lorne (1 night)</p>
+      <div class="prose-content max-w-prose">
+        <p>Late-morning departure from Melbourne. Stop at Bells Beach for the cliff-top platform, Memorial Arch for the photo, and Split Point Lighthouse for the tower tour. Arrive in Lorne by mid-afternoon. Walk the pier, eat at Lorne Beach Pavilion, drink at the Lorne Hotel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Day 2 · Monday</span>
+      <h2 class="text-h2 mt-3 mb-2">Lorne hinterland day → Erskine Falls + Otway Fly</h2>
+      <p class="text-h5 text-mist mb-8">~90 km · slow morning · sleep: Apollo Bay (3 nights)</p>
+      <div class="prose-content max-w-prose">
+        <p>Slow morning in Lorne. Sunrise on the pier. Coffee on Mountjoy. Drive 15 minutes inland to Erskine Falls — descend the 230 steps, walk to the Lower Falls. Back via Sheoak Falls (30-min return walk). Lunch back in Lorne, then drive to the Otway Fly Treetop Walk (60 minutes inland from Lorne) — the 600-metre steel walkway 25 metres above the rainforest canopy. Push on to Apollo Bay for evening (45 minutes from the Fly). Dinner at La Bimba.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Day 3 · Tuesday</span>
+      <h2 class="text-h2 mt-3 mb-2">Cape Otway day</h2>
+      <p class="text-h5 text-mist mb-8">~80 km · longest stops · sleep: Apollo Bay</p>
+      <div class="prose-content max-w-prose">
+        <p>Drive Lighthouse Road (the koala forest) slowly. Spend 90 minutes at Cape Otway Lightstation — climb the tower, see the WWII radar bunker. Lunch back in Apollo Bay or pack from the bakery. Afternoon: Maits Rest Rainforest Walk (30 minutes) and Triplet Falls (1.5 km loop, 45 minutes). Late afternoon return to Apollo Bay for sunset on the foreshore. Dinner at the Apollo Bay Brewing Co or the Fishermen's Co-op.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Day 4 · Wednesday</span>
+      <h2 class="text-h2 mt-3 mb-2">Great Ocean Walk day</h2>
+      <p class="text-h5 text-mist mb-8">8–15 km hike · sleep: Apollo Bay</p>
+      <div class="prose-content max-w-prose">
+        <p>Pick a section of the <a href="/great-ocean-walk/">Great Ocean Walk</a>. The classic day section is Apollo Bay to Marengo (5 km return, easy) or Marengo to Elliott Ridge (12 km return, moderate). For something bigger, arrange a shuttle pickup at Cape Otway and walk one-way from Apollo Bay through Shelly Beach (~17 km, full day). Pack water and lunch — there are no facilities along the trail. Back in Apollo Bay by late afternoon. Easy dinner — Casalinga or Marrners Imperial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Day 5 · Thursday</span>
+      <h2 class="text-h2 mt-3 mb-2">Apollo Bay → Twelve Apostles → Port Campbell</h2>
+      <p class="text-h5 text-mist mb-8">~95 km · the headline day · sleep: Port Campbell (2 nights)</p>
+      <div class="prose-content max-w-prose">
+        <p>Late morning depart. Through Lavers Hill, lunch at the Lavers Hill Roadhouse Café (or push to Princetown). Afternoon: Gibson Steps, Loch Ard Gorge full circuit, Twelve Apostles main lookout. Sunset at the eastern Apostles viewpoint. Stay 30 minutes after sunset for blue hour. Dinner at the Wreck Diver in Port Campbell.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Day 6 · Friday</span>
+      <h2 class="text-h2 mt-3 mb-2">Sunrise at the Apostles + Shipwreck Coast west → Port Fairy</h2>
+      <p class="text-h5 text-mist mb-8">~110 km · sleep: Port Fairy (1 night)</p>
+      <div class="prose-content max-w-prose">
+        <p>5am alarm. Sunrise at the Twelve Apostles eastern lookout. Breakfast back in Port Campbell. Pack up. Westbound: London Arch (8 km west), The Grotto (12 km), Bay of Islands (20 km), Bay of Martyrs (15 km). Lunch in Warrnambool — Pickled Pig or Standard Dave. If it's whale season (Jun–Sep), detour to Logans Beach Whale Nursery. Continue 30 km west to <a href="/towns/port-fairy/">Port Fairy</a> — Victoria's prettiest historic town, with a working harbour, bluestone cottages, and excellent food (Merrijig Inn, Coffin Sally, the Stump). Walk Griffiths Island for a dusk shearwater colony.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Day 7 · Saturday</span>
+      <h2 class="text-h2 mt-3 mb-2">Port Fairy → Tower Hill → Melbourne</h2>
+      <p class="text-h5 text-mist mb-8">~290 km · highway home</p>
+      <div class="prose-content max-w-prose">
+        <p>Slow Port Fairy morning. Coffee at Merrijig, walk the wharf, breakfast at the Stump or Bank St Bistro. Drive east 30 km to <a href="/towns/warrnambool/">Tower Hill Wildlife Reserve</a> — extinct volcano crater turned wildlife reserve, drive among kangaroos and emus, easy short walks. Picnic lunch on the rim. Afternoon: drive home via the Princes Highway. ~3 hours from Tower Hill direct to Melbourne. Stop in Geelong for an early dinner if needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Customisations</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Tweak this 7-day shape</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <div class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h4 text-foam">Drop a day</h3>
+          <p class="mt-3 text-foam/85 text-small">For 6 days, skip the Lorne overnight (day 1) and go straight to Apollo Bay. The trip still works — Apollo Bay can absorb the day 2 hinterland activities.</p>
+        </div>
+        <div class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h4 text-foam">Add a day</h3>
+          <p class="mt-3 text-foam/85 text-small">For 8 days, add a second night in Port Fairy and a full day in Port Campbell exploring the western Shipwreck Coast slowly. This is the "no rushed day" version.</p>
+        </div>
+        <div class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h4 text-foam">Slow it down</h3>
+          <p class="mt-3 text-foam/85 text-small">Replace the Day 4 Great Ocean Walk with two shorter waterfall walks (Hopetoun and Beauchamp Falls) plus a fishing charter from Apollo Bay. More relaxed pace, same place footprint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">7-day itinerary FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Other itinerary lengths</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic</a>
+        <a href="/itineraries/1-day/" class="btn-secondary">1-day from Melbourne</a>
+        <a href="/itineraries/" class="btn-secondary">All itineraries</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

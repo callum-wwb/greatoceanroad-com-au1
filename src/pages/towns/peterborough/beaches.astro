@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Peterborough Beaches: Sheltered Cove & Shipwreck Coast";
+const description =
+  "Peterborough beaches — protected harbour cove, fishing pier, walking-distance to Bay of Martyrs and Bay of Islands. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Peterborough beach safe for swimming?",
+    a: "Yes — Peterborough's harbour cove is one of the few sheltered swimming environments on the entire Shipwreck Coast. Sandstone cliffs break the swell on three sides, leaving a calm protected beach. Not patrolled, but the geometry makes it the safest swim option west of Port Campbell. Stay near the beach; currents pulse at the cove mouth.",
+  },
+  {
+    q: "Why is Peterborough's beach safe when others aren't?",
+    a: "Geometry. Most Shipwreck Coast beaches face directly into the open Southern Ocean with no protection. Peterborough's cove is a small natural inlet between sandstone headlands that block the worst of the swell. The same geological forces that produced the Twelve Apostles created Peterborough's protected harbour — but here the erosion left a sheltered pocket rather than offshore stacks.",
+  },
+  {
+    q: "Can you fish at Peterborough?",
+    a: "Yes — the local pier and rocky headlands are popular fishing spots. Bream, salmon, snapper, and occasional trevally. The local fishing operation also sometimes runs charter trips. Bring your own gear or buy basics at the General Store.",
+  },
+  {
+    q: "Are dogs allowed on Peterborough beach?",
+    a: "Yes, with restrictions. Off-leash zones outside summer patrol times. The cove and adjacent foreshore generally welcome leashed dogs. Always check current Moyne Shire signage. The wider Bay of Martyrs viewpoints (3 km west) typically allow dogs on leash.",
+  },
+  {
+    q: "What's the water temperature at Peterborough?",
+    a: "Cool. Summer (Dec-Feb): 16-18°C. Winter (Jun-Aug): 11-13°C. Slightly cooler than the eastern Surf Coast due to the more exposed coastal aspect. Wetsuits make summer swimming comfortable; without one, expect 5-10 minutes of swimming in summer.",
+  },
+  {
+    q: "Are there other beaches near Peterborough?",
+    a: "Bay of Martyrs (3 km west) — clifftop viewpoints, occasional small beach access. The wide remote stretches west toward Childers Cove (35 min) and east toward Loch Ard Gorge (25 min). The Twelve Apostles Marine Park area beaches (Gibson Steps, Loch Ard Gorge cove) are accessible via separate stops.",
+  },
+  {
+    q: "Can you surf at Peterborough?",
+    a: "Limited. The protected cove is too sheltered for proper surfing. The exposed coastal sections nearby are sometimes rideable on smaller days but require local knowledge. For real surfing, drive east to Apollo Bay or further to the Surf Coast.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Peterborough Beaches",
+    description: "Peterborough beach guide — protected harbour cove, fishing pier, sheltered swimming on the Shipwreck Coast.",
+    url: new URL("/towns/peterborough/beaches/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/peterborough/beaches/" ogImage="/images/peterborough-fishing-village.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Peterborough beaches"
+    heading="The sheltered Shipwreck Coast cove"
+    sub="One of the few protected swimming coves on the entire Shipwreck Coast — calm, sheltered, walking distance from accommodation. Plus fishing piers and cliff-top walks."
+    image="/images/peterborough-fishing-village.webp"
+    imageAlt="Peterborough fishing village along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/peterborough/where-to-stay/" }}
+    secondaryCta={{ label: "Peterborough overview", href: "/towns/peterborough/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Peterborough", href: "/towns/peterborough/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="peterborough" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">A rare safe swim on the Shipwreck Coast</h2>
+      <p>
+        The Shipwreck Coast is generally not for swimming. The 130-kilometre stretch from Princetown to Warrnambool is mostly exposed open coast with strong currents, heavy swell, and rocky inshore zones. Peterborough is the rare exception — a sheltered natural cove between sandstone cliffs that creates one of the few protected swimming environments on this entire stretch.
+      </p>
+      <p>
+        That makes Peterborough's beach disproportionately valuable for travellers wanting actual swimming during a Shipwreck Coast stay. The cove sits walking distance from the village's accommodation. Family-friendly conditions. The same geographical feature also creates the protected harbour that sustains the small local fishing operation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Beaches in detail</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Safe swim</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Peterborough Cove</h3>
+          <p class="text-small text-mist mt-1">Sheltered harbour beach</p>
+          <p class="mt-4 text-small">The protected swimming cove. Sandstone cliffs break the swell on three sides. Gentle waves, calm-water swimming on most days. Walking distance from accommodation. Not patrolled — stay near the beach; cove mouth has currents.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Peterborough Pier</h3>
+          <p class="text-small text-mist mt-1">Fishing + walking</p>
+          <p class="mt-4 text-small">Working fishing pier extending into the protected cove. Popular for fishing — bream, salmon, snapper. Also a good photo and walking spot. Sometimes a starting point for boat charter trips.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bay of Martyrs</h3>
+          <p class="text-small text-mist mt-1">3 km west · Cliff-top + small beach</p>
+          <p class="mt-4 text-small">Cliff-top viewpoints over offshore sea stacks, with limited beach access via short walks. Better for photography than swimming. Often empty.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Childers Cove</h3>
+          <p class="text-small text-mist mt-1">35 min west · Hidden cove</p>
+          <p class="mt-4 text-small">Quiet protected cove with walk-down access. Far quieter than Peterborough or Bay of Islands. Better for solitude than family swimming.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Peterborough beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Swim where the Shipwreck Coast lets you</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/peterborough/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/peterborough/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

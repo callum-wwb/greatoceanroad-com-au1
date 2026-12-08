@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Aireys Inlet Restaurants: A La Grecque & The Aireys Pub";
+const description =
+  "Aireys Inlet restaurants — A La Grecque modern Greek, Captain Moonlite, Aireys Pub, the General Store. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best restaurant in Aireys Inlet?",
+    a: "A La Grecque is the standout — modern Greek with proper technique, the road's strongest restaurant outside the larger towns. Captain Moonlite is the second-best option, modern Australian and slightly less formal. The Aireys Pub for casual pub food and live music. The General Store for café-style breakfast and provisions. Small but excellent strip.",
+  },
+  {
+    q: "Is A La Grecque worth a booking?",
+    a: "Yes — particularly for travellers visiting Aireys Inlet specifically rather than as a road-trip stop. A La Grecque has a serious wine list, proper plating, and consistently strong reviews. Book 1–2 weeks ahead for summer weekends, 1–2 days off-peak. Mains around AU$36–48; lunch is more casual than dinner.",
+  },
+  {
+    q: "Where can you get coffee in Aireys Inlet?",
+    a: "The General Store opens earliest (around 7am) and is the local benchmark. A La Grecque serves café coffee during the day. Captain Moonlite for a sit-down coffee. The town doesn't have a Starbucks-style chain — all coffee is independent and consistently strong.",
+  },
+  {
+    q: "Are there family restaurants in Aireys Inlet?",
+    a: "The Aireys Pub is the most family-friendly option — kids' menu, kids' play area, casual atmosphere. The General Store welcomes families. A La Grecque and Captain Moonlite are more adult-oriented at peak dinner times but accommodate children at lunch.",
+  },
+  {
+    q: "Do Aireys Inlet restaurants take bookings?",
+    a: "A La Grecque and Captain Moonlite take bookings; recommend 1–2 days ahead in summer. The Aireys Pub bistro takes bookings for groups. The General Store is walk-in only. Off-peak weekdays you can usually walk in everywhere.",
+  },
+  {
+    q: "Where can you eat early breakfast for the lighthouse tour?",
+    a: "The General Store opens earliest in town. For travellers wanting an earlier breakfast, drive 12 km south to Lorne for Bay Leaf Café (opens 6:30am). Aireys Inlet doesn't have a 6am-opening café option.",
+  },
+  {
+    q: "Is there a brewery in Aireys Inlet?",
+    a: "No dedicated brewery in town. Blackman's Brewery in Torquay (20 km north) is the closest local craft brewery. The Aireys Pub has a strong rotation of local craft beers on tap including Forrest Brewing and other Otway-region producers.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Aireys Inlet Restaurants",
+    description: "Aireys Inlet restaurants and cafés guide — A La Grecque, Captain Moonlite, Aireys Pub, the General Store.",
+    url: new URL("/towns/aireys-inlet/restaurants/", SITE.url).toString(),
+    image: new URL("/images/split-point-lighthouse-aireys-inlet.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/aireys-inlet/restaurants/" ogImage="/images/split-point-lighthouse-aireys-inlet.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Aireys Inlet dining"
+    heading="Aireys Inlet restaurants & cafés"
+    sub="A small main strip with surprisingly serious food — A La Grecque is one of the road's best restaurants, plus a great pub and a reliable café for breakfast."
+    image="/images/split-point-lighthouse-aireys-inlet.webp"
+    imageAlt="Split Point Lighthouse on the Aireys Inlet headland along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/aireys-inlet/where-to-stay/" }}
+    secondaryCta={{ label: "Aireys Inlet overview", href: "/towns/aireys-inlet/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Aireys Inlet", href: "/towns/aireys-inlet/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="aireys-inlet" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strip</span>
+      <h2 class="text-h2 mt-3">Small, but everything is worth eating at</h2>
+      <p>
+        Aireys Inlet has perhaps four serious dining options on or near the main strip — but the small number is misleading. A La Grecque alone is one of the strongest restaurants on the entire Great Ocean Road, comparable in quality to Lorne's Ipsos or Apollo Bay's La Bimba. Captain Moonlite handles modern Australian dinner. The Aireys Pub fills the casual pub-food slot. The General Store covers breakfast and brunch.
+      </p>
+      <p>
+        Compared to the bigger towns, the absence here is volume rather than quality — Lorne might have ten cafés, Aireys has three. Each one earns its place on the strip. For a road-trip lunch stop, A La Grecque is a very strong pick. For a destination dinner that justifies driving from Lorne or Anglesea, the same.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">A La Grecque</h3>
+          <p class="text-small text-mist mt-1">Main strip · Modern Greek</p>
+          <p class="mt-4">The headline dinner table. Modern Greek with proper technique — slow-cooked lamb, octopus, seasonal seafood. Strong wine list focused on Greek and Australian small producers. Book ahead in summer.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$36–48.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Captain Moonlite</h3>
+          <p class="text-small text-mist mt-1">Modern Australian</p>
+          <p class="mt-4">Less formal than A La Grecque, modern Australian menu, decent wine list. Useful for travellers wanting a sit-down dinner without the more formal A La Grecque experience.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$32–42.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Aireys Pub</h3>
+          <p class="text-small text-mist mt-1">Pub bistro</p>
+          <p class="mt-4">The town pub. Counter meals, kids' menu, weekend live music. Strong craft beer rotation including Forrest Brewing. Family-friendly atmosphere; reliable pub fare.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$26–36.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The General Store</h3>
+          <p class="text-small text-mist mt-1">Café + provisioning</p>
+          <p class="mt-4">Combination café and grocery store. Opens early (~7am). Breakfast, sandwiches, coffee, plus the town's main provisioning option. Useful for both a sit-down breakfast and packing supplies for a hike.</p>
+          <p class="mt-4 text-small text-mist">Breakfast AU$16–24.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Aireys Inlet restaurants FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Eat at A La Grecque, sleep at the lighthouse</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/aireys-inlet/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/aireys-inlet/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

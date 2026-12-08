@@ -1,0 +1,119 @@
+{
+  "path": "/itineraries/couples/",
+  "slug": "itineraries__couples",
+  "title": "Great Ocean Road Couples Itinerary: Romantic Coast Trip",
+  "description": "Romantic Great Ocean Road itinerary for couples — heritage stays, fine dining, sunset Apostles, helicopter flight, slower pace",
+  "originalTitle": "💞 Great Ocean Road Couples Itinerary: Romantic Coast Trip 🌅✨",
+  "originalDescription": "💞 Romantic Great Ocean Road itinerary for couples — heritage stays, fine dining, sunset Apostles, helicopter flight, slower pace 🌅✨",
+  "heading": "Great Ocean Road for couples",
+  "canonical": "https://greatoceanroad.com.au/itineraries/couples/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Itineraries",
+      "url": "https://greatoceanroad.com.au/itineraries/"
+    },
+    {
+      "name": "Couples",
+      "url": "https://greatoceanroad.com.au/itineraries/couples/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      "name": "Great Ocean Road Couples Itinerary",
+      "description": "Romantic Great Ocean Road itinerary for couples — heritage stays, fine dining, helicopter scenic flight, sunset and sunrise at the Apostles.",
+      "url": "https://greatoceanroad.com.au/itineraries/couples/",
+      "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+      "touristType": "Couples"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What's the best Great Ocean Road itinerary for couples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3-4 nights with character accommodation: Lorne or Aireys Inlet night 1 (heritage Lighthouse Keepers Cottages or boutique B&B), Apollo Bay or Beacon Point cabins night 2 (fine dining at Beacon Point), Port Campbell night 3 (Apostles sunset + sunrise). Add a Twelve Apostles helicopter flight for the special-occasion moment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the most romantic stays?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lighthouse Keepers Cottages at Aireys Inlet (the actual 1890s cottages, sleeping up to 6 but ideal for couples). Chris's Beacon Point in Apollo Bay (hillside cabins with on-site fine dining). Merrijig Inn at Port Fairy (1840s heritage hotel with one of regional Victoria's most-awarded restaurants). Hilltop Airbnbs above Lorne with private decks and bay views. <a href=\"/accommodation/luxury/\">Luxury accommodation guide</a>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best fine-dining option on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chris's Beacon Point Restaurant (Apollo Bay) and Merrijig Inn (Port Fairy) are the road's two flagship fine-dining rooms. Both consistently ranked among regional Victoria's best. Pickled Pig in Warrnambool is the western-end alternative. La Bimba in Apollo Bay and Ipsos in Lorne are excellent step-down options. Book all of these 1-2 weeks ahead for weekends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should couples take the Twelve Apostles helicopter flight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for special-occasion couples — the 15-minute scenic flight over the Apostles (~AU$165/person) is a memorable shared experience. Sunset and twilight flights are available in season at premium prices. Some operators offer private charter for proposals or anniversaries (~AU$1,500-2,500 per flight). Books out in summer; reserve 1-2 weeks ahead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's romantic about the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The combination of dramatic coastal landscapes, character accommodation, fine dining, and the inherent slowness of the road. Sunrise at Lorne pier. Sunset at the Twelve Apostles. Walking the Eagle Rock cliff path at sunset. Dinner at Chris's Beacon Point overlooking the bay. Heritage cottage stays at the lighthouse. The road delivers for couples wanting setting + character + meals over thrill activities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should couples spend on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3 nights minimum to do it well; 4-5 nights is ideal. The 4-day version with Lorne + Apollo Bay × 2 + Port Campbell suits couples particularly well — proper time at every stop, character-driven accommodation each night. Beyond 5 nights, the trip risks running out of new experiences for couples."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What time of year is best for couples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Autumn (March-May) and spring (September-November). Mild settled weather, fewer crowds, the strongest light for photography, slower restaurant scenes that don't require booking weeks ahead. Avoid summer school holidays unless you book everything 6+ months ahead. Winter is dramatic but cold and wet for most romantic activities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there couples-only experiences?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Several premium private experiences cater to couples specifically. Private guided tours from Melbourne (~AU$1,500-3,500 for the day, suits couples + 1-2 friends). Twelve Apostles private helicopter charter for proposals. Day spa packages at RACV Torquay or Mantra Lorne. Private chef experiences at premium rentals. The road's couples market is well-served at the premium tier."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 966,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Romantic getaway</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Great Ocean Road for couples </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Heritage cottage stays, fine dining at Chris&#39;s Beacon Point and Merrijig Inn, sunset and sunrise at the Apostles, a helicopter flight that becomes the trip&#39;s centre. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/accommodation/luxury/\" class=\"btn-primary text-body\"> Luxury accommodation </a> <a href=\"/itineraries/\" class=\"btn-secondary text-body\"> Other itineraries </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/itineraries/\" class=\"text-mist hover:text-cliff-500 no-underline\">Itineraries</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Couples</span> </li>  </ol> </nav>  <section class=\"container-content mt-10\"> <div class=\"grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf\"> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">3-5 nights</div><div class=\"text-small text-mist mt-1\">Couples sweet spot</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Heritage</div><div class=\"text-small text-mist mt-1\">Lighthouse cottages + Merrijig</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Fine dining</div><div class=\"text-small text-mist mt-1\">Beacon Point + Merrijig Inn</div></div> <div><div class=\"text-h4 font-display font-extrabold text-ocean-700\">Helicopter</div><div class=\"text-small text-mist mt-1\">Special-occasion option</div></div> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Why it works for couples</span> <h2 class=\"text-h2 mt-3\">A road built for setting + character + meals</h2> <p>\nThe Great Ocean Road's couples appeal is character-driven rather than activity-driven. Heritage 1840s cottages at the lighthouse. Fine-dining rooms in restored coaching inns. Sunrise at the pier. Sunset on the cliff. Helicopter flights timed for golden hour. The road rewards travellers who care about setting, food, and shared moments more than thrill experiences.\n</p> <p>\nFor special occasions — anniversaries, proposals, milestone trips — the Great Ocean Road delivers a story-worthy backdrop without the tropical-resort packaging. Add Chris's Beacon Point dinner. Add a Twelve Apostles helicopter scenic flight. Add a heritage Lighthouse Keepers Cottage stay. Combined: a trip you'll talk about for years.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content prose-content max-w-narrow\"> <span class=\"eyebrow\">Recommended structure</span> <h2 class=\"text-h2 mt-3 mb-6\">A 4-night couples itinerary</h2> <h3 class=\"text-h3 mt-8\">Night 1 — Aireys Inlet (Lighthouse Keepers Cottages)</h3> <p>Drive Melbourne to Aireys Inlet via Bells Beach + Memorial Arch. Check into the heritage cottages at the lighthouse. Walk the Eagle Rock cliff path at sunset. Dinner at A La Grecque.</p> <h3 class=\"text-h3 mt-8\">Night 2 — Apollo Bay (Sea Foam Villas or hillside Airbnb)</h3> <p>Slow Aireys morning. Drive south via Lorne (coffee on Mountjoy). Cliff section + Kennett River koalas. Arrive Apollo Bay. Sunset at Mariners Lookout. Dinner at La Bimba.</p> <h3 class=\"text-h3 mt-8\">Night 3 — Beacon Point Cabins (Chris's Beacon Point)</h3> <p>Cape Otway koala drive in morning (60 min). Lunch at Cape Otway lightstation. Maits Rest rainforest walk. Move to Beacon Point cabins. Dinner at Chris's Beacon Point Restaurant — special occasion centre.</p> <h3 class=\"text-h3 mt-8\">Night 4 — Port Campbell (Sea Foam B&B or premium rental)</h3> <p>Drive west via Lavers Hill + Twelve Apostles helicopter scenic flight (~AU$165/person, 15 min). Loch Ard Gorge full circuit. Sunset at the Twelve Apostles + blue hour. Dinner at Wreck Diver Restaurant.</p> <h3 class=\"text-h3 mt-8\">Day 5 — Sunrise + return</h3> <p>Sunrise at the Twelve Apostles eastern lookout. Breakfast Port Campbell. Drive home via Princes Highway. Optional Geelong stop for late lunch.</p> </div> </section> <section class=\"section bg-ocean-700 text-foam\"> <div class=\"container-content prose-content max-w-narrow\"> <span class=\"eyebrow text-cliff-300\">Special-occasion add-ons</span> <h2 class=\"text-h2 text-foam mt-3 mb-6\">For proposals, anniversaries, milestone trips</h2> <ul class=\"text-foam/90\"> <li><strong>Twelve Apostles private helicopter charter</strong> — ~AU$1,500-2,500 for a private flight. Perfect for proposals.</li> <li><strong>Sunset helicopter scenic flight</strong> — premium pricing for golden-hour timing.</li> <li><strong>Private chef experience at Beacon Point or premium rental</strong> — chef-supplied dinner in your accommodation.</li> <li><strong>Day spa at RACV Torquay or Mantra Lorne</strong> — couples spa packages.</li> <li><strong>Photography session at the Apostles</strong> — local photographers offer engagement and anniversary sessions.</li> <li><strong>Heritage cottage exclusive booking</strong> — book the Lighthouse Keepers Cottages for the full evening with no other guests.</li> </ul> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Couples itinerary FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the best Great Ocean Road itinerary for couples?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">3-4 nights with character accommodation: Lorne or Aireys Inlet night 1 (heritage Lighthouse Keepers Cottages or boutique B&amp;B), Apollo Bay or Beacon Point cabins night 2 (fine dining at Beacon Point), Port Campbell night 3 (Apostles sunset + sunrise). Add a Twelve Apostles helicopter flight for the special-occasion moment.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where are the most romantic stays?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Lighthouse Keepers Cottages at Aireys Inlet (the actual 1890s cottages, sleeping up to 6 but ideal for couples). Chris&#39;s Beacon Point in Apollo Bay (hillside cabins with on-site fine dining). Merrijig Inn at Port Fairy (1840s heritage hotel with one of regional Victoria&#39;s most-awarded restaurants). Hilltop Airbnbs above Lorne with private decks and bay views. &lt;a href=&quot;/accommodation/luxury/&quot;&gt;Luxury accommodation guide&lt;/a&gt;.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the best fine-dining option on the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Chris&#39;s Beacon Point Restaurant (Apollo Bay) and Merrijig Inn (Port Fairy) are the road&#39;s two flagship fine-dining rooms. Both consistently ranked among regional Victoria&#39;s best. Pickled Pig in Warrnambool is the western-end alternative. La Bimba in Apollo Bay and Ipsos in Lorne are excellent step-down options. Book all of these 1-2 weeks ahead for weekends.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Should couples take the Twelve Apostles helicopter flight?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes for special-occasion couples — the 15-minute scenic flight over the Apostles (~AU$165/person) is a memorable shared experience. Sunset and twilight flights are available in season at premium prices. Some operators offer private charter for proposals or anniversaries (~AU$1,500-2,500 per flight). Books out in summer; reserve 1-2 weeks ahead.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s romantic about the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The combination of dramatic coastal landscapes, character accommodation, fine dining, and the inherent slowness of the road. Sunrise at Lorne pier. Sunset at the Twelve Apostles. Walking the Eagle Rock cliff path at sunset. Dinner at Chris&#39;s Beacon Point overlooking the bay. Heritage cottage stays at the lighthouse. The road delivers for couples wanting setting + character + meals over thrill activities.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How long should couples spend on the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">3 nights minimum to do it well; 4-5 nights is ideal. The 4-day version with Lorne + Apollo Bay × 2 + Port Campbell suits couples particularly well — proper time at every stop, character-driven accommodation each night. Beyond 5 nights, the trip risks running out of new experiences for couples.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What time of year is best for couples?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Autumn (March-May) and spring (September-November). Mild settled weather, fewer crowds, the strongest light for photography, slower restaurant scenes that don&#39;t require booking weeks ahead. Avoid summer school holidays unless you book everything 6+ months ahead. Winter is dramatic but cold and wet for most romantic activities.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there couples-only experiences?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Several premium private experiences cater to couples specifically. Private guided tours from Melbourne (~AU$1,500-3,500 for the day, suits couples + 1-2 friends). Twelve Apostles private helicopter charter for proposals. Day spa packages at RACV Torquay or Mantra Lorne. Private chef experiences at premium rentals. The road&#39;s couples market is well-served at the premium tier.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Book character accommodation, plan around it</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/accommodation/luxury/\" class=\"btn-primary\">Luxury accommodation →</a> <a href=\"/itineraries/3-day/\" class=\"btn-secondary\">3-day classic</a> </div> </div> </section>"
+}

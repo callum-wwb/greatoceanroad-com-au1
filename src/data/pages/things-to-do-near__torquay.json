@@ -1,0 +1,109 @@
+{
+  "path": "/things-to-do-near/torquay/",
+  "slug": "things-to-do-near__torquay",
+  "title": "Things to Do Near Torquay: Bells, Anglesea Kangaroos & More",
+  "description": "Things to do near Torquay — Bells Beach, Surf Coast Walk, Anglesea kangaroos, Memorial Arch, Geelong day trips, all within 30 min",
+  "originalTitle": "🏄 Things to Do Near Torquay: Bells, Anglesea Kangaroos & More 🌊✨",
+  "originalDescription": "🏄 Things to do near Torquay — Bells Beach, Surf Coast Walk, Anglesea kangaroos, Memorial Arch, Geelong day trips, all within 30 min 🌊✨",
+  "heading": "Things to do near Torquay",
+  "canonical": "https://greatoceanroad.com.au/things-to-do-near/torquay/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/torquay-surf-coast-aerial.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Things to do near...",
+      "url": "https://greatoceanroad.com.au/things-to-do/"
+    },
+    {
+      "name": "Torquay",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/torquay/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Things to Do Near Torquay",
+      "description": "Things to do near Torquay — Bells Beach, Anglesea kangaroos, Memorial Arch, Surf Coast Walk, Geelong day trips.",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/torquay/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can you do near Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bells Beach (6 km south, world-famous surf break), Anglesea Golf Course kangaroos (15 min south), Memorial Arch (15 km south), Split Point Lighthouse (20 min south at Aireys Inlet), Lorne foreshore (45 min south), Geelong waterfront (25 min north), the You Yangs Regional Park (40 min east). Combined: a full day of attractions all within 30-45 minutes of Torquay accommodation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the closest beach to Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Front Beach (in Torquay itself, patrolled in summer), Jan Juc (3 km south, slightly bigger waves and quieter), Cosy Corner (south end of Front Beach, sheltered for very young kids), Whites Beach (2 km south, quieter walk-in access), Point Addis (10 km north, wider untouched Marine Park beach)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there day trips from Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — multiple. South to Lorne or Apollo Bay for a coastal day trip (1-2 hours each way). North to Geelong for the waterfront and city dining (25 min). East to the You Yangs Regional Park for hiking and rock climbing. Or do the Surf Coast Walk in day sections from various trailheads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Bells Beach close to Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — 6 km south of Torquay town centre. About 10 minutes' drive via Bells Beach Road. The cliff-top viewing platform is step-free and walking distance from the free car park. Combine with a Torquay morning coffee and Surf Coast Walk section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you see kangaroos near Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — Anglesea Golf Course is 15 minutes south of Torquay. Wild kangaroos graze the fairways year-round in numbers (often 50+ visible at once). Free to view from the road or clubhouse. Best at dawn or dusk. The closest reliable wildlife encounter to Torquay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What walks are near Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Surf Coast Walk — 44 km long-distance trail. Day sections from Torquay include Torquay to Bells (3 km one way) and Bells to Jan Juc (5 km loop). Point Addis Marine Park has a series of cliff-top trails. Ironbark Basin Reserve has bushland walks. The walks suit fitness-comfortable travellers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should you spend exploring near Torquay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1-2 days covers everything within 30 minutes of Torquay. Day 1: morning at Bells, afternoon at Anglesea kangaroos + Memorial Arch. Day 2 (optional): Surf Coast Walk section + Aireys Inlet lighthouse. With kids or grandparents, spread these across more days at a slower pace."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 609,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/torquay-surf-coast-aerial.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of Torquay surf coast at the start of the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day-trip ideas</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Things to do near Torquay </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Bells Beach, Anglesea kangaroos, Memorial Arch, Split Point Lighthouse, Surf Coast Walk sections — every major attraction within 30 minutes of Torquay accommodation. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/torquay/\" class=\"btn-primary text-body\"> Torquay base </a> <a href=\"/attractions/\" class=\"btn-secondary text-body\"> All attractions </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/things-to-do/\" class=\"text-mist hover:text-cliff-500 no-underline\">Things to do near...</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Torquay</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Within 30 minutes</span> <h2 class=\"text-h2 mt-3\">Day-trip from Torquay</h2> <p>Torquay sits at the start of the Great Ocean Road, 100 km south-west of Melbourne. From a Torquay base, you can reach Bells Beach in 10 minutes, the famous Anglesea kangaroos in 18 minutes, and Aireys Inlet's lighthouse in 30 minutes. For travellers wanting Surf Coast variety without driving the full road, Torquay is a strong base.</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Top things to do near Torquay</h2> <div class=\"grid gap-5 md:grid-cols-2 lg:grid-cols-3\"> <a href=\"/bells-beach/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Bells Beach</h3> <p class=\"mt-2 text-small text-mist leading-snug\">World-famous surf break with cliff-top platform.</p> <span class=\"mt-3 chip-cliff\">6 km · 10 min</span> </a><a href=\"/memorial-arch/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Memorial Arch</h3> <p class=\"mt-2 text-small text-mist leading-snug\">The wooden gateway marking the road&#39;s start.</p> <span class=\"mt-3 chip-cliff\">15 km · 18 min</span> </a><a href=\"/towns/anglesea/things-to-do/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Anglesea kangaroos</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Wild kangaroos at the Anglesea Golf Course fairways.</p> <span class=\"mt-3 chip-cliff\">17 km · 18 min</span> </a><a href=\"/split-point-lighthouse/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Split Point Lighthouse</h3> <p class=\"mt-2 text-small text-mist leading-snug\">1891 &#39;White Queen&#39; on the Aireys Inlet headland.</p> <span class=\"mt-3 chip-cliff\">27 km · 30 min</span> </a><a href=\"/towns/aireys-inlet/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Aireys Inlet town</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Quietest Surf Coast town with cliff walks and cafés.</p> <span class=\"mt-3 chip-cliff\">27 km · 30 min</span> </a><a href=\"/towns/lorne/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Lorne foreshore</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Pretty beach town with pier and café strip.</p> <span class=\"mt-3 chip-cliff\">47 km · 50 min</span> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Things to do near Torquay FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What can you do near Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Bells Beach (6 km south, world-famous surf break), Anglesea Golf Course kangaroos (15 min south), Memorial Arch (15 km south), Split Point Lighthouse (20 min south at Aireys Inlet), Lorne foreshore (45 min south), Geelong waterfront (25 min north), the You Yangs Regional Park (40 min east). Combined: a full day of attractions all within 30-45 minutes of Torquay accommodation.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the closest beach to Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Front Beach (in Torquay itself, patrolled in summer), Jan Juc (3 km south, slightly bigger waves and quieter), Cosy Corner (south end of Front Beach, sheltered for very young kids), Whites Beach (2 km south, quieter walk-in access), Point Addis (10 km north, wider untouched Marine Park beach).</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there day trips from Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — multiple. South to Lorne or Apollo Bay for a coastal day trip (1-2 hours each way). North to Geelong for the waterfront and city dining (25 min). East to the You Yangs Regional Park for hiking and rock climbing. Or do the Surf Coast Walk in day sections from various trailheads.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Bells Beach close to Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — 6 km south of Torquay town centre. About 10 minutes&#39; drive via Bells Beach Road. The cliff-top viewing platform is step-free and walking distance from the free car park. Combine with a Torquay morning coffee and Surf Coast Walk section.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you see kangaroos near Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — Anglesea Golf Course is 15 minutes south of Torquay. Wild kangaroos graze the fairways year-round in numbers (often 50+ visible at once). Free to view from the road or clubhouse. Best at dawn or dusk. The closest reliable wildlife encounter to Torquay.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What walks are near Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The Surf Coast Walk — 44 km long-distance trail. Day sections from Torquay include Torquay to Bells (3 km one way) and Bells to Jan Juc (5 km loop). Point Addis Marine Park has a series of cliff-top trails. Ironbark Basin Reserve has bushland walks. The walks suit fitness-comfortable travellers.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How long should you spend exploring near Torquay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">1-2 days covers everything within 30 minutes of Torquay. Day 1: morning at Bells, afternoon at Anglesea kangaroos + Memorial Arch. Day 2 (optional): Surf Coast Walk section + Aireys Inlet lighthouse. With kids or grandparents, spread these across more days at a slower pace.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Base in Torquay, day-trip the Surf Coast</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/towns/torquay/\" class=\"btn-primary\">Torquay overview →</a> <a href=\"/towns/torquay/where-to-stay/\" class=\"btn-secondary\">Where to stay</a> </div> </div> </section> <section class=\"section pt-0\"> <div class=\"container-content\"> <div class=\"rounded-3xl bg-sand ring-1 ring-surf p-6 md:p-8\"> <p class=\"eyebrow\">Keep reading</p> <h2 class=\"mt-2 font-display text-h3 font-bold text-ocean-700\">Things to do in Torquay itself</h2> <p class=\"mt-3 text-body text-kelp max-w-2xl\">This page covers the day-trip radius. For the walks, beaches and places inside Torquay, the town guide goes deeper.</p> <a href=\"/towns/torquay/things-to-do/\" class=\"btn-secondary mt-6 text-body\">Things to do in Torquay</a> </div> </div> </section>"
+}

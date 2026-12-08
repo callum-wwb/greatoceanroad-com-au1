@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Things to Do Near Aireys Inlet: Memorial Arch & Lorne";
+const description =
+  "Things to do near Aireys Inlet — Split Point Lighthouse, Memorial Arch, Anglesea kangaroos, Lorne, Erskine Falls. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  { q: "What can you do near Aireys Inlet?", a: "Split Point Lighthouse and Eagle Rock cliff walk (in town), Memorial Arch (5 min north), Anglesea Golf Course kangaroos (15 min north), Bells Beach (20 min north), Lorne and the Erskine Falls (30 min south). The lighthouse town's quiet character contrasts with the busy attractions on either side." },
+  { q: "How far is Aireys Inlet from Lorne?", a: "12 km / about 25 minutes south via the Great Ocean Road. The drive is one of the most scenic stretches of the Surf Coast — narrow cliff-side road with ocean views the whole way." },
+  { q: "What's special about Aireys Inlet?", a: "Split Point Lighthouse (the famous 'White Queen' on the headland), the Round the Twist filming locations, the Eagle Rock cliff walk, A La Grecque restaurant — Aireys Inlet packs big character into a small town. The surrounding day trips fill out the experience." },
+  { q: "Can you walk the Surf Coast Walk from Aireys Inlet?", a: "Yes — Aireys Inlet sits at the western end of the official 44 km Surf Coast Walk. Day sections include Aireys to Anglesea (16 km one-way, fit walkers' standard day) and shorter cliff-top circuits around Split Point itself." },
+  { q: "Are there family activities near Aireys Inlet?", a: "Yes. The Anglesea Golf Course kangaroos (15 min north) are the family standout. Bells Beach cliff-top is family-accessible. Lorne pier walk and Erskine Falls' upper viewpoint suit families. Avoid: Eagle Rock cliff walk has unguarded edges; the Erskine Falls 230-step descent is hard with very young kids." },
+  { q: "How long should you stay near Aireys Inlet?", a: "1-2 days minimum to see the lighthouse and one or two surrounding attractions. The town itself fills 90 minutes; the surrounding day trips can fill 2-3 days at a relaxed pace." },
+  { q: "Is Aireys Inlet a good base?", a: "For travellers who want quiet character with major attractions nearby — yes. For travellers wanting a livelier base with more restaurants and amenities — Lorne (12 min south) is the better choice. The trade-off is between Aireys' character and Lorne's variety." },
+];
+
+const schema = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Things to Do Near Aireys Inlet", description: "Things to do near Aireys Inlet — Split Point Lighthouse, Memorial Arch, kangaroos, Lorne.", url: new URL("/things-to-do-near/aireys-inlet/", SITE.url).toString() }];
+
+const NEARBY = [
+  { title: "Split Point Lighthouse", blurb: "1891 'White Queen' tower tour and cliff walk.", href: "/split-point-lighthouse/", distance: "In town · walk" },
+  { title: "Memorial Arch", blurb: "Wooden gateway marking the road's start.", href: "/memorial-arch/", distance: "5 km · 5 min" },
+  { title: "Anglesea kangaroos", blurb: "Wild kangaroos at the golf course fairways.", href: "/towns/anglesea/things-to-do/", distance: "12 km · 15 min" },
+  { title: "Bells Beach", blurb: "Australia's most famous surf break.", href: "/bells-beach/", distance: "20 km · 22 min" },
+  { title: "Lorne foreshore", blurb: "Pretty beach town with pier and cafés.", href: "/towns/lorne/", distance: "12 km · 25 min" },
+  { title: "Erskine Falls", blurb: "30-metre Otway waterfall behind Lorne.", href: "/erskine-falls/", distance: "22 km · 35 min" },
+];
+---
+
+<BaseLayout title={title} description={description} path="/things-to-do-near/aireys-inlet/" ogImage="/images/aireys-inlet-eagle-rock-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Day-trip ideas"
+    heading="Things to do near Aireys Inlet"
+    sub="The lighthouse and Eagle Rock are in town, Memorial Arch is 5 minutes north, and Lorne is 25 minutes south. The quietest Surf Coast town with major attractions on either side."
+    image="/images/aireys-inlet-eagle-rock-beach.webp"
+    imageAlt="Aireys Inlet beach with Eagle Rock formation"
+    primaryCta={{ label: "Aireys Inlet base", href: "/towns/aireys-inlet/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "Things to do near...", href: "/things-to-do/" }, { label: "Aireys Inlet" }]} />
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Top things to do near Aireys Inlet</h2>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {NEARBY.map((s) => (
+          <a href={s.href} class="card group block no-underline p-5">
+            <h3 class="text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight">{s.title}</h3>
+            <p class="mt-2 text-small text-mist leading-snug">{s.blurb}</p>
+            <span class="mt-3 chip-cliff">{s.distance}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Things to do near Aireys Inlet FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Stay quieter than Lorne, day-trip the rest</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/aireys-inlet/" class="btn-primary">Aireys Inlet overview →</a>
+        <a href="/towns/aireys-inlet/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

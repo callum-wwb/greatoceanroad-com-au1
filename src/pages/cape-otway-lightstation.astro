@@ -1,0 +1,215 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Cape Otway Lightstation: Koalas, Tower Tour & Forest Drive";
+const description =
+  "Cape Otway Lightstation: lighthouse climb, koala forest drive and Great Ocean Road stop tips. Compare and book tours online.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Cape Otway Lightstation?",
+    a: "Cape Otway Lightstation sits at the southernmost tip of mainland Victoria, on a 90-metre cliff above Bass Strait. It's reached via Lighthouse Road, a 12 km drive south from the Great Ocean Road through the Cape Otway forest. The turn-off is signposted between Apollo Bay and Lavers Hill, about 25 km west of Apollo Bay.",
+  },
+  {
+    q: "How old is Cape Otway Lighthouse?",
+    a: "Cape Otway Lighthouse was first lit on 29 August 1848, making it mainland Australia's oldest surviving lighthouse. It was built using local sandstone by convict labour and originally manned by three keepers and their families. The light was decommissioned as an aid to navigation in 1994 but the tower remains open to the public as a heritage site.",
+  },
+  {
+    q: "Can you climb Cape Otway Lighthouse?",
+    a: "Yes. Entry to the lightstation precinct includes climbing the 78 spiral steps inside the tower to the original lamp room and the gallery balcony. The view stretches across Bass Strait, the Otway forest, and along the wreck-strewn coast known as the 'Shipwreck Coast'. Allow at least 2 hours for the full lightstation visit.",
+  },
+  {
+    q: "How do you see koalas at Cape Otway?",
+    a: "Drive slowly along Lighthouse Road, the 12 km road from the Great Ocean Road to the lightstation. The road passes through stands of manna gum (eucalyptus viminalis), which is the favourite food of koalas. Pull over wherever you see other cars stopped — that's almost always a koala sighting. Late afternoon is best; koalas are most active near dusk. Look for them in the forks of trees, often well above 10 metres up.",
+  },
+  {
+    q: "Is there an entry fee at Cape Otway?",
+    a: "Yes. The lightstation is run as a private heritage site rather than a national park, so there's an entry fee (around AU$20 per adult, less for kids and seniors, family pass available). The fee covers the tower climb, the keeper's quarters museum, the WWII radar station, and access to the cliff-top walks. Lighthouse Road itself (where you spot koalas) is free.",
+  },
+  {
+    q: "Can you stay overnight at Cape Otway Lightstation?",
+    a: "Yes. The original lighthouse keepers' cottages have been restored and are available as overnight heritage accommodation. They're the only accommodation right at the cape. Self-contained, sleep up to 6, and offer the rare experience of being inside a closed lightstation precinct after the day visitors leave. Book well in advance — they fill 6+ months out.",
+  },
+  {
+    q: "What's the WWII radar station at Cape Otway?",
+    a: "Cape Otway housed a top-secret radar bunker during WWII, used to monitor shipping movements through Bass Strait against Japanese submarine threats. The bunker has been restored and is included in the lightstation entry fee. It contains period equipment, photos, and the personal stories of the operators who worked here.",
+  },
+  {
+    q: "Is Cape Otway worth the detour?",
+    a: "Yes — it's one of the strongest stops on the entire road, but it adds a 24 km round-trip detour off the main highway. Plan for it. If you have one half-day to spend in the Otways, Cape Otway lightstation plus a slow drive in for koalas is a stronger choice than the Otway Fly or any single waterfall.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Cape Otway Lightstation",
+    description:
+      "Mainland Australia's oldest surviving lighthouse (1848), perched on a 90-metre cliff above Bass Strait, with the famous koala-thick forest drive on the way in.",
+    url: new URL("/cape-otway-lightstation/", SITE.url).toString(),
+    image: new URL("/images/cape-otway-lightstation-historic-tower.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.8566, longitude: 143.5084 },
+    address: { "@type": "PostalAddress", addressLocality: "Cape Otway", addressRegion: "VIC", addressCountry: "AU" },
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/cape-otway-lightstation/" ogImage="/images/cape-otway-lightstation-historic-tower.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Heritage attraction"
+    heading="Cape Otway Lightstation"
+    sub="Mainland Australia's oldest surviving lighthouse, perched on a 90-metre cliff above Bass Strait — and the only forest drive in the country where you can almost guarantee a wild koala sighting."
+    image="/images/cape-otway-lightstation-historic-tower.webp"
+    imageAlt="Cape Otway Lightstation, mainland Australia's oldest surviving lighthouse"
+    primaryCta={{ label: "Plan around the Otways", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Wildlife guide", href: "/wildlife/koalas/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Cape Otway Lightstation" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1848</div><div class="text-small text-mist mt-1">First lit</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">90 m</div><div class="text-small text-mist mt-1">Cliff height</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">12 km</div><div class="text-small text-mist mt-1">Forest drive in</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2 hrs</div><div class="text-small text-mist mt-1">Recommended visit</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why it matters</span>
+      <h2 class="text-h2 mt-3">The lighthouse the colony built to stop the bleeding</h2>
+      <p>
+        By 1848, the strait between mainland Australia and Tasmania had earned a grim reputation. Hundreds of ships passed through Bass Strait every month carrying immigrants, gold, and supplies — and dozens of them never made it. The cliffs at Cape Otway were the deadliest pinch point: a curving coast that ships ran onto in fog, gales, and at night without warning.
+      </p>
+      <p>
+        The colonial government commissioned the lighthouse in 1846. It took two years to complete, built using local sandstone hauled up from the cliff base by horse and cart. Convict labour from Van Diemen's Land did much of the heavy work. When the light was first lit in August 1848, it was visible 32 nautical miles offshore — enough to give ships time to alter course before hitting the cape. The shipwreck rate halved within five years.
+      </p>
+      <p>
+        The light remained in continuous service for 146 years, manned by lighthouse keepers and their families until automation arrived in the 1970s, and finally decommissioned as an active aid to navigation in 1994. Today the tower, the keepers' cottages, the workshops and the WWII radar station are preserved as one of Australia's best-preserved lighthouse precincts. It's the rare heritage site where you can climb the original tower, sleep in the original cottages, and walk the same paths the keepers walked, with very little of the experience modernised.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/cape-otway-lightstation-historic-tower.webp"
+      alt="Cape Otway Lightstation, mainland Australia's oldest surviving lighthouse"
+      caption="The 1848 sandstone tower. The light was decommissioned in 1994 — you can climb to the original lamp room and the gallery balcony."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The koala drive</span>
+      <h2 class="text-h2 mt-3">Why the road in matters as much as the lighthouse</h2>
+      <p>
+        Lighthouse Road — the 12 km approach from the Great Ocean Road to the cape — runs through one of the highest-density koala populations anywhere in Australia. The roadside forest is dominated by manna gum (<em>Eucalyptus viminalis</em>), which is one of the koala's favourite food trees. Combined with the relatively young, low canopy along the road edge, it makes spotting them unusually easy.
+      </p>
+      <p>
+        Drive slowly. The speed limit is 80 km/h but 50 km/h or less is more sensible — both for spotting wildlife and because koalas occasionally cross the road. Pull over wherever you see other cars stopped; that's almost always a sighting. Use the shoulder; don't block the road. Look in the forks of trees, often higher than people expect — 8 to 15 metres up is common.
+      </p>
+      <p>
+        The best time is the last 90 minutes before sunset, when koalas become more active and start feeding. Early morning works too. Midday is the worst — they sleep tucked into tree forks and can be almost invisible from below. See the <a href="/wildlife/koalas/">koala spotting guide</a> for ethical viewing principles and other reliable koala spots along the road.
+      </p>
+      <p>
+        A note on health: the Cape Otway koala population has experienced over-browsing and population stress in recent years, with some habitat degradation. The animals you see are wild and often thin. Don't feed them, don't approach closely, and keep dogs leashed if you're stopping. The colony is recovering but slowly.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">The full lightstation circuit</h2>
+        <p>
+          Pay at the visitor centre on arrival. Entry is around AU$20 per adult; family passes are available. Allow 2 hours minimum to do the precinct properly. The site includes:
+        </p>
+        <ol>
+          <li><strong>The lighthouse tower itself</strong> — climb the 78 spiral steps to the original lamp room and the gallery balcony. The view from the top is the strongest reason to visit.</li>
+          <li><strong>The keepers' quarters museum</strong> — restored 19th-century interiors with personal items, photographs, and stories from the families who lived here for generations.</li>
+          <li><strong>The WWII radar bunker</strong> — concrete bunker with period equipment, telling the wartime story when the cape was used to monitor shipping against Japanese submarine threats.</li>
+          <li><strong>The cliff-top walks</strong> — short paved paths to the cape's southernmost lookout, the Telegraph Station, and the Aboriginal cultural site.</li>
+          <li><strong>The keepers' cottage stays</strong> — if you book ahead, you can sleep in the original cottages after the day visitors leave. The most atmospheric stay on the entire road.</li>
+        </ol>
+        <p>
+          Wear closed shoes. The cliff edge is unfenced in places. The wind at the cape is consistently strong; bring a layer even on warm days.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Lighthouse Rd, Cape Otway VIC 3233</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">9am – 5pm daily (last entry 4pm)</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Entry</dt><dd class="text-mist">~AU$20/adult, family pass available</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Stay</dt><dd class="text-mist">Restored keepers' cottages (book 6mo+ ahead)</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, at visitor centre</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best for koalas</dt><dd class="text-mist">Drive in last 90 min before sunset</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Otway region attractions</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/great-otway-national-park/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Great Otway NP</h3>
+          <p class="mt-3 text-foam/85 text-small">The wider rainforest park surrounding the cape — towering mountain ash, glow worms, and a dozen waterfalls.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">National Park guide →</span>
+        </a>
+        <a href="/erskine-falls/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Erskine Falls</h3>
+          <p class="mt-3 text-foam/85 text-small">30-metre waterfall in a tree-fern gully behind Lorne — the most accessible Otway waterfall.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Erskine Falls →</span>
+        </a>
+        <a href="/wildlife/koalas/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Koala spotting</h3>
+          <p class="mt-3 text-foam/85 text-small">Cape Otway and Kennett River are the proven spots. Ethical viewing rules and reliable times.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Koala guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Cape Otway FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Build the Otway detour into a 3-day road trip</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        The 3-day classic itinerary times Cape Otway as an afternoon detour from Apollo Bay — koalas in the late afternoon, dinner back in town.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/attractions/" class="btn-secondary">All attractions</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

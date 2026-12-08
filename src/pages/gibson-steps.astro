@@ -1,0 +1,214 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Gibson Steps: Beach Access Below the Apostles";
+const description =
+  "Gibson Steps on the Great Ocean Road: stair access to the beach below the Twelve Apostles, tides and safety. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Gibson Steps?",
+    a: "Gibson Steps sits on the Great Ocean Road in Port Campbell National Park, about 2 kilometres east of the Twelve Apostles main car park. There's a separate signposted car park with around 30 spaces. From the car park, the steps lead down a sheer ochre limestone cliff to the beach below.",
+  },
+  {
+    q: "How many steps are at Gibson Steps?",
+    a: "Eighty-six wooden steps cut into the cliff face. The descent is steep but well-handrailed; the climb back up takes most people 3–5 minutes. Wear closed shoes — the timber gets slippery in wet weather.",
+  },
+  {
+    q: "Are Gibson Steps safe?",
+    a: "Yes, with caveats. The wooden staircase is well-maintained with handrails. The risk is at the bottom: the beach has strong currents and unpredictable swell pulses, particularly at the cove ends near the cliffs. Stay well back from the water on the wet sand. Don't swim. Check tide times before you walk down — high tide swallows most of the beach.",
+  },
+  {
+    q: "Can you swim at Gibson Steps?",
+    a: "No. The beach at Gibson Steps faces directly into the open Southern Ocean with no shelter from the bay's geometry. Strong rips and unpredictable swell make it lethal for swimming. Walk on the wet sand, photograph the limestone stacks from below, and stay out of the water.",
+  },
+  {
+    q: "What's the best time to visit Gibson Steps?",
+    a: "Low tide for the most beach exposed (check tide times before you go). Late afternoon for the warm light hitting the seaward face of the limestone cliffs and stacks. Sunrise also works for soft pink light but the cliffs are in shadow. Avoid mid-day — overhead light flattens the limestone colour.",
+  },
+  {
+    q: "How long do you spend at Gibson Steps?",
+    a: "Allow 30 minutes minimum: 5 minutes down the stairs, 15 minutes on the beach, 5 minutes back up, plus parking and walking time. For photography, plan an hour — particularly if you're shooting at low tide when more sand is exposed.",
+  },
+  {
+    q: "Are Gibson Steps wheelchair accessible?",
+    a: "The cliff-top viewpoint (a short paved path from the car park) is step-free and accessible. The 86-step descent to the beach is not. Visitors with mobility needs can still see the two limestone sea stacks from the cliff-top view, which is a strong photographic angle in itself.",
+  },
+  {
+    q: "Are Gibson Steps free to visit?",
+    a: "Yes. Free entry, free parking, no booking required. The site is part of Port Campbell National Park and is open 24 hours. There are no facilities at Gibson Steps — toilets and food are at the Twelve Apostles main car park 2 km east.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Gibson Steps",
+    description:
+      "Wooden staircase cut into the cliff for beach access beneath the Twelve Apostles, in Port Campbell National Park along the Great Ocean Road.",
+    url: new URL("/gibson-steps/", SITE.url).toString(),
+    image: new URL("/images/gibson-steps-staircase-cliff.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.6566, longitude: 143.1334 },
+    address: { "@type": "PostalAddress", addressLocality: "Princetown", addressRegion: "VIC", addressCountry: "AU" },
+    isAccessibleForFree: true,
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/gibson-steps/" ogImage="/images/gibson-steps-staircase-cliff.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Apostles beach access"
+    heading="Gibson Steps"
+    sub="Eighty-six wooden steps cut into a 70-metre limestone cliff — the only place along the Twelve Apostles stretch where you can stand on the beach beneath the stacks."
+    image="/images/gibson-steps-staircase-cliff.webp"
+    imageAlt="Wooden staircase descending limestone cliff to beach at Gibson Steps, Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Gibson Steps" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">86 steps</div><div class="text-small text-mist mt-1">To the beach</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2 km</div><div class="text-small text-mist mt-1">East of Twelve Apostles</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2 stacks</div><div class="text-small text-mist mt-1">Visible from beach</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Entry, parking, beach</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">The only place to walk among the giants</h2>
+      <p>
+        For a 12-kilometre stretch along the Shipwreck Coast, the limestone cliffs of the Port Campbell National Park drop straight to the Southern Ocean — sheer 60 to 90-metre walls with no beach access at all. The single exception is Gibson Steps, where a wooden staircase has been cut into the cliff to bring you down to a small wedge of sand at the base of two limestone sea stacks. It's the only place on the Twelve Apostles stretch where you can stand on the beach beneath the towers, look up, and feel their actual scale.
+      </p>
+      <p>
+        The two stacks visible from Gibson Steps are sometimes called Gog and Magog, after the giants of biblical legend — though the names are informal and not signed at the site. They're the easternmost of the limestone formations along this stretch, separated from the famous <a href="/twelve-apostles/">Twelve Apostles cluster</a> by a few hundred metres of cliff. From the beach, the stacks tower above you. From the cliff-top above, they look almost ordinary. The descent matters.
+      </p>
+      <p>
+        Gibson Steps is named for Hugh Gibson, a 19th-century settler who carved the original steps into the cliff to access the beach for his cattle. The current wooden staircase replaces those original cliff-cuts and is maintained by Parks Victoria. The whole site is free and open 24 hours, with a small dedicated car park just off the Great Ocean Road.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/gibson-steps-beach-view-cliffs.webp"
+      alt="View from Gibson Steps beach looking up at limestone cliffs and sea stacks"
+      caption="Looking up from the beach at the base of Gibson Steps. The two limestone sea stacks tower out of frame to the left."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">The descent, the beach, the climb back</h2>
+        <p>
+          Park at the Gibson Steps car park (signposted, ~30 spaces, free). From the car park, a short paved path leads to the cliff-top viewpoint — many travellers stop here, photograph the stacks from above, and turn back. Don't. The view from the beach is dramatically stronger.
+        </p>
+        <p>
+          The wooden staircase begins at the cliff-top platform. Eighty-six steps drop you down a sheer cliff face. Hold the handrail; the descent is steep. The wood gets slippery in wet weather — wear closed shoes with grip.
+        </p>
+        <p>
+          At the bottom, the staircase opens onto a wedge of sand at the base of the cliff. The two limestone stacks rise from the surf 50–80 metres away. Walk along the wet sand toward them. Stay well back from the water — the swell can pulse unpredictably even on calm days, and the rips at the cliff edges are strong.
+        </p>
+        <p>
+          Plan your timing around the tide. At high tide, much of the beach disappears under the surf, and the area you can safely walk shrinks to a narrow strip near the staircase. At low tide, you can walk a longer stretch toward the stacks and photograph from angles that aren't possible the rest of the day.
+        </p>
+        <p>
+          The climb back up takes most people 3–5 minutes. Pause at the top of the stairs to catch your breath and look back — the descent makes the cliff scale feel real in a way the cliff-top view alone doesn't communicate.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Great Ocean Rd, Princetown VIC 3269</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">24 hours, free entry</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, ~30 spaces</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best time</dt><dd class="text-mist">Low tide + late afternoon</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Stairs</dt><dd class="text-mist">86 wooden steps each way</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Toilets</dt><dd class="text-mist">No — at Twelve Apostles 2 km west</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Swimming</dt><dd class="text-mist">Not safe under any condition</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Photography</span>
+      <h2 class="text-h2 mt-3">The strongest shots from this spot</h2>
+      <p>
+        Gibson Steps is the photographer's contrarian pick along the Apostles stretch. Almost every other lookout on the Shipwreck Coast looks down at the formations from above; Gibson Steps lets you shoot from below.
+      </p>
+      <ul>
+        <li><strong>Wide vertical from the beach</strong> — 24mm lens, looking up at one of the stacks with the cliff filling the right edge. The vertical compression makes the stacks feel impossibly tall.</li>
+        <li><strong>Wet sand foreground</strong> — at low tide, use the receding wet-sand patterns as leading lines pointing toward the stacks. Long exposure (1–2 seconds) smooths the sand and adds motion.</li>
+        <li><strong>Cliff staircase</strong> — looking up at the staircase from the beach, with the cliff towering above. A strong human-scale composition.</li>
+        <li><strong>Cliff-top reverse</strong> — from the cliff-top platform, looking down toward the beach with figures on the sand for scale.</li>
+        <li><strong>Blue hour</strong> — 15 minutes after sunset, the limestone glows in residual warm light against a deep cobalt sky. Bring a tripod.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Pair Gibson Steps with the Apostles</h2>
+        <p class="prose-content text-foam/90">
+          The classic afternoon plan is Gibson Steps → Twelve Apostles for sunset → Loch Ard Gorge in the morning. All three stops are within a 4 km stretch.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/twelve-apostles/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Twelve Apostles</h3>
+          <p class="mt-3 text-foam/85 text-small">2 km west. The signature stop. Sunset is the move — arrive 90 min before.</p>
+        </a>
+        <a href="/loch-ard-gorge/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Loch Ard Gorge</h3>
+          <p class="mt-3 text-foam/85 text-small">6 km west. Turquoise cove, beach access, the 1878 shipwreck story.</p>
+        </a>
+        <a href="/towns/port-campbell/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Port Campbell</h3>
+          <p class="mt-3 text-foam/85 text-small">Closest town. Stay there for sunset + sunrise on consecutive days.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Gibson Steps FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Build the descent into your Apostles afternoon</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/attractions/" class="btn-secondary">All attractions</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

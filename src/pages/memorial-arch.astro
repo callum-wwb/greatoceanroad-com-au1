@@ -1,0 +1,212 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Memorial Arch: Eastern View Photo Stop & Road History";
+const description =
+  "Memorial Arch at Eastern View — the wooden gateway marking the start of the Great Ocean Road. Photo tips and visit planning notes.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is the Memorial Arch?",
+    a: "The Memorial Arch sits at Eastern View, between Aireys Inlet and Lorne, on the Great Ocean Road. The arch spans the highway and is signposted from both directions. There's a free car park immediately on the ocean side with picnic tables and the official memorial plaque.",
+  },
+  {
+    q: "What does the Memorial Arch commemorate?",
+    a: "The arch is a WWI memorial. It commemorates the approximately 3,000 returned servicemen who built the Great Ocean Road by hand between 1919 and 1932 as a tribute to their comrades killed in the war. The original arch was built in 1939; the current version is a 1973 replacement (the 1939 arch was destroyed in the 1983 Ash Wednesday bushfires) with subsequent restorations.",
+  },
+  {
+    q: "Is the Great Ocean Road actually a war memorial?",
+    a: "Yes — and it's the world's largest. The full 243 km of road is dedicated to Australian servicemen who died in WWI. Construction was funded partly by public donations and partly by tolls; the labour was done by returned soldiers using mostly hand tools. The memorial dimension is important historical context, not a marketing line.",
+  },
+  {
+    q: "Is the Memorial Arch worth stopping at?",
+    a: "Yes, but briefly — 10 to 15 minutes. The arch itself is a 60-second photo, the memorial plaque takes 2 minutes to read, and there's a small interpretation board on the road's history. Combine it with a coffee stop in Aireys Inlet (4 km north) or Lorne (12 km south).",
+  },
+  {
+    q: "When is the best time to photograph the Memorial Arch?",
+    a: "Late afternoon, with the sun behind you (looking west) lights the arch face warmly and avoids the harsh contrast of overhead sun on the dark wood. Sunrise also works but the arch is in shadow; you'd be shooting silhouette against the light. Avoid midday — the arch has heavy shadows that flatten the form.",
+  },
+  {
+    q: "Can you walk through the Memorial Arch?",
+    a: "The arch spans the highway itself, so you can drive through it but not safely walk through it — the Great Ocean Road is a busy two-lane highway with no pedestrian crossings here. Stay on the ocean-side car park and shoot from the pull-off; there's a clear, safe vantage that captures the full arch.",
+  },
+  {
+    q: "Is there a second Memorial Arch?",
+    a: "Yes — a smaller commemorative arch sits at the western end of the road near Allansford. It's lower-key and rarely photographed. The main Memorial Arch at Eastern View is the famous one and the de facto symbolic gateway to the road.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Memorial Arch (Great Ocean Road)",
+    description:
+      "Wooden archway at Eastern View commemorating the WWI servicemen who built the Great Ocean Road. The de facto gateway to Australia's most spectacular coastal drive.",
+    url: new URL("/memorial-arch/", SITE.url).toString(),
+    image: new URL("/images/memorial-arch-eastern-view-great-ocean-road.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.4866, longitude: 144.0883 },
+    address: { "@type": "PostalAddress", addressLocality: "Eastern View", addressRegion: "VIC", addressCountry: "AU" },
+    isAccessibleForFree: true,
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/memorial-arch/" ogImage="/images/memorial-arch-eastern-view-great-ocean-road.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Photo stop"
+    heading="The Memorial Arch"
+    sub="The wooden gateway at Eastern View where every Great Ocean Road trip officially begins — and the under-told story of who built the road, and why."
+    image="/images/memorial-arch-eastern-view-great-ocean-road.webp"
+    imageAlt="Memorial Arch at Eastern View marking the start of the Great Ocean Road"
+    primaryCta={{ label: "Plan your road trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Memorial Arch" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3,000</div><div class="text-small text-mist mt-1">Servicemen built the road</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1919–32</div><div class="text-small text-mist mt-1">Construction years</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">243 km</div><div class="text-small text-mist mt-1">Memorial road length</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Parking + viewing</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why it matters</span>
+      <h2 class="text-h2 mt-3">The world's largest war memorial doubles as a coastal road</h2>
+      <p>
+        Most travellers think of the Great Ocean Road as a tourist attraction. It is — but it was built as a war memorial first, and a road second. After WWI ended in 1918, the Australian government faced two simultaneous problems: returning servicemen needed work, and remote coastal communities along Victoria's south-west had no reliable land link to Geelong or Melbourne. The plan was to combine both: employ the returned men to build a coastal highway, and dedicate the road to the comrades they had lost.
+      </p>
+      <p>
+        Roughly 3,000 men worked on the road over thirteen years between 1919 and 1932. Tools were primitive — picks, shovels, wheelbarrows, occasional dynamite. Living conditions were rough; workers slept in canvas tents along the cliff edge, often in driving rain. The work was paid but slow: the survey alone took two years, and the most challenging section between Lorne and Apollo Bay required carving the road into sheer cliff face by hand.
+      </p>
+      <p>
+        The Memorial Arch at Eastern View marks the symbolic start of that road. The plaque alongside reads, in part: "This Great Ocean Road, built by returned soldiers in memory of their comrades who paid the supreme sacrifice in the Great War." It's the only place on the entire route where the memorial purpose is made explicit. Read it before you drive on.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/memorial-arch-eastern-view-great-ocean-road.webp"
+      alt="Memorial Arch at Eastern View marking the start of the Great Ocean Road"
+      caption="The Memorial Arch at Eastern View, with the road sweeping under it into the Surf Coast cliffs beyond."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Three arches in one place</span>
+      <h2 class="text-h2 mt-3">A short history of the arch itself</h2>
+      <p>
+        The arch you see today is the third structure on this site. The original was completed in 1939, seven years after the road itself opened, as a permanent dedication. That arch stood for forty-four years until the catastrophic Ash Wednesday bushfires of February 1983, which raced across the Otway Ranges and incinerated almost everything in their path along this stretch of coast.
+      </p>
+      <p>
+        The replacement arch was raised the same year and stood for nearly two decades before deterioration and a 2006 truck strike forced another rebuild. The current arch is essentially a faithful reconstruction of the 1939 design — heavy timber posts, a horizontal beam carrying the inscription, and the simple silhouette that has appeared in millions of road-trip photographs.
+      </p>
+      <p>
+        The strikes and fires haven't been the only test. In 2019, vandals scrawled graffiti across the arch's beam and Parks Victoria had to undertake a restoration. The local community rallies around the arch fast — it's not just a tourist site, it's regarded by many Victorians as a meaningful war memorial that happens to be on a tourist road.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">Park, photograph, read, drive on</h2>
+        <p>
+          The arch sits at Eastern View on the Great Ocean Road, between Aireys Inlet and Lorne. Approaching from the east (Torquay direction), it appears around a bend with the ocean on your left — slow down before you reach it because the car park entry is immediately past the arch.
+        </p>
+        <p>
+          Park on the ocean-side pull-off. There's room for about 25 cars and a couple of coach bays. The car park has picnic tables, a memorial plaque, and a small interpretation board that's worth the two-minute read for the historical context. Toilets are not provided here — the closest are 4 km north in Aireys Inlet.
+        </p>
+        <p>
+          For photography, the strongest angle is from the car park looking back at the arch with the road sweeping under it. Get low — about waist height — to emphasise the road perspective. A 24mm to 35mm lens captures the full arch with the highway leading the eye through. Avoid midday; mid-afternoon to late-afternoon (3–5pm in summer, 2–4pm in winter) gives the warmest light on the timber.
+        </p>
+        <p>
+          Don't try to walk through the arch. The Great Ocean Road is a busy two-lane highway with no pedestrian crossing here, and visibility around the bend is poor in both directions. Stay in the car park; the photo from there is the better composition anyway.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Great Ocean Rd, Eastern View VIC 3231</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">24 hours, free</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Visit length</dt><dd class="text-mist">10–15 minutes</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, ~25 spaces</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Toilets</dt><dd class="text-mist">Not on-site (Aireys Inlet 4km)</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best light</dt><dd class="text-mist">Mid- to late-afternoon</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">What's nearby</h2>
+        <p class="prose-content text-foam/90">
+          The Memorial Arch is in the middle of the Surf Coast leg. Within 15 minutes' drive in either direction:
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/aireys-inlet/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Aireys Inlet</h3>
+          <p class="mt-3 text-foam/85 text-small">4 km north. Coffee, the Split Point Lighthouse, the cliff-top walk, and a quieter alternative to Lorne.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Aireys Inlet guide →</span>
+        </a>
+        <a href="/split-point-lighthouse/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Split Point Lighthouse</h3>
+          <p class="mt-3 text-foam/85 text-small">5 km north. 1891 lighthouse on the Aireys headland — climb the tower, walk the path, find Round the Twist locations.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Lighthouse guide →</span>
+        </a>
+        <a href="/towns/lorne/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Lorne</h3>
+          <p class="mt-3 text-foam/85 text-small">12 km south. Seaside resort town, the pier, Erskine Falls in the hills behind, and the best café strip on the road.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Lorne guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Memorial Arch FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">The arch is just the beginning</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        From here it's 230 kilometres of cliff bends, surf towns, koalas and limestone giants. Plan it properly with the 3-day classic.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/" class="btn-secondary">Back to overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

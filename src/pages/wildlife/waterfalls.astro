@@ -1,0 +1,303 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Waterfalls: 8 Otway Falls Mapped";
+const description =
+  "Eight Otway waterfalls off the Great Ocean Road — Erskine, Triplet, Beauchamp, Hopetoun, Sheoak — with track length, season. Find the best places to eat.";
+
+const FALLS = [
+  {
+    name: "Erskine Falls",
+    height: "30 m",
+    location: "10 min from Lorne",
+    walkLength: "Lookout: 5 min · Base: 30 min",
+    difficulty: "Lookout: Easy · Base: Moderate (250 steps)",
+    bestSeason: "Year-round, peak after rain",
+    description: "The Otways' most famous fall. Drops 30 m in a single fern-fringed plunge. The base track is a hard-knee return up 250 steps but worth it for the photograph from below.",
+    image: "/images/erskine-falls-otway-rainforest.webp",
+    coordinates: "-38.4979, 143.9275",
+    tip: "Visit early — by 10 am the carpark fills with bus tours.",
+  },
+  {
+    name: "Triplet Falls",
+    height: "20 m × 3",
+    location: "Beech Forest road, 25 min from Apollo Bay",
+    walkLength: "2 km loop · 45 min",
+    difficulty: "Easy boardwalk",
+    bestSeason: "Year-round",
+    description: "Three drops cascading through dense rainforest, viewed from a series of timber boardwalk lookouts. The walk itself winds through old-growth myrtle beech and sassafras — the best Otway forest experience compressed into 45 minutes.",
+    image: "/images/great-otway-national-park-rainforest.webp",
+    coordinates: "-38.6705, 143.4901",
+    tip: "Fern-canopy walking — wonderful in any weather.",
+  },
+  {
+    name: "Beauchamp Falls",
+    height: "20 m",
+    location: "Beech Forest area, near Triplet Falls",
+    walkLength: "1 km return · 30–45 min",
+    difficulty: "Moderate (steep return)",
+    bestSeason: "Best Apr–Nov; lower flow Dec–Mar",
+    description: "Dramatic single-plunge fall in dense rainforest. Quieter than Triplet — most travellers skip it. The track descends sharply to the viewing platform; the climb back is the workout.",
+    image: "/images/great-otway-national-park-rainforest.webp",
+    coordinates: "-38.6688, 143.4732",
+    tip: "Combine with Triplet Falls for a strong half-day Otway day.",
+  },
+  {
+    name: "Hopetoun Falls",
+    height: "30 m",
+    location: "Beech Forest, near Aire Crossing",
+    walkLength: "1 km return · 30 min",
+    difficulty: "Moderate (steep steps to base)",
+    bestSeason: "Year-round, peak after rain",
+    description: "Wide curtain of water dropping into the Aire River gorge. The base platform is the photograph — full ferns, mossy rocks, the whole forest theatre. Less crowded than Erskine.",
+    image: "/images/erskine-falls-otway-rainforest.webp",
+    coordinates: "-38.6665, 143.4869",
+    tip: "Phone reception drops out — pre-load the directions.",
+  },
+  {
+    name: "Stevensons Falls",
+    height: "10 m × tiered",
+    location: "Forrest area",
+    walkLength: "1 km return · 25 min",
+    difficulty: "Easy",
+    bestSeason: "Year-round",
+    description: "Multi-tiered cascade rather than a single plunge. Family-friendly walk with no significant elevation change. Often paired with the Otway Hardwoods walk.",
+    image: "/images/great-otway-national-park-rainforest.webp",
+    coordinates: "-38.5471, 143.7196",
+    tip: "Best Otway falls for young children — flat track, low-effort.",
+  },
+  {
+    name: "Sheoak Falls",
+    height: "15 m",
+    location: "Lorne, 5 min south of town",
+    walkLength: "1.5 km return from Sheoak Picnic Area · 40 min",
+    difficulty: "Easy",
+    bestSeason: "Apr–Nov; almost dry Dec–Mar",
+    description: "Closest waterfall to Lorne. Gentle riverside walk through a fern gully. Flow drops noticeably in summer; visit after autumn or winter rain for the strongest version.",
+    image: "/images/erskine-falls-otway-rainforest.webp",
+    coordinates: "-38.5629, 143.9759",
+    tip: "Easy add-on if you're already in Lorne — combine with Lorne foreshore.",
+  },
+  {
+    name: "Phantom Falls",
+    height: "12 m",
+    location: "Garvey Track, near Lorne",
+    walkLength: "5 km return · 1.5 h",
+    difficulty: "Moderate",
+    bestSeason: "Apr–Nov",
+    description: "Off the standard tourist route. The walk in is the experience — through dense Otway hardwood and ferny gullies. Phantom is small but the trail is strong.",
+    image: "/images/great-otway-national-park-rainforest.webp",
+    coordinates: "-38.5541, 143.9472",
+    tip: "Wear proper boots — the track gets muddy after rain.",
+  },
+  {
+    name: "Cumberland Falls",
+    height: "15 m",
+    location: "Cumberland River, between Lorne and Apollo Bay",
+    walkLength: "5 km return · 1.5 h",
+    difficulty: "Moderate",
+    bestSeason: "Apr–Nov",
+    description: "River-walk approach with multiple swimming-hole stops along the way. The fall itself is modest; the walking experience makes the trip. Quiet — most tourists never make it here.",
+    image: "/images/erskine-falls-otway-rainforest.webp",
+    coordinates: "-38.6168, 143.9068",
+    tip: "Pack swimmers in summer — the river holes are cool and clean.",
+  },
+];
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best waterfall on the Great Ocean Road?",
+    a: "Erskine Falls is the most famous and most photographed — 30 metres of single-plunge water in a fern-lined gorge, just 10 minutes from Lorne. For the strongest forest experience around a waterfall, Triplet Falls in Beech Forest is the better choice — three cascades and a 45-minute boardwalk loop through old-growth Otway rainforest. Both deserve a visit on a 2+ day Great Ocean Road trip.",
+  },
+  {
+    q: "When is the best time to visit Great Ocean Road waterfalls?",
+    a: "April to November — when the Otway forests are wettest and the falls are at peak flow. Some falls (Sheoak, Cumberland, Phantom) drop noticeably in summer and can be near-dry by February. The most reliable year-round falls are Erskine, Hopetoun and Triplet, which run strongly even in dry summers due to larger upstream catchments. Visit early morning to avoid bus tours at Erskine.",
+  },
+  {
+    q: "How long does it take to see Great Ocean Road waterfalls?",
+    a: "A quick lookout-only visit to Erskine Falls takes about 30 minutes including the drive from Lorne. The full base-of-falls walk adds 45 minutes. A waterfall day-trip — combining Erskine, Triplet and Hopetoun — needs 4–5 hours including driving. Adding waterfalls to the standard 3-day Great Ocean Road itinerary is best done as a dedicated half or full day rather than squeezing them between coastal stops.",
+  },
+  {
+    q: "Are Great Ocean Road waterfalls free?",
+    a: "Yes — all waterfalls in Great Otway National Park are free to visit. There's no entrance fee, no car park fee, no walk fee. Public toilets are available at the major falls (Erskine, Triplet, Hopetoun) and at picnic areas like Sheoak. There's no booking required for any waterfall walk.",
+  },
+  {
+    q: "Can you swim at Great Ocean Road waterfalls?",
+    a: "Officially no — Parks Victoria signage discourages swimming in the falls' plunge pools because of submerged debris and unstable rocks. Some fall pools are commonly used as swimming holes anyway (Cumberland River, Stevensons), but the official falls (Erskine, Hopetoun, Triplet, Beauchamp) are not safe for swimming. The Cumberland River walk has separate, safer swimming holes upstream of the fall itself.",
+  },
+  {
+    q: "Are Great Ocean Road waterfalls dog-friendly?",
+    a: "No. All eight waterfalls listed here sit within Great Otway National Park, where dogs (other than registered assistance dogs) are not permitted. There are no leashed exceptions. For dog-friendly water features in the region, look outside the national park to private forest reserves or river walks — the Aire River estuary has a leashed walk at the river mouth, for example.",
+  },
+  {
+    q: "What should I wear for Great Ocean Road waterfall walks?",
+    a: "Sturdy shoes with grip — most tracks have wet rocks and steps. Long pants help with leeches in wet months (April–October). A light waterproof jacket for surprise rain in the forest. Carry water and snacks. Don't bring a tripod expecting much space — viewing platforms are tight at popular falls. If you're doing multiple falls in one day, bring spare socks; tracks are muddy after rain.",
+  },
+  {
+    q: "Can you visit Great Ocean Road waterfalls in winter?",
+    a: "Yes — winter is actually the best time. Falls are at peak flow after winter rain, the forests are at their lushest, and the falls are quietest (few bus tours in winter). The downsides are short daylight, slippery tracks, and the chance of trail closures after major storms. Check Parks Victoria before driving in. Bring waterproofs and warm layers — the Otways are 5–8°C cooler than the coast.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: new URL("/wildlife/waterfalls/", SITE.url).toString(),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/wildlife/waterfalls/" schema={schema} bareTop>
+  <Hero
+    eyebrow="Wildlife · Otway waterfalls"
+    heading="Great Ocean Road waterfalls"
+    sub="Eight Otway falls within easy reach of the coast — from the headline Erskine to the quiet Cumberland River trail. Walking lengths, seasons, and which to skip in summer."
+    image="/images/erskine-falls-otway-rainforest.webp"
+    imageAlt="Erskine Falls plunging through Otway rainforest near Lorne"
+    primaryCta={{ label: "See all 8 falls", href: "#falls" }}
+    secondaryCta={{ label: "Otways guide", href: "/great-otway-national-park/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Wildlife", href: "/wildlife/" },
+    { label: "Waterfalls" },
+  ]} />
+
+  {/* Why visit */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why an Otway waterfall day</span>
+      <h2 class="text-h2 mt-3">The freshwater half of the Great Ocean Road</h2>
+      <p>
+        The headline of the road is the coast — the Twelve Apostles, Loch Ard Gorge, the Surf Coast beaches. But inland from Lorne and Apollo Bay, the Otway Ranges hold something just as striking: temperate rainforest with old-growth myrtle beech, towering mountain ash, fern gullies, and a string of waterfalls falling between them.
+      </p>
+      <p>
+        This is the freshwater half of the Great Ocean Road, and the region's most underrated experience. Most visitors do one quick stop at Erskine Falls and move on. Anyone with a half-day to spare should consider a dedicated Otway loop — Erskine in the morning, Triplet and Hopetoun mid-day, lunch at the Forrest Brewery, and back to the coast for sunset.
+      </p>
+      <p>
+        Best season is autumn (April–May) and winter (June–August) when flow is highest. By late summer (February–March) the smaller falls drop to a trickle while the major ones (Erskine, Triplet, Hopetoun) keep running strongly. Plan accordingly.
+      </p>
+    </div>
+  </section>
+
+  {/* Falls grid */}
+  <section id="falls" class="section bg-sand/40 scroll-mt-24">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Eight Otway falls</span>
+        <h2 class="text-h2 mt-3">From the famous to the forgotten</h2>
+        <p class="text-h5 text-mist mt-4">
+          Each entry covers walk length, difficulty, season and a visiting tip. Tap the title to flag the must-do for your trip.
+        </p>
+      </div>
+
+      <div class="mt-14 space-y-10">
+        {FALLS.map((f, i) => (
+          <article class="card overflow-hidden">
+            <div class={`grid lg:grid-cols-12 gap-0 ${i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+              <div class="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto min-h-[280px]">
+                <img src={f.image} alt={`${f.name} waterfall in the Otway forest`} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/60 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5">
+                  <h3 class="text-foam text-h3 font-display font-extrabold leading-tight">{f.name}</h3>
+                  <p class="text-foam/85 text-small mt-1">{f.height} · {f.location}</p>
+                </div>
+              </div>
+              <div class="lg:col-span-7 p-6 md:p-8">
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="chip">⏱ {f.walkLength}</span>
+                  <span class="chip">{f.difficulty}</span>
+                  <span class="chip-cliff">{f.bestSeason}</span>
+                </div>
+                <p class="text-body text-kelp">{f.description}</p>
+                <div class="mt-5 pt-5 border-t border-surf">
+                  <h4 class="text-small font-semibold uppercase tracking-[0.18em] text-cliff-500 mb-1.5">Tip</h4>
+                  <p class="text-small text-kelp">{f.tip}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/great-otway-national-park-rainforest.webp"
+      alt="Old-growth Otway rainforest with ferns and mountain ash"
+      caption="Old-growth myrtle beech and mountain ash inside Great Otway National Park — the forest you walk through to reach most of these waterfalls."
+    />
+  </section>
+
+  {/* Half-day planner */}
+  <section class="section">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Half-day Otway loop</span>
+        <h2 class="text-h2 mt-3">A practical waterfall plan from Apollo Bay</h2>
+        <p>
+          Apollo Bay is the best base for a waterfall day because it sits at the foot of the Otways with quick access to the Beech Forest area inland. The standard half-day loop:
+        </p>
+        <ol>
+          <li><strong>9:00 am</strong> — Apollo Bay → Erskine Falls (1 hour drive). Walk to lookout, then base-of-falls (45 min total).</li>
+          <li><strong>11:00 am</strong> — Drive Erskine → Beech Forest area (45 min). Triplet Falls boardwalk loop (45 min).</li>
+          <li><strong>12:30 pm</strong> — Hopetoun Falls quick visit (30 min) — only 5 minutes from Triplet.</li>
+          <li><strong>1:30 pm</strong> — Lunch at Forrest Brewing Company (15 min back from Beech Forest). Pub menu, beer garden.</li>
+          <li><strong>3:30 pm</strong> — Return to Apollo Bay (1.25 hours via Lavers Hill).</li>
+        </ol>
+        <p>
+          That's the strongest waterfall trio in 6.5 hours — perfect for a Day 2 of a 4-day Great Ocean Road trip.
+        </p>
+      </div>
+      <aside class="rounded-3xl bg-otway-400/10 ring-1 ring-otway-400/20 p-7 lg:sticky lg:top-28">
+        <span class="eyebrow text-otway-500">Pair-with</span>
+        <h3 class="text-h4 text-ocean-700 mt-2">Strong combinations</h3>
+        <ul class="mt-5 space-y-3 text-body text-kelp">
+          <li><strong class="text-ocean-700">Otway Fly Treetop Walk</strong> — same area as Triplet Falls. Add 1.5 hours.</li>
+          <li><strong class="text-ocean-700">Cape Otway Lightstation</strong> — return route from Beech Forest. Adds 2 hours.</li>
+          <li><strong class="text-ocean-700">Maits Rest rainforest walk</strong> — short Otway forest loop on the way back. 30 min.</li>
+          <li><strong class="text-ocean-700">Forrest Brewing</strong> — lunch stop. Try the Otway Pale Ale.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Otway waterfalls FAQs</h2>
+      <FAQAccordion items={FAQS} schema={false} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan your Otway day</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/great-otway-national-park/" class="btn-primary">Otway national park guide</a>
+        <a href="/towns/apollo-bay/" class="btn-secondary">Apollo Bay base</a>
+        <a href="/itineraries/4-day/" class="btn-secondary">4-day itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

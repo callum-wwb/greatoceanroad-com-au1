@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Family Accommodation: Caravans & Resorts";
+const description =
+  "Family Great Ocean Road accommodation — caravan parks with kids’ facilities, resorts and holiday houses. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best Great Ocean Road accommodation for families?",
+    a: "Anglesea Family Caravan Park (the family standout — direct beach, large playground), Apollo Bay Holiday Park (Otway gateway with family cabins), Mantra Lorne (full beachfront resort), Peppers The Sands Torquay (family resort with kids' club), Lady Bay Resort Warrnambool (apartment-style for families). Each suits different ages and trip styles.",
+  },
+  {
+    q: "Are there family caravan parks with cabins on the Great Ocean Road?",
+    a: "Yes — every major town has at least one foreshore caravan park with cabin range from basic to deluxe family. Anglesea Family Caravan Park and Apollo Bay Holiday Park are the standouts; Lorne Foreshore Caravan Park is the largest system; Surfside Holiday Park (Warrnambool) and East Beach Caravan Park (Port Fairy) are the western-end equivalents.",
+  },
+  {
+    q: "How much does family accommodation cost?",
+    a: "Caravan park cabins: AU$170-380/night (basic to deluxe family cabin). Mid-range hotel family rooms: AU$220-420/night. Premium family resorts (Mantra Lorne, Peppers The Sands): AU$320-700/night. Multi-bedroom holiday rentals work out cheaper per person for families of 4+: AU$240-600/night for 2-4 BR.",
+  },
+  {
+    q: "Where should families stay on a 3-day trip?",
+    a: "For families with young kids: Apollo Bay night 1 (food + beach + Otway access), Port Campbell or Princetown night 2 (Twelve Apostles proximity). For families with older kids: Lorne or Torquay night 1, Apollo Bay or Port Campbell night 2. Anglesea is the family-friendliest single-night base if you only have one night.",
+  },
+  {
+    q: "Are there resort hotels with kids' clubs?",
+    a: "Peppers The Sands Torquay has a kids' club during peak holiday periods. Mantra Lorne has family-focused activities and direct beach access (no formal kids' club but plenty of kid-engaging amenities). Otherwise, the road has fewer 'kids' club' style resorts than tropical destinations — most family stays focus on outdoor activity rather than scheduled programs.",
+  },
+  {
+    q: "Can you find multi-bedroom family rentals?",
+    a: "Yes — every major town has 3-5 bedroom holiday rentals on the side streets. Search Stayz and Airbnb. Best value for families of 4+: typically AU$280-600/night for a 3BR house with kitchen, yard, and parking. The cost per person works out lower than equivalent multiple hotel rooms.",
+  },
+  {
+    q: "What family-friendly amenities should I look for?",
+    a: "Direct beach access (saves time and energy with kids). Playground on-site or within walking distance. Kitchen for self-catering (kids' meals are easier when you control the menu). Outdoor space (yards, decks). Pool or play area. Cot/highchair availability. Many family caravan parks tick every box; many hotels miss several.",
+  },
+  {
+    q: "Are dogs allowed at family accommodation?",
+    a: "Often. Most caravan parks have dog-friendly camp sites and a portion of dog-friendly cabins. Many family holiday rentals allow pets — filter for 'pets allowed' on Airbnb and Stayz. Most family resorts (Mantra Lorne, Peppers The Sands) typically don't accept pets. For families with pets, caravan parks and holiday rentals are the practical choices.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Great Ocean Road Family Accommodation",
+    description: "Family accommodation guide — caravan parks, family resorts, multi-bedroom apartments, family beach houses.",
+    url: new URL("/accommodation/family/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/accommodation/family/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Family stays"
+    heading="Family Great Ocean Road accommodation"
+    sub="Caravan parks with playgrounds, beachfront resorts with kids' facilities, multi-bedroom holiday rentals — every family-focused option ranked by trip type."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "All accommodation", href: "/accommodation/" }}
+    secondaryCta={{ label: "Family itinerary", href: "/itineraries/3-day/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Accommodation", href: "/accommodation/" },
+    { label: "Family" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Family-first thinking</span>
+      <h2 class="text-h2 mt-3">What makes accommodation actually family-friendly</h2>
+      <p>
+        Most accommodation along the Great Ocean Road claims to be family-friendly. Few are genuinely set up for families with young kids in the way that matters: direct beach access (saves energy with kids), playground on-site or within walking distance, kitchens for self-catering, outdoor space, and proximity to kid-engaging activities.
+      </p>
+      <p>
+        Family caravan parks tick every box and are the genuine family standout on the road. Beyond caravan parks, family resorts (Mantra Lorne, Peppers The Sands), apartment-style hotels with kitchens, and multi-bedroom holiday rentals are the alternatives that work for families.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">The family shortlist</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top family pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Anglesea Family Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Anglesea · Foreshore</p>
+          <p class="mt-4">Direct beach access, large playground, family-friendly atmosphere. Cabins from basic to deluxe family. The benchmark for family caravan stays on the entire Great Ocean Road.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45-95, cabins from AU$170.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Apollo Bay Holiday Park</h3>
+          <p class="text-small text-mist mt-1">Apollo Bay · Family caravan</p>
+          <p class="mt-4">Foreshore caravan park with full range of cabins, camp kitchen, playground. Apollo Bay's strongest family option with Otway access for day trips.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45-95, cabins from AU$170.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Mantra Lorne</h3>
+          <p class="text-small text-mist mt-1">Lorne · Beachfront resort</p>
+          <p class="mt-4">100-acre beachfront resort with multiple pools, family rooms and apartments, restaurants, direct beach access. Family-focused amenities throughout.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Peppers The Sands</h3>
+          <p class="text-small text-mist mt-1">Torquay · Family resort</p>
+          <p class="mt-4">Beachfront resort with kids' club during peak periods, multiple pools, family rooms and apartments. The most kids'-club-style resort on the road.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lady Bay Resort Warrnambool</h3>
+          <p class="text-small text-mist mt-1">Warrnambool · Apartments</p>
+          <p class="mt-4">1- and 2-bedroom apartments with full kitchens on the foreshore. Family-friendly. Whale season makes Warrnambool a winter family option.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Multi-bedroom holiday rentals</h3>
+          <p class="text-small text-mist mt-1">All major towns</p>
+          <p class="mt-4">3-5 bedroom houses on residential streets across every major town. Full kitchens, yards, parking. Best value per person for families of 4+ on multi-night stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night for 2BR; AU$500+ for 4BR.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Family accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a family-focused 3-day road trip</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/accommodation/" class="btn-secondary">All accommodation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

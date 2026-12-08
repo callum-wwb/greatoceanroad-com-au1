@@ -1,0 +1,179 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Day Tours from Melbourne: Compared";
+const description =
+  "Great Ocean Road day tours from Melbourne — coach vs small-group vs private, prices, what. Compare and book tours online.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How much does a Great Ocean Road day tour from Melbourne cost?",
+    a: "Coach tours: AU$120-180 per person (large coach, 30-50 passengers). Small-group tours: AU$200-320 per person (12-22 passengers, often includes lunch). Private day tours: AU$1,500-3,500 for the day (suits 2-6 people). Helicopter scenic flights are an add-on, not a replacement (AU$165 for 15 minutes from the Twelve Apostles helipad).",
+  },
+  {
+    q: "What time do Great Ocean Road day tours leave Melbourne?",
+    a: "Most operators pick up between 6:30am and 7:30am from Melbourne CBD hotels. Earlier pickups in summer to give more time at the Twelve Apostles. Tours return to Melbourne around 8-10pm. Total tour day is 13-15 hours including travel — long but necessary for the 600 km return distance.",
+  },
+  {
+    q: "What's included in a Great Ocean Road day tour?",
+    a: "Standard inclusions: hotel pickup and drop-off, return transport, guide commentary, photo stops at major attractions. Lunch is included on small-group tours but typically not on coach tours. National park entry fees are minimal and usually included. Helicopter flights, Cape Otway Lightstation entry, and meals beyond lunch are extras.",
+  },
+  {
+    q: "What stops are included on a Great Ocean Road day tour?",
+    a: "Standard stops: Memorial Arch (photo stop), Lorne (coffee stop or quick break), Apollo Bay (lunch stop on most tours), Twelve Apostles (40-90 minutes depending on tour), Loch Ard Gorge (30-60 minutes). Most tours skip Cape Otway (90-min detour), Erskine Falls, and the Otway forest deeper attractions due to time constraints.",
+  },
+  {
+    q: "Are Great Ocean Road tours suitable for non-English speakers?",
+    a: "Yes — multiple operators offer multi-language tours. Mandarin, Cantonese, Korean, Japanese, and Spanish-language tours are common. Booking ahead online lets you specify language preferences. Some operators have native-speaking guides; others use multi-language audio commentary.",
+  },
+  {
+    q: "Can you do a 1-day Great Ocean Road tour with kids?",
+    a: "Yes, with caveats. The 13-15 hour day with extended bus time is long for very young children — most under-6s find it exhausting. Older kids (8+) typically manage well. Small-group tours are more accommodating than large coach tours. For families, multi-day self-drive is dramatically better than a one-day tour.",
+  },
+  {
+    q: "What's the best Great Ocean Road tour for photographers?",
+    a: "Private day tours give you the timing flexibility most photographers need — staying at the Twelve Apostles for the full sunset window rather than departing on a tour schedule. Some specialty photography tours operate from Melbourne and Apollo Bay; cost typically AU$400-800 per person for full-day photography-focused experiences.",
+  },
+  {
+    q: "Are tours from Melbourne suitable for travellers with mobility needs?",
+    a: "Yes for most viewpoints — Twelve Apostles, Loch Ard Gorge upper viewpoint, Memorial Arch are all step-free. Some operators have wheelchair-accessible vehicles; specify needs at booking. The descents to beach level (Gibson Steps, Loch Ard Gorge beach) require stairs and aren't accessible. Communicate specific needs to the operator before booking.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Great Ocean Road Day Tours from Melbourne",
+    description: "Day tour comparison from Melbourne — coach, small-group, and private tours with prices, inclusions, schedule, and who they suit.",
+    url: new URL("/tours/from-melbourne/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/tours/from-melbourne/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    compact
+    eyebrow="Day tours from Melbourne"
+    heading="Great Ocean Road day tours"
+    sub="Coach tours, small-group tours, private day tours — all the day-trip-from-Melbourne options compared by price, inclusions, and who they suit."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Tours hub", href: "/tours/" }}
+    secondaryCta={{ label: "Self-drive instead", href: "/itineraries/1-day/" }}
+  />
+
+  <TourAffiliateCard />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Tours", href: "/tours/" },
+    { label: "From Melbourne" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The choice</span>
+      <h2 class="text-h2 mt-3">Coach, small-group, or private?</h2>
+      <p>
+        Day tours from Melbourne are the most popular way to see the Great Ocean Road for travellers with one free day, no car, or who simply don't want to drive 600 km in 12 hours. Three tour types dominate the market, each with distinct trade-offs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Tour types compared</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <span class="chip-cliff">Volume option</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Coach tours</h3>
+          <p class="text-small text-mist mt-1">30-50 passengers</p>
+          <p class="mt-4 text-small">Large coach, hotel pickup, fixed schedule. Cheapest option. Suitable for budget-focused travellers and those who don't mind crowds.</p>
+          <p class="mt-4 text-small text-mist"><strong>Cost:</strong> AU$120-180/person</p>
+          <p class="text-small text-mist"><strong>Best for:</strong> Solo travellers, budget trips</p>
+        </article>
+
+        <article class="card p-6">
+          <span class="chip-cliff">Sweet spot</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Small-group tours</h3>
+          <p class="text-small text-mist mt-1">12-22 passengers</p>
+          <p class="mt-4 text-small">Smaller vehicle, longer stops, lunch typically included. Better handling on the road's tight bends. The premium one-day option for most travellers.</p>
+          <p class="mt-4 text-small text-mist"><strong>Cost:</strong> AU$200-320/person</p>
+          <p class="text-small text-mist"><strong>Best for:</strong> Couples, mature travellers, photographers</p>
+        </article>
+
+        <article class="card p-6">
+          <span class="chip-cliff">Premium</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Private tours</h3>
+          <p class="text-small text-mist mt-1">2-6 passengers</p>
+          <p class="mt-4 text-small">Your own guide-driver, your own vehicle, your own pace. Full customisation. Better value for groups of 4+ splitting the cost.</p>
+          <p class="mt-4 text-small text-mist"><strong>Cost:</strong> AU$1,500-3,500/day total</p>
+          <p class="text-small text-mist"><strong>Best for:</strong> Special occasions, photography, families</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Standard schedule</span>
+      <h2 class="text-h2 mt-3">What a typical day tour looks like</h2>
+      <p>Most day tours follow a similar shape regardless of operator size:</p>
+      <ul>
+        <li><strong>6:30-7:30am</strong> — Pickup from Melbourne CBD hotels.</li>
+        <li><strong>9:30am</strong> — First major stop: Memorial Arch (photo, 10-15 min).</li>
+        <li><strong>10:30am</strong> — Lorne or Aireys Inlet for coffee break (20-30 min).</li>
+        <li><strong>12:30-1:30pm</strong> — Apollo Bay for lunch (45-60 min).</li>
+        <li><strong>3:00pm</strong> — Twelve Apostles main lookout (45-90 min depending on tour).</li>
+        <li><strong>4:30pm</strong> — Loch Ard Gorge (30-60 min).</li>
+        <li><strong>5:30pm</strong> — Begin return journey via inland Princes Highway.</li>
+        <li><strong>8:30-10:00pm</strong> — Return to Melbourne CBD.</li>
+      </ul>
+      <p>
+        Some operators reverse the route (inland out, coast back) to put the Twelve Apostles in late afternoon golden hour. This is generally better for photography but adds 30 minutes to the day.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Practical advice</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">Booking and preparation tips</h2>
+      <ul class="text-foam/90">
+        <li><strong>Book 1-2 weeks ahead</strong> in summer (December-February). Off-peak you can usually book within a few days.</li>
+        <li><strong>Specify pickup hotel</strong> at booking — most operators serve only CBD hotels and require a specific address.</li>
+        <li><strong>Bring a layer</strong> even in summer — coastal weather shifts quickly and the Twelve Apostles can be windy any time of year.</li>
+        <li><strong>Bring snacks</strong> for between-stop sections — most coach tours don't include morning tea or afternoon snacks.</li>
+        <li><strong>Confirm cancellation policies</strong> before booking — most operators cancel for safety reasons in extreme weather, but penalties for traveller cancellations vary.</li>
+        <li><strong>Specify dietary requirements</strong> at booking for any included meals.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Day tours FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Day tour or self-drive — pick the right format</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/1-day/" class="btn-secondary">Self-drive 1-day</a>
+        <a href="/itineraries/3-day/" class="btn-primary">Or self-drive 3 days →</a>
+        <a href="/tours/" class="btn-secondary">All tours</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

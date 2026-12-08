@@ -1,0 +1,207 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Lorne: Beach, Falls & Walks Guide";
+const description =
+  "Things To Do on the Great Ocean Road: things to do, where to eat and how it fits your drive. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Lorne?",
+    a: "Walk the Lorne pier at sunrise, drive 15 minutes inland to Erskine Falls, swim at Loutit Bay (patrolled in summer), eat your way down Mountjoy Parade, climb Teddy's Lookout for the cliff-top view, hike sections of the Great Ocean Walk, and surf or paddleboard at Lorne Point. Combined, these are a busy day or a relaxed two-day stay.",
+  },
+  {
+    q: "Is Lorne worth visiting for a day trip?",
+    a: "Yes — but it's better as an overnight. As a day trip from Melbourne (2.5 hours each way), you have about 4 hours in Lorne, which is enough for the pier, lunch, and one of either Erskine Falls or Teddy's Lookout. Stay overnight and you get sunrise, breakfast, both attractions, and a swim or surf — a much better return on the drive time.",
+  },
+  {
+    q: "How far is Erskine Falls from Lorne?",
+    a: "Erskine Falls is 10 km / 15 minutes' drive inland from Lorne via Erskine Falls Road. There's a free car park at the top with a 230-step descent to the base of the 30-metre falls. The complete round trip from Lorne is about 2 hours including the drive and walk.",
+  },
+  {
+    q: "Are there walking trails near Lorne?",
+    a: "Yes — Lorne is the trailhead for several Otway walks. The Erskine Falls Track (10 km return from Lorne) follows the Erskine River through fern gully to the falls. The Cora Lynn Cascades Track (12 km return) is a less-visited alternative. Sections of the Great Ocean Walk pass through Lorne, with the Lorne to Sheoak Creek section (8 km return) being a strong half-day option. Teddy's Lookout has a short cliff-top loop.",
+  },
+  {
+    q: "What can you do in Lorne when it's raining?",
+    a: "Lorne handles rainy days surprisingly well. Lorne Theatre on Mountjoy plays first-release films. The Lorne Visitor Centre and Lorne Historical Society are both free and have decent indoor exhibits. The cafés are designed for inside-and-watch-the-rain weather. Erskine Falls runs harder in the rain and the rainforest walk in is genuinely better in light drizzle. The Lorne Hotel for an indoor pub afternoon.",
+  },
+  {
+    q: "Can you swim or surf at Lorne?",
+    a: "Both. Lorne main beach (on Loutit Bay) is patrolled in summer by the Lorne Surf Lifesaving Club and is one of the safest swimming beaches on the Great Ocean Road — the bay's geometry shelters it from heavy swells. For surf, Lorne Point at the western end of the bay is a long left-hander on south-west swell; intermediate-friendly. Surfboards and paddleboards available for hire at Lorne Surf Shop on Mountjoy.",
+  },
+  {
+    q: "What is Teddy's Lookout?",
+    a: "Teddy's Lookout is a cliff-top viewpoint about 3 km west of Lorne. From the lookout you have a sweeping view over the St George River as it meets the ocean, plus the Great Ocean Road snaking south toward Cumberland River. There's a paved car park at the top and short paved paths to two viewpoints — fully accessible. Best in late afternoon when the river-mouth lights up gold.",
+  },
+  {
+    q: "How long should I spend in Lorne?",
+    a: "Two nights is the sweet spot for properly seeing Lorne. You can do everything important in one packed day, but two nights lets you take a slow morning, do Erskine Falls without rushing, and have evening time on the foreshore. As part of a 7-day Great Ocean Road trip, two Lorne nights are the standard allocation.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Lorne",
+    description: "Complete guide to things to do in Lorne — beach, pier, Erskine Falls, Teddy's Lookout, walking trails, surfing, swimming and rainy-day options.",
+    url: new URL("/towns/lorne/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/lorne-erskine-falls-gully.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/lorne/things-to-do/" ogImage="/images/lorne-erskine-falls-gully.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Lorne activities"
+    heading="Things to do in Lorne"
+    sub="The complete list of what's worth doing in town and within thirty minutes' drive — from sunrise pier walks to Otway waterfalls."
+    image="/images/lorne-erskine-falls-gully.webp"
+    imageAlt="Erskine Falls cascading through tree-fern gully near Lorne"
+    primaryCta={{ label: "Where to stay", href: "/towns/lorne/where-to-stay/" }}
+    secondaryCta={{ label: "Lorne overview", href: "/towns/lorne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Lorne", href: "/towns/lorne/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="lorne" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The hierarchy</span>
+      <h2 class="text-h2 mt-3">What you should not skip in Lorne</h2>
+      <p>
+        Lorne packs a lot into a small footprint. The town itself runs only a few hundred metres along the bay, but the surrounding Otway hinterland holds three of Victoria's most accessible waterfalls and a cliff-top lookout that arguably beats the famous viewpoints further west. The strict shortlist:
+      </p>
+      <ol>
+        <li><strong>Lorne pier at sunrise</strong> — first 30 minutes after dawn. The bay is mirror-flat, the foreshore is empty, and the light is the strongest you'll see in town.</li>
+        <li><strong>Erskine Falls</strong> — 15 minutes' drive inland. The 230-step descent into a tree-fern gully is the cleanest waterfall experience on the Great Ocean Road.</li>
+        <li><strong>Teddy's Lookout</strong> — 3 km west of Lorne. The cliff-top river-mouth view that most travellers don't bother to find.</li>
+        <li><strong>Loutit Bay swim</strong> — patrolled in summer, sheltered, the safest swimming on this stretch of coast.</li>
+        <li><strong>Mountjoy Parade dining</strong> — the strip's collection of cafés and restaurants is the densest food scene on the road.</li>
+      </ol>
+      <p>
+        Below, the full breakdown by activity type — everything from a 30-minute pier walk to a multi-day Great Ocean Walk hike.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within walking distance</h2>
+        <ul>
+          <li><strong>Lorne pier</strong> — 50 metres of timber walkway extending into Loutit Bay. Free, 24 hours. Best at sunrise; popular for fishing and pier jumps in summer.</li>
+          <li><strong>Loutit Bay foreshore walk</strong> — paved path runs from the pier north along the bay for ~2 km. Flat, dog-friendly outside summer, suitable for prams.</li>
+          <li><strong>Lorne main beach</strong> — patrolled in summer, sheltered by the bay geometry. Good swimming, body-boarding, and SUP. Surfboard hire at Lorne Surf Shop.</li>
+          <li><strong>Lorne pier-to-pub walk</strong> — 30 minutes to follow the actual route of the Pier to Pub ocean swim race (1.2 km from pier to the Lorne Hotel). Photo-worthy at golden hour.</li>
+          <li><strong>Lorne Visitor Centre + Historical Society</strong> — small but free, decent rainy-day indoor option.</li>
+          <li><strong>Mountjoy Parade strip</strong> — café crawl. Bay Leaf for breakfast, Lorne Beach Pavilion for brunch view, Bottle of Milk for burgers, Pizza Pizza for dinner. <a href="/towns/lorne/restaurants/">Full restaurants guide</a>.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Just out of town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within a 20-minute drive</h2>
+        <ul>
+          <li><strong>Erskine Falls</strong> (10 km, 15 min) — 30-metre cascade into a tree-fern gully. 230 steps down, same back up. ~90 min round trip from Lorne.</li>
+          <li><strong>Teddy's Lookout</strong> (3 km, 5 min) — cliff-top view of the Great Ocean Road and St George River mouth. 30-min visit.</li>
+          <li><strong>Sheoak Falls</strong> (5 km, 10 min) — 30-min return walk to a smaller cascade in dense rainforest. Quieter than Erskine.</li>
+          <li><strong>Cora Lynn Cascades</strong> (8 km, 15 min) — 12 km return walk through the Otway forest to a series of small cascades. Half-day commitment, less-visited.</li>
+          <li><strong>Cumberland River</strong> (5 km, 10 min) — small caravan park and beach where the river meets the ocean. Excellent picnic stop.</li>
+          <li><strong>Big Hill Lookout</strong> (12 km west, 20 min) — wide ocean panorama from a high cliff-top pull-off.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/lorne-erskine-falls-gully.webp"
+        alt="Erskine Falls cascading through tree-fern gully near Lorne"
+        caption="Erskine Falls — 230 steps down into the tree-fern gully. The most accessible Otway waterfall and the most rewarding 90 minutes you can spend out of Lorne."
+      />
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">Walking</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Hikes from Lorne</h2>
+        <p class="text-foam/90">
+          Lorne sits at the eastern end of the Great Otway National Park and is the trailhead for several walks that range from a 30-minute river stroll to multi-day Great Ocean Walk sections.
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Erskine River walk</strong> — 4 km return along the river toward the falls. Easy, partly shaded.</li>
+          <li><strong>Lorne to Sheoak Creek (Great Ocean Walk)</strong> — 8 km return, moderate. Coastal heath and ocean views.</li>
+          <li><strong>Lorne to Allenvale</strong> — 7 km return inland through Otway forest. Good autumn walk.</li>
+          <li><strong>Castle Rock loop</strong> — 4 km loop above town. Wide views, decent fitness required.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">On the water</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Surfing, SUP, swimming</h2>
+        <p class="text-foam/90">
+          Loutit Bay is sheltered enough for SUP and beginner surfing on most days. Lorne Point at the western end is a more serious left-hander on south-west swell.
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Lorne main beach</strong> — patrolled summer, safe family swimming.</li>
+          <li><strong>Lorne Point</strong> — long left-hander surf, intermediate level.</li>
+          <li><strong>Lorne Surf Shop hire</strong> — surfboards, SUPs, body boards, wetsuits. On Mountjoy.</li>
+          <li><strong>Lorne pier jumps</strong> — popular but unofficial. Check tide before jumping. Don't dive.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Events</span>
+      <h2 class="text-h2 mt-3">Annual fixtures worth timing your trip around</h2>
+      <ul>
+        <li><strong>Pier to Pub Ocean Swim</strong> — early January. 1.2 km swim from the pier to the Lorne Hotel. The largest open-water swim race in the southern hemisphere; book accommodation 12+ months ahead.</li>
+        <li><strong>Falls Festival</strong> — historically held over New Year at Lorne; check current programming as the venue moves.</li>
+        <li><strong>Mountain to Surf marathon</strong> — annual run from the Otways down to Lorne pier. Spectator-friendly.</li>
+        <li><strong>Lorne Sculpture Biennale</strong> — outdoor art exhibition, runs March–April in odd years. Worth a half-day in itself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Lorne things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a 2-day Lorne base</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Two nights covers everything important. Book accommodation, then plan the trip around it.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/lorne/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

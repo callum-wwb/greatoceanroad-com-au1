@@ -1,0 +1,270 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import InteractiveStopMap from "../components/InteractiveStopMap.astro";
+import StopsRegionSection from "../components/StopsRegionSection.astro";
+import { STOPS, SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Great Ocean Road Stops: Every Major Photo Stop Mapped";
+const description =
+  "Every major Great Ocean Road stop on one interactive map — from Bells Beach in the east to Port Fairy in the west. Find the best places to eat.";
+
+const surfCoastStops = STOPS.filter((s) => s.region === "surf-coast");
+const otwayStops = STOPS.filter((s) => s.region === "otways");
+const shipwreckStops = STOPS.filter((s) => s.region === "shipwreck-coast");
+
+const FAQS: FAQ[] = [
+  {
+    q: "How many stops should you make on the Great Ocean Road?",
+    a: "For a 3-day trip, plan around 12–15 meaningful stops. That's enough to cover the highlights (Memorial Arch, Lorne, Apollo Bay, Cape Otway, Twelve Apostles, Loch Ard Gorge, Port Campbell, plus 5–7 others) without rushing. For a 7-day trip, 25+ stops is realistic. The full list of major stops on this page is around 25 — most travellers won't fit them all into a single trip.",
+  },
+  {
+    q: "What are the must-see stops on the Great Ocean Road?",
+    a: "The non-negotiables: Memorial Arch (the road's symbolic start), Bells Beach (Australia's most famous surf break), Lorne (the prettiest town), Apollo Bay (food + Otway gateway), Cape Otway Lightstation (mainland's oldest lighthouse + koalas), Twelve Apostles (the signature view), Loch Ard Gorge (turquoise cove + shipwreck story), Port Campbell (closest base to the Apostles). Eight stops, each genuinely irreplaceable.",
+  },
+  {
+    q: "Are the Twelve Apostles the most popular stop on the Great Ocean Road?",
+    a: "Yes — by some distance. Roughly 70% of all Great Ocean Road searches and visits centre on the Twelve Apostles. The lookouts hold thousands of visitors at peak times in summer; in autumn or winter you may have them nearly to yourself at sunrise. The Apostles are also the photographic anchor that almost every other stop is judged against.",
+  },
+  {
+    q: "Which stops are free on the Great Ocean Road?",
+    a: "The vast majority. Free entry: Twelve Apostles, Loch Ard Gorge, Memorial Arch, Bells Beach lookout, Gibson Steps, London Arch, The Grotto, Bay of Islands, every town beach, every public lookout. Paid entry: Cape Otway Lightstation precinct (~AU$20/adult), Otway Fly Treetop Walk (~AU$30/adult), Split Point Lighthouse tower tour (~AU$20/adult). Parks Victoria fees apply at some Otway camping grounds.",
+  },
+  {
+    q: "Can you do all the Great Ocean Road stops in one day?",
+    a: "No, comfortably. Even visiting the top 8 stops in a single day from Melbourne is a 12-hour ordeal — and you'd be at most stops for under 20 minutes. To genuinely visit each major stop properly, you need at least 3 days. To visit all the stops on this page, plan a full week.",
+  },
+  {
+    q: "Are there hidden stops most travellers miss?",
+    a: "Yes. The Razorback (a thin limestone ridge near Loch Ard Gorge), Mariners Lookout (above Apollo Bay), Wild Dog Cove (10 km east of Apollo Bay), Maits Rest Rainforest Walk (a 30-min loop most rush past), Sheoak Falls (Lorne hinterland), and the Loch Ard cemetery walk. None are hidden in the strict sense — they're signposted — but they're skipped by travellers chasing the famous viewpoints.",
+  },
+  {
+    q: "What's the best order to do the Great Ocean Road stops?",
+    a: "East to west — Torquay to Warrnambool. Drive westbound. Most lookouts and pull-offs are on the ocean side of the road, which is the left when you're heading west, so you pull in safely. You'll also reach the Twelve Apostles in late afternoon, which is the strongest light of the day for the seaward face of the stacks.",
+  },
+  {
+    q: "Are the Great Ocean Road stops accessible for travellers with mobility needs?",
+    a: "Most major lookouts (Twelve Apostles, Loch Ard Gorge cliff-top, Memorial Arch, The Grotto upper viewpoint) are fully step-free. The beach descents (Gibson Steps, Loch Ard Gorge beach) and waterfall walks (Erskine Falls, Hopetoun Falls) involve substantial stairs and are not wheelchair accessible. Maits Rest Rainforest Walk, Cape Otway Lightstation grounds, and the cliff-top sections of most viewpoints are step-free.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Great Ocean Road Stops",
+    description: "Complete list of major stops along Australia's Great Ocean Road from Torquay to Warrnambool — towns, attractions, lookouts, lighthouses and natural landmarks.",
+    url: new URL("/great-ocean-road-stops/", SITE.url).toString(),
+    numberOfItems: STOPS.length,
+    itemListElement: STOPS.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: s.title,
+      url: new URL(s.href, SITE.url).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/great-ocean-road-stops/" ogImage="/images/great-ocean-road-illustrated-map.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The complete list"
+    heading="Every major Great Ocean Road stop, mapped"
+    sub="An interactive overview of every meaningful stop along the road — from Bells Beach in the east to Port Fairy in the west — with a full guide behind every dot on the map."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Every major stop" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">{STOPS.length} stops</div><div class="text-small text-mist mt-1">Major attractions mapped</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3 regions</div><div class="text-small text-mist mt-1">Surf Coast · Otways · Shipwreck</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">243 km</div><div class="text-small text-mist mt-1">Total road length</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3–7 days</div><div class="text-small text-mist mt-1">To visit them all</div></div>
+    </div>
+  </section>
+
+  {/* Interactive map */}
+  <section class="container-content mt-10">
+    <span class="eyebrow">Interactive overview</span>
+    <h2 class="text-h2 mt-3 mb-3">Tap any dot for the full stop guide</h2>
+    <p class="text-h5 text-mist max-w-3xl">
+      The map below is a stylized overview — it's not a navigation map, so use Google Maps or Apple Maps for actual driving. Every dot links to the full page for that stop.
+    </p>
+    <InteractiveStopMap
+      stops={STOPS}
+      mapSrc="/images/great-ocean-road-illustrated-map.webp"
+      mapAlt="Illustrated map of the Great Ocean Road from Torquay in the east to Warrnambool in the west"
+    />
+  </section>
+
+  {/* Drive narrative */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shape of the road</span>
+      <h2 class="text-h2 mt-3">A 243-kilometre drive in three distinct character zones</h2>
+      <p>
+        The Great Ocean Road runs 243 kilometres along Victoria's south-west coast, from <a href="/towns/torquay/">Torquay</a> in the east to Allansford near <a href="/towns/warrnambool/">Warrnambool</a> in the west. Along the way, the road passes through three completely different landscapes — and most travellers underestimate how distinct each zone is until they've actually driven it.
+      </p>
+      <p>
+        The first zone is the <strong>Surf Coast</strong>, running roughly Torquay to Lorne. This is the busiest, most accessible stretch — wide beaches, surfing icons, and the official photo stops most travellers expect. The road from Torquay through Anglesea, Aireys Inlet and Lorne is the most-driven section, with traffic and amenities to match. <a href="/bells-beach/">Bells Beach</a>, <a href="/memorial-arch/">Memorial Arch</a>, <a href="/split-point-lighthouse/">Split Point Lighthouse</a> all live here.
+      </p>
+      <p>
+        The second zone is the <strong>Otway region</strong> — Lorne through Apollo Bay and inland through the Otway Ranges to Lavers Hill. The road shifts character here. The cliff-side stretch between Lorne and Apollo Bay is the most scenic section of the entire drive: 45 kilometres of tight bends with the Southern Ocean directly below your left side. From Apollo Bay the road heads inland through dense temperate rainforest — the <a href="/great-otway-national-park/">Great Otway National Park</a>, with the <a href="/cape-otway-lightstation/">Cape Otway Lightstation</a> on a southward detour, the <a href="/otway-fly/">Otway Fly Treetop Walk</a>, and a string of waterfalls.
+      </p>
+      <p>
+        The third zone is the <strong>Shipwreck Coast</strong>, from Princetown to Warrnambool — the limestone country dominated by the <a href="/twelve-apostles/">Twelve Apostles</a>. The same erosion process that created the Apostles produces a dozen other formations along this stretch: <a href="/loch-ard-gorge/">Loch Ard Gorge</a>, <a href="/london-arch/">London Arch</a>, The Grotto, Bay of Islands. If the Surf Coast is the road's social section and the Otways are its forested middle, the Shipwreck Coast is the dramatic finale.
+      </p>
+      <p>
+        Knowing this three-zone structure changes how you plan stops. Spending an entire morning rushing through the Surf Coast and arriving at the Twelve Apostles tired and mid-afternoon is the most common mistake. Better: structure each day around one zone, with one or two stops in adjacent zones for variety. The 3-day classic itinerary divides the road exactly along these zone boundaries.
+      </p>
+    </div>
+  </section>
+
+  {/* Surf Coast stops */}
+  <StopsRegionSection
+    title="Surf Coast stops"
+    eyebrow="Region one (east)"
+    accent="cliff"
+    intro="From Torquay to Lorne. Wide beaches, surfing icons, the official photo stops, and the most accessible stretch from Melbourne. Plan 1 morning to do this region properly."
+    stops={surfCoastStops}
+  />
+
+  {/* Otways stops */}
+  <section class="bg-otway-500 text-foam">
+    <StopsRegionSection
+      title="Otway stops"
+      eyebrow="Region two (middle)"
+      accent="otway"
+      intro="From Lorne through Apollo Bay and inland through the rainforest. Koalas, waterfalls, the Otway Fly, and mainland Australia's oldest lighthouse. Plan 1 full day."
+      stops={otwayStops}
+    />
+  </section>
+
+  {/* Shipwreck Coast stops */}
+  <StopsRegionSection
+    title="Shipwreck Coast stops"
+    eyebrow="Region three (west)"
+    accent="wave"
+    intro="From Princetown to Warrnambool. The limestone country: Twelve Apostles, Loch Ard Gorge, London Arch, and a dozen other formations from the same erosion process. Plan 1 full day."
+    stops={shipwreckStops}
+  />
+
+  {/* Practical tips */}
+  <section class="section bg-sand/40">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Practical</span>
+      <h2 class="text-h2 mt-3">Choosing which stops to skip</h2>
+      <p>
+        Even on a 7-day trip, you can't do justice to every stop on this page. The harder skill is choosing which to skip. A few rules from experienced Great Ocean Road travellers:
+      </p>
+      <ul>
+        <li><strong>Two stops per region per day, not five.</strong> Stopping every 15 minutes flattens the trip into a checklist. Two meaningful stops with time to walk and look are better than five hurried photo dashes.</li>
+        <li><strong>Time the Twelve Apostles for sunset.</strong> Everything else flexes around this. Arrive 90 minutes before sunset, stay 30 minutes after for blue hour. The reason to stay in Port Campbell or Princetown is to make this work.</li>
+        <li><strong>Pick one waterfall, not three.</strong> Erskine Falls is the most accessible. Hopetoun Falls is the most photogenic. Triplet Falls is the deepest forest experience. Three is too many for any trip shorter than 7 days.</li>
+        <li><strong>Cape Otway is non-negotiable for a 2+ day trip.</strong> The koala drive in is the highest-value 12 km on the entire road. Skip it only on a 1-day trip.</li>
+        <li><strong>The "minor" Shipwreck Coast stops are quieter and just as good.</strong> London Arch, The Grotto, Bay of Islands. The Twelve Apostles will be busy; these won't.</li>
+      </ul>
+      <p>
+        For first-timers, the safe answer is to follow a structured itinerary. The <a href="/itineraries/3-day/">3-day classic</a> hits the right stops in the right order at the right times of day. The <a href="/itineraries/7-day/">7-day deep dive</a> covers nearly everything on this page.
+      </p>
+    </div>
+  </section>
+
+  {/* Drive direction */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Drive direction</span>
+      <h2 class="text-h2 mt-3">Why westbound is the only sensible direction</h2>
+      <p>
+        Drive west — Torquay to Warrnambool. There are three reasons, all of them practical:
+      </p>
+      <p>
+        <strong>The lookouts are on the ocean side.</strong> Almost every pull-off, viewpoint, and beach access on the Great Ocean Road sits on the south side of the road. Driving westbound puts your car on the same side as those pull-offs, so you can pull in safely without crossing oncoming traffic. Driving east-bound, you'd be making constant right turns across the highway, which is both slower and less safe.
+      </p>
+      <p>
+        <strong>You arrive at the Twelve Apostles in late afternoon.</strong> The stacks face roughly south-west, so the seaward face — the one you photograph — lights up amber from late afternoon into sunset. Reach them earlier in the day and the light is flat or back-lit. Driving westbound naturally puts you there in the right window.
+      </p>
+      <p>
+        <strong>The road's most dramatic stretches come last.</strong> Driving west, the road builds. The Surf Coast feels established and busy; the cliff section south of Lorne starts feeling adventurous; the Otway forest feels remote; the Shipwreck Coast at sunset is the climax. Drive east-bound and the trip peaks in the first hour and decompresses through forgettable Surf Coast suburbs.
+      </p>
+      <p>
+        The east-bound exception is sunrise photography at the Twelve Apostles — the first light hits from the east. If you're doing a sunrise-focused trip, base in Port Campbell, drive east as a day loop, and stay flexible on the rest.
+      </p>
+    </div>
+  </section>
+
+  {/* Optional supplementary section: hidden / underrated stops */}
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">Underrated stops</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Six stops that don't get the attention they deserve</h2>
+        <p class="text-foam/90">
+          Most travellers head straight for the famous viewpoints and miss these. None require a detour — they're all on or just off the main road.
+        </p>
+      </div>
+      <ul class="space-y-4">
+        <li class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h5 text-foam">The Razorback</h3>
+          <p class="mt-2 text-small text-foam/85">Thin limestone ridge a 10-minute walk from the Loch Ard Gorge car park. Most travellers walk past it on the way to the main viewpoint.</p>
+        </li>
+        <li class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h5 text-foam">Mariners Lookout</h3>
+          <p class="mt-2 text-small text-foam/85">Five-minute drive from Apollo Bay. The aerial-style view of the entire bay. Best at sunrise.</p>
+        </li>
+        <li class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h5 text-foam">Cape Patton Lookout</h3>
+          <p class="mt-2 text-small text-foam/85">Best cliff-top view between Lorne and Apollo Bay. Pull off, walk 50 metres to the platform.</p>
+        </li>
+        <li class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h5 text-foam">Maits Rest</h3>
+          <p class="mt-2 text-small text-foam/85">30-minute boardwalk loop through tree-fern gully. Step-free. The Otway rainforest experience without the long walk.</p>
+        </li>
+        <li class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h5 text-foam">The Grotto</h3>
+          <p class="mt-2 text-small text-foam/85">Sea-arch viewing platform that sits below sea level at high tide. Quieter than the Apostles, more interactive.</p>
+        </li>
+        <li class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h5 text-foam">Logans Beach Whale Nursery</h3>
+          <p class="mt-2 text-small text-foam/85">Warrnambool. Southern right whales calve in the shallows below the cliff platform from June to September.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Great Ocean Road stops FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  {/* CTA */}
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now plan the trip itself</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Knowing the stops is half the work. The 3-day classic itinerary times every move so you arrive at each stop in the right light, with the right amount of energy.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day deep dive</a>
+        <a href="/" class="btn-secondary">Back to overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

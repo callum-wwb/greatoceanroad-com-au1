@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "When to Visit the Great Ocean Road: Best Time by Month";
+const description =
+  "When to visit the Great Ocean Road — a month-by-month breakdown of weather, crowds, prices, wildlife. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What is the best time of year to visit the Great Ocean Road?",
+    a: "Autumn (March to May) is the best overall — settled mild weather, fewer crowds than summer, deep blue afternoon light for photography, water still warm enough for swimming, and accommodation availability is reasonable. Spring (September to November) is a strong second, with wildflowers, baby koalas, and the tail end of whale season.",
+  },
+  {
+    q: "Is the Great Ocean Road good in winter?",
+    a: "Yes, with caveats. Winter (June to August) is dramatic — empty viewpoints, storm light, the southern right whales calving at Logans Beach in Warrnambool. The downsides are short daylight (sunset around 5:30pm), changeable weather, and possible road closures after storms. Pack layers and waterproofs. Winter is the photographer's contrarian pick.",
+  },
+  {
+    q: "When is whale watching season on the Great Ocean Road?",
+    a: "Late May to early October. Southern right whales migrate from Antarctic waters to calve in the warm shallows off Logans Beach in Warrnambool — one of the few places in the world where you can watch mothers and calves from a clifftop platform. Peak viewing is July to September.",
+  },
+  {
+    q: "When is the best time to see koalas on the Great Ocean Road?",
+    a: "Year-round at Cape Otway and Kennett River. The best time of day is the last 90 minutes before sunset, when koalas become more active. Spring (September to November) brings baby koalas riding on their mothers' backs, which is the classic photo. Hot summer days are the worst — koalas tuck high into trees and barely move.",
+  },
+  {
+    q: "How busy is the Great Ocean Road in summer?",
+    a: "Very busy. December to February is school holidays plus Christmas plus warm weather, and the road is at capacity. The Twelve Apostles main car park can be full by 11am on busy days. Accommodation books out months ahead. Restaurant queues are long. Do summer if you can swim or you have to, but otherwise pick the shoulder seasons.",
+  },
+  {
+    q: "What's the weather like on the Great Ocean Road in summer?",
+    a: "Mild to warm, rarely hot. Average summer highs are 22–26°C, with occasional heat-spike days reaching 35°C. The coast is reliably 5–10°C cooler than inland Melbourne. Water temperatures sit at 17–19°C — bearable for swimming but not warm. Strong UV; sunscreen even on cloudy days.",
+  },
+  {
+    q: "Is the Great Ocean Road open year-round?",
+    a: "Yes. The road is sealed and maintained year-round. Occasional sections close after storms or fires (especially in summer fire season) but full closures are rare and usually short. Check VicRoads or VicEmergency before you drive in winter or fire season.",
+  },
+  {
+    q: "Should I avoid school holidays on the Great Ocean Road?",
+    a: "Yes if you can. Victorian school holidays — late June, late September, mid-late December through January, and the two-week Easter break — see the road's busiest moments. Accommodation pricing roughly doubles, restaurants need bookings, and the Twelve Apostles car park fills early. Travel either side of school holiday weeks for the best balance of weather and quiet.",
+  },
+];
+
+const MONTHS = [
+  { name: "January", emoji: "☀️", season: "Summer", verdict: "Avoid", note: "Peak crowds, peak prices, school holidays in full swing. Hot — but the coast is cooler than inland Melbourne. Book 6+ months out. Best swimming weather." },
+  { name: "February", emoji: "🌅", season: "Summer", verdict: "Improving", note: "Crowds easing after school returns mid-month. Still warm. Last chance for reliable swimming. The best summer month if you must travel in summer." },
+  { name: "March", emoji: "🍂", season: "Autumn", verdict: "Excellent", note: "The sweet spot starts. Mild days, settled weather, fewer cars, the strongest light of the year for photography. Easter weekend aside, prices ease." },
+  { name: "April", emoji: "🍂", season: "Autumn", verdict: "Excellent", note: "Continues to be excellent. Easter brings a brief crowd spike; before and after Easter is the year's best window for the road." },
+  { name: "May", emoji: "🍂", season: "Autumn", verdict: "Excellent", note: "Deep autumn. Whale season starts. Otway forest is at its richest. The quietest of the autumn months. Strong shoulder-season pricing." },
+  { name: "June", emoji: "🐋", season: "Winter", verdict: "Quiet", note: "Whale season hits. Short days (sunset ~5:30pm). Storm light is dramatic. Winter rain. Pack layers. Cheapest accommodation of the year." },
+  { name: "July", emoji: "🌧️", season: "Winter", verdict: "Quiet", note: "Coldest, wettest month. School holiday spike mid-month. Whales are reliably calving. For photographers and contrarians; not for first-timers." },
+  { name: "August", emoji: "🐋", season: "Winter", verdict: "Quiet", note: "Last full month of whale season. Days starting to lengthen. Storm light still strong. Empty viewpoints — you may have the Apostles to yourself." },
+  { name: "September", emoji: "🌸", season: "Spring", verdict: "Excellent", note: "Wildflowers in the heath, baby koalas, end of whale season, lengthening days. Variable weather but the green is unbeatable. Year's second-best window opens." },
+  { name: "October", emoji: "🌸", season: "Spring", verdict: "Excellent", note: "Peak spring beauty. Long daylight (sunset ~7pm). Otway waterfalls running strong. Reliably mild. School holiday spike late month, otherwise quiet." },
+  { name: "November", emoji: "🌸", season: "Spring", verdict: "Excellent", note: "Last great month before summer crowds arrive. Warm days, swimming starting to be comfortable. Crowds picking up the closer you get to December." },
+  { name: "December", emoji: "🎄", season: "Summer", verdict: "Crowded", note: "Crowds and prices ramp through the month. Christmas–New Year is the year's busiest fortnight. Heat shows up. Book months ahead, expect queues." },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "When to visit the Great Ocean Road",
+    description:
+      "Month-by-month guide to visiting the Great Ocean Road — weather, crowds, prices, wildlife seasons, and the best windows for photography.",
+    url: new URL("/plan/when-to-visit/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/plan/when-to-visit/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Plan your trip"
+    heading="When to visit"
+    sub="Month by month — weather, crowds, prices, wildlife, and the best windows for photography. Autumn wins overall, but every season has its case."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "Build your trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "From Melbourne", href: "/plan/from-melbourne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Plan", href: "/plan/" },
+    { label: "When to visit" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The short answer</span>
+      <h2 class="text-h2 mt-3">Pick autumn if you can. Pick spring if you can't.</h2>
+      <p>
+        The Great Ocean Road has four distinct seasons but really two seasons that matter for travellers: shoulder season (March–May, September–November) and everything else. Shoulder-season weather is the best the region has to offer — mild, settled, with the deep low-angle light that the road's photography is built around. Crowds drop dramatically the moment Victorian school holidays end, and accommodation prices follow.
+      </p>
+      <p>
+        Summer (December–February) is the Australian high season. The crowds are real, prices climb, and the Twelve Apostles main car park fills before lunch on busy days. The upside is the warmest weather and the longest daylight — sunset around 8:45pm in mid-December. If you have kids who need to swim, summer is the season; otherwise, it's the season to avoid.
+      </p>
+      <p>
+        Winter (June–August) is the contrarian's choice. Empty viewpoints, dramatic storm light, southern right whales calving at Warrnambool, the cheapest accommodation of the year, and the strangely beautiful experience of having the road's most-photographed scenes nearly to yourself. The trade-off is short days (sunset around 5:30pm) and unpredictable weather. Pack layers.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Month by month</span>
+      <h2 class="text-h2 mt-3 mb-10">The 12-month breakdown</h2>
+
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {MONTHS.map((m) => (
+          <div class="card p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-h4 text-ocean-700">{m.name}</h3>
+                <span class="text-small text-mist">{m.season}</span>
+              </div>
+              <span class="text-2xl" aria-hidden="true">{m.emoji}</span>
+            </div>
+            <span class="chip-cliff mt-4">{m.verdict}</span>
+            <p class="mt-3 text-small text-kelp">{m.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Wildlife seasons</span>
+      <h2 class="text-h2 mt-3">When to see what</h2>
+      <ul>
+        <li><strong>Southern right whales</strong> — late May to early October at Logans Beach (Warrnambool). Peak: July to September.</li>
+        <li><strong>Baby koalas</strong> — visible riding on their mothers from August to November.</li>
+        <li><strong>Short-tailed shearwaters (mutton birds)</strong> — September to April at Mutton Bird Island and Loch Ard Gorge. Dusk return is spectacular.</li>
+        <li><strong>Eastern grey kangaroos</strong> — year-round at Anglesea Golf Course and Tower Hill. Most active dawn and dusk.</li>
+        <li><strong>Wildflowers</strong> — September to November in the coastal heath.</li>
+        <li><strong>Otway glow worms</strong> — year-round but best in damp weather (autumn and winter).</li>
+        <li><strong>Surfing at Bells Beach</strong> — autumn (March to May) for prime swell + Rip Curl Pro contest at Easter.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">When to visit FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Build your itinerary now you've picked your month</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day deep dive</a>
+        <a href="/" class="btn-secondary">Back to overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

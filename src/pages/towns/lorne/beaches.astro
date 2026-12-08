@@ -1,0 +1,225 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Lorne Beaches: Loutit Bay, Surf Spots & Swim Guide";
+const description =
+  "Lorne beaches — Loutit Bay main beach, Lorne Point surf, Cumberland River, plus swim safety, patrol times. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Lorne beach safe for swimming?",
+    a: "Yes — Lorne main beach (Loutit Bay) is one of the safest swimming beaches on the Great Ocean Road. The bay's geometry shelters it from the heaviest Southern Ocean swells, and the Lorne Surf Lifesaving Club patrols the central section in summer (typically late November to Easter). Swim between the flags during patrolled hours; outside that, treat it like any unpatrolled beach — the rip risk increases at the western end near Lorne Point.",
+  },
+  {
+    q: "Can you surf at Lorne?",
+    a: "Yes — Lorne Point at the western end of the bay is a long left-hander best on south-west swell, mid- to high-tide. It's an intermediate-friendly wave that picks up enough swell to be interesting on most autumn and winter days. Beginners should learn at the eastern end of the main beach (gentler, sand-bottom). Lorne Surf Shop on Mountjoy hires boards, wetsuits and runs lessons.",
+  },
+  {
+    q: "What's the water temperature at Lorne?",
+    a: "Cool. Summer: 17–19°C. Autumn: 15–17°C. Winter: 12–14°C. Spring: 13–16°C. A 3/2mm wetsuit makes summer comfortable; a 4/3mm is needed outside summer. Without a wetsuit, you can manage 5–10 minutes in summer and surface paddling for longer if it's sunny — but the cold is real.",
+  },
+  {
+    q: "Are dogs allowed on Lorne beach?",
+    a: "Yes, with restrictions. Dogs are permitted on Lorne main beach outside the patrolled summer season (i.e. before late November and after Easter), or before 9am and after 5pm during summer. They must be on a leash within the patrolled section. The Cumberland River and Lorne pier ends of the bay have looser restrictions year-round. Always check current signage.",
+  },
+  {
+    q: "How does Lorne beach compare to Apollo Bay?",
+    a: "Both are sheltered bay beaches with similar swimming safety profiles. Lorne is slightly steeper, with finer golden sand and more visible character — it feels like a beach in front of a town. Apollo Bay is broader, with a longer crescent and more space. Surfers prefer Lorne (better break at Lorne Point); families with toddlers slightly prefer Apollo Bay's gentler shore. Both are excellent.",
+  },
+  {
+    q: "Where can you swim near Lorne if the main beach is crowded?",
+    a: "Cumberland River (5 km west) — small beach where the river meets the ocean, free camping ground, much quieter. Sheoak Beach (2 km west) — short pebble-sand beach below cliffs, much smaller. Wye River (15 km west) — wide beach, very quiet outside school holidays. For genuinely empty beaches, push west to Kennett River (20 km).",
+  },
+  {
+    q: "Is there a pier at Lorne?",
+    a: "Yes — Lorne pier extends 50 metres into Loutit Bay at the eastern end of the main beach. It's free, open 24 hours, and a popular spot for fishing, photography, and (in summer) pier jumps. The pier is the start point of the Pier to Pub Ocean Swim race held each January. Best photographed in the first 30 minutes after sunrise when the bay is glassy.",
+  },
+  {
+    q: "Can you snorkel at Lorne?",
+    a: "Snorkelling at Lorne is decent on flat days but not exceptional — the bay floor is mostly sand with patches of weed near the reef edges. For better snorkelling along the Great Ocean Road, head to the rock pools at Aireys Inlet (15 km north) or the more sheltered coves near Apollo Bay. Lorne is more about swimming and surfing than reef snorkelling.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Lorne Beaches",
+    description: "Complete guide to Lorne's beaches — Loutit Bay main beach, Lorne Point surf, swim safety, patrol times, dog rules.",
+    url: new URL("/towns/lorne/beaches/", SITE.url).toString(),
+    image: new URL("/images/lorne-main-beach-loutit-bay.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/lorne/beaches/" ogImage="/images/lorne-main-beach-loutit-bay.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Lorne beaches"
+    heading="Loutit Bay and the Lorne coast"
+    sub="One of the safest swim bays on the Great Ocean Road — plus the surf at Lorne Point, the river beaches at Cumberland, and how to read the conditions before you swim."
+    image="/images/lorne-main-beach-loutit-bay.webp"
+    imageAlt="Lorne main beach on Loutit Bay with forested hills behind"
+    primaryCta={{ label: "Where to stay", href: "/towns/lorne/where-to-stay/" }}
+    secondaryCta={{ label: "Lorne overview", href: "/towns/lorne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Lorne", href: "/towns/lorne/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="lorne" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The geography</span>
+      <h2 class="text-h2 mt-3">A sheltered bay between two headlands</h2>
+      <p>
+        Lorne sits inside Loutit Bay, a shallow crescent carved between two basalt headlands. That geometry is the entire reason Lorne works as a beach town. The headlands break the heaviest Southern Ocean swells before they reach the bay, leaving Lorne with the kind of gentle waves that suit families, surf-school beginners, swimmers, and stand-up paddlers. The same headlands also block the strongest winds — Lorne is reliably 5–10 km/h calmer than the open coast either side of it.
+      </p>
+      <p>
+        That sheltering is exactly why Lorne has been a swimming destination since the 1880s. While the open coast at Anglesea, Aireys Inlet, and the Twelve Apostles is dramatic but dangerous, Lorne is dramatic and swimmable. It's the only major town between Torquay and Apollo Bay where you can swim with confidence.
+      </p>
+      <p>
+        Below: a full breakdown of every beach in and around Lorne, what each is good for, and the practical safety information you need before you swim.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In Lorne</span>
+        <h2 class="text-h2 mt-3 mb-6">Loutit Bay (the main beach)</h2>
+        <p>
+          The 1.5 km curve of golden sand directly in front of town. The beach drops off gently into clear water; the bottom is mostly clean sand with occasional shallow weed beds near the western end.
+        </p>
+        <ul>
+          <li><strong>Patrol</strong> — Lorne Surf Lifesaving Club patrols the central section between flags from late November through Easter, daily 10am–5pm.</li>
+          <li><strong>Best for</strong> — swimming, family beach days, body boarding, beginner SUP, photography (sunrise is best).</li>
+          <li><strong>Watch out for</strong> — rips at the western end (toward Lorne Point) on bigger swell days. Stay between the flags.</li>
+          <li><strong>Facilities</strong> — toilets and showers at the eastern (pier) end and at the surf club. Beach showers along the foreshore.</li>
+          <li><strong>Parking</strong> — paid parking on Mountjoy (paid 9am–5pm summer); free on side streets.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Western end</span>
+        <h2 class="text-h2 mt-3 mb-6">Lorne Point (surf)</h2>
+        <p>
+          The western headland of Loutit Bay where the swell wraps around and creates a long left-hand point break. One of the most reliable Surf Coast waves outside of Bells Beach itself — picks up nearly any south-west swell.
+        </p>
+        <ul>
+          <li><strong>Wave type</strong> — long left-hander breaking off the rocks, sand-and-rock bottom.</li>
+          <li><strong>Best swell</strong> — south-west, 4–8 ft, light north or north-east wind, mid- to high-tide.</li>
+          <li><strong>Skill level</strong> — intermediate. Reef in shallow sections; not suitable for beginners.</li>
+          <li><strong>Etiquette</strong> — local lineup; respect priority and stay out of takeoff zone if you're new to the spot.</li>
+          <li><strong>Walk in</strong> — paddle out from the western beach access via a 5-min walk from the surf club car park.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/lorne-main-beach-loutit-bay.webp"
+        alt="Lorne main beach on Loutit Bay with forested hills behind"
+        caption="Loutit Bay, late afternoon. The bay's east-west orientation means the western headland blocks afternoon wind — Lorne is often the calmest beach on the road by 4pm."
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Within 10 km</span>
+      <h2 class="text-h2 mt-3 mb-10">Other beaches near Lorne</h2>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Cumberland River</h3>
+          <p class="text-small text-mist mt-1">5 km west · Free camping</p>
+          <p class="mt-3 text-small">Where the Cumberland River meets the ocean. Small protected beach, sheltered from the prevailing swell. Free Cumberland River Holiday Park camping ground next to the beach. Excellent picnic stop.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sheoak Beach</h3>
+          <p class="text-small text-mist mt-1">2 km west · Pebble + sand</p>
+          <p class="mt-3 text-small">Short stretch of pebble-and-sand beach below ochre cliffs. Less swimming-friendly than Loutit Bay (rocky in places) but a quiet picnic alternative when town is busy.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Wye River</h3>
+          <p class="text-small text-mist mt-1">15 km west · Wide and quiet</p>
+          <p class="mt-3 text-small">Wide, mostly empty beach. Patrolled in summer at the river-mouth section. Best for travellers who want Lorne-style swimming without the Lorne crowds.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Kennett River</h3>
+          <p class="text-small text-mist mt-1">20 km west · Koala spot</p>
+          <p class="mt-3 text-small">Quiet beach plus the famous koala forest just inland. Often combined with a beach lunch and a wildlife drive on the same morning.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Smiths Beach (Anglesea)</h3>
+          <p class="text-small text-mist mt-1">25 km north · Patrolled</p>
+          <p class="mt-3 text-small">25 minutes north toward Anglesea. Patrolled bay beach. Often calmer than Lorne when Loutit Bay catches direct south swell.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Eastern View</h3>
+          <p class="text-small text-mist mt-1">15 km north · Photo + walk</p>
+          <p class="mt-3 text-small">Long open stretch of beach north of the Memorial Arch. Not patrolled. Better for walking than swimming, but stunning at sunrise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Safety</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Reading conditions before you swim</h2>
+        <p class="prose-content text-foam/90">
+          Loutit Bay is sheltered but not safe in all conditions. Three things to check before swimming:
+        </p>
+        <ol class="text-foam/90">
+          <li><strong>Are the flags up?</strong> Patrolled hours are 10am–5pm late November through Easter. Outside those windows you're swimming at your own risk.</li>
+          <li><strong>Is the swell big?</strong> If the surf at Lorne Point is over 6 ft, the bay's western end gets pulse-driven rips. Move to the eastern (pier) end of the bay.</li>
+          <li><strong>Is the wind onshore?</strong> A south-east onshore wind can chop up the bay quickly. The water temperature plus chop makes it less comfortable than it looks.</li>
+        </ol>
+        <p class="prose-content text-foam/90">
+          For real-time conditions, the <a href="https://www.swellnet.com/reports/australia/victoria/lorne" rel="nofollow noopener" class="text-cliff-300">Swellnet Lorne report</a> is the local benchmark. Check the day's swell direction, period and wind before deciding where to swim.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Lorne beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair the beach day with the right place to stay</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/lorne/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/lorne/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

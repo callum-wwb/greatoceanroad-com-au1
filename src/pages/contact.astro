@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+
+const title = "Contact Great Ocean Road Guide: Reach the Editorial Team";
+const description =
+  "Get in touch with the Great Ocean Road Guide editorial team — corrections, feedback, partnership enquiries, missing stops. Find the best places to eat.";
+---
+
+<BaseLayout title={title} description={description} path="/contact/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp">
+  <Hero
+    eyebrow="Contact"
+    heading="Get in touch with the editorial team"
+    sub="Corrections, missing stops, partnership enquiries and feedback — send us a message using the form below."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along Australia's coast"
+  />
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "Contact" }]} />
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid gap-16 lg:grid-cols-5">
+        <div class="lg:col-span-3">
+          <h2 class="font-display text-h3 font-bold text-ocean-700 mb-2">Send us a message</h2>
+          <p class="text-mist mb-8">Fill in the form and we'll get back to you as soon as we can.</p>
+
+          <form
+            name="contact"
+            method="POST"
+            action="/contact/thank-you/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="space-y-6"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden">
+              <label>Don't fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label for="name" class="block text-small font-semibold text-ocean-700 mb-1.5">Name <span class="text-cliff-500">*</span></label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  class="w-full rounded-xl border border-surf bg-foam px-4 py-3 text-body text-ocean-700 placeholder:text-mist/60 focus:outline-none focus:ring-2 focus:ring-cliff-400 focus:border-cliff-400 transition"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-small font-semibold text-ocean-700 mb-1.5">Email <span class="text-cliff-500">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl border border-surf bg-foam px-4 py-3 text-body text-ocean-700 placeholder:text-mist/60 focus:outline-none focus:ring-2 focus:ring-cliff-400 focus:border-cliff-400 transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="enquiry" class="block text-small font-semibold text-ocean-700 mb-1.5">Enquiry type</label>
+              <select
+                id="enquiry"
+                name="enquiry"
+                class="w-full rounded-xl border border-surf bg-foam px-4 py-3 text-body text-ocean-700 focus:outline-none focus:ring-2 focus:ring-cliff-400 focus:border-cliff-400 transition appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235A6470%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat"
+              >
+                <option value="general">General feedback</option>
+                <option value="correction">Factual correction</option>
+                <option value="missing-stop">Missing stop or attraction</option>
+                <option value="partnership">Partnership enquiry</option>
+                <option value="photo-credit">Photo or video credit issue</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-small font-semibold text-ocean-700 mb-1.5">Message <span class="text-cliff-500">*</span></label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows="6"
+                placeholder="Tell us what's on your mind — include a page URL if reporting a correction."
+                class="w-full rounded-xl border border-surf bg-foam px-4 py-3 text-body text-ocean-700 placeholder:text-mist/60 focus:outline-none focus:ring-2 focus:ring-cliff-400 focus:border-cliff-400 transition resize-y"
+              ></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-primary">
+                Send message →
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-2">
+          <div class="rounded-2xl bg-sand/50 ring-1 ring-surf p-6 space-y-6">
+            <div>
+              <h3 class="text-small font-semibold uppercase tracking-[0.16em] text-cliff-500 mb-2">What you can write about</h3>
+              <ul class="space-y-2 text-small text-ocean-700">
+                <li><strong>Factual corrections</strong> — wrong hours, closed attractions, moved phone numbers.</li>
+                <li><strong>Missing stops</strong> — lookouts, walks, beaches we should cover.</li>
+                <li><strong>Photo or video credits</strong> — we'll remove same-day if needed.</li>
+                <li><strong>Partnerships</strong> — press kits and new openings welcome.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-small font-semibold uppercase tracking-[0.16em] text-cliff-500 mb-2">Response times</h3>
+              <ul class="space-y-2 text-small text-ocean-700">
+                <li><strong>Corrections:</strong> within 7 days</li>
+                <li><strong>Press enquiries:</strong> within 14 days</li>
+                <li><strong>General feedback:</strong> read but not always replied to</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-small font-semibold uppercase tracking-[0.16em] text-cliff-500 mb-2">We can't help with</h3>
+              <ul class="space-y-2 text-small text-ocean-700">
+                <li><strong>Bookings</strong> — book directly with operators we link to.</li>
+                <li><strong>Road conditions</strong> — see <a href="/drive/conditions/" class="text-wave-500 hover:text-cliff-500">live conditions</a>.</li>
+                <li><strong>Lost property</strong> — contact Parks Victoria or local council.</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-surf">
+              <p class="text-small text-mist">
+                Prefer email? Write to <a href="mailto:hello@greatoceanroad.com.au" class="text-wave-500 hover:text-cliff-500 font-medium">hello@greatoceanroad.com.au</a>
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

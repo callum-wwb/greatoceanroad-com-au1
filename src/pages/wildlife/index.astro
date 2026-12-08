@@ -1,0 +1,201 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Wildlife: Koalas, Whales & Where to See";
+const description =
+  "Great Ocean Road wildlife guide — wild koalas at Cape Otway, southern right whales at Logans Beach, kangaroos at Anglesea. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What wildlife can you see on the Great Ocean Road?",
+    a: "Wild koalas (most reliably at Cape Otway and Kennett River), eastern grey kangaroos (Anglesea Golf Course and Tower Hill), southern right whales (Logans Beach Warrnambool, June–September), echidnas, wallabies, glow worms (Melba Gully), short-tailed shearwaters at Mutton Bird Island, and a strong birdwatching scene including yellow-tailed black cockatoos and lyrebirds. The Otway forest also supports platypus, though they're rarely seen.",
+  },
+  {
+    q: "Where can you see koalas on the Great Ocean Road?",
+    a: "Cape Otway is the most reliable spot — drive Lighthouse Road slowly through the manna gum forest. Kennett River (Grey River Road) is the second-most reliable. Late afternoon (the last 90 minutes before sunset) is the best time. The Cape Otway koala population is recovering from a population stress event some years ago; the animals can be thin. Don't approach closely or feed them. See our full koala spotting guide.",
+  },
+  {
+    q: "When can you see whales on the Great Ocean Road?",
+    a: "June to early October is whale season. Southern right whales calve in the warm shallows off Logans Beach in Warrnambool — one of the few places in the world where you can watch mothers and calves from a clifftop platform. Peak viewing is July to September. The Logans Beach Whale Nursery has a free public viewing platform with interpretation signs.",
+  },
+  {
+    q: "Are there any wildlife tours on the Great Ocean Road?",
+    a: "Yes. Local operators run koala tours from Lorne and Apollo Bay, focused on Cape Otway and Kennett River. Whale-watching boat tours operate from Warrnambool June–October. Bird-watching guided tours operate from Apollo Bay year-round. The DIY approach (drive yourself to the proven spots at the right time of day) often produces equally strong results at zero cost.",
+  },
+  {
+    q: "What's the most reliable time to see Great Ocean Road wildlife?",
+    a: "Late afternoon to dusk for koalas, kangaroos, echidnas, and most active mammals. Sunrise to mid-morning for birds. Whale season for whales (Jun–Oct). Glow worms only after dark, in damp weather. Most travellers underestimate how much late-afternoon timing matters; arrive at Cape Otway or Kennett River 90 minutes before sunset for the best chance of meaningful sightings.",
+  },
+  {
+    q: "Can you see kangaroos on the Great Ocean Road?",
+    a: "Yes — multiple proven spots. Anglesea Golf Course has wild kangaroos grazing the fairways year-round; you can view from the road or from the clubhouse without paying course fees. Tower Hill Wildlife Reserve (40 min west of Port Campbell) has roaming kangaroos and emus inside an extinct volcano crater. Most Otway forest walks include occasional kangaroo or wallaby sightings.",
+  },
+  {
+    q: "Are there glow worms on the Great Ocean Road?",
+    a: "Yes — Melba Gully in Great Otway National Park has Australia's largest glow worm population. Visit at night with a torch (red-light filter recommended to avoid disturbing the worms). The full circuit is a 30-minute boardwalk loop through wet rainforest. Best in damp weather (autumn and winter); summer dry spells reduce the population.",
+  },
+  {
+    q: "Are there platypus on the Great Ocean Road?",
+    a: "Yes, present in some Otway streams (notably the Aire River and the upper Erskine River) but rarely seen. Patient pre-dawn or dusk watching at quiet stretches of stream is your best chance. Platypus are most active at low light, sensitive to noise, and quick to dive when disturbed. For most travellers, a confirmed platypus sighting requires a dedicated multi-hour effort.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Great Ocean Road Wildlife",
+    description: "Complete wildlife guide to the Great Ocean Road — koalas, whales, kangaroos, echidnas, glow worms, with ethical viewing principles.",
+    url: new URL("/wildlife/", SITE.url).toString(),
+  },
+];
+
+const SPECIES = [
+  {
+    title: "Koalas",
+    blurb: "Wild koalas at Cape Otway and Kennett River. Late afternoon is the most active time.",
+    href: "/wildlife/koalas/",
+    image: "/images/koala-close-up-portrait-cape-otway.webp",
+    alt: "Close-up portrait of a wild koala in the Cape Otway forest",
+  },
+  {
+    title: "Southern right whales",
+    blurb: "Calving in the shallows at Logans Beach Warrnambool, June to early October.",
+    href: "/wildlife/whales/",
+    image: "/images/logans-beach-southern-right-whale.webp",
+    alt: "Southern right whale and calf at Logans Beach Warrnambool",
+  },
+  {
+    title: "Kangaroos & wallabies",
+    blurb: "Anglesea Golf Course and Tower Hill Wildlife Reserve are the proven spots.",
+    href: "/towns/anglesea/",
+    image: "/images/wild-koala-cape-otway-eucalyptus.webp",
+    alt: "Australian wildlife in the Otway region along the Great Ocean Road",
+  },
+  {
+    title: "Glow worms",
+    blurb: "Melba Gully in Great Otway National Park — Australia's largest glow worm population.",
+    href: "/great-otway-national-park/",
+    image: "/images/great-otway-national-park-rainforest.webp",
+    alt: "Great Otway National Park rainforest where glow worms can be found",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/wildlife/" ogImage="/images/wild-koala-cape-otway-eucalyptus.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The wildlife guide"
+    heading="Great Ocean Road wildlife"
+    sub="One of the few coastal regions in Australia where you can reliably see koalas, kangaroos, and southern right whales — all within an hour's drive of each other."
+    image="/images/wild-koala-cape-otway-eucalyptus.webp"
+    imageAlt="Wild koala in eucalyptus tree at Cape Otway along the Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Wildlife" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The wildlife story</span>
+      <h2 class="text-h2 mt-3">An accessible Australian wildlife experience</h2>
+      <p>
+        Most international visitors to Australia want to see three iconic species: koalas, kangaroos, and whales. The Great Ocean Road is one of the few places in the country where all three are reliably visible in their natural habitat, in proven spots, at predictable times of year — and where you don't need to book a wildlife park or pay an entry fee to see them.
+      </p>
+      <TourAvailability tourId="397432" />
+      <p>
+        Wild koalas live in the manna gum forests at <a href="/cape-otway-lightstation/">Cape Otway</a> and along Grey River Road behind Kennett River. The reliability of these populations is unusually high: most travellers driving the road slowly during the right time of day will see at least one koala. Eastern grey kangaroos graze the fairways at Anglesea Golf Course in numbers, and the open paddocks of Tower Hill Wildlife Reserve let you walk among free-ranging mobs. Southern right whales return to the warm shallows off Logans Beach in Warrnambool every winter to calve, where the elevated cliff-top platform lets you watch mothers with newborns at close range.
+      </p>
+      <p>
+        Beyond the headline species, the region supports glow worms (Melba Gully), short-tailed shearwaters (Mutton Bird Island), echidnas, wallabies, occasional platypus sightings in the Otway streams, and a substantial bird population including yellow-tailed black cockatoos, crimson rosellas, and lyrebirds in the deeper forest. A dedicated wildlife-focused trip can fill a full week.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-10">Species shortlist</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        {SPECIES.map((s) => (
+          <a href={s.href} class="card group block no-underline">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src={s.image} alt={s.alt} width="1344" height="768" loading="lazy" class="h-full w-full object-cover transition group-hover:scale-105" />
+            </div>
+            <div class="p-6">
+              <h3 class="text-h3 font-bold text-ocean-700 group-hover:text-cliff-500 transition">{s.title}</h3>
+              <p class="mt-3 text-body text-mist">{s.blurb}</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-small font-semibold text-cliff-500">
+                Read the guide
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By season</span>
+      <h2 class="text-h2 mt-3">When to see what</h2>
+      <ul>
+        <li><strong>Year-round:</strong> Koalas (Cape Otway, Kennett River), kangaroos (Anglesea, Tower Hill), echidnas, wallabies.</li>
+        <li><strong>Late spring (Sep–Nov):</strong> Baby koalas riding on their mothers' backs — the classic photo. Wildflowers in coastal heath.</li>
+        <li><strong>Summer (Dec–Feb):</strong> Short-tailed shearwaters return to Mutton Bird Island at dusk. Active koalas are scarce in heat.</li>
+        <li><strong>Autumn (Mar–May):</strong> Whale season starts. Reliable koala viewing returns as temperatures drop.</li>
+        <li><strong>Winter (Jun–Aug):</strong> Peak whale season at Logans Beach. Glow worms most active in damp weather.</li>
+        <li><strong>Year-round nocturnal:</strong> Glow worms at Melba Gully, possums on dusk forest walks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Ethical viewing</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">How to watch wildlife responsibly</h2>
+      <p class="text-foam/90">A few rules apply across all the species you'll encounter on the Great Ocean Road. They're not strict laws in most cases (though some are) — they're best-practice guidelines that protect the animals and ensure you have meaningful sightings rather than disturbed flight responses.</p>
+      <ul class="text-foam/90">
+        <li><strong>Don't feed wild animals.</strong> Feeding habituates them, makes them more vulnerable to vehicles and predators, and changes their natural foraging behaviour. This applies to koalas, kangaroos, and especially birds.</li>
+        <li><strong>Keep distance.</strong> Use a telephoto lens rather than approaching closely. A general rule: if the animal changes its behaviour because of your presence, you're too close.</li>
+        <li><strong>Don't use flash photography.</strong> Particularly important for nocturnal species (glow worms are extremely sensitive — use a red-light torch).</li>
+        <li><strong>Stay quiet.</strong> Loud voices and sudden movements scare wildlife. Keep groups small and conversational at dusk-light viewing.</li>
+        <li><strong>Don't touch.</strong> Even injured animals — call the local wildlife rescue rather than handling. Wildlife Victoria operates a 24/7 wildlife emergency line.</li>
+        <li><strong>Drive slowly</strong> at dawn and dusk through the koala forest. Vehicle strikes are the leading cause of koala mortality in this region.</li>
+        <li><strong>Keep dogs leashed</strong> and away from wildlife areas. Dogs (even small ones) are the second-leading cause of koala mortality.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Wildlife FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a trip around the wildlife you want to see</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/wildlife/koalas/" class="btn-secondary">Koalas guide</a>
+        <a href="/wildlife/whales/" class="btn-secondary">Whales guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

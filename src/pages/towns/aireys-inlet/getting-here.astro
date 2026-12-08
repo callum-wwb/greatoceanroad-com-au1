@@ -1,0 +1,161 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Aireys Inlet: Drive, Bus & Parking";
+const description =
+  "Getting to Aireys Inlet — drive routes from Melbourne, V/Line bus, parking, EV charging, the Surf Coast lighthouse town. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How long does it take to drive from Melbourne to Aireys Inlet?",
+    a: "About 1 hour 45 minutes for the 125 km drive via the M1 to Geelong, then south on the Surf Coast Highway through Torquay, then the Great Ocean Road past Anglesea. Add 30-60 minutes if you stop at Bells Beach or Memorial Arch. The drive is mostly highway with one winding section between Anglesea and Aireys.",
+  },
+  {
+    q: "What's the best route from Melbourne to Aireys Inlet?",
+    a: "M1 west out of Melbourne to Geelong, then south on the Surf Coast Highway (B100) through Torquay, then the Great Ocean Road through Anglesea to Aireys Inlet. Total: 125 km, about 1 hour 45 minutes. There's no faster alternative — this is the only sensible route.",
+  },
+  {
+    q: "Can you take public transport from Melbourne to Aireys Inlet?",
+    a: "Yes — V/Line operates a regular train + coach service. Take the V/Line train from Southern Cross to Geelong (~1 hour), then connect to the Geelong–Apollo Bay coach which stops at Aireys Inlet. Total journey about 2 hours 30 minutes. Cost AU$25–35 one way. Multiple services daily.",
+  },
+  {
+    q: "Where can you park in Aireys Inlet?",
+    a: "Most parking is free. The lighthouse has a free car park. The main beach has free foreshore parking. Side streets near the strip are mostly free. Even at peak summer, parking is rarely a problem in town — Aireys is small enough that walking distances are short.",
+  },
+  {
+    q: "Are there EV charging stations in Aireys Inlet?",
+    a: "Limited. One Chargefox AC charger near the visitor information area. Closest fast DC charging is at Lorne (12 km south, Tesla Supercharger 8 stalls) or Geelong (60 km north). For EV travellers heading further south on the road, top up at Lorne rather than relying on Aireys Inlet charging.",
+  },
+  {
+    q: "How long is the drive from Aireys Inlet to Lorne?",
+    a: "About 25 minutes / 12 km via the Great Ocean Road. The road runs along the coast, with multiple optional pull-offs for photos. Memorial Arch is between Aireys and Lorne (5 km south of Aireys) — you'll pass it on the way.",
+  },
+  {
+    q: "Is the road from Melbourne to Aireys Inlet suitable for caravans?",
+    a: "Yes. The M1 and Surf Coast Highway portions are easy. The Great Ocean Road from Torquay to Aireys has gentle bends and reasonable widths. Aireys Inlet Holiday Park accommodates caravans. The cliff section south of Aireys (toward Lorne) is more demanding but still caravan-friendly with care.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Aireys Inlet",
+    description: "Driving and travelling to Aireys Inlet — drive routes from Melbourne, V/Line bus, parking, EV charging, the Split Point Lighthouse town.",
+    url: new URL("/towns/aireys-inlet/getting-here/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-driving-curve.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/aireys-inlet/getting-here/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Aireys Inlet"
+    heading="How to get to Aireys Inlet"
+    sub="125 km from Melbourne via M1 to Geelong, Surf Coast Highway through Torquay, then the Great Ocean Road past Anglesea. Two hours, mostly highway."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Where to stay", href: "/towns/aireys-inlet/where-to-stay/" }}
+    secondaryCta={{ label: "Aireys Inlet overview", href: "/towns/aireys-inlet/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Aireys Inlet", href: "/towns/aireys-inlet/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="aireys-inlet" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">125 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1h 45</div><div class="text-small text-mist mt-1">Direct drive</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">V/Line</div><div class="text-small text-mist mt-1">Bus service available</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Town parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">The route from Melbourne</h2>
+      <p>
+        The drive from Melbourne to Aireys Inlet is straightforward. M1 west to Geelong (~1 hour), then continue south on the Surf Coast Highway (B100) through Torquay (~1.5 hours total). From Torquay, the Great Ocean Road takes you south through Anglesea (15 minutes) and then to Aireys Inlet (15 more minutes). Total: 125 km, about 1 hour 45 minutes direct.
+      </p>
+      <p>
+        Most travellers stop along the way at Bells Beach (6 km detour from Torquay) or in Anglesea for a coffee. Memorial Arch is 5 km south of Aireys Inlet — you'll pass under it just before arriving in town. Allow 2.5 hours total if you stop for the standard Surf Coast photo stops.
+      </p>
+      <p>
+        From Geelong itself, Aireys Inlet is 50 km / 50 minutes south. From Melbourne airport, allow an extra 30 minutes via the Western Ring Road.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distances</span>
+        <h2 class="text-h2 mt-3 mb-6">Aireys Inlet distances</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Aireys Inlet:</strong> 125 km, 1h 45min</li>
+          <li><strong>Geelong → Aireys Inlet:</strong> 50 km, 50 min</li>
+          <li><strong>Torquay → Aireys Inlet:</strong> 25 km, 30 min</li>
+          <li><strong>Anglesea → Aireys Inlet:</strong> 12 km, 15 min</li>
+          <li><strong>Aireys Inlet → Memorial Arch:</strong> 5 km, 5 min</li>
+          <li><strong>Aireys Inlet → Lorne:</strong> 12 km, 20 min</li>
+          <li><strong>Aireys Inlet → Apollo Bay:</strong> 60 km, 1h 20min</li>
+          <li><strong>Aireys Inlet → Twelve Apostles:</strong> 160 km, 3h direct</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">By bus</span>
+        <h2 class="text-h2 mt-3 mb-6">V/Line public transport</h2>
+        <p>V/Line operates a regular train + coach service that stops at Aireys Inlet. Take the V/Line train from Southern Cross to Geelong (~1 hour), then connect to the Geelong–Apollo Bay coach which stops at Aireys Inlet en route. Total journey: about 2 hours 30 minutes.</p>
+        <p>Cost: AU$25–35 one way. Multiple services daily, fewer on Sundays. Book through vline.com.au or the V/Line app. Once in Aireys Inlet you're walking distance to the lighthouse, beach, and main strip — no car needed.</p>
+        <p>For onward travel south to Lorne and Apollo Bay, the same V/Line coach service continues. The Apollo Bay coach is the typical onward route for non-driver travellers continuing along the road.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Parking + EV</span>
+      <h2 class="text-h2 mt-3">In town</h2>
+      <p>
+        Aireys Inlet has uncomplicated parking. The Split Point Lighthouse has a dedicated free car park (~30 spaces). The main beach has free foreshore parking. The streets behind the strip are free. At peak summer the lighthouse car park can fill from late morning; arrive earlier or use the cliff-path walk from Stephens Beach.
+      </p>
+      <p>
+        EV charging in Aireys Inlet is limited — one Chargefox AC charger. The closest fast DC option is the Tesla Supercharger at Lorne (12 km south, 8 stalls). For EV travellers driving through, top up at Lorne rather than relying on Aireys Inlet's slower AC charging.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Aireys Inlet FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now book accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/aireys-inlet/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/aireys-inlet/" class="btn-secondary">Aireys Inlet overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,243 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Port Campbell: Hotels & Cabins Guide";
+const description =
+  "Where to stay in Port Campbell — motels, B&Bs, holiday parks, and the strategic positions for sunset. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Port Campbell a good place to stay overnight?",
+    a: "Yes — for any traveller wanting to be at the Twelve Apostles for sunset and sunrise, Port Campbell is the only sensible base. The town sits 12 minutes' drive from the main lookout, has a small but functional restaurant strip, and the protected harbour offers a quiet alternative to the larger Surf Coast towns.",
+  },
+  {
+    q: "How much does Port Campbell accommodation cost?",
+    a: "Peak summer (December–January, Easter): AU$220–380/night mid-range motel, AU$380–600 boutique B&B. Off-peak weekdays: AU$140–200 mid-range, AU$240–400 boutique. Caravan park: AU$45–95 unpowered, AU$60–130 powered, cabins from AU$170. Generally 10–15% cheaper than Apollo Bay.",
+  },
+  {
+    q: "When should I book Port Campbell accommodation?",
+    a: "12+ months ahead for January and Easter. 6+ months ahead for school holidays. 4+ weeks ahead for any weekend in shoulder season. Off-peak weekdays you can usually find rooms within a week. The town is small (only ~600 residents) so room supply is limited — book earlier than you'd think necessary.",
+  },
+  {
+    q: "What's the best Port Campbell accommodation for visiting the Twelve Apostles?",
+    a: "Best Western Great Ocean Road Motor Inn (central, walking distance to restaurants, 12 min drive to the Apostles). Sea Foam B&B for boutique stays. Port Campbell Holiday Park if you have a caravan or want self-catering cabins on the foreshore. Any of these gets you to the Apostles for sunset within 12 minutes.",
+  },
+  {
+    q: "Is Port Campbell or Apollo Bay better for staying near the Twelve Apostles?",
+    a: "Port Campbell, by a wide margin. The Apostles are 12 minutes from Port Campbell, 90 minutes from Apollo Bay. If your priority is sunset and sunrise at the Apostles, Port Campbell is the only logical choice. Apollo Bay is the better base for the Otway forest, food, and a more substantial town experience — but it's too far west for proper Apostles light-window timing.",
+  },
+  {
+    q: "Are there caravan parks in Port Campbell?",
+    a: "Yes — Port Campbell Holiday Park sits directly on the foreshore at the eastern edge of town, with powered and unpowered sites plus a range of cabins. Princetown Recreation Reserve (10 km east) is the closest free camp option. Both are well-positioned for the Twelve Apostles.",
+  },
+  {
+    q: "Where can you find boutique accommodation in Port Campbell?",
+    a: "Sea Foam B&B (heritage-style, central). Port Campbell Guesthouse (1900s building, walking distance to harbour). Macka's Farm (just outside town, working farm with cottages). For a more substantial luxury option, drive 30 minutes east to Princetown for the high-end heritage cottages on Gellibrand River.",
+  },
+  {
+    q: "Is there pet-friendly accommodation in Port Campbell?",
+    a: "Yes. Port Campbell Holiday Park has dog-friendly camp sites and several dog-friendly cabins. Some private rentals on Airbnb and Stayz allow pets. The main beach in Port Campbell allows dogs off-peak; check signage for current rules.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Port Campbell",
+    description: "Port Campbell accommodation guide — the closest base to the Twelve Apostles. Motels, B&Bs, caravan parks and pet-friendly options.",
+    url: new URL("/towns/port-campbell/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/port-campbell-harbour-cove.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-campbell/where-to-stay/" ogImage="/images/port-campbell-harbour-cove.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Campbell accommodation"
+    heading="Where to stay in Port Campbell"
+    sub="Twelve minutes from the Twelve Apostles. Pick the right room and you're at the lookouts before any tour bus arrives — every accommodation tier ranked."
+    image="/images/port-campbell-harbour-cove.webp"
+    imageAlt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Port Campbell overview", href: "/towns/port-campbell/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Campbell", href: "/towns/port-campbell/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-campbell" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic case</span>
+      <h2 class="text-h2 mt-3">The only town close enough to do the Apostles properly</h2>
+      <p>
+        Port Campbell exists, for most travellers, as a sleeping place. The town itself is tiny — six hundred permanent residents, a single main street, a protected harbour cove, two or three good restaurants. What makes it indispensable is its position: twelve minutes' drive from the <a href="/twelve-apostles/">Twelve Apostles</a>, eight minutes from <a href="/loch-ard-gorge/">Loch Ard Gorge</a>, fifteen minutes from London Arch and The Grotto. There is no other town within sensible range.
+      </p>
+      <p>
+        The implication is simple: if your priority on the Great Ocean Road is photographing the Apostles in the right light — sunset, sunrise, blue hour — you sleep in Port Campbell. Apollo Bay is too far west; Princetown is closer but offers almost no accommodation. Port Campbell is the answer by elimination, but it's also genuinely pleasant: a small protected swimming bay, a working harbour with fishing boats, decent restaurants for a town this size, and a slow-paced quiet that the bigger Surf Coast towns don't have.
+      </p>
+      <p>
+        Below is the full accommodation breakdown by tier. Booking ahead is more important here than in larger towns — Port Campbell has perhaps 250 rooms across all properties, so summer weekends genuinely sell out months in advance.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Mid-range</span>
+      <h2 class="text-h2 mt-3 mb-6">The reliable workhorse stays</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Best Western Great Ocean Road Motor Inn</h3>
+          <p class="text-small text-mist mt-1">Central · Restaurant on-site · Walking distance to harbour</p>
+          <p class="mt-4">The most-booked option in town, and for good reason. Central position on Lord Street, walking distance to all restaurants, the harbour, and the main beach. The Wreck Diver Restaurant on-site is one of the better dinner options in Port Campbell. Standard motel-style rooms with reliable bedding.</p>
+          <p class="mt-4 text-small text-mist">From AU$170/night midweek; AU$380+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Anchors Port Campbell Motel</h3>
+          <p class="text-small text-mist mt-1">Lord Street · Mid-range</p>
+          <p class="mt-4">Older motel with refreshed rooms, dog-friendly options. Good value for the position; some rooms have kitchenettes. Walking distance to everything in town.</p>
+          <p class="mt-4 text-small text-mist">From AU$160/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Daysy Hill Country Cottages</h3>
+          <p class="text-small text-mist mt-1">Just out of town · Self-contained cottages</p>
+          <p class="mt-4">Self-contained cottages on a hillside 5 minutes' drive from town. Garden setting, full kitchens, suitable for couples and families. A quiet alternative to in-town stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$200/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals</h3>
+          <p class="text-small text-mist mt-1">Lord St / Cairns St · Airbnb / Stayz</p>
+          <p class="mt-4">Limited but solid private rental selection. 1- to 3-bedroom houses on the streets behind the main strip. Check listings for ocean views vs. street-side positions before booking.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night for 2BR; up to AU$500/night for premium ocean-view houses.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Boutique</span>
+      <h2 class="text-h2 mt-3 mb-6">For couples and special occasions</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sea Foam B&B</h3>
+          <p class="text-small text-mist mt-1">Central · Heritage-style B&B</p>
+          <p class="mt-4">Boutique bed-and-breakfast with proper home-cooked breakfasts and small-group hospitality. Walking distance to harbour and restaurants. Best for couples wanting a more personal stay than a chain motel.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night, breakfast included.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Port Campbell Guesthouse</h3>
+          <p class="text-small text-mist mt-1">Heritage building · Walking distance to harbour</p>
+          <p class="mt-4">Restored early-1900s guesthouse with character rooms. Quirky in places, charming overall. Suits couples on a heritage-themed Great Ocean Road trip.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Macka's Farm</h3>
+          <p class="text-small text-mist mt-1">5 km out of town · Working farm cottages</p>
+          <p class="mt-4">Self-contained cottages on a working farm. Wide rural views, animals on-site, proper escape feel. Need a car to get to town for dinner.</p>
+          <p class="mt-4 text-small text-mist">From AU$250/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sleep at the Apostles (Princetown)</h3>
+          <p class="text-small text-mist mt-1">Princetown, 10 km east · Closer to Apostles</p>
+          <p class="mt-4">If Port Campbell is fully booked, Princetown — 10 km east — has a small selection of B&Bs and self-contained cottages. Even closer to the Apostles than Port Campbell. Less restaurant choice; plan to drive in for dinner.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Caravan / camping</span>
+      <h2 class="text-h2 mt-3 mb-6">Foreshore caravan parks and free camping</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <Figure
+          src="/images/port-campbell-harbour-cove.webp"
+          alt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+          caption="Port Campbell Holiday Park sits at the eastern edge of town with direct foreshore access."
+        />
+        <div class="prose-content">
+          <h3 class="text-h4 text-ocean-700">Port Campbell Holiday Park</h3>
+          <p>The town's main caravan park, on the foreshore at the eastern edge of town. Powered and unpowered sites, a range of cabins from basic to deluxe, camp kitchen, and direct beach access. Dog-friendly sections.</p>
+          <p>Sites: AU$45–95 unpowered, AU$60–130 powered. Cabins from AU$170 to AU$380.</p>
+
+          <h3 class="text-h4 text-ocean-700 mt-8">Princetown Recreation Reserve</h3>
+          <p>Free or near-free camping at the Princetown Recreation Reserve, 10 km east. Basic facilities (toilets, water). Self-sufficient travellers only. Closer to the Apostles than Port Campbell.</p>
+          <p>Free / by donation.</p>
+
+          <h3 class="text-h4 text-ocean-700 mt-8">Crows Nest</h3>
+          <p>Bush camping just inside the Port Campbell National Park boundary, 5 km west. Limited sites. Book through Parks Victoria.</p>
+          <p>~AU$30/night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Related Port Campbell pages</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/port-campbell/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">The Apostles, Loch Ard Gorge, London Arch, The Grotto — all within 20 minutes.</p>
+        </a>
+        <a href="/towns/port-campbell/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">Where to eat — Wreck Diver, 12 Rocks, Forage, the harbour pub.</p>
+        </a>
+        <a href="/towns/port-campbell/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes from Melbourne, parking, EV charging, public transport limits.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Campbell accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lock the room, then catch the Apostles at sunset</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/towns/port-campbell/" class="btn-secondary">Port Campbell overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

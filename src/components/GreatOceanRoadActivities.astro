@@ -1,0 +1,48 @@
+---
+import TourAffiliateReminder from "./TourAffiliateReminder.astro";
+import { affiliateDisclosure, tourCampaign } from "../data/tour-affiliates";
+
+interface Props {
+  disclosure?: string;
+  disclosureClass?: string;
+  showReminder?: boolean;
+}
+
+const { disclosure = affiliateDisclosure, disclosureClass, showReminder = true } = Astro.props;
+---
+
+<section class="section bg-sand/40" aria-labelledby="great-ocean-road-activities-heading">
+  <div class="container-content">
+    <div class="max-w-3xl">
+      <span class="eyebrow">Book an experience</span>
+      <h2 id="great-ocean-road-activities-heading" class="mt-3 text-h2">
+        Great Ocean Road tours and activities
+      </h2>
+      <p class="mt-4 text-h5 text-mist">
+        Browse tours focused on the Great Ocean Road, the Twelve Apostles and the Otways.
+      </p>
+    </div>
+
+    <div class="mt-9">
+      <div class="min-h-[22rem] rounded-3xl bg-foam p-4 shadow-card ring-1 ring-surf sm:p-6">
+        <p class="mb-4 font-display text-h5 font-bold text-ocean-700">Great Ocean Road</p>
+        <div
+          data-gyg-href="https://widget.getyourguide.com/default/activities.frame"
+          data-gyg-locale-code="en-AU"
+          data-gyg-widget="activities"
+          data-gyg-number-of-items="6"
+          data-gyg-location-id="7952"
+          data-gyg-q="Great Ocean Road"
+          data-gyg-currency="AUD"
+          data-gyg-partner-id="22VGUPO"
+          data-gyg-cmp={tourCampaign(Astro.url.pathname, "scraper")}
+        ></div>
+      </div>
+    </div>
+
+    <p class:list={[disclosureClass, "mt-5 text-small leading-relaxed text-mist"]}>
+      {disclosure}
+    </p>
+    {showReminder && <TourAffiliateReminder />}
+  </div>
+</section>

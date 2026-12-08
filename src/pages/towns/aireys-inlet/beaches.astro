@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Aireys Inlet Beaches: Eagle Rock & Step Beach Guide";
+const description =
+  "Aireys Inlet beaches — main town beach, Stephens Beach, Sunnymeade Beach, Eagle Rock viewing, surf spots and swim safety. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Aireys Inlet beach safe for swimming?",
+    a: "Yes — the main town beach is patrolled in summer (typically late November to Easter, 10am–5pm). The exposed coastal aspect means waves can be larger than at sheltered Lorne or Apollo Bay, but the patrolled section is reasonable for confident swimmers. Always swim between the flags.",
+  },
+  {
+    q: "Can you surf at Aireys Inlet?",
+    a: "Yes — multiple surf breaks within a few kilometres. Aireys Inlet Point at the southern end of the main beach picks up south swell. Sunnymeade Beach south of town has gentler beach breaks. Step Beach below Eagle Rock works on smaller days. Most are intermediate-and-up; beginners should learn at Torquay first.",
+  },
+  {
+    q: "What's the difference between Aireys Inlet beach and Stephens Beach?",
+    a: "Aireys Inlet main beach is the patrolled town beach — busier, more accessible, walking distance from accommodation. Stephens Beach (just north) is quieter and less developed, with walk-down access from the cliff path. Both have similar swim conditions; Stephens is the choice for travellers wanting more solitude.",
+  },
+  {
+    q: "Are dogs allowed on Aireys Inlet beach?",
+    a: "Yes, with restrictions. Dogs are permitted off-leash on Aireys Inlet beach outside summer patrol hours (before 10am and after 5pm during summer; any time outside summer). Always check current Surf Coast Shire signage. Some beach sections have dog-restriction zones year-round during peak times.",
+  },
+  {
+    q: "Where can you see Eagle Rock?",
+    a: "From the cliff walk loop at Split Point Lighthouse — the path leads to a viewpoint directly above the rock. From Step Beach below the cliff, you can also see Eagle Rock at sea level. Both views are dramatic; the cliff-top angle is the more popular photo composition.",
+  },
+  {
+    q: "What's the water temperature at Aireys Inlet?",
+    a: "Cool. Summer (Dec–Feb): 17–19°C. Winter (Jun–Aug): 12–14°C. A 3/2mm wetsuit makes summer comfortable; 4/3mm needed outside summer. Without a wetsuit, you can manage 5–10 minutes of swimming in summer. Surfers use 3/2mm in summer, 4/3mm in shoulder seasons.",
+  },
+  {
+    q: "Are there secret beaches near Aireys Inlet?",
+    a: "Yes. Sunnymeade Beach (3 km south) — quieter family beach. Boundary Beach (4 km north) — accessed via a cliff-path walk, often empty. Step Beach below Eagle Rock — small, dramatic, with the rock formation directly offshore. Most aren't patrolled; read conditions and don't swim alone.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Aireys Inlet Beaches",
+    description: "Aireys Inlet beach guide — main town beach, Stephens Beach, Step Beach, Eagle Rock viewing, surf spots and dog rules.",
+    url: new URL("/towns/aireys-inlet/beaches/", SITE.url).toString(),
+    image: new URL("/images/aireys-inlet-eagle-rock-beach.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/aireys-inlet/beaches/" ogImage="/images/aireys-inlet-eagle-rock-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Aireys Inlet beaches"
+    heading="Beaches and Eagle Rock"
+    sub="The patrolled main beach for swimming, hidden coves for solitude, the iconic Eagle Rock formation, and the cliff path that links them all."
+    image="/images/aireys-inlet-eagle-rock-beach.webp"
+    imageAlt="Aireys Inlet beach with Eagle Rock formation"
+    primaryCta={{ label: "Where to stay", href: "/towns/aireys-inlet/where-to-stay/" }}
+    secondaryCta={{ label: "Aireys Inlet overview", href: "/towns/aireys-inlet/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Aireys Inlet", href: "/towns/aireys-inlet/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="aireys-inlet" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">Exposed coast, dramatic formations, multiple beaches</h2>
+      <p>
+        Aireys Inlet sits on a stretch of exposed Surf Coast that's more dramatic than Lorne's sheltered bay but less brutal than the open Shipwreck Coast. The main town beach faces directly south into the Southern Ocean, with the Split Point headland providing partial shelter to the western end. South of town, smaller beaches tuck into hidden bays accessible only by foot. The headlands between beaches house some of the road's most photographed rock formations — Eagle Rock chief among them.
+      </p>
+      <p>
+        For most travellers, the main town beach is the swimming option (patrolled in summer, family-friendly, walking distance from accommodation). For surfers and walkers, the surrounding beaches offer alternatives ranging from gentle Sunnymeade to the more exposed Step Beach below the cliff.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Beaches in detail</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Patrolled</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Aireys Inlet Beach (main)</h3>
+          <p class="text-small text-mist mt-1">Town beach</p>
+          <p class="mt-4 text-small">The town's main beach, walking distance from accommodation. Patrolled in summer (late Nov to Easter, 10am–5pm). Sand-bottom with some rocky sections. Body boarding, swimming, walking.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Stephens Beach</h3>
+          <p class="text-small text-mist mt-1">North of town · Quieter</p>
+          <p class="mt-4 text-small">Quieter beach just north, accessed via cliff-path walk-down. Less developed, often empty. Good walking and dog-friendly hours; not patrolled.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Step Beach</h3>
+          <p class="text-small text-mist mt-1">Below Split Point · Hidden cove</p>
+          <p class="mt-4 text-small">Small dramatic beach below the lighthouse cliffs, with Eagle Rock formation directly offshore. Walk-down access via the cliff path. Photogenic; not for swimming on big-swell days.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sunnymeade Beach</h3>
+          <p class="text-small text-mist mt-1">3 km south · Gentler</p>
+          <p class="mt-4 text-small">Wider, gentler beach south of town. Family-friendly, calmer waves, popular with locals. Not patrolled but generally safer than the exposed coves.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Boundary Beach</h3>
+          <p class="text-small text-mist mt-1">4 km north · Walking access</p>
+          <p class="mt-4 text-small">Accessible via a cliff-path walk from the lighthouse area. Often empty. Better for walking than swimming. Spectacular at sunset.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Aireys Inlet Point</h3>
+          <p class="text-small text-mist mt-1">Surf break</p>
+          <p class="mt-4 text-small">The local surf break at the southern end of the main beach. Picks up south swell. Intermediate-and-up. Less crowded than Bells Beach.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Aireys Inlet beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair the beach with the cliff walk</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/aireys-inlet/things-to-do/" class="btn-primary">Things to do →</a>
+        <a href="/towns/aireys-inlet/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

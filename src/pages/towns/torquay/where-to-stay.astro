@@ -1,0 +1,238 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Torquay: Hotels, Resorts & Caravans";
+const description =
+  "Where to stay in Torquay — RACV Torquay Resort, Peppers The Sands, mid-range motels and caravan parks. Compare and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best place to stay in Torquay?",
+    a: "Front Beach area for walkability to cafés and the foreshore, RACV Torquay Resort for premium hotel-style stays, Peppers The Sands for family resort experience. Quiet streets behind the foreshore for holiday rentals. Surf Coast Highway corridor for budget motels. Caravan parks at Torquay Foreshore have direct beach access.",
+  },
+  {
+    q: "How much does Torquay accommodation cost?",
+    a: "Peak summer (Dec–Jan, Easter): AU$280–500/night mid-range hotel/motel, AU$500–950 premium resort. Off-peak weekdays: AU$160–240 mid-range, AU$320–550 premium. Caravan park sites: AU$50–110 unpowered, AU$70–150 powered. Cabins from AU$200. Generally similar pricing to Apollo Bay; cheaper than Lorne.",
+  },
+  {
+    q: "When should I book Torquay accommodation?",
+    a: "12+ months ahead for January, Easter (Rip Curl Pro week), and Australian Open Golf events at the RACV Torquay course. 6+ months ahead for school holidays. 4+ weeks for any summer weekend. 1 week ahead for off-peak weekdays. Larger total room supply than smaller Surf Coast towns means more last-minute availability.",
+  },
+  {
+    q: "Is Torquay or Lorne better for staying overnight?",
+    a: "Depends on priorities. Torquay has more rooms, better restaurants overall (more options, wider price range), full retail amenities, and is the natural launching point. Lorne is prettier, more compact, has the safer swimming bay, and a more 'beach town' feel. For a Surf Coast-focused trip, Torquay. For a 'pretty seaside town' weekend, Lorne.",
+  },
+  {
+    q: "Are there family-friendly hotels in Torquay?",
+    a: "Yes. Peppers The Sands (family resort with pools, kids' club, beach access). Wyndham Resort Torquay (apartment-style with kitchens). Torquay Foreshore Caravan Park (direct beach access, playground, family cabins). Multiple holiday rentals on Pearl Street and surrounding streets accommodate families with full kitchens and yards.",
+  },
+  {
+    q: "Is RACV Torquay Resort worth it?",
+    a: "For premium-tier travellers, yes. RACV Torquay sits on a dedicated golf course with multiple restaurants on-site, swimming pools, gym facilities, and a slight remove from the busier Front Beach. It works best as a 2+ night stay where you use the resort as the holiday base rather than just a sleeping spot. For shorter stays focused on the surf or the road, mid-range options give better value.",
+  },
+  {
+    q: "Can you find pet-friendly accommodation in Torquay?",
+    a: "Yes. Torquay Foreshore Caravan Park has dog-friendly camp sites and several dog-friendly cabins. Bell's Holiday Park accepts pets. Multiple Airbnb and Stayz rentals filter for pet-friendly. Torquay's beaches have dog-friendly hours and zones — check current Surf Coast Shire signage.",
+  },
+  {
+    q: "Are there hostels in Torquay?",
+    a: "Limited. The Bells Beach Backpackers in Jan Juc is the closest budget option. Most backpackers continuing along the road head straight to Lorne (Great Ocean Road Backpackers) or Apollo Bay (Apollo Bay YHA Eco Hostel). For solo budget travellers, the Torquay Foreshore Caravan Park's basic cabin tier is sometimes cheaper than nearby motels.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Torquay",
+    description: "Torquay accommodation guide — RACV Torquay Resort, Peppers The Sands, motels, foreshore caravan parks at the start of the Great Ocean Road.",
+    url: new URL("/towns/torquay/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/torquay-surf-coast-aerial.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/torquay/where-to-stay/" ogImage="/images/torquay-surf-coast-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Torquay accommodation"
+    heading="Where to stay in Torquay"
+    sub="From beachfront caravans to a dedicated golf resort — every accommodation tier ranked at the official start of the Great Ocean Road."
+    image="/images/torquay-surf-coast-aerial.webp"
+    imageAlt="Aerial view of Torquay surf coast at the start of the Great Ocean Road"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Torquay overview", href: "/towns/torquay/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Torquay", href: "/towns/torquay/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="torquay" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic question</span>
+      <h2 class="text-h2 mt-3">Stay near the foreshore — almost always</h2>
+      <p>
+        Torquay's accommodation splits into three rough zones: <strong>Front Beach foreshore</strong> (premium and mid-range hotels with walking access to cafés, surf, and the museum), <strong>Jan Juc</strong> (quieter family resorts a few kilometres south, closer to Bells Beach), and <strong>the Surf Coast Highway corridor</strong> (budget motels and caravan parks with car-required access to town).
+      </p>
+      <p>
+        For most travellers, the foreshore zone wins. Walking distance to everything matters in a resort town, and Torquay's foreshore strip is genuinely good — multiple cafés, the Surfing Museum, the patrolled main beach, and the Surf Coast Walk trailhead all within a 5-minute radius. Premium options like Peppers The Sands sit beachfront; mid-range motels sit one or two streets back with similar walking distance to the same amenities.
+      </p>
+      <p>
+        Jan Juc is the smart choice for two specific traveller types: families wanting quieter foreshore (less car traffic, smaller crowds), and surf-focused travellers wanting closer access to Bells. Otherwise, Front Beach is the default.
+      </p>
+      <p>
+        Below is the full breakdown by tier. Torquay has more rooms than smaller Surf Coast towns, so last-minute booking is usually possible outside the major peaks (January, Easter Rip Curl Pro week, Australian Open golf weeks).
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Premium</span>
+      <h2 class="text-h2 mt-3 mb-6">Resorts and full-service hotels</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Peppers The Sands Resort</h3>
+          <p class="text-small text-mist mt-1">Beachfront · Family resort</p>
+          <p class="mt-4">Premium beachfront resort with multiple pools, kids' club, restaurant, gym, and direct beach access. Walking distance to Front Beach and the café strip. Best for: families on multi-night stays, couples wanting full resort amenities.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night midweek; AU$700+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">RACV Torquay Resort</h3>
+          <p class="text-small text-mist mt-1">Sands · Golf course resort</p>
+          <p class="mt-4">Hotel built around an 18-hole golf course on the southern edge of town. Multiple restaurants, pools, gym, day spa. Slight remove from Front Beach (10-min drive). Best for: golf-focused travellers, special-occasion couples, longer stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$340/night midweek; AU$750+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Wyndham Resort Torquay</h3>
+          <p class="text-small text-mist mt-1">Surfing Museum precinct · Apartment-style</p>
+          <p class="mt-4">1- and 2-bedroom apartment hotel with full kitchens, indoor pool. Central position near the museum. Great for groups and families wanting a kitchen.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Hilltop Airbnb rentals</h3>
+          <p class="text-small text-mist mt-1">Hill streets above town</p>
+          <p class="mt-4">A scattering of premium private rentals on the hilltop streets above Torquay (Surfcoast Highway side). Big homes, ocean views, full kitchens. Best for: groups of 4+, multi-day stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$420/night for 3BR.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Mid-range</span>
+      <h2 class="text-h2 mt-3 mb-6">Motels and apartments</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Torquay Tropicana Motel</h3>
+          <p class="text-small text-mist mt-1">Surf Coast Hwy · Mid-range with pool</p>
+          <p class="mt-4">Solid mid-range motel with a pool, walking distance to Front Beach and cafés. Good value when premium options are full or out of budget.</p>
+          <p class="mt-4 text-small text-mist">From AU$170/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Quest Torquay</h3>
+          <p class="text-small text-mist mt-1">Central · Apartment-style</p>
+          <p class="mt-4">1- and 2-bedroom self-contained apartments with kitchens. Close to the museum and main strip. Good for short stays where you want the option to self-cater.</p>
+          <p class="mt-4 text-small text-mist">From AU$200/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals (Pearl St / Esplanade)</h3>
+          <p class="text-small text-mist mt-1">Foreshore zone · Airbnb / Stayz</p>
+          <p class="mt-4">Strong selection of 2-4 bedroom houses on the streets behind the foreshore. Many have ocean views, gardens, and parking. Best value for groups of 4+.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night for 2BR; AU$600+ for premium 4BR.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Surfcoast Inn Motel</h3>
+          <p class="text-small text-mist mt-1">Surf Coast Hwy · Older mid-range</p>
+          <p class="mt-4">Older but tidy mid-range motel. Standard rooms, kitchenette options. Reliable when newer places are booked.</p>
+          <p class="mt-4 text-small text-mist">From AU$150/night midweek.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Budget + caravan</span>
+      <h2 class="text-h2 mt-3 mb-6">Caravan parks and family camps</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Torquay Foreshore Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Direct beach access</p>
+          <p class="mt-4">The town's main caravan park, on the foreshore at Front Beach. Powered and unpowered sites, full range of cabins, camp kitchen. Dog-friendly sections. The most-booked caravan stay on the Surf Coast.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$50–110, cabins from AU$190.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bell's Holiday Park</h3>
+          <p class="text-small text-mist mt-1">Jan Juc · Quieter alternative</p>
+          <p class="mt-4">Smaller, quieter caravan park near Jan Juc. Sites and cabins. Good for travellers wanting less crowd than Foreshore in summer.</p>
+          <p class="mt-4 text-small text-mist">Similar pricing to Torquay Foreshore.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Related Torquay pages</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/torquay/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">Bells Beach, the Surfing Museum, Surf Coast Walk, surf lessons, every activity.</p>
+        </a>
+        <a href="/towns/torquay/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">Bomboras, The Salty, Bottle Rocket Pizza, Blackman's Brewery — full strip ranked.</p>
+        </a>
+        <a href="/towns/torquay/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes from Melbourne, V/Line bus, parking, EV charging.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Torquay accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lock the room, then build the road trip around it</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/towns/torquay/" class="btn-secondary">Torquay overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

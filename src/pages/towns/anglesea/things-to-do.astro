@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Anglesea: Kangaroos, Beach & Surf Coast Walk";
+const description =
+  "Things to do in Anglesea — wild kangaroos at the golf course, family beaches, Anglesea River fishing, Surf Coast Walk sections. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Anglesea?",
+    a: "See the wild kangaroos at Anglesea Golf Course (free, year-round, best at dawn or dusk), swim at the patrolled main beach, fish on the Anglesea River, walk a section of the Surf Coast Walk, watch surfers at Pt Roadknight, eat at the foreshore café strip. Combined: a relaxed full day or a focused half-day.",
+  },
+  {
+    q: "Where do you see kangaroos at Anglesea Golf Course?",
+    a: "Drive Golf Links Road just inland from town. The kangaroos graze the fairways throughout the course; you can see large numbers from the road or from the clubhouse car park (no green fees required). Best at dawn or dusk when they're most active. Often 50+ kangaroos visible at once. Free, year-round.",
+  },
+  {
+    q: "Is Anglesea good for families with young kids?",
+    a: "Yes — one of the most family-friendly towns on the Surf Coast. The main beach is patrolled with gentle waves. The Anglesea River mouth provides calmer swimming for toddlers. The kangaroos at the golf course are a guaranteed wildlife hit. Multiple playgrounds along the foreshore. The Family Caravan Park has a play area and pool.",
+  },
+  {
+    q: "Can you fish at Anglesea?",
+    a: "Yes — the Anglesea River has good fishing for bream, mullet, and salmon. The river mouth is the most popular spot. Beach fishing for salmon and tailor on the main beach in summer. Boat fishing offshore through local charter operators. Tackle and bait at the Anglesea Bait & Tackle on the main strip.",
+  },
+  {
+    q: "What sections of the Surf Coast Walk pass through Anglesea?",
+    a: "Anglesea is roughly midway along the 44 km Surf Coast Walk. Day section options include Anglesea to Aireys Inlet (16 km, 4-5 hours one way) — the most popular long day section, or shorter sections from Anglesea toward Pt Roadknight (5 km return) for a relaxed coastal walk. Shuttle services available between trailheads.",
+  },
+  {
+    q: "Are there things to do in Anglesea when it's raining?",
+    a: "Limited indoor options. The Anglesea Hotel for a pub afternoon. The IGA and shops for browsing. Coffee at Four Kings or The Boat Builders. The town doesn't have major indoor attractions; rainy days are best spent driving 25 minutes north to Geelong for the larger café and museum scene, or south to Lorne (30 min) for the Lorne Theatre.",
+  },
+  {
+    q: "Can you surf at Anglesea?",
+    a: "Yes. Pt Roadknight at the southern end of Anglesea has a rideable left-hander on south-west swell. The main beach has gentle sand-bottom waves suitable for beginners. Multiple surf schools operate in summer. For more serious surfing, drive 15 minutes north to Bells Beach.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Anglesea",
+    description: "Things to do in Anglesea — wild kangaroos at the golf course, family beaches, Anglesea River fishing, Surf Coast Walk sections.",
+    url: new URL("/towns/anglesea/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/anglesea-coastal-town-beach.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/anglesea/things-to-do/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Anglesea activities"
+    heading="Things to do in Anglesea"
+    sub="Wild kangaroos on the golf course, the Surf Coast's most family-friendly beach, fishing on the river, and sections of the 44 km Surf Coast Walk."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/anglesea/where-to-stay/" }}
+    secondaryCta={{ label: "Anglesea overview", href: "/towns/anglesea/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Anglesea", href: "/towns/anglesea/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="anglesea" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>
+        Anglesea's main draw is the kangaroos. Almost everything else is family-coastal-town territory — beaches, fishing, walks, cafés. The combination is what makes Anglesea a strong family stop, even if the activity list is shorter than Lorne's or Apollo Bay's.
+      </p>
+      <ol>
+        <li><strong>Anglesea Golf Course kangaroos</strong> — drive Golf Links Road, view from the road or clubhouse. Free, year-round, best at dawn/dusk.</li>
+        <li><strong>Main beach swim</strong> — patrolled in summer, gentle waves, family-friendly.</li>
+        <li><strong>Anglesea River walk + fishing</strong> — easy waterside path, good fishing for bream and salmon.</li>
+        <li><strong>Surf Coast Walk section</strong> — Anglesea to Aireys Inlet is the standard 16 km day section.</li>
+        <li><strong>Pt Roadknight</strong> — local surf break, scenic clifftop.</li>
+        <li><strong>Foreshore café crawl</strong> — Captain Moonlite Anglesea, Four Kings, The Boat Builders.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Walking distance from accommodation</h2>
+        <ul>
+          <li><strong>Anglesea main beach</strong> — patrolled summer, gentle waves.</li>
+          <li><strong>Anglesea River foreshore walk</strong> — flat path, calm water for kids.</li>
+          <li><strong>Anglesea River fishing</strong> — bream, mullet, salmon.</li>
+          <li><strong>Foreshore playground</strong> — kid-friendly, near the beach.</li>
+          <li><strong>Anglesea Skate Park</strong> — popular with local teens.</li>
+          <li><strong>Surf Coast Walk trailhead</strong> — multiple section starting points.</li>
+          <li><strong>Captain Moonlite + foreshore café strip</strong> — meals and coffee.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Just out of town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within a 20-minute drive</h2>
+        <ul>
+          <li><strong>Anglesea Golf Course kangaroos</strong> — 5 min, the headline activity.</li>
+          <li><strong>Pt Roadknight</strong> — 5 min, clifftop and surf break.</li>
+          <li><strong>Coogoorah Park</strong> — short drive inland, picnic and walking trails.</li>
+          <li><strong>Bells Beach</strong> — 15 min north. <a href="/bells-beach/">Bells Beach guide</a>.</li>
+          <li><strong>Memorial Arch</strong> — 18 min south. <a href="/memorial-arch/">Memorial Arch guide</a>.</li>
+          <li><strong>Split Point Lighthouse</strong> — 20 min south. <a href="/split-point-lighthouse/">Lighthouse guide</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Anglesea things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan an Anglesea family stay</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/anglesea/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,835 @@
+{
+  "primary": [
+    {
+      "href": "/attractions/",
+      "label": "Attractions",
+      "featured": {
+        "href": "/twelve-apostles/",
+        "image": "/images/twelve-apostles-aerial-hero.webp",
+        "alt": "The Twelve Apostles at sunset from above",
+        "eyebrow": "Featured",
+        "title": "The Twelve Apostles guide"
+      },
+      "columns": [
+        {
+          "heading": "Surf Coast",
+          "links": [
+            {
+              "href": "/bells-beach/",
+              "label": "Bells Beach"
+            },
+            {
+              "href": "/memorial-arch/",
+              "label": "Memorial Arch"
+            },
+            {
+              "href": "/split-point-lighthouse/",
+              "label": "Split Point Lighthouse"
+            }
+          ]
+        },
+        {
+          "heading": "Otways",
+          "links": [
+            {
+              "href": "/cape-otway-lightstation/",
+              "label": "Cape Otway Lightstation"
+            },
+            {
+              "href": "/erskine-falls/",
+              "label": "Erskine Falls"
+            },
+            {
+              "href": "/otway-fly/",
+              "label": "Otway Fly"
+            },
+            {
+              "href": "/great-otway-national-park/",
+              "label": "Great Otway National Park"
+            }
+          ]
+        },
+        {
+          "heading": "Shipwreck Coast",
+          "links": [
+            {
+              "href": "/twelve-apostles/",
+              "label": "The Twelve Apostles"
+            },
+            {
+              "href": "/loch-ard-gorge/",
+              "label": "Loch Ard Gorge"
+            },
+            {
+              "href": "/gibson-steps/",
+              "label": "Gibson Steps"
+            },
+            {
+              "href": "/london-arch/",
+              "label": "London Arch"
+            },
+            {
+              "href": "/the-grotto/",
+              "label": "The Grotto"
+            },
+            {
+              "href": "/bay-of-islands/",
+              "label": "Bay of Islands"
+            }
+          ]
+        }
+      ],
+      "summary": "Iconic limestone stacks, hidden gorges, lighthouses and waterfalls — every named stop on the road.",
+      "hub": {
+        "href": "/attractions/",
+        "label": "View attractions hub"
+      }
+    },
+    {
+      "href": "/itineraries/",
+      "label": "Itineraries",
+      "featured": {
+        "href": "/itineraries/3-day/",
+        "image": "/images/great-ocean-road-aerial-winding-coast.webp",
+        "alt": "Aerial view of the Great Ocean Road winding along the coast",
+        "eyebrow": "Featured",
+        "title": "The 3-day classic"
+      },
+      "columns": [
+        {
+          "heading": "By duration",
+          "links": [
+            {
+              "href": "/itineraries/1-day/",
+              "label": "1-day blitz"
+            },
+            {
+              "href": "/itineraries/2-day/",
+              "label": "2-day weekend"
+            },
+            {
+              "href": "/itineraries/3-day/",
+              "label": "3-day classic"
+            },
+            {
+              "href": "/itineraries/4-day/",
+              "label": "4-day relaxed"
+            },
+            {
+              "href": "/itineraries/7-day/",
+              "label": "7-day deep dive"
+            }
+          ]
+        },
+        {
+          "heading": "By audience",
+          "links": [
+            {
+              "href": "/itineraries/with-kids/",
+              "label": "With kids"
+            },
+            {
+              "href": "/itineraries/couples/",
+              "label": "Couples"
+            },
+            {
+              "href": "/itineraries/family/",
+              "label": "Family"
+            }
+          ]
+        },
+        {
+          "heading": "Tours & guided",
+          "links": [
+            {
+              "href": "/tours/from-melbourne/",
+              "label": "Day tours from Melbourne"
+            },
+            {
+              "href": "/tours/helicopter/",
+              "label": "Helicopter tours"
+            },
+            {
+              "href": "/tours/day-tours/",
+              "label": "Day-tour comparison"
+            },
+            {
+              "href": "/tours/",
+              "label": "All tour options"
+            }
+          ]
+        }
+      ],
+      "summary": "Pre-built road-trip plans, sequenced east-to-west and shaped around how many days you've got.",
+      "hub": {
+        "href": "/itineraries/",
+        "label": "View itineraries hub"
+      }
+    },
+    {
+      "href": "/towns/",
+      "label": "Towns",
+      "featured": {
+        "href": "/towns/apollo-bay/",
+        "image": "/images/apollo-bay-aerial-coastal-town.webp",
+        "alt": "Apollo Bay from above with curved beach and harbour",
+        "eyebrow": "Featured",
+        "title": "Apollo Bay base"
+      },
+      "columns": [
+        {
+          "heading": "Surf Coast",
+          "links": [
+            {
+              "href": "/towns/torquay/",
+              "label": "Torquay"
+            },
+            {
+              "href": "/towns/anglesea/",
+              "label": "Anglesea"
+            },
+            {
+              "href": "/towns/aireys-inlet/",
+              "label": "Aireys Inlet"
+            },
+            {
+              "href": "/towns/lorne/",
+              "label": "Lorne"
+            }
+          ]
+        },
+        {
+          "heading": "Otways",
+          "links": [
+            {
+              "href": "/towns/apollo-bay/",
+              "label": "Apollo Bay"
+            }
+          ]
+        },
+        {
+          "heading": "Shipwreck Coast",
+          "links": [
+            {
+              "href": "/towns/princetown/",
+              "label": "Princetown"
+            },
+            {
+              "href": "/towns/port-campbell/",
+              "label": "Port Campbell"
+            },
+            {
+              "href": "/towns/peterborough/",
+              "label": "Peterborough"
+            },
+            {
+              "href": "/towns/warrnambool/",
+              "label": "Warrnambool"
+            },
+            {
+              "href": "/towns/port-fairy/",
+              "label": "Port Fairy"
+            }
+          ]
+        }
+      ],
+      "summary": "The ten coastal towns of the Great Ocean Road — where to stay, eat, surf and base your trip.",
+      "hub": {
+        "href": "/towns/",
+        "label": "View towns hub"
+      }
+    },
+    {
+      "href": "/drive/",
+      "label": "Drive",
+      "featured": {
+        "href": "/map/",
+        "image": "/images/great-ocean-road-driving-curve.webp",
+        "alt": "Driving the cliff section of the Great Ocean Road",
+        "eyebrow": "Featured",
+        "title": "Interactive trail map"
+      },
+      "columns": [
+        {
+          "heading": "Driving guide",
+          "links": [
+            {
+              "href": "/drive/",
+              "label": "Drive overview"
+            },
+            {
+              "href": "/drive/conditions/",
+              "label": "Live road conditions"
+            },
+            {
+              "href": "/drive/",
+              "label": "Direction & distance"
+            },
+            {
+              "href": "/great-ocean-road-stops/",
+              "label": "Stops & lookouts"
+            }
+          ]
+        },
+        {
+          "heading": "Maps & planning",
+          "links": [
+            {
+              "href": "/map/",
+              "label": "Interactive map"
+            },
+            {
+              "href": "/plan/from-melbourne/",
+              "label": "From Melbourne"
+            },
+            {
+              "href": "/plan/how-many-days/",
+              "label": "How many days"
+            },
+            {
+              "href": "/plan/when-to-visit/",
+              "label": "When to visit"
+            }
+          ]
+        },
+        {
+          "heading": "On-foot",
+          "links": [
+            {
+              "href": "/great-ocean-walk/",
+              "label": "Great Ocean Walk"
+            },
+            {
+              "href": "/things-to-do/",
+              "label": "Things to do"
+            }
+          ]
+        }
+      ],
+      "summary": "Direction, distance, fuel, EV charging, road conditions — the full driving brief for the 243 km route.",
+      "hub": {
+        "href": "/drive/",
+        "label": "View drive hub"
+      }
+    },
+    {
+      "href": "/wildlife/",
+      "label": "Wildlife",
+      "featured": {
+        "href": "/wildlife/koalas/",
+        "image": "/images/koala-close-up-portrait-cape-otway.webp",
+        "alt": "Koala portrait at Cape Otway",
+        "eyebrow": "Featured",
+        "title": "Cape Otway koalas"
+      },
+      "columns": [
+        {
+          "heading": "Wildlife guides",
+          "links": [
+            {
+              "href": "/wildlife/",
+              "label": "Wildlife hub"
+            },
+            {
+              "href": "/wildlife/koalas/",
+              "label": "Koalas"
+            },
+            {
+              "href": "/wildlife/whales/",
+              "label": "Whales"
+            },
+            {
+              "href": "/wildlife/waterfalls/",
+              "label": "Waterfalls"
+            }
+          ]
+        },
+        {
+          "heading": "Best spots",
+          "links": [
+            {
+              "href": "/cape-otway-lightstation/",
+              "label": "Cape Otway Lightstation"
+            },
+            {
+              "href": "/great-otway-national-park/",
+              "label": "Great Otway National Park"
+            },
+            {
+              "href": "/erskine-falls/",
+              "label": "Erskine Falls"
+            }
+          ]
+        }
+      ],
+      "summary": "Where and when to spot koalas, southern right whales, kangaroos and the rare Otway waterfalls.",
+      "hub": {
+        "href": "/wildlife/",
+        "label": "View wildlife hub"
+      }
+    },
+    {
+      "href": "/tours/",
+      "label": "Tours",
+      "featured": {
+        "href": "/tours/from-melbourne/",
+        "image": "/images/great-ocean-road-driving-curve.webp",
+        "alt": "Great Ocean Road tour vehicle following the coastal road",
+        "eyebrow": "Most popular",
+        "title": "Day tours from Melbourne"
+      },
+      "columns": [
+        {
+          "heading": "Choose a tour",
+          "links": [
+            {
+              "href": "/tours/",
+              "label": "All tour options"
+            },
+            {
+              "href": "/tours/from-melbourne/",
+              "label": "Tours from Melbourne"
+            },
+            {
+              "href": "/tours/day-tours/",
+              "label": "Compare day tours"
+            }
+          ]
+        },
+        {
+          "heading": "From the coast",
+          "links": [
+            {
+              "href": "/tours/helicopter/",
+              "label": "Helicopter flights"
+            },
+            {
+              "href": "/twelve-apostles/",
+              "label": "Twelve Apostles guide"
+            }
+          ]
+        }
+      ],
+      "summary": "Compare guided day trips, small-group departures and scenic flights before choosing how to see the coast.",
+      "hub": {
+        "href": "/tours/",
+        "label": "View tours hub"
+      }
+    },
+    {
+      "href": "/plan/",
+      "label": "Plan",
+      "featured": {
+        "href": "/plan/how-many-days/",
+        "image": "/images/lorne-pier-sunrise-loutit-bay.webp",
+        "alt": "Sunrise over Lorne Pier on the Great Ocean Road",
+        "eyebrow": "Featured",
+        "title": "How many days?"
+      },
+      "columns": [
+        {
+          "heading": "Trip planning",
+          "links": [
+            {
+              "href": "/plan/",
+              "label": "Plan hub"
+            },
+            {
+              "href": "/plan/how-many-days/",
+              "label": "How many days"
+            },
+            {
+              "href": "/plan/when-to-visit/",
+              "label": "When to visit"
+            },
+            {
+              "href": "/plan/from-melbourne/",
+              "label": "From Melbourne"
+            },
+            {
+              "href": "/plan/dog-friendly/",
+              "label": "Dog-friendly route"
+            }
+          ]
+        },
+        {
+          "heading": "Accommodation",
+          "links": [
+            {
+              "href": "/accommodation/",
+              "label": "Accommodation hub"
+            },
+            {
+              "href": "/accommodation/luxury/",
+              "label": "Luxury stays"
+            },
+            {
+              "href": "/accommodation/family/",
+              "label": "Family-friendly"
+            },
+            {
+              "href": "/accommodation/pet-friendly/",
+              "label": "Pet-friendly"
+            }
+          ]
+        },
+        {
+          "heading": "Tours",
+          "links": [
+            {
+              "href": "/tours/",
+              "label": "All tours"
+            },
+            {
+              "href": "/tours/from-melbourne/",
+              "label": "Day tours from Melbourne"
+            },
+            {
+              "href": "/tours/helicopter/",
+              "label": "Helicopter tours"
+            }
+          ]
+        }
+      ],
+      "summary": "Every practical answer — duration, dates, dog-friendly options, accommodation, getting there.",
+      "hub": {
+        "href": "/plan/",
+        "label": "View plan hub"
+      }
+    }
+  ],
+  "footer": {
+    "brand": {
+      "blurb": "The independent guide to Australia's most spectacular coastal drive — every attraction, town, walk and detour from Torquay to Allansford in one place.",
+      "ctas": [
+        {
+          "href": "/itineraries/3-day/",
+          "label": "Plan a 3-day trip",
+          "style": "primary"
+        },
+        {
+          "href": "/map/",
+          "label": "Open the map",
+          "style": "secondary"
+        }
+      ]
+    },
+    "stats": [
+      {
+        "href": "/great-ocean-road-stops/",
+        "value": "25+",
+        "label": "Stops along the road"
+      },
+      {
+        "href": "/towns/",
+        "value": "10",
+        "label": "Coastal towns guided"
+      },
+      {
+        "href": "/itineraries/",
+        "value": "8",
+        "label": "Sequenced itineraries"
+      },
+      {
+        "href": "/great-ocean-walk/",
+        "value": "110 km",
+        "label": "Great Ocean Walk"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Iconic stops",
+        "heading": "Iconic stops",
+        "links": [
+          {
+            "href": "/twelve-apostles/",
+            "label": "Twelve Apostles"
+          },
+          {
+            "href": "/loch-ard-gorge/",
+            "label": "Loch Ard Gorge"
+          },
+          {
+            "href": "/bells-beach/",
+            "label": "Bells Beach"
+          },
+          {
+            "href": "/memorial-arch/",
+            "label": "Memorial Arch"
+          },
+          {
+            "href": "/split-point-lighthouse/",
+            "label": "Split Point Lighthouse"
+          },
+          {
+            "href": "/cape-otway-lightstation/",
+            "label": "Cape Otway Lightstation"
+          },
+          {
+            "href": "/erskine-falls/",
+            "label": "Erskine Falls"
+          },
+          {
+            "href": "/gibson-steps/",
+            "label": "Gibson Steps"
+          },
+          {
+            "href": "/london-arch/",
+            "label": "London Arch"
+          },
+          {
+            "href": "/otway-fly/",
+            "label": "Otway Fly"
+          },
+          {
+            "href": "/the-grotto/",
+            "label": "The Grotto"
+          },
+          {
+            "href": "/bay-of-islands/",
+            "label": "Bay of Islands"
+          },
+          {
+            "href": "/attractions/",
+            "label": "All attractions"
+          }
+        ]
+      },
+      {
+        "label": "Towns",
+        "heading": "Towns",
+        "links": [
+          {
+            "href": "/towns/torquay/",
+            "label": "Torquay"
+          },
+          {
+            "href": "/towns/anglesea/",
+            "label": "Anglesea"
+          },
+          {
+            "href": "/towns/aireys-inlet/",
+            "label": "Aireys Inlet"
+          },
+          {
+            "href": "/towns/lorne/",
+            "label": "Lorne"
+          },
+          {
+            "href": "/towns/apollo-bay/",
+            "label": "Apollo Bay"
+          },
+          {
+            "href": "/towns/princetown/",
+            "label": "Princetown"
+          },
+          {
+            "href": "/towns/port-campbell/",
+            "label": "Port Campbell"
+          },
+          {
+            "href": "/towns/peterborough/",
+            "label": "Peterborough"
+          },
+          {
+            "href": "/towns/warrnambool/",
+            "label": "Warrnambool"
+          },
+          {
+            "href": "/towns/port-fairy/",
+            "label": "Port Fairy"
+          },
+          {
+            "href": "/towns/",
+            "label": "All towns"
+          }
+        ]
+      },
+      {
+        "label": "Itineraries",
+        "heading": "Itineraries",
+        "links": [
+          {
+            "href": "/itineraries/1-day/",
+            "label": "1-day blitz"
+          },
+          {
+            "href": "/itineraries/2-day/",
+            "label": "2-day weekend"
+          },
+          {
+            "href": "/itineraries/3-day/",
+            "label": "3-day classic"
+          },
+          {
+            "href": "/itineraries/4-day/",
+            "label": "4-day relaxed"
+          },
+          {
+            "href": "/itineraries/7-day/",
+            "label": "7-day deep dive"
+          },
+          {
+            "href": "/itineraries/with-kids/",
+            "label": "With kids"
+          },
+          {
+            "href": "/itineraries/couples/",
+            "label": "Couples"
+          },
+          {
+            "href": "/itineraries/family/",
+            "label": "Family"
+          },
+          {
+            "href": "/itineraries/",
+            "label": "All itineraries"
+          }
+        ]
+      },
+      {
+        "label": "Plan & drive",
+        "heading": "Plan & drive",
+        "links": [
+          {
+            "href": "/plan/",
+            "label": "Plan hub"
+          },
+          {
+            "href": "/plan/how-many-days/",
+            "label": "How many days"
+          },
+          {
+            "href": "/plan/when-to-visit/",
+            "label": "When to visit"
+          },
+          {
+            "href": "/plan/from-melbourne/",
+            "label": "From Melbourne"
+          },
+          {
+            "href": "/plan/dog-friendly/",
+            "label": "Dog-friendly"
+          },
+          {
+            "href": "/drive/",
+            "label": "Drive guide"
+          },
+          {
+            "href": "/drive/conditions/",
+            "label": "Live conditions"
+          },
+          {
+            "href": "/map/",
+            "label": "Interactive map"
+          },
+          {
+            "href": "/great-ocean-road-stops/",
+            "label": "Every stop"
+          }
+        ]
+      },
+      {
+        "label": "Wildlife & walks",
+        "heading": "Wildlife & walks",
+        "links": [
+          {
+            "href": "/wildlife/",
+            "label": "Wildlife hub"
+          },
+          {
+            "href": "/wildlife/koalas/",
+            "label": "Koalas"
+          },
+          {
+            "href": "/wildlife/whales/",
+            "label": "Whales"
+          },
+          {
+            "href": "/wildlife/waterfalls/",
+            "label": "Waterfalls"
+          },
+          {
+            "href": "/great-ocean-walk/",
+            "label": "Great Ocean Walk"
+          },
+          {
+            "href": "/things-to-do/",
+            "label": "Things to do"
+          }
+        ]
+      },
+      {
+        "label": "Stay & tour",
+        "heading": "Stay & tour",
+        "links": [
+          {
+            "href": "/accommodation/",
+            "label": "Accommodation hub"
+          },
+          {
+            "href": "/accommodation/luxury/",
+            "label": "Luxury stays"
+          },
+          {
+            "href": "/accommodation/family/",
+            "label": "Family-friendly"
+          },
+          {
+            "href": "/accommodation/pet-friendly/",
+            "label": "Pet-friendly stays"
+          },
+          {
+            "href": "/tours/",
+            "label": "Tours overview"
+          },
+          {
+            "href": "/tours/from-melbourne/",
+            "label": "Tours from Melbourne"
+          },
+          {
+            "href": "/tours/helicopter/",
+            "label": "Helicopter tours"
+          },
+          {
+            "href": "/tours/day-tours/",
+            "label": "Day-tour comparison"
+          }
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "heading": "Surf Coast (east)",
+        "html": "<a href=\"/towns/torquay/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\">Torquay</a>, <a href=\"/towns/anglesea/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Anglesea</a>, <a href=\"/towns/aireys-inlet/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Aireys Inlet</a>, <a href=\"/towns/lorne/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Lorne</a> — surf breaks, lighthouses and the Memorial Arch."
+      },
+      {
+        "heading": "Otways (centre)",
+        "html": "<a href=\"/towns/apollo-bay/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\">Apollo Bay</a>, <a href=\"/cape-otway-lightstation/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Cape Otway</a>, <a href=\"/great-otway-national-park/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> rainforest</a> and <a href=\"/erskine-falls/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> waterfalls</a>."
+      },
+      {
+        "heading": "Shipwreck Coast (west)",
+        "html": "<a href=\"/twelve-apostles/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\">Twelve Apostles</a>, <a href=\"/loch-ard-gorge/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Loch Ard Gorge</a>, <a href=\"/towns/port-campbell/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Port Campbell</a>, <a href=\"/towns/warrnambool/\" class=\"text-foam/85 hover:text-cliff-300 no-underline\"> Warrnambool</a>."
+      }
+    ],
+    "legal": [
+      {
+        "href": "/about/",
+        "label": "About"
+      },
+      {
+        "href": "/contact/",
+        "label": "Contact"
+      },
+      {
+        "href": "/privacy/",
+        "label": "Privacy"
+      },
+      {
+        "href": "/sitemap-index.xml",
+        "label": "Sitemap"
+      }
+    ],
+    "copyright": "© 2026 Great Ocean Road Guide. Independent travel guide."
+  }
+}

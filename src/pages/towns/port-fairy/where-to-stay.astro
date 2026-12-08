@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Port Fairy: Heritage Stays & Cottages";
+const description =
+  "Where to stay in Port Fairy — Merrijig Inn, Drift House, heritage bluestone cottages, family caravan parks. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best place to stay in Port Fairy?",
+    a: "Merrijig Inn for premium heritage stays (multiple awards, exceptional restaurant on-site), Drift House for boutique design hotel, restored bluestone cottages on the heritage streets, East Beach Caravan Park for family caravan stays. Strong accommodation pool for a town of 3,500.",
+  },
+  {
+    q: "How much does Port Fairy accommodation cost?",
+    a: "Peak (Folk Festival weekend, summer, Easter): AU$280–550/night for boutique heritage, AU$450–950 for premium. Off-peak: AU$160–280 mid-range, AU$340–550 boutique. Caravan park sites AU$45–95, cabins from AU$190. Generally aligned with Lorne pricing for premium options.",
+  },
+  {
+    q: "When should I book Port Fairy accommodation?",
+    a: "12+ months ahead for the Folk Festival (Labour Day long weekend in early March) — the entire town is booked solid. 6+ months for January and Easter. 4+ weeks for summer weekends. 1 week ahead for off-peak weekdays.",
+  },
+  {
+    q: "Is Merrijig Inn worth the booking?",
+    a: "Yes for special-occasion travellers. Merrijig Inn is widely considered one of regional Victoria's best heritage stays — restored 1840s building with character rooms and one of the road's premier restaurants on-site. Books 3-6 months out for weekends. Suits couples and special-occasion stays.",
+  },
+  {
+    q: "Are there family-friendly stays in Port Fairy?",
+    a: "Yes. East Beach Caravan Park is the family standout — direct beach access, cabins of multiple sizes. Gardens Caravan Park is a quieter second option. Multiple holiday rentals on the heritage streets work for families with kitchens and yards. Some heritage cottages accept families with older children.",
+  },
+  {
+    q: "Can you stay in a heritage cottage in Port Fairy?",
+    a: "Yes — multiple restored 1840s-1860s bluestone cottages are available as overnight rentals. Search for properties on the heritage streets (Bank, James, Cox) for the most-character options. Some operate as B&Bs, others as fully self-contained rentals.",
+  },
+  {
+    q: "Where to stay during Folk Festival weekend?",
+    a: "Anywhere available. The entire town fills 12+ months ahead for festival weekend. Some travellers stay in Warrnambool (30 min east) and shuttle in for the festival. Others camp at the festival grounds. Plan accommodation as soon as festival dates are announced (typically 12+ months in advance).",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Port Fairy",
+    description: "Port Fairy accommodation guide — Merrijig Inn, Drift House, heritage cottages, caravan parks, the western Great Ocean Road's prettiest base.",
+    url: new URL("/towns/port-fairy/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/port-fairy-historic-harbour.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-fairy/where-to-stay/" ogImage="/images/port-fairy-historic-harbour.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Fairy accommodation"
+    heading="Where to stay in Port Fairy"
+    sub="Heritage 1840s bluestone cottages, premium award-winning hotels, boutique design stays — the most character-driven accommodation pool on the western Great Ocean Road."
+    image="/images/port-fairy-historic-harbour.webp"
+    imageAlt="Port Fairy historic harbour with fishing boats and bluestone buildings"
+    primaryCta={{ label: "7-day itinerary", href: "/itineraries/7-day/" }}
+    secondaryCta={{ label: "Port Fairy overview", href: "/towns/port-fairy/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Fairy", href: "/towns/port-fairy/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-fairy" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic answer</span>
+      <h2 class="text-h2 mt-3">Heritage character at every price tier</h2>
+      <p>
+        Port Fairy's accommodation skews heavily toward heritage and character stays. The town's preserved 19th-century streetscape means that even mid-range options often occupy restored bluestone or weatherboard buildings — the result is a more textured stay than equivalent-priced rooms in newer towns. Premium options like Merrijig Inn are nationally awarded; boutique design hotels like Drift House offer modern character; family caravan parks at East Beach handle budget needs.
+      </p>
+      <p>
+        Booking timing matters more here than in most Great Ocean Road towns. The Folk Festival in March books the entire town 12+ months ahead. Summer weekends fill 6+ months out. But off-peak weekdays in shoulder season (April-May, September-November) are easy to book within a week.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to stay</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Merrijig Inn</h3>
+          <p class="text-small text-mist mt-1">Premium heritage · Restaurant on-site</p>
+          <p class="mt-4">Restored 1840s coaching inn with character rooms and one of regional Victoria's best restaurants. Multiple awards. The premium pick for couples and special occasions.</p>
+          <p class="mt-4 text-small text-mist">From AU$340/night, often weekend-minimums.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Drift House</h3>
+          <p class="text-small text-mist mt-1">Boutique design hotel</p>
+          <p class="mt-4">Modern boutique design hotel in a restored heritage building. Architect-designed rooms, contemporary fit-out within the historic shell. Best for couples wanting modern amenities with character.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Comfort Inn Port Fairy</h3>
+          <p class="text-small text-mist mt-1">Full-service mid-range</p>
+          <p class="mt-4">Reliable full-service hotel for travellers wanting standard amenities without the heritage premium. Near the harbour. Family rooms available.</p>
+          <p class="mt-4 text-small text-mist">From AU$200/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Heritage cottages</h3>
+          <p class="text-small text-mist mt-1">Self-contained stays</p>
+          <p class="mt-4">Multiple restored 1840s-1860s bluestone and weatherboard cottages available as nightly rentals. Search heritage streets (Bank, James, Cox). Best for couples and small groups wanting full character experience.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night for 1BR.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">East Beach Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Family caravan</p>
+          <p class="mt-4">Family-friendly caravan park with direct beach access. Sites and cabins from basic to deluxe. The best family budget option.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45–95, cabins from AU$190.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Gardens Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Second caravan option</p>
+          <p class="mt-4">Smaller, quieter caravan park option set in established gardens. Sites and cabins. Good for travellers wanting less crowd than East Beach.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="grid gap-6 md:grid-cols-3 mt-2">
+        <a href="/towns/port-fairy/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">Wharf, Griffiths Island shearwaters, heritage walks, Folk Festival.</p>
+        </a>
+        <a href="/towns/port-fairy/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">Merrijig Inn, Coffin Sally pizza, the Stump, Bank St Bistro.</p>
+        </a>
+        <a href="/towns/port-fairy/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes, V/Line train + bus, parking, EV charging.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Fairy accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">End the road trip in heritage character</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/7-day/" class="btn-primary">7-day itinerary →</a>
+        <a href="/towns/port-fairy/" class="btn-secondary">Port Fairy overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

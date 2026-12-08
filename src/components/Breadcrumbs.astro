@@ -1,0 +1,109 @@
+---
+/**
+ * Visible breadcrumb trail.
+ *
+ * Two shapes are accepted, because the two families of pages describe a trail
+ * differently: `items` ({ label, href }) from the hand-written page templates,
+ * and `crumbs` ({ name, url }) from the data-driven page route. They normalise
+ * to the same list here rather than either side having to be rewritten.
+ *
+ * `schema` is off by default: `BaseLayout` already emits a `BreadcrumbList`
+ * from the same trail, and emitting a second here gave deep pages two
+ * competing nodes with different names and URLs. This component owns the
+ * *visible* trail; BaseLayout owns the structured data.
+ */
+import { SITE } from '../data/site';
+
+interface Item {
+  label: string;
+  href?: string;
+}
+interface Crumb {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  items?: Item[];
+  crumbs?: Crumb[];
+  /** `light` for use over a dark hero, `dark` for use on a white background. */
+  tone?: 'light' | 'dark';
+  schema?: boolean;
+  /**
+   * Draw the trail in its own page container. True for the top-level `items`
+   * usage; false for `crumbs`, which is rendered inside a container the page
+   * has already opened and would otherwise be padded and widened twice.
+   */
+  contained?: boolean;
+}
+
+const {
+  items,
+  crumbs,
+  tone = 'dark',
+  schema = false,
+  contained = Boolean(items?.length),
+} = Astro.props;
+
+/** Crumb URLs arrive absolute from the page data and relative from Astro pages. */
+const pathOf = (url: string) => (url.startsWith('http') ? new URL(url).pathname : url);
+
+const trail: Item[] = items?.length
+  ? items
+  : (crumbs ?? []).map((crumb, index, all) => ({
+      label: crumb.name,
+      // The last crumb is the current page and renders unlinked.
+      href: index === all.length - 1 ? undefined : pathOf(crumb.url),
+    }));
+
+const ldjson = schema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.label,
+        ...(item.href ? { item: new URL(item.href, SITE.url).toString() } : {}),
+      })),
+    }
+  : null;
+
+const linkClass =
+  tone === 'light'
+    ? 'text-foam/80 hover:text-foam no-underline'
+    : 'text-mist hover:text-cliff-500 no-underline';
+const currentClass = tone === 'light' ? 'text-foam' : 'text-ocean-700';
+const separatorClass = tone === 'light' ? 'text-foam/50' : 'text-mist/50';
+---
+
+{
+  trail.length > 1 && (
+    <nav aria-label="Breadcrumb" class:list={[contained && 'container-content pt-8']}>
+      <ol class="flex flex-wrap items-center gap-2 text-small text-mist">
+        {trail.map((item, index) => (
+          <>
+            {index > 0 && (
+              <li class={separatorClass} aria-hidden="true">
+                /
+              </li>
+            )}
+            <li>
+              {item.href ? (
+                <a href={item.href} class={linkClass}>
+                  {item.label}
+                </a>
+              ) : (
+                <span class={`font-medium ${currentClass}`} aria-current="page">
+                  {item.label}
+                </span>
+              )}
+            </li>
+          </>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+{ldjson && <script type="application/ld+json" set:html={JSON.stringify(ldjson)} />}

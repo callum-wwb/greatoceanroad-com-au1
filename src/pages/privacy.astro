@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+
+const title = "Privacy Policy: Great Ocean Road Guide Data Practices";
+const description =
+  "Privacy policy for Great Ocean Road Guide — what we collect, how analytics works, your data rights and how to contact us.";
+
+const updated = "23 September 2026";
+---
+
+<BaseLayout title={title} description={description} path="/privacy/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp">
+  <Hero
+    eyebrow="Privacy"
+    heading="Privacy policy"
+    sub="What data we collect on this site, how we use it, and how to contact us about your privacy rights under Australian and EU/UK law."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along Australia's coast"
+  />
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "Privacy" }]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <p><em>Last updated: {updated}</em></p>
+
+      <h2>Plain-English summary</h2>
+      <p>
+        Great Ocean Road Guide (this site) is a publicly-readable editorial guide. We use analytics to understand readership and GetYourGuide partner analytics to attribute bookings made through disclosed affiliate links.
+      </p>
+
+      <h2>What we collect</h2>
+      <p>
+        We use <strong>Google Analytics 4</strong> to count page views and understand which pages travellers find useful. GA4 collects:
+      </p>
+      <ul>
+        <li>Pages you visit on this site</li>
+        <li>How long you spend on each page</li>
+        <li>Approximate location (country / city) derived from IP — your IP itself is not stored</li>
+        <li>Device type, browser, screen size</li>
+        <li>The site or search you came from (referrer)</li>
+      </ul>
+      <p>
+        Google Analytics drops first-party cookies (<code>_ga</code>, <code>_ga_*</code>) on your device to recognise return visits. These expire after 24 months.
+      </p>
+
+      <h2>GetYourGuide partner analytics</h2>
+      <p>
+        Pages on this site load GetYourGuide partner analytics. When you follow a GetYourGuide link, GetYourGuide may use cookies or similar technologies to recognise the referral, attribute a later booking to this site, prevent fraud, and measure partner performance. GetYourGuide processes this information under its own privacy and cookie policies. Affiliate attribution does not change the price you pay.
+      </p>
+
+      <h2>What we do not collect</h2>
+      <ul>
+        <li>We do not run display ads or work with advertising networks.</li>
+        <li>We do not have a mailing list, contact forms, or accounts — there's nothing to sign up for.</li>
+        <li>We do not use Facebook Pixel, TikTok Pixel, or other social tracking.</li>
+        <li>We do not collect data from minors knowingly. The site is suitable for general audiences but not directed at children under 13.</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>
+        Google Analytics uses the first-party cookies listed above. GetYourGuide partner analytics may also use cookies or similar storage for affiliate attribution when you interact with its links. You can restrict cookies in your browser settings, though doing so may prevent referral attribution. You can opt out of Google Analytics with the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener">Google Analytics Opt-out browser add-on</a>.
+      </p>
+
+      <h2>Server logs</h2>
+      <p>
+        Our hosting provider (Netlify) keeps standard web-server logs (IP address, requested URL, user agent, timestamp) for security and abuse prevention. These logs are retained for up to 30 days and are not used for marketing.
+      </p>
+
+      <h2>Your data rights</h2>
+      <p>
+        If you're in Australia (Privacy Act 1988), the EU (GDPR) or the UK (UK GDPR), you have rights of access, rectification, erasure, restriction, portability and objection over personal data we hold about you. Email <a href="mailto:hello@greatoceanroad.com.au">hello@greatoceanroad.com.au</a> with the subject line "Privacy request" and we'll respond within 30 days.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        We don't knowingly collect personal information from children under 13 in line with COPPA, Australia's Online Safety Act, and equivalent regional laws. If you believe a child has provided us with personal information, contact us and we'll delete it.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We update this policy when our data practices change. The "Last updated" date at the top of the page reflects the most recent change. Material changes will also be flagged on the homepage.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Privacy questions: <a href="mailto:hello@greatoceanroad.com.au">hello@greatoceanroad.com.au</a>. General contact:
+        <a href="/contact/">contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

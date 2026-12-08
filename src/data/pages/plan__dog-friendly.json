@@ -1,0 +1,187 @@
+{
+  "path": "/plan/dog-friendly/",
+  "slug": "plan__dog-friendly",
+  "title": "Dog-Friendly Great Ocean Road: Beaches, Stays & Tips",
+  "description": "Dog-friendly Great Ocean Road — leash-on/off beaches, pet-friendly accommodation, where dogs aren't allowed (national parks), and trip-planning tips",
+  "originalTitle": "🐕 Dog-Friendly Great Ocean Road: Beaches, Stays & Tips 🏖️✨",
+  "originalDescription": "🐕 Dog-friendly Great Ocean Road — leash-on/off beaches, pet-friendly accommodation, where dogs aren't allowed (national parks), and trip-planning tips 🏖️✨",
+  "heading": "Doing the Great Ocean Road with your dog",
+  "canonical": "https://greatoceanroad.com.au/plan/dog-friendly/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Plan",
+      "url": "https://greatoceanroad.com.au/plan/"
+    },
+    {
+      "name": "Dog-friendly",
+      "url": "https://greatoceanroad.com.au/plan/dog-friendly/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Dog-Friendly Great Ocean Road: Beaches, Stays & Tips",
+      "description": "Dog-friendly Great Ocean Road — leash-on/off beaches, pet-friendly accommodation, where dogs aren't allowed (national parks), and trip-planning tips",
+      "url": "https://greatoceanroad.com.au/plan/dog-friendly/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Great Ocean Road dog-friendly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partially. The road itself, the towns and many beaches are dog-friendly. But the headline attractions — the Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, the Otway waterfalls and the Great Ocean Walk — all sit within national parks where dogs (other than registered assistance dogs) are not permitted. Plan a trip that pivots around the dog-friendly towns and beaches rather than the iconic park stops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I take my dog to the Twelve Apostles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Twelve Apostles, Gibson Steps, Loch Ard Gorge, London Arch, The Grotto and Bay of Islands all sit inside Port Campbell National Park where dogs are not allowed (other than registered assistance animals). The closest dog-friendly stop is Port Campbell town itself, where dogs are welcome on the foreshore on a leash. Park your car and view the scenery from public vantage points just outside the park boundary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the best dog-friendly beaches on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apollo Bay foreshore (leash-on, town beach), Lorne North Beach Erskine Mouth (off-leash year-round), Anglesea Main Beach off-leash zones (dawn and dusk), Torquay back beach (off-leash dawn–10am), Warrnambool Pickering Point (off-leash year-round), and Port Fairy East Beach off-leash zone. Always check signage at the beach itself — rules vary seasonally and outside off-leash windows you'll need a leash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I stay with my dog on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The best dog-friendly accommodation hubs are Apollo Bay (multiple holiday parks and houses), Anglesea (numerous Airbnbs explicitly pet-friendly), Aireys Inlet (small B&Bs and cottages), Lorne (selected larger holiday houses), and Warrnambool/Port Fairy (caravan parks). Search 'pet-friendly' filter on Stayz, Airbnb, or Big4. Most charge a small pet fee (AU$30–80 per stay). See the full guide at /accommodation/pet-friendly/."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I do the Great Ocean Walk with my dog?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 110 km Great Ocean Walk passes through Great Otway National Park and Port Campbell National Park for almost its entire length. Dogs (other than registered assistance dogs) are not permitted in these parks. Take your dog on dog-friendly coastal walks instead — the Apollo Bay foreshore, Lorne to Aireys Inlet beach walks, or Warrnambool's Foreshore Promenade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are dogs allowed in Otway forest waterfalls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly no. Erskine Falls, Triplet Falls, Beauchamp Falls, Hopetoun Falls and Stevensons Falls all sit within Great Otway National Park where dogs are not allowed. The exception is some private forest reserves outside the park (rare). For waterfall-style stops with dogs, look outside the national park area — and otherwise plan for non-park experiences."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I leave my dog while visiting the Twelve Apostles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most dog-friendly accommodation in Apollo Bay or Port Campbell is happy for your dog to stay in the rental property while you visit the parks. Check the booking conditions — most pet-friendly listings explicitly allow this. Avoid leaving dogs in cars, especially in summer. Apollo Bay also has a small handful of dog-walker services if you need supervision rather than crating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to keep my dog on a leash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes by default — Victorian law requires dogs to be on leash in public unless an off-leash zone is signed. The Great Ocean Road has several signed off-leash beach zones (Lorne North, Anglesea Main, Apollo Bay Mounts Bay, Torquay back beach, Warrnambool Pickering Point, Port Fairy East). Outside these zones and outside their signed times, leash on is mandatory and infringement notices do get issued."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Great Ocean Road dog-friendly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partially. The road itself, the towns and many beaches are dog-friendly. But the headline attractions — the Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, the Otway waterfalls and the Great Ocean Walk — all sit within national parks where dogs (other than registered assistance dogs) are not permitted. Plan a trip that pivots around the dog-friendly towns and beaches rather than the iconic park stops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I take my dog to the Twelve Apostles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Twelve Apostles, Gibson Steps, Loch Ard Gorge, London Arch, The Grotto and Bay of Islands all sit inside Port Campbell National Park where dogs are not allowed (other than registered assistance animals). The closest dog-friendly stop is Port Campbell town itself, where dogs are welcome on the foreshore on a leash. Park your car and view the scenery from public vantage points just outside the park boundary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the best dog-friendly beaches on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apollo Bay foreshore (leash-on, town beach), Lorne North Beach Erskine Mouth (off-leash year-round), Anglesea Main Beach off-leash zones (dawn and dusk), Torquay back beach (off-leash dawn–10am), Warrnambool Pickering Point (off-leash year-round), and Port Fairy East Beach off-leash zone. Always check signage at the beach itself — rules vary seasonally and outside off-leash windows you'll need a leash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I stay with my dog on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The best dog-friendly accommodation hubs are Apollo Bay (multiple holiday parks and houses), Anglesea (numerous Airbnbs explicitly pet-friendly), Aireys Inlet (small B&Bs and cottages), Lorne (selected larger holiday houses), and Warrnambool/Port Fairy (caravan parks). Search 'pet-friendly' filter on Stayz, Airbnb, or Big4. Most charge a small pet fee (AU$30–80 per stay). See the full guide at /accommodation/pet-friendly/."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I do the Great Ocean Walk with my dog?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 110 km Great Ocean Walk passes through Great Otway National Park and Port Campbell National Park for almost its entire length. Dogs (other than registered assistance dogs) are not permitted in these parks. Take your dog on dog-friendly coastal walks instead — the Apollo Bay foreshore, Lorne to Aireys Inlet beach walks, or Warrnambool's Foreshore Promenade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are dogs allowed in Otway forest waterfalls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly no. Erskine Falls, Triplet Falls, Beauchamp Falls, Hopetoun Falls and Stevensons Falls all sit within Great Otway National Park where dogs are not allowed. The exception is some private forest reserves outside the park (rare). For waterfall-style stops with dogs, look outside the national park area — and otherwise plan for non-park experiences."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I leave my dog while visiting the Twelve Apostles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most dog-friendly accommodation in Apollo Bay or Port Campbell is happy for your dog to stay in the rental property while you visit the parks. Check the booking conditions — most pet-friendly listings explicitly allow this. Avoid leaving dogs in cars, especially in summer. Apollo Bay also has a small handful of dog-walker services if you need supervision rather than crating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to keep my dog on a leash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes by default — Victorian law requires dogs to be on leash in public unless an off-leash zone is signed. The Great Ocean Road has several signed off-leash beach zones (Lorne North, Anglesea Main, Apollo Bay Mounts Bay, Torquay back beach, Warrnambool Pickering Point, Port Fairy East). Outside these zones and outside their signed times, leash on is mandatory and infringement notices do get issued."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 1312,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/aireys-inlet-eagle-rock-beach.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aireys Inlet's Eagle Rock beach — a dog-walking section near Split Point Lighthouse\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Dog-friendly trip</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Doing the Great Ocean Road with your dog </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> The road, towns and many beaches welcome dogs. The famous national-park attractions don&#39;t. Here&#39;s how to plan a trip that works for both of you. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"#beaches\" class=\"btn-primary text-body\"> Best dog beaches </a> <a href=\"/accommodation/pet-friendly/\" class=\"btn-secondary text-body\"> Pet-friendly stays </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/plan/\" class=\"text-mist hover:text-cliff-500 no-underline\">Plan</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Dog-friendly</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The honest answer</span> <h2 class=\"text-h2 mt-3\">The road is welcoming. The national parks aren't.</h2> <p>\nThe Great Ocean Road itself runs along the coast through a string of dog-friendly towns — Torquay, Anglesea, Aireys Inlet, Lorne, Apollo Bay, Port Campbell, Warrnambool and Port Fairy. Each has at least one dog-friendly beach, multiple pet-friendly accommodation options, and dog-welcoming cafés.\n</p> <p>\nBut the headline attractions everyone associates with the road — the Twelve Apostles, Loch Ard Gorge, the Otway forest waterfalls, the Great Ocean Walk — all sit inside Great Otway National Park or Port Campbell National Park. Victorian National Parks regulations don't allow dogs (other than registered assistance dogs) inside these parks. No exceptions for \"small dogs\" or \"leashed dogs\" or \"if I just walk to the lookout.\"\n</p> <p>\nThe right approach: plan a trip that pivots around the towns and dog-friendly beaches, with your dog staying at the accommodation while you visit the iconic park stops. Three days based in Apollo Bay or Port Campbell makes this easy.\n</p> </div> </section> <section id=\"beaches\" class=\"section bg-sand/40 scroll-mt-24\"> <div class=\"container-content\"> <span class=\"eyebrow\">Dog-friendly beaches</span> <h2 class=\"text-h2 mt-3 mb-3 max-w-3xl\">Eight beaches your dog can run on</h2> <p class=\"text-h5 text-mist max-w-3xl mb-10\">\nOff-leash zones have signed times — outside those times the leash goes back on. Always check the sign at the beach itself before letting them off.\n</p> <div class=\"grid gap-5 md:grid-cols-2\"> <article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Apollo Bay foreshore beach</h3> <p class=\"text-small text-mist mt-1\">Apollo Bay</p> </div> <span class=\"chip text-small font-semibold bg-cliff-50 text-cliff-600\">Leash on, year-round</span> </div> <p class=\"mt-4 text-body text-kelp\">Long sandy beach right in town. Closest dog-friendly beach to Cape Otway National Park.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Mounts Bay (off-leash zone)</h3> <p class=\"text-small text-mist mt-1\">Apollo Bay</p> </div> <span class=\"chip text-small font-semibold bg-otway-400/15 text-otway-500\">Off-leash dawn–10am &amp; 6pm–dusk</span> </div> <p class=\"mt-4 text-body text-kelp\">Eastern end of Apollo Bay&#39;s foreshore. Off-leash outside peak hours.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Lorne North Beach (Erskine Mouth)</h3> <p class=\"text-small text-mist mt-1\">Lorne</p> </div> <span class=\"chip text-small font-semibold bg-otway-400/15 text-otway-500\">Off-leash year-round (signed zones)</span> </div> <p class=\"mt-4 text-body text-kelp\">Northern end where Erskine River meets the ocean. Wide and reliable.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Anglesea Main Beach (off-leash zone)</h3> <p class=\"text-small text-mist mt-1\">Anglesea</p> </div> <span class=\"chip text-small font-semibold bg-otway-400/15 text-otway-500\">Off-leash dawn–9am &amp; 6pm–dusk</span> </div> <p class=\"mt-4 text-body text-kelp\">Easy access from Anglesea town centre. Crowded mid-day in summer.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Torquay back beach (off-leash zone)</h3> <p class=\"text-small text-mist mt-1\">Torquay</p> </div> <span class=\"chip text-small font-semibold bg-otway-400/15 text-otway-500\">Off-leash dawn–10am only</span> </div> <p class=\"mt-4 text-body text-kelp\">Surf Coast Plaza end. Strict times — fines apply outside windows.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Aireys Inlet Step Beach</h3> <p class=\"text-small text-mist mt-1\">Aireys Inlet</p> </div> <span class=\"chip text-small font-semibold bg-cliff-50 text-cliff-600\">Leash on, year-round</span> </div> <p class=\"mt-4 text-body text-kelp\">Quiet sand stretch. Stairs from Step Lane car park.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Warrnambool Pickering Point</h3> <p class=\"text-small text-mist mt-1\">Warrnambool</p> </div> <span class=\"chip text-small font-semibold bg-otway-400/15 text-otway-500\">Off-leash year-round</span> </div> <p class=\"mt-4 text-body text-kelp\">Long western Warrnambool beach. Off-leash outside breeding bird zones.</p> </article><article class=\"card p-6\"> <div class=\"flex items-start justify-between gap-3 flex-wrap\"> <div> <h3 class=\"text-h5 text-ocean-700 leading-tight\">Port Fairy East Beach (off-leash zone)</h3> <p class=\"text-small text-mist mt-1\">Port Fairy</p> </div> <span class=\"chip text-small font-semibold bg-otway-400/15 text-otway-500\">Off-leash dawn–9am &amp; 5pm–dusk</span> </div> <p class=\"mt-4 text-body text-kelp\">Eastern end of East Beach. Town heritage walking afterwards.</p> </article> </div> </div> </section> <section class=\"section\"> <div class=\"container-content grid gap-12 lg:grid-cols-2 items-start\"> <div class=\"prose-content\"> <span class=\"eyebrow text-wave-500\">Where dogs aren't allowed</span> <h2 class=\"text-h2 mt-3\">National parks — assistance dogs only</h2> <p>\nThe two big national parks of the region — Great Otway and Port Campbell — make up most of the iconic attractions. Dogs aren't allowed in either, with no leashed exceptions. This isn't a guideline, it's enforced.\n</p> <p>\nThe reason is wildlife protection: koalas, kangaroos, hooded plovers and several endangered species live in these parks, and dog scent (let alone interaction) is genuinely disruptive. Worth respecting, even when frustrating.\n</p> </div> <div class=\"rounded-3xl bg-foam ring-1 ring-surf shadow-card overflow-hidden\"> <div class=\"bg-wave-500 text-foam px-6 py-3 font-semibold\">No-dogs zones</div> <ul class=\"divide-y divide-surf\"> <li class=\"px-6 py-4\"> <div class=\"font-semibold text-ocean-700\">Great Otway National Park</div> <p class=\"text-small text-mist mt-1\">All trails, all beaches inside the park. Includes Maits Rest, Triplet Falls, Erskine Falls, Otway Fly walking tracks.</p> </li><li class=\"px-6 py-4\"> <div class=\"font-semibold text-ocean-700\">Port Campbell National Park</div> <p class=\"text-small text-mist mt-1\">Twelve Apostles boardwalk, Loch Ard Gorge, Gibson Steps, London Arch, The Grotto, Bay of Islands — all national park, no dogs.</p> </li><li class=\"px-6 py-4\"> <div class=\"font-semibold text-ocean-700\">Great Ocean Walk thru-hike</div> <p class=\"text-small text-mist mt-1\">Walks through Great Otway and Port Campbell National Parks the entire way. Not dog-accessible.</p> </li><li class=\"px-6 py-4\"> <div class=\"font-semibold text-ocean-700\">Tower Hill Wildlife Reserve</div> <p class=\"text-small text-mist mt-1\">Bird and emu sanctuary west of Warrnambool. Leashed dogs in some carparks but not on trails.</p> </li><li class=\"px-6 py-4\"> <div class=\"font-semibold text-ocean-700\">Logans Beach Whale Platform</div> <p class=\"text-small text-mist mt-1\">Birding/wildlife area. Dogs not allowed on the platform itself; OK on the leash on the access road.</p> </li><li class=\"px-6 py-4\"> <div class=\"font-semibold text-ocean-700\">Cape Otway Lightstation grounds</div> <p class=\"text-small text-mist mt-1\">No dogs in the lightstation precinct, but the public road approaches are leashed-dog OK.</p> </li> </ul> </div> </div> </section> <section class=\"container-content\"> <figure class=\"my-10\"> <img src=\"/.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/lorne-main-beach-loutit-bay.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w\" sizes=\"(min-width: 1280px) 1216px, 100vw\" alt=\"Lorne main beach at sunrise\" width=\"1344\" height=\"768\" class=\"w-full h-auto rounded-2xl shadow-card\" loading=\"lazy\" decoding=\"async\"> <figcaption class=\"mt-3 text-small text-mist italic\"> Lorne&#39;s North Beach (around the Erskine River mouth) is a year-round off-leash zone — among the most reliable dog beaches on the Surf Coast. </figcaption> </figure> </section> <section class=\"section bg-ocean-700 text-foam\"> <div class=\"container-content\"> <span class=\"eyebrow text-cliff-300\">Trip approach</span> <h2 class=\"text-h2 text-foam mt-3 mb-10 max-w-3xl\">A 3-day dog-inclusive plan that works</h2> <div class=\"grid gap-6 md:grid-cols-3\"> <div class=\"rounded-3xl bg-foam/10 backdrop-blur ring-1 ring-foam/15 p-6\"> <div class=\"text-h4 font-display font-extrabold text-foam\">Day 1</div> <p class=\"mt-2 text-foam/85 text-small\">Melbourne → Anglesea → Aireys Inlet → Lorne</p> <ul class=\"mt-4 space-y-2 text-body text-foam/85\"> <li>Anglesea Main Beach off-leash morning</li> <li>Lunch at Aireys Inlet (multiple dog-welcoming cafés)</li> <li>Lorne pet-friendly accommodation, Erskine Mouth dog walk</li> </ul> </div> <div class=\"rounded-3xl bg-foam/10 backdrop-blur ring-1 ring-foam/15 p-6\"> <div class=\"text-h4 font-display font-extrabold text-foam\">Day 2</div> <p class=\"mt-2 text-foam/85 text-small\">Lorne → Apollo Bay → Port Campbell</p> <ul class=\"mt-4 space-y-2 text-body text-foam/85\"> <li>Cape Otway road — dog stays in car at Lightstation lookout</li> <li>Apollo Bay foreshore lunch + leashed walk</li> <li>Drive to Port Campbell pet-friendly stay</li> </ul> </div> <div class=\"rounded-3xl bg-foam/10 backdrop-blur ring-1 ring-foam/15 p-6\"> <div class=\"text-h4 font-display font-extrabold text-foam\">Day 3</div> <p class=\"mt-2 text-foam/85 text-small\">Port Campbell → Twelve Apostles solo → return</p> <ul class=\"mt-4 space-y-2 text-body text-foam/85\"> <li>Dog stays at accommodation</li> <li>You: Twelve Apostles + Loch Ard Gorge (3 hours)</li> <li>Return to dog, lunch in Port Campbell, drive home</li> </ul> </div> </div> </div> </section> <section class=\"section\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Dog-friendly trip FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is the Great Ocean Road dog-friendly?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Partially. The road itself, the towns and many beaches are dog-friendly. But the headline attractions — the Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, the Otway waterfalls and the Great Ocean Walk — all sit within national parks where dogs (other than registered assistance dogs) are not permitted. Plan a trip that pivots around the dog-friendly towns and beaches rather than the iconic park stops.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can I take my dog to the Twelve Apostles?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No. The Twelve Apostles, Gibson Steps, Loch Ard Gorge, London Arch, The Grotto and Bay of Islands all sit inside Port Campbell National Park where dogs are not allowed (other than registered assistance animals). The closest dog-friendly stop is Port Campbell town itself, where dogs are welcome on the foreshore on a leash. Park your car and view the scenery from public vantage points just outside the park boundary.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What are the best dog-friendly beaches on the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Apollo Bay foreshore (leash-on, town beach), Lorne North Beach Erskine Mouth (off-leash year-round), Anglesea Main Beach off-leash zones (dawn and dusk), Torquay back beach (off-leash dawn–10am), Warrnambool Pickering Point (off-leash year-round), and Port Fairy East Beach off-leash zone. Always check signage at the beach itself — rules vary seasonally and outside off-leash windows you&#39;ll need a leash.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where can I stay with my dog on the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The best dog-friendly accommodation hubs are Apollo Bay (multiple holiday parks and houses), Anglesea (numerous Airbnbs explicitly pet-friendly), Aireys Inlet (small B&amp;Bs and cottages), Lorne (selected larger holiday houses), and Warrnambool/Port Fairy (caravan parks). Search &#39;pet-friendly&#39; filter on Stayz, Airbnb, or Big4. Most charge a small pet fee (AU$30–80 per stay). See the full guide at /accommodation/pet-friendly/.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can I do the Great Ocean Walk with my dog?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No. The 110 km Great Ocean Walk passes through Great Otway National Park and Port Campbell National Park for almost its entire length. Dogs (other than registered assistance dogs) are not permitted in these parks. Take your dog on dog-friendly coastal walks instead — the Apollo Bay foreshore, Lorne to Aireys Inlet beach walks, or Warrnambool&#39;s Foreshore Promenade.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are dogs allowed in Otway forest waterfalls?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Mostly no. Erskine Falls, Triplet Falls, Beauchamp Falls, Hopetoun Falls and Stevensons Falls all sit within Great Otway National Park where dogs are not allowed. The exception is some private forest reserves outside the park (rare). For waterfall-style stops with dogs, look outside the national park area — and otherwise plan for non-park experiences.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where can I leave my dog while visiting the Twelve Apostles?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Most dog-friendly accommodation in Apollo Bay or Port Campbell is happy for your dog to stay in the rental property while you visit the parks. Check the booking conditions — most pet-friendly listings explicitly allow this. Avoid leaving dogs in cars, especially in summer. Apollo Bay also has a small handful of dog-walker services if you need supervision rather than crating.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Do I need to keep my dog on a leash?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes by default — Victorian law requires dogs to be on leash in public unless an off-leash zone is signed. The Great Ocean Road has several signed off-leash beach zones (Lorne North, Anglesea Main, Apollo Bay Mounts Bay, Torquay back beach, Warrnambool Pickering Point, Port Fairy East). Outside these zones and outside their signed times, leash on is mandatory and infringement notices do get issued.</dd></details></dl> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Find pet-friendly accommodation</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/accommodation/pet-friendly/\" class=\"btn-primary\">Pet-friendly stays guide</a> <a href=\"/towns/apollo-bay/\" class=\"btn-secondary\">Apollo Bay base</a> <a href=\"/itineraries/3-day/\" class=\"btn-secondary\">3-day classic</a> </div> </div> </section>"
+}

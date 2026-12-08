@@ -1,0 +1,123 @@
+---
+// Interactive gear checklist with localStorage persistence.
+// Categories collapsible; per-item check state saved across page loads.
+
+export interface Props {
+  /** Storage key used to persist the checked state. */
+  storageKey?: string;
+  /** Categories of gear. */
+  groups: { title: string; items: { label: string; note?: string; essential?: boolean }[] }[];
+}
+
+const { storageKey = "gow-gear-checklist", groups } = Astro.props;
+---
+
+<div class="rounded-3xl bg-foam ring-1 ring-surf shadow-card p-6 md:p-8" data-gear-checklist data-storage-key={storageKey}>
+  <div class="flex items-center justify-between gap-4 mb-6">
+    <div>
+      <span class="eyebrow">Pack-list builder</span>
+      <h3 class="text-h3 mt-2 text-ocean-700">Great Ocean Walk gear checklist</h3>
+    </div>
+    <button type="button" data-gear-reset class="btn-secondary text-small px-4 py-2">Reset</button>
+  </div>
+
+  <div data-gear-progress class="h-2 w-full bg-surf rounded-full overflow-hidden mb-2">
+    <div data-gear-progress-bar class="h-full bg-cliff-400 rounded-full transition-all duration-300" style="width:0%"></div>
+  </div>
+  <p class="text-small text-mist mb-6"><span data-gear-count>0</span> of <span data-gear-total>0</span> items packed · <span data-gear-essential>0</span> essentials remaining</p>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {groups.map((g, gi) => (
+      <details class="group rounded-2xl bg-sand/40 ring-1 ring-surf p-4 md:p-5" open={gi < 2}>
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <div>
+            <h4 class="text-h5 text-ocean-700">{g.title}</h4>
+            <p class="text-small text-mist mt-0.5"><span data-group-count={g.title}>0</span>/{g.items.length} packed</p>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="text-ocean-700 transition group-open:rotate-180"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <ul class="mt-4 space-y-2.5">
+          {g.items.map((item) => {
+            const id = `gear-${gi}-${item.label.replace(/\W+/g, "-").toLowerCase()}`;
+            return (
+              <li>
+                <label for={id} class="flex items-start gap-3 cursor-pointer text-body text-kelp">
+                  <input
+                    id={id}
+                    type="checkbox"
+                    data-gear-item
+                    data-group={g.title}
+                    data-essential={item.essential ? "1" : "0"}
+                    class="mt-1 w-5 h-5 rounded border-surf text-cliff-500 focus:ring-cliff-400 cursor-pointer"
+                  />
+                  <span>
+                    <span class={item.essential ? "font-semibold text-ocean-700" : ""}>{item.label}</span>
+                    {item.essential && <span class="ml-1.5 text-small font-semibold text-cliff-500">★ Essential</span>}
+                    {item.note && <span class="block text-small text-mist mt-0.5">{item.note}</span>}
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.querySelector('[data-gear-checklist]');
+    if (!root) return;
+    const key = root.getAttribute('data-storage-key') || 'gow-gear-checklist';
+    const items = Array.from(root.querySelectorAll('[data-gear-item]'));
+    const total = items.length;
+    const totalEl = root.querySelector('[data-gear-total]');
+    const countEl = root.querySelector('[data-gear-count]');
+    const essentialEl = root.querySelector('[data-gear-essential]');
+    const bar = root.querySelector('[data-gear-progress-bar]');
+    const reset = root.querySelector('[data-gear-reset]');
+    const totalEssential = items.filter((i) => i.getAttribute('data-essential') === '1').length;
+    if (totalEl) totalEl.textContent = String(total);
+
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { saved = {}; }
+
+    function save() {
+      const out = {};
+      items.forEach((i) => { out[i.id] = i.checked; });
+      try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+    }
+
+    function update() {
+      const checked = items.filter((i) => i.checked).length;
+      const checkedEssential = items.filter((i) => i.checked && i.getAttribute('data-essential') === '1').length;
+      countEl.textContent = String(checked);
+      essentialEl.textContent = String(totalEssential - checkedEssential);
+      if (bar) bar.style.width = total ? `${Math.round((checked / total) * 100)}%` : '0%';
+      // Per-group counts
+      const groups = {};
+      items.forEach((i) => {
+        const g = i.getAttribute('data-group');
+        groups[g] = groups[g] || { total: 0, checked: 0 };
+        groups[g].total += 1;
+        if (i.checked) groups[g].checked += 1;
+      });
+      Object.entries(groups).forEach(([g, v]) => {
+        const el = root.querySelector(`[data-group-count="${g}"]`);
+        if (el) el.textContent = String(v.checked);
+      });
+    }
+
+    items.forEach((i) => {
+      i.checked = !!saved[i.id];
+      i.addEventListener('change', () => { save(); update(); });
+    });
+    update();
+
+    if (reset) reset.addEventListener('click', () => {
+      items.forEach((i) => { i.checked = false; });
+      save(); update();
+    });
+  });
+</script>

@@ -1,0 +1,240 @@
+---
+import TourAvailability from "../components/TourAvailability.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Bells Beach: Surf Forecast, Rip Curl Pro & Lookouts";
+const description =
+  "Bells Beach guide: surf breaks, Rip Curl Pro lookouts and coastal walks near Torquay. Plan your Surf Coast stop with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Bells Beach?",
+    a: "Bells Beach is on the Surf Coast of Victoria, about 6 km south-west of Torquay and 100 km from Melbourne. It sits within the Bells Beach Surfing Recreation Reserve, which protects roughly 1.5 km of coastline including the Bells point break, Winki Pop, and Southside.",
+  },
+  {
+    q: "What is the Rip Curl Pro?",
+    a: "The Rip Curl Pro Bells Beach is the longest-running surfing competition in the world — held at Bells every Easter since 1961. It's the third stop on the World Surf League Championship Tour, where the winner rings the famous Bell trophy. Past winners include Kelly Slater, Mick Fanning, Stephanie Gilmore, Tyler Wright and Tom Curren.",
+  },
+  {
+    q: "Can you swim at Bells Beach?",
+    a: "Bells Beach is not a swimming beach. There is no patrolled lifeguard service, the beach is rocky in sections, and the same swell that makes it world-class for surfers makes it dangerous for swimmers. For swimming, head to Torquay Front Beach (5 km north) or Jan Juc (3 km north-east), both of which are patrolled in summer.",
+  },
+  {
+    q: "Is Bells Beach good for beginner surfers?",
+    a: "No — Bells is an advanced break. The wave breaks over a shallow rock reef, the takeoff is critical, and the lineup is competitive. Beginners should learn at Torquay Front Beach or Jan Juc, where the sand-bottom waves and surf schools are designed for first-timers. Once you can ride a green wave confidently, Winki Pop next door is a friendlier introduction to reef surfing.",
+  },
+  {
+    q: "What is the best time of year to surf Bells Beach?",
+    a: "Autumn (March to May) is the prime season. The Southern Ocean storm tracks line up perfectly to send long-period south-west swells into Bells, water temperatures are still bearable in a 4/3mm wetsuit, and the wind tends to favour offshore mornings. Winter has the biggest swells but cold water and short days; summer is generally too small.",
+  },
+  {
+    q: "How do you get to the Bells Beach viewing platform?",
+    a: "Drive to the main Bells Beach car park off Bells Beach Road. From there, a 200-metre walk takes you to the cliff-top viewing platform overlooking the break. There are also access stairs to the beach itself. Parking is free.",
+  },
+  {
+    q: "Can you watch the Rip Curl Pro for free?",
+    a: "Yes — the entire event is free to spectate from the Bells cliff-top viewing area, which has elevated tiered seating that fills up early on big-swell days. Arrive by 7am for finals days. The cliff is the best vantage point in world surfing — you watch the whole wave from takeoff to channel.",
+  },
+  {
+    q: "Is Bells Beach part of the Great Ocean Road?",
+    a: "Bells is technically just before the official start of the Great Ocean Road, which begins at Memorial Arch a few kilometres further south. But it's a near-mandatory stop on any Surf Coast itinerary — surfers will never forgive you for skipping it, and the cliff-top setting alone justifies the detour.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Bells Beach",
+    description:
+      "Australia's most famous surf break, home to the world's longest-running surfing contest — the Rip Curl Pro Bells Beach.",
+    url: new URL("/bells-beach/", SITE.url).toString(),
+    image: new URL("/images/bells-beach-surfer-wave.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.3711, longitude: 144.2832 },
+    address: { "@type": "PostalAddress", addressLocality: "Bells Beach", addressRegion: "VIC", addressCountry: "AU" },
+    isAccessibleForFree: true,
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/bells-beach/" ogImage="/images/bells-beach-surfer-wave.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Surf coast icon"
+    heading="Bells Beach"
+    sub="The cliff-top temple of Australian surfing — site of the world's longest-running surf contest and one of the most reliably good waves on the planet."
+    image="/images/bells-beach-surfer-wave.webp"
+    imageAlt="Surfer on a peeling wave at Bells Beach with sandstone cliff backdrop"
+    primaryCta={{ label: "Plan a Surf Coast trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Bells Beach" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Since 1961</div><div class="text-small text-mist mt-1">Rip Curl Pro</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Reef break</div><div class="text-small text-mist mt-1">Right-hander</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">100 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Parking + viewing</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why it matters</span>
+      <h2 class="text-h2 mt-3">The wave that built Australian surfing culture</h2>
+      <p>
+        Bells Beach is, by some distance, the most famous surf break in Australia and one of the most recognised in the world. The wave is a long, peeling right-hander that breaks over a sandstone reef on the corner of a south-facing bay. On its day — clean 6 to 8 foot south-west swell, light north-east wind, mid-tide — it produces the kind of long, predictable, racy wall that lets a good surfer string together five or six meaningful turns on a single wave.
+      </p>
+      <TourAvailability tourId="174198" />
+      <p>
+        That predictability is why Bells became the home of the world's longest-running surfing contest. The first Bells comp ran in 1961 — eight years before the world tour even existed. The trophy is a real bell, and the winners' list reads like a roll-call of every era's defining surfer: Tom Curren, Mark Richards, Kelly Slater (four-time winner), Mick Fanning (also four-time), Stephanie Gilmore, Tyler Wright, Joel Parkinson, Mick Campbell.
+      </p>
+      <p>
+        For travellers who don't surf, Bells is still worth the stop. The cliff-top viewing platform is one of the best places in the world to watch surfing — you look directly down on the takeoff and follow each ride along the entire wall to the channel. On a good day you'll see twenty surfers in the water and at least three or four trading drops on every set.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/bells-beach-surfer-wave.webp"
+      alt="Surfer on a peeling wave at Bells Beach with sandstone cliff backdrop"
+      caption="A clean Bells right-hander seen from the cliff-top platform — the same vantage used for the Rip Curl Pro broadcasts."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setup</span>
+      <h2 class="text-h2 mt-3">Three breaks within a 200-metre stretch</h2>
+      <p>
+        What people call "Bells" actually refers to three distinct waves on the same headland:
+      </p>
+      <ul>
+        <li><strong>Bells Bowl</strong> (the main break) — the long right-hand wall that produces the contest waves. Best on south-west swell with light north or north-east wind.</li>
+        <li><strong>Winki Pop</strong> — a faster, more technical wave breaking just up the bay from Bells. Often holds shape when Bells gets too big or too messy. The friendliest of the three for visiting surfers.</li>
+        <li><strong>Southside</strong> — a heavier, less consistent break on the south side of the headland. Holds bigger swell.</li>
+      </ul>
+      <p>
+        The reef setup means Bells doesn't break properly on every swell. North-east winds blow it out. Pure south swells produce inconsistent waves. The break needs that very specific south-west angle to march through the lineup with the long peeling shape it's known for.
+      </p>
+      <p>
+        Surf forecast is your friend. <a href="https://www.swellnet.com/reports/australia/victoria/bells" rel="nofollow noopener">Swellnet</a> and <a href="https://www.surfline.com/surf-report/bells-beach-bowl/5842041f4e65fad6a7708879" rel="nofollow noopener">Surfline</a> both publish daily updates — check the swell direction, period, and wind before driving down. A flat day at Bells looks impressive but feels like a missed opportunity.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">Cliff-top platform, beach access, and the contest experience</h2>
+        <p>
+          The main car park sits at the top of the cliff. From there, a short paved path leads to the elevated viewing platform overlooking the break — the same vantage used for every Rip Curl Pro broadcast since the 1980s. Tiered concrete steps act as bench seating; on contest days they're crowded, on a normal Tuesday morning you might have them entirely to yourself.
+        </p>
+        <p>
+          From the platform, two staircases descend to the beach itself. The longer descent (about 90 steps) takes you to the rock platform at the foot of the break — useful for surfers paddling out, less useful for sightseeing because the wave is hard to see from beach level. The cliff-top is always the better viewpoint.
+        </p>
+        <p>
+          For the Rip Curl Pro itself (held over 10 days in late March / early April depending on swell), arrive early. Finals days fill the cliff by 8am. Bring layers — Easter weather is unpredictable and the cliff is exposed. Coffee and food stalls run during the contest; there's no permanent café at the beach.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Bells Beach Rd, Bells Beach VIC 3228</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">24 hours, free</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best swell</dt><dd class="text-mist">SW 6-8ft, light NE wind, mid tide</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best season</dt><dd class="text-mist">March – May (autumn)</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, fills on contest days</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Toilets</dt><dd class="text-mist">At main car park</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Swimming</dt><dd class="text-mist">Not recommended; use Jan Juc instead</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Surfing here</span>
+      <h2 class="text-h2 mt-3">Surfing Bells without getting hated on (or hurt)</h2>
+      <p>
+        Bells is a localised break with a long-established pecking order. Visitors are welcome but expected to know the rules. If you're a strong surfer planning to paddle out:
+      </p>
+      <ul>
+        <li><strong>Check Winki Pop first.</strong> It's friendlier, less crowded, and you'll learn the lineup before braving the main bowl. On most days it's a better wave for visitors.</li>
+        <li><strong>Wait your turn.</strong> The lineup at Bells is sequenced — locals know who's up. Don't paddle around to the inside, don't drop in, and apologise quickly if you snake someone.</li>
+        <li><strong>Respect the takeoff zone.</strong> The wave breaks consistently in the same spot. Sitting in the wrong place is the fastest way to be shouted at.</li>
+        <li><strong>Wear a 4/3mm wetsuit minimum</strong> outside summer. Water temperature ranges 11–18°C through the year.</li>
+      </ul>
+      <p>
+        If you're a beginner or intermediate, learn at <a href="/towns/torquay/">Torquay</a> Front Beach or Jan Juc, where there are surf schools, sand-bottom waves, and a more forgiving culture. Once you can confidently catch unbroken waves and execute basic turns, come back to Winki Pop in small swell as your introduction to reef surfing.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Other Surf Coast stops</h2>
+        <p class="prose-content text-foam/90">
+          Bells is the headline, but the Surf Coast has another half-dozen stops that justify a full day of exploration before you head west to the Otways and the Apostles.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/torquay/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Torquay</h3>
+          <p class="mt-3 text-foam/85 text-small">Surf capital, home of Rip Curl and Quiksilver, the Australian National Surfing Museum, and the official road's start.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Torquay guide →</span>
+        </a>
+        <a href="/memorial-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Memorial Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">The wooden gateway at Eastern View — the official photo stop where most road trips begin.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Memorial Arch →</span>
+        </a>
+        <a href="/split-point-lighthouse/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Split Point Lighthouse</h3>
+          <p class="mt-3 text-foam/85 text-small">The 1891 "White Queen" of Aireys Inlet — climb the tower, walk the cliff path, find Round the Twist locations.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Lighthouse guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Bells Beach FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Build Bells into your Surf Coast morning</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        The 3-day classic itinerary kicks off at Memorial Arch, then Bells, then heads west to the Apostles for sunset.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/attractions/" class="btn-secondary">All attractions</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

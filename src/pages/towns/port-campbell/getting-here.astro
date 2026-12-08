@@ -1,0 +1,222 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Port Campbell: Drive, Bus & Parking";
+const description =
+  "Getting to Port Campbell — drive routes from Melbourne, V/Line bus connections, parking near the Twelve Apostles, EV charging. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How do you get to Port Campbell from Melbourne?",
+    a: "Two routes. The scenic coastal route via the Great Ocean Road takes about 4 hours (285 km), passing through Torquay, Lorne, Apollo Bay before arriving in Port Campbell. The faster inland Princes Highway via Colac takes about 3 hours (230 km) but skips the entire scenic experience. Most travellers take the coast outbound and the highway return.",
+  },
+  {
+    q: "How long is the drive from Melbourne to Port Campbell?",
+    a: "About 3 hours direct via the Princes Highway, or 4 hours via the Great Ocean Road coast route. Add 1–2 hours if you stop for photos along the way. For a one-day return trip, that's 6–8 hours of driving — Port Campbell is too far for a comfortable day trip from Melbourne.",
+  },
+  {
+    q: "Can you take public transport from Melbourne to Port Campbell?",
+    a: "Limited. V/Line operates a coach service from Melbourne to Apollo Bay (about 4 hours via Geelong train + V/Line coach), but services beyond Apollo Bay to Port Campbell are sparse. The most practical option for non-drivers is V/Line to Apollo Bay, then a guided day tour from Apollo Bay to the Twelve Apostles and Port Campbell. There's also a coastal coach service operated by Christian's Bus Co. that runs Apollo Bay to Warrnambool a few times a week.",
+  },
+  {
+    q: "Where can you park in Port Campbell?",
+    a: "Most parking in Port Campbell is free. Lord Street has free time-limited parking through the centre of town. Foreshore car parks have free unlimited parking. Holiday park guests park within their accommodation. Even at peak summer, parking is rarely a problem — Port Campbell is small enough that walking distances are short.",
+  },
+  {
+    q: "Are there EV charging stations in Port Campbell?",
+    a: "Limited. Port Campbell has one Chargefox AC charger near the visitor centre — slow charging only. The closest fast DC charger is at Lavers Hill (40 minutes east) or Warrnambool (45 minutes west). For EV travellers driving the full Great Ocean Road, top up at Apollo Bay or Lorne (Tesla Supercharger) before the long Otway-to-Shipwreck-Coast leg.",
+  },
+  {
+    q: "How long is the drive from Apollo Bay to Port Campbell?",
+    a: "About 90 minutes / 95 km via the Great Ocean Road. The road heads inland from Apollo Bay through Lavers Hill, then re-emerges on the coast at Princetown. The most scenic stretch of the entire drive. Allow 2 hours if you stop at Maits Rest, Cape Otway, or Lavers Hill on the way.",
+  },
+  {
+    q: "Is Port Campbell suitable for caravans and motorhomes?",
+    a: "Yes. The Great Ocean Road from Apollo Bay to Port Campbell is well-engineered for caravans and motorhomes (fewer tight bends than the Lorne-to-Apollo-Bay cliff section). Port Campbell has a foreshore caravan park with full caravan facilities. The town's wide streets accommodate large rigs without issue.",
+  },
+  {
+    q: "What's the closest fuel station to Port Campbell?",
+    a: "United station as you enter Port Campbell from the east. Anything further east, Lavers Hill (50 km away). Westbound, Warrnambool (60 km). Fill up at Apollo Bay or Lavers Hill if you're driving in from the east; petrol prices are typically a few cents per litre cheaper at the larger towns.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Port Campbell",
+    description: "Driving and travelling to Port Campbell — coastal vs inland routes from Melbourne, V/Line connections, parking, EV charging.",
+    url: new URL("/towns/port-campbell/getting-here/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-aerial-winding-coast.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-campbell/getting-here/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Port Campbell"
+    heading="How to get to Port Campbell"
+    sub="Drive routes from Melbourne, parking near the Twelve Apostles, V/Line transport limits — everything you need to plan the journey to the Apostles' closest town."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-campbell/where-to-stay/" }}
+    secondaryCta={{ label: "Port Campbell overview", href: "/towns/port-campbell/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Campbell", href: "/towns/port-campbell/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-campbell" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">285 km</div><div class="text-small text-mist mt-1">Coast route from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">230 km</div><div class="text-small text-mist mt-1">Inland route from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">12 min</div><div class="text-small text-mist mt-1">To Twelve Apostles</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">90 min</div><div class="text-small text-mist mt-1">From Apollo Bay</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">The two routes from Melbourne</h2>
+      <p>
+        From Melbourne to Port Campbell, there are two practical routes — the Great Ocean Road (the scenic coast experience that's the trip itself) and the inland Princes Highway (the fast, plain route useful for return legs).
+      </p>
+      <p>
+        <strong>Route 1: Great Ocean Road (recommended outbound).</strong> M1 west out of Melbourne to Geelong (1 hour), then south through Torquay (1.5 hours total), then the Great Ocean Road through Anglesea, Aireys Inlet, Lorne to Apollo Bay (3 hours total). From Apollo Bay, the road heads inland through Lavers Hill before re-emerging at Princetown and Port Campbell (4 hours total). This route includes Memorial Arch, Bells Beach, Split Point Lighthouse, the cliff section south of Lorne, the Otway forest — the entire scenic experience.
+      </p>
+      <p>
+        <strong>Route 2: Inland Princes Highway (recommended return).</strong> M1 west to Geelong, continue Princes Highway through Colac, then south on the C155 (Colac–Forrest Road) to the coast just east of Apollo Bay, then continue west to Port Campbell. Total: 230 km / 3 hours direct. Skips most of the scenic content but saves an hour. Use this on the way home from a 2- or 3-day trip.
+      </p>
+      <p>
+        <strong>Route 3: Inland Princes Highway via Camperdown.</strong> An alternative inland route that bypasses Apollo Bay entirely — Princes Highway to Camperdown (~2.5 hours), then south to Port Campbell (~30 min). Total: about 3 hours. Saves 30 minutes on Route 2 but is the dullest of the three options.
+      </p>
+      <p>
+        For a 3-day trip, the standard structure is Route 1 outbound (Day 1 from Melbourne via Surf Coast to Apollo Bay, then Day 2 onward to Port Campbell), then Route 2 home (Day 3 from Port Campbell back to Melbourne via Princes Highway). This gets you the full scenic experience while saving time on the return.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distance markers</span>
+        <h2 class="text-h2 mt-3 mb-6">Distances along the way</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Geelong:</strong> 75 km, 1 hour</li>
+          <li><strong>Geelong → Torquay:</strong> 25 km, 25 min</li>
+          <li><strong>Torquay → Lorne:</strong> 45 km, 50 min</li>
+          <li><strong>Lorne → Apollo Bay:</strong> 45 km, 1 hour</li>
+          <li><strong>Apollo Bay → Lavers Hill:</strong> 50 km, 50 min</li>
+          <li><strong>Lavers Hill → Princetown:</strong> 30 km, 30 min</li>
+          <li><strong>Princetown → Port Campbell:</strong> 15 km, 15 min</li>
+          <li><strong>Port Campbell → Twelve Apostles:</strong> 12 km, 12 min</li>
+          <li><strong>Port Campbell → Loch Ard Gorge:</strong> 8 km, 8 min</li>
+          <li><strong>Port Campbell → Warrnambool:</strong> 65 km, 1 hour</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stops to consider</span>
+        <h2 class="text-h2 mt-3 mb-6">Worth stopping for on the way</h2>
+        <ul>
+          <li><strong>Bells Beach</strong> — 6 km detour from Torquay. <a href="/bells-beach/">Bells Beach guide</a>.</li>
+          <li><strong>Memorial Arch</strong> — 10-min photo stop. <a href="/memorial-arch/">Memorial Arch guide</a>.</li>
+          <li><strong>Lorne pier + coffee</strong> — 30-min foreshore break. <a href="/towns/lorne/">Lorne guide</a>.</li>
+          <li><strong>Cape Otway koala drive</strong> — 25 km south from the road, half-day commitment. <a href="/cape-otway-lightstation/">Cape Otway guide</a>.</li>
+          <li><strong>Maits Rest Rainforest Walk</strong> — 30-min boardwalk loop on the road inland from Apollo Bay.</li>
+          <li><strong>Lavers Hill</strong> — fuel and roadhouse coffee at the highest point of the Otways.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By bus</span>
+      <h2 class="text-h2 mt-3">Public transport limits</h2>
+      <p>
+        Port Campbell is sparsely served by public transport. V/Line operates a coach service from Melbourne to Apollo Bay (about 4 hours door-to-door, ~AU$35 one way), but onward services to Port Campbell are limited to a few weekly runs operated by Christian's Bus Co.
+      </p>
+      <p>
+        For non-drivers, the most practical approach is one of three options:
+      </p>
+      <ul>
+        <li><strong>V/Line to Apollo Bay + day tour</strong> — overnight in Apollo Bay, then take a guided day tour to Port Campbell + the Twelve Apostles, returning to Apollo Bay the same evening.</li>
+        <li><strong>V/Line to Warrnambool + transit</strong> — V/Line trains run direct to Warrnambool (~3 hours from Melbourne). From there, a 60-minute coach or hire car to Port Campbell. Less common but works.</li>
+        <li><strong>Direct coach tour from Melbourne</strong> — multiple operators run 1-day or multi-day Melbourne-to-Twelve-Apostles coach tours that include Port Campbell as a meal stop. Depends on tour operator schedules.</li>
+      </ul>
+      <p>
+        For most travellers, self-driving remains the practical option. The V/Line + tour combination works for budget-conscious solo travellers but doesn't allow the flexibility of staying in Port Campbell overnight to catch sunset and sunrise.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">Parking</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Where to park in Port Campbell</h2>
+        <p class="text-foam/90">
+          Port Campbell parking is generally easy — most spots are free, the town is small, and walking distances are short.
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Lord Street central</strong> — free time-limited parking (typically 2 hours).</li>
+          <li><strong>Foreshore car parks</strong> — free unlimited.</li>
+          <li><strong>Harbour</strong> — free harbour-side parking.</li>
+          <li><strong>Holiday park</strong> — guest parking within accommodation.</li>
+        </ul>
+        <p class="text-foam/90">
+          At the Twelve Apostles main car park (12 km east), parking is free with hundreds of spaces. Even at peak summer the car park rarely completely fills, though spaces near the entry can be tight from 11am.
+        </p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">EV charging</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Charging in Port Campbell</h2>
+        <p class="text-foam/90">
+          Port Campbell has limited EV infrastructure. Plan your charging east of town.
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Chargefox AC</strong> — one slow charger near the visitor centre. Use overnight only.</li>
+          <li><strong>Closest fast DC east</strong> — Lavers Hill (40 min) or Apollo Bay (90 min).</li>
+          <li><strong>Closest fast DC west</strong> — Warrnambool (45 min).</li>
+        </ul>
+        <p class="text-foam/90">
+          For EV travellers, top up at Apollo Bay's Tesla Destination Chargers or Lorne's Tesla Supercharger before driving the Otway-to-Shipwreck-Coast leg. Do not rely on charging in Port Campbell itself for fast turnaround.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Port Campbell FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now lock in accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-campbell/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/port-campbell/" class="btn-secondary">Port Campbell overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

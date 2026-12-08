@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+
+const title = "About Great Ocean Road Guide: Independent Travel Editorial";
+const description =
+  "About this independent Great Ocean Road travel guide: how we research stops, towns and tours along Victoria’s iconic coastal drive.";
+---
+
+<BaseLayout title={title} description={description} path="/about/" ogImage="/images/great-ocean-road-aerial-winding-coast.webp">
+  <Hero
+    eyebrow="About"
+    heading="An independent guide to the Great Ocean Road"
+    sub="Independent travel advice — everything we've learned about every stop, town, walk and detour along the road."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the Great Ocean Road winding along Australia's coast"
+  />
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "About" }]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <h2>What this site is</h2>
+      <p>
+        Great Ocean Road Guide is the independent travel editorial for Australia's most spectacular coastal drive — 243 kilometres of cliffs, rainforest, surf beaches and limestone stacks running from Torquay to Allansford. We cover every named attraction, every coastal town, every multi-day itinerary, and the full 110 km Great Ocean Walk thru-hike.
+      </p>
+      <h2>Editorial principles</h2>
+      <ul>
+        <li><strong>Independence.</strong> Recommendations are based on editorial judgement, not payment. Some clearly disclosed links are affiliate links, which may earn us a commission at no extra cost to the traveller.</li>
+        <li><strong>Accuracy.</strong> Every page is fact-checked against the original operator (Parks Victoria, official tourism boards, individual businesses) before publication. We update annually for season-sensitive details.</li>
+        <li><strong>Practical.</strong> We answer the questions actual travellers ask — direction, parking, opening hours, dog policies, accessibility — not generic copy.</li>
+        <li><strong>Readable.</strong> Plain English, no padding. If you'd skip it on a road trip blog, we don't write it.</li>
+      </ul>
+      <h2>How the site is organised</h2>
+      <p>
+        Pages cluster by topic: <a href="/attractions/">attractions</a> for the iconic stops, <a href="/towns/">towns</a> for the ten coastal villages, <a href="/itineraries/">itineraries</a> for sequenced road-trip plans, <a href="/wildlife/">wildlife</a> for koalas/whales/waterfalls, and <a href="/plan/">plan</a> for practical questions like duration, season and pet-friendliness. The <a href="/great-ocean-walk/">Great Ocean Walk</a> has its own modular guide with an interactive map.
+      </p>
+      <h2>Get in touch</h2>
+      <p>
+        Spotted a factual error or want to tell us about a stop we're missing? Use the <a href="/contact/">contact page</a>. We read everything.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

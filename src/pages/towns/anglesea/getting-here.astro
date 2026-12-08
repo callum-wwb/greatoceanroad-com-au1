@@ -1,0 +1,159 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Anglesea: Drive, Bus & Parking Guide";
+const description =
+  "Getting to Anglesea — drive routes from Melbourne, V/Line bus, parking, EV charging, the family Surf Coast town. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How long does it take to drive from Melbourne to Anglesea?",
+    a: "About 1 hour 30 minutes for the 110 km drive via the M1 to Geelong then south on the Surf Coast Highway through Torquay. The drive is mostly highway with no winding sections — easy for any vehicle including caravans. Add 30 minutes if you stop at Bells Beach on the way.",
+  },
+  {
+    q: "What's the best route from Melbourne to Anglesea?",
+    a: "M1 west out of Melbourne to Geelong, then south on the Surf Coast Highway (B100) through Torquay (continue south past the town). Anglesea is 17 km south of Torquay. There's no realistic alternative — this is the only sensible route from Melbourne.",
+  },
+  {
+    q: "Can you take public transport to Anglesea?",
+    a: "Yes — V/Line operates a regular train + coach service. Take the V/Line train from Southern Cross to Geelong (~1 hour), then connect to the Geelong–Apollo Bay coach which stops at Anglesea. Total journey about 2 hours 15 minutes. Cost AU$25–35 one way. Multiple services daily.",
+  },
+  {
+    q: "Where can you park in Anglesea?",
+    a: "Most parking is free. Foreshore car park has free unlimited parking. Main strip has free time-limited parking. Beach access car parks are free. Even at peak summer the central spots usually have space — Anglesea is bigger than Aireys Inlet but not as crowded as Lorne.",
+  },
+  {
+    q: "Are there EV charging stations in Anglesea?",
+    a: "Yes — Chargefox AC charger near the foreshore. Closest fast DC is Geelong (40 min north) or the Lorne Tesla Supercharger (30 min south). For EV travellers planning to drive further along the road, top up at Lorne rather than relying on Anglesea AC charging for fast turnaround.",
+  },
+  {
+    q: "How long is the drive from Anglesea to Lorne?",
+    a: "About 30 minutes / 33 km via the Great Ocean Road. The drive includes Aireys Inlet (15 min into the trip — worth a stop for Split Point Lighthouse) and Memorial Arch (20 min). Most travellers don't drive Anglesea-to-Lorne direct without at least one stop.",
+  },
+  {
+    q: "Is Anglesea suitable for caravans?",
+    a: "Yes. The drive in is highway. Multiple caravan-friendly accommodations including Anglesea Family Caravan Park (the standout family option). The town's wide streets and free foreshore parking accommodate large rigs without issues.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Anglesea",
+    description: "Driving and travelling to Anglesea — drive routes from Melbourne, V/Line bus, parking, EV charging, the family-friendly Surf Coast town.",
+    url: new URL("/towns/anglesea/getting-here/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-driving-curve.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/anglesea/getting-here/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Anglesea"
+    heading="How to get to Anglesea"
+    sub="110 km from Melbourne via the M1 and Surf Coast Highway — 1.5 hours, mostly highway. Plus V/Line bus, parking, and EV charging."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Where to stay", href: "/towns/anglesea/where-to-stay/" }}
+    secondaryCta={{ label: "Anglesea overview", href: "/towns/anglesea/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Anglesea", href: "/towns/anglesea/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="anglesea" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">110 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1h 30</div><div class="text-small text-mist mt-1">Direct drive</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">V/Line</div><div class="text-small text-mist mt-1">Bus service available</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Town parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">The route from Melbourne</h2>
+      <p>
+        From Melbourne, the route to Anglesea is straightforward and well-trafficked. M1 west to Geelong (~1 hour). Continue south on the Surf Coast Highway through Torquay; Anglesea is 17 km south of Torquay. Total: 110 km, about 1 hour 30 minutes direct.
+      </p>
+      <p>
+        The drive has no winding sections — it's mostly dual carriageway plus a short two-lane Surf Coast Highway portion. Easy for any vehicle including caravans. Most travellers stop along the way at Bells Beach (6 km detour from Torquay) for the cliff-top viewing platform; a 15-minute stop adds genuine value to the drive.
+      </p>
+      <p>
+        From Geelong itself, Anglesea is 35 km / 35 minutes south. From Melbourne airport, allow an extra 30 minutes via the Western Ring Road.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distances</span>
+        <h2 class="text-h2 mt-3 mb-6">Anglesea distances</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Anglesea:</strong> 110 km, 1h 30min</li>
+          <li><strong>Geelong → Anglesea:</strong> 35 km, 35 min</li>
+          <li><strong>Torquay → Anglesea:</strong> 17 km, 18 min</li>
+          <li><strong>Anglesea → Aireys Inlet:</strong> 12 km, 15 min</li>
+          <li><strong>Anglesea → Lorne:</strong> 33 km, 30 min</li>
+          <li><strong>Anglesea → Apollo Bay:</strong> 80 km, 1h 30min</li>
+          <li><strong>Anglesea → Twelve Apostles:</strong> 175 km, 3h direct</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">By bus</span>
+        <h2 class="text-h2 mt-3 mb-6">V/Line public transport</h2>
+        <p>V/Line operates a regular train + coach service. V/Line train from Southern Cross to Geelong (~1 hour), then the Geelong–Apollo Bay coach stops at Anglesea (~50 minutes onward). Total journey about 2 hours 15 minutes, AU$25–35 one way.</p>
+        <p>Multiple services daily, fewer on Sundays. Book through vline.com.au or the V/Line app. Once in Anglesea you're walking distance to the beach, river, and main strip — no car needed for in-town activities.</p>
+        <p>For onward travel south, the same coach continues to Aireys Inlet, Lorne, and Apollo Bay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Parking + EV</span>
+      <h2 class="text-h2 mt-3">In town</h2>
+      <p>
+        Anglesea's parking is uncomplicated — most spots are free and unlimited. The main foreshore car park has free unlimited parking near the beach and playground. The strip has free time-limited parking. Side streets are free. Even at peak summer, parking is rarely a problem.
+      </p>
+      <p>
+        EV charging in Anglesea includes a Chargefox AC charger near the foreshore. The closest fast DC charging is Geelong (40 minutes north) or Lorne (30 minutes south, Tesla Supercharger 8 stalls). For EV travellers driving the full road, top up at Lorne rather than relying on Anglesea's slower AC charging.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Anglesea FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now book accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/anglesea/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/anglesea/" class="btn-secondary">Anglesea overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

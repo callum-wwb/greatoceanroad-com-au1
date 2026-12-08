@@ -1,0 +1,55 @@
+---
+/**
+ * Every content page.
+ *
+ * The 121 page bodies in `src/data/pages/*.json` were recovered from the
+ * previous deploy (see `scripts/extract-pages.py`) and are injected verbatim,
+ * so this refresh changes the shell, the metadata and the assets without
+ * rewriting editorial copy. `import.meta.glob` is used rather than a content
+ * collection because the bodies are HTML fragments, not Markdown.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { GetStaticPaths } from 'astro';
+import { PAGES, type PageData } from '../lib/pages';
+import PageMeta from '../components/PageMeta.astro';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  PAGES.map((page) => ({
+    // `/` becomes `undefined`, which Astro maps to the index route.
+    params: { slug: page.path === '/' ? undefined : page.path.replace(/^\/|\/$/g, '') },
+    props: { page },
+  }));
+
+const { page } = Astro.props as { page: PageData };
+
+/**
+ * The share image's alt text is the alt of the page's own hero, which is
+ * already written for it, rather than a repeat of the title.
+ */
+const heroAlt = page.body.match(/<img[^>]*fetchpriority="high"[^>]*>/)?.[0]
+  ?.match(/alt="([^"]*)"/)?.[1];
+
+/** The thank-you page has no content to date. */
+const showDateline = page.path !== '/contact/thank-you/';
+const section = page.breadcrumbs.length > 2 ? page.breadcrumbs[1].name : undefined;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  robots={page.robots}
+  image={page.image}
+  imageWidth={page.imageWidth}
+  imageHeight={page.imageHeight}
+  imageAlt={heroAlt || page.heading || page.title}
+  geo={page.geo}
+  breadcrumbs={page.breadcrumbs}
+  schema={page.schema}
+  leaflet={page.leaflet}
+  mainClass={page.mainClass}
+  bareTop={!page.mainClass}
+>
+  <Fragment set:html={page.body} />
+  {showDateline && <PageMeta section={section} />}
+</BaseLayout>

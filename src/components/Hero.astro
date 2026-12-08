@@ -1,0 +1,75 @@
+---
+export interface Props {
+  /** H1 text — short, scannable. */
+  heading: string;
+  /** Sub-headline below H1. */
+  sub: string;
+  /** Hero image src (absolute path from site root). */
+  image: string;
+  /** Image alt text — describe the scene with the location named. */
+  imageAlt: string;
+  /** Optional eyebrow above the H1. */
+  eyebrow?: string;
+  /** Optional pair of CTAs below the sub. */
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  compact?: boolean;
+  /** Image natural dimensions for CLS-free sizing. Defaults to 1344x768. */
+  imageWidth?: number;
+  imageHeight?: number;
+}
+const {
+  heading,
+  sub,
+  image,
+  imageAlt,
+  eyebrow,
+  primaryCta,
+  secondaryCta,
+  compact = false,
+  imageWidth = 1344,
+  imageHeight = 768,
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-ocean-900 text-foam">
+  <img
+    src={image}
+    alt={imageAlt}
+    width={imageWidth}
+    height={imageHeight}
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+    fetchpriority="high"
+    loading="eager"
+    decoding="async"
+  />
+  {/* Dual-layer gradient for genuine text contrast on bright/busy photos. */}
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent"></div>
+
+  <div class:list={["container-content flex flex-col justify-end", compact ? "pt-24 pb-4 md:pt-28 md:pb-8" : "min-h-[78vh] md:min-h-[82vh] py-28 md:py-32"]}>
+    {eyebrow && <span class="eyebrow text-cliff-300">{eyebrow}</span>}
+    <h1 class:list={["mt-3 font-extrabold text-foam text-balance max-w-4xl", compact ? "text-h3 md:text-h2" : "text-h1"]}>
+      {heading}
+    </h1>
+    <p class:list={["text-foam max-w-3xl text-pretty leading-snug", compact ? "mt-3 text-small md:text-body" : "mt-6 text-h5 md:text-h4"]}>
+      {sub}
+    </p>
+    {(primaryCta || secondaryCta) && (
+      <div class:list={["flex-wrap gap-4", compact ? "mt-4 hidden md:flex" : "mt-10 flex"]}>
+        {primaryCta && (
+          <a href={primaryCta.href} class="btn-primary text-body">
+            {primaryCta.label}
+          </a>
+        )}
+        {secondaryCta && (
+          <a href={secondaryCta.href} class="btn-secondary text-body">
+            {secondaryCta.label}
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+
+  <div class:list={["bg-gradient-to-t from-foam to-transparent", compact ? "h-3" : "h-12"]}></div>
+</section>

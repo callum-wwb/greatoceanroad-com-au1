@@ -1,0 +1,331 @@
+---
+import TourAvailability from "../components/TourAvailability.astro";
+import GreatOceanRoadActivities from "../components/GreatOceanRoadActivities.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+// SEO — title 70 chars, 3 emojis, no branding
+const title = "Twelve Apostles: Best Viewpoints, Sunset & Photo Tips";
+const description =
+  "Twelve Apostles visitor guide: when to visit, parking, lookouts, sunset timing and photography tips. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How many of the Twelve Apostles are still standing?",
+    a: "Eight. Despite the name, there were never twelve — the formation started life as the 'Sow and Piglets' and was renamed in 1922 to draw tourists. There were nine standing stacks until 2005, when one collapsed into the ocean overnight. Erosion continues at around two centimetres a year, so the count will keep falling — and new sea stacks will keep forming as the cliffs retreat.",
+  },
+  {
+    q: "What is the best time of day to visit the Twelve Apostles?",
+    a: "Sunset, by a wide margin. The stacks face roughly south-west, so late afternoon light catches the limestone face and turns it amber. Sunrise also works — softer pink light, almost no crowds — but the sun rises behind the lookouts so the stacks themselves are slightly back-lit. Aim to arrive 90 minutes before sunset, walk to Gibson Steps first, then return to the main viewpoint for the colour change.",
+  },
+  {
+    q: "Where do you park at the Twelve Apostles?",
+    a: "The main car park is on the inland side of the Great Ocean Road, opposite the visitor centre. It is free, has hundreds of spaces and toilets, and connects to the boardwalks via a pedestrian tunnel under the road — you do not need to cross the highway. There is a separate car park for Gibson Steps two kilometres east, with about 30 spaces.",
+  },
+  {
+    q: "Is the Twelve Apostles free to visit?",
+    a: "Yes. There is no entry fee, no booking, no time slot. The only paid options are the helicopter flights from the helipad next to the car park (around AU$165 for a 15-minute scenic flight at the time of writing) and any guided tours.",
+  },
+  {
+    q: "How long should you spend at the Twelve Apostles?",
+    a: "Allow 90 minutes minimum: 30 minutes at the main viewpoint, 30 minutes walking down to Gibson Steps and along the beach, and a buffer for photos and the visitor centre. If you've timed it for sunset, two hours lets you watch the colour change properly.",
+  },
+  {
+    q: "Can you walk down to the beach at the Twelve Apostles?",
+    a: "Not at the main lookout — there is no beach access there for safety reasons. But Gibson Steps, two kilometres east on the same road, has 86 wooden steps cut into the cliff that take you down to the sand at the base of two of the stacks. It is one of the few places on this coast where you can stand on the beach beneath the limestone cliffs.",
+  },
+  {
+    q: "How far is the Twelve Apostles from Melbourne?",
+    a: "275 kilometres via the Great Ocean Road (about 4 hours 15 minutes of driving without stops) or 220 kilometres via the inland Princes Highway (about 2 hours 45 minutes). The inland route is faster but boring; the coastal route is the trip itself.",
+  },
+  {
+    q: "Are the Twelve Apostles worth visiting?",
+    a: "Yes — and that's not a hedge. Few coastal landscapes anywhere in the world combine the colour palette (ochre limestone, turquoise water, dark blue ocean) with the scale (the tallest stack is 45 metres high) and the easy access (you can park 200 metres from the cliff edge). Even after the recent collapses, it remains one of Australia's most photographed scenes.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "The Twelve Apostles",
+    description:
+      "Limestone sea stacks rising from the Southern Ocean in Port Campbell National Park, the most iconic stop on Australia's Great Ocean Road.",
+    url: new URL("/twelve-apostles/", SITE.url).toString(),
+    image: new URL("/images/twelve-apostles-aerial-hero.webp", SITE.url).toString(),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -38.6663,
+      longitude: 143.1037,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Port Campbell",
+      addressRegion: "VIC",
+      addressCountry: "AU",
+    },
+    isAccessibleForFree: true,
+    publicAccess: true,
+    touristType: ["Self-drive travellers", "Photographers", "Nature lovers"],
+    containedInPlace: {
+      "@type": "TouristDestination",
+      name: "Great Ocean Road",
+      url: SITE.url,
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/twelve-apostles/"
+  ogImage="/images/twelve-apostles-aerial-hero.webp"
+  ogImageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+  schema={schema}
+  bareTop
+>
+  <Hero
+    eyebrow="Iconic attraction"
+    heading="The Twelve Apostles"
+    sub="Eight limestone giants rising 45 metres from the Southern Ocean — the most photographed stretch of coast in Australia, and the climax of the Great Ocean Road."
+    image="/images/twelve-apostles-aerial-hero.webp"
+    imageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+    primaryCta={{ label: "Plan around them", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "The Twelve Apostles" },
+  ]} />
+
+  {/* Quick facts */}
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div>
+        <div class="text-h4 font-display font-extrabold text-ocean-700">8 stacks</div>
+        <div class="text-small text-mist mt-1">Currently standing</div>
+      </div>
+      <div>
+        <div class="text-h4 font-display font-extrabold text-ocean-700">45 m</div>
+        <div class="text-small text-mist mt-1">Tallest stack height</div>
+      </div>
+      <div>
+        <div class="text-h4 font-display font-extrabold text-ocean-700">20 Ma</div>
+        <div class="text-small text-mist mt-1">Limestone age (Miocene)</div>
+      </div>
+      <div>
+        <div class="text-h4 font-display font-extrabold text-ocean-700">Free</div>
+        <div class="text-small text-mist mt-1">Entry, parking, viewing</div>
+      </div>
+    </div>
+  </section>
+
+  {/* Intro */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why they matter</span>
+      <h2 class="text-h2 mt-3">A coastline carved by the Southern Ocean</h2>
+      <p>
+        The <strong>Twelve Apostles</strong> sit in <a href="https://www.parks.vic.gov.au/places-to-see/parks/port-campbell-national-park" rel="nofollow noopener">Port Campbell National Park</a>, on the western half of the Great Ocean Road. The "stacks" are the last surviving cores of an old limestone cliff that once ran continuously along this coast. For roughly 20 million years the Southern Ocean has been chewing at the soft Miocene limestone — first cutting caves into the cliff, then arches, then collapsing the arches and leaving freestanding columns of rock isolated in the surf.
+      </p>
+      <TourAvailability tourId="436239" heading="Staying in Melbourne, no car?" />
+      <p>
+        The result is one of the most concentrated displays of coastal erosion anywhere in the world. Within a 12-kilometre stretch you can walk to the Apostles themselves, <a href="/loch-ard-gorge/">Loch Ard Gorge</a>, <a href="/london-arch/">London Arch</a>, <a href="/the-grotto/">The Grotto</a>, <a href="/bay-of-islands/">Bay of Islands</a> and <a href="/bay-of-islands/">Bay of Martyrs</a> — every one a different stage of the same erosion process. If you only stop at the Apostles you'll see the postcard. If you spend an afternoon along this section you'll see the science.
+      </p>
+      <p>
+        For most travellers, though, the appeal is simpler: at golden hour, with the sun two fingers above the horizon, the limestone goes from pale grey to glowing amber, the water deepens from turquoise to indigo, and you understand why this view sells more Australian holidays than any other single image.
+      </p>
+    </div>
+  </section>
+
+  <GreatOceanRoadActivities />
+
+  {/* Sunset photo */}
+  <section class="container-content">
+    <Figure
+      src="/images/twelve-apostles-sunset-viewpoint.webp"
+      alt="The Twelve Apostles glowing amber at sunset, viewed from the cliff-top boardwalk"
+      caption="The Twelve Apostles from the main cliff-top viewpoint at sunset — the light hits the seaward face of the stacks for roughly 25 minutes."
+    />
+  </section>
+
+  {/* History */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A short history</span>
+      <h2 class="text-h2 mt-3">The Sow and Piglets, the Twelve Apostles, and the eight that remain</h2>
+      <p>
+        Until 1922 these stacks were known locally as the <em>Sow and Piglets</em> — the Sow was the larger inland rock (since collapsed) and the smaller offshore stacks the piglets. The name worked for fishermen but, as the post-war tourism trade started taking shape, it lacked the grandeur the Tourist Bureau wanted on its posters. The stacks were officially renamed the Twelve Apostles, despite there never having been twelve of them at the same time. The point was sales, and the new name worked.
+      </p>
+      <p>
+        For decades there were nine stacks visible from the main lookout. On 3 July 2005 one collapsed without warning — a 50-metre tower simply gone overnight. In 2009 a smaller stack at <a href="/london-arch/">London Bridge</a> further west collapsed mid-afternoon, stranding two tourists who had walked across the natural arch. The arch itself fell in 1990 and the bridge was renamed London Arch.
+      </p>
+      <p>
+        These events sound dramatic, but they are routine on a geological scale. The Apostles are receding into the cliff at roughly two centimetres a year. New stacks are forming as new arches collapse — in 2020, geologists confirmed an underwater stack offshore that will eventually emerge as the cliff retreats further. The view you see today is a snapshot of a coastline that has never stayed still.
+      </p>
+    </div>
+  </section>
+
+  {/* How to visit */}
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">Parking, viewpoints, and the four-stop circuit</h2>
+        <p>
+          The main car park is on the <strong>inland side</strong> of the Great Ocean Road. From there a pedestrian tunnel runs under the road to the cliff-top boardwalk — you never need to cross traffic. The tunnel exits onto a paved loop with three official viewpoints: the central platform (most photographed), the western tip (best for the curve of the coastline), and a smaller eastern lookout (best in the late afternoon when the sun lights the seaward face).
+        </p>
+        <p>
+          Most travellers stop at the main lookout and miss the four other vantage points within five kilometres. Do the full circuit instead:
+        </p>
+        <ol>
+          <li><strong>Gibson Steps</strong> — the only way down to the beach beneath two of the stacks. 86 steps cut into the cliff, separate small car park 2 km east of the main lookout. Best at low tide.</li>
+          <li><strong>The Twelve Apostles main lookout</strong> — the postcard. 30 minutes is enough.</li>
+          <li><strong>Loch Ard Gorge</strong> — turquoise cove and shipwreck story, 4 km west. Multiple lookouts and a beach access.</li>
+          <li><strong>The Razorback</strong> — a thin ridge of limestone almost back at the visitor centre, often skipped. Ten-minute walk along a clifftop, no crowds.</li>
+        </ol>
+        <p>
+          Allow at least 90 minutes for the full circuit, two hours if you want to be at the main lookout for sunset itself. There are toilets, a café and an excellent visitor centre at the main car park.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Great Ocean Rd, Princetown VIC 3269</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">24 hours, every day. Free.</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best time</dt><dd class="text-mist">90 min before sunset</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, ~400 spaces</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Toilets</dt><dd class="text-mist">At visitor centre</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Accessibility</dt><dd class="text-mist">Boardwalks fully step-free; Gibson Steps is not</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Mobile signal</dt><dd class="text-mist">Telstra & Optus reliable</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  {/* Photography */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Photography</span>
+      <h2 class="text-h2 mt-3">Getting the photo locals make</h2>
+      <p>
+        The travel-Instagram version of the Twelve Apostles is shot from the central viewing platform at sunset, slightly wide, with the sun about 15 degrees off the right shoulder. It works because the seaward face of the stacks lights up in warm side light while the sky deepens. To make it your own, change one variable — different vantage point, different focal length, or different time.
+      </p>
+      <p>
+        Gibson Steps at low tide is the strongest alternative composition: looking up from beach level the Apostles tower above you and the cliff frames the shot vertically. Use the natural curves of the wet sand as leading lines.
+      </p>
+      <p>
+        For aerial-style perspective without a helicopter, the eastern lookout sits highest and gives you the best curve of the coastline as it bends west. A 50–85 mm lens compresses the stacks together into a tighter cluster than they appear in real life.
+      </p>
+      <p>
+        Blue hour (15 minutes after sunset) usually beats sunset itself for the Apostles. The light goes deep cobalt, the sky often picks up pink behind you, and the limestone glows in residual warm light against a cool background. Bring a tripod — exposures will be 0.5 to 2 seconds.
+      </p>
+      <p>
+        Sunrise is the secret-weapon time. The lookouts are nearly empty, the air is glassy, and the light hits the cliffs from the east in a rare angle that you cannot replicate at any other point in the day. Get to the eastern lookout 15 minutes before official sunrise.
+      </p>
+    </div>
+  </section>
+
+  {/* Where to stay */}
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Nearby</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Where to stay near the Twelve Apostles</h2>
+        <p class="prose-content text-foam/90">
+          The Twelve Apostles are inside Port Campbell National Park, but there is no accommodation in the park itself. The closest options are clustered in three small towns:
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <div class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h4 text-foam">Port Campbell</h3>
+          <p class="mt-3 text-foam/85 text-small">12 km west, 12 minutes' drive. The closest town with proper restaurants, motels and a pub. Best base for sunset and sunrise visits.</p>
+          <a href="/towns/port-campbell/" class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold no-underline">Port Campbell guide →</a>
+        </div>
+        <div class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h4 text-foam">Princetown</h3>
+          <p class="mt-3 text-foam/85 text-small">10 km east, the closest village. Tiny — two caravan parks and a handful of B&Bs — but you can be at the lookout in 8 minutes.</p>
+          <a href="/towns/princetown/" class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold no-underline">Princetown guide →</a>
+        </div>
+        <div class="rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10">
+          <h3 class="text-h4 text-foam">Apollo Bay</h3>
+          <p class="mt-3 text-foam/85 text-small">85 km east, a 90-minute drive — too far for a sunset visit, but the most varied accommodation and food on the road. Fine if you're driving the next day.</p>
+          <a href="/towns/apollo-bay/" class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold no-underline">Apollo Bay guide →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Sister attractions */}
+  <section class="section">
+    <div class="container-content">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow">Continue exploring</span>
+        <h2 class="text-h2 mt-3">Other attractions on the Shipwreck Coast</h2>
+        <p class="text-h5 text-mist mt-4">All within 12 kilometres of the Twelve Apostles — the same erosion process, different stages.</p>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <a href="/loch-ard-gorge/" class="card group block no-underline">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="/images/loch-ard-gorge-turquoise-cove.webp" alt="Loch Ard Gorge cove with turquoise water surrounded by limestone cliffs near Port Campbell" width="1344" height="768" loading="lazy" class="h-full w-full object-cover transition group-hover:scale-105" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-h4 text-ocean-700 group-hover:text-cliff-500 transition">Loch Ard Gorge</h3>
+            <p class="mt-2 text-small text-mist">Turquoise cove, beach access, and Australia's most famous shipwreck story. 4 km west.</p>
+          </div>
+        </a>
+        <a href="/london-arch/" class="card group block no-underline">
+          <div class="aspect-[16/10] overflow-hidden bg-ocean-100">
+            <img src="/images/great-ocean-road-aerial-winding-coast.webp" alt="The Great Ocean Road and surrounding limestone coastline" width="1344" height="768" loading="lazy" class="h-full w-full object-cover transition group-hover:scale-105" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-h4 text-ocean-700 group-hover:text-cliff-500 transition">London Arch</h3>
+            <p class="mt-2 text-small text-mist">Formerly London Bridge — the inland span collapsed in 1990. Quiet now, but spectacular. 8 km west.</p>
+          </div>
+        </a>
+        <a href="/memorial-arch/" class="card group block no-underline">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="/images/memorial-arch-eastern-view-great-ocean-road.webp" alt="Memorial Arch at Eastern View marking the start of the Great Ocean Road" width="1344" height="768" loading="lazy" class="h-full w-full object-cover transition group-hover:scale-105" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-h4 text-ocean-700 group-hover:text-cliff-500 transition">Memorial Arch</h3>
+            <p class="mt-2 text-small text-mist">The wooden gateway that marks the official start of the Great Ocean Road, at Eastern View near Aireys Inlet.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Twelve Apostles FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  {/* CTA */}
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a trip with the Apostles at the centre</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        The 3-day classic itinerary times every move so you arrive at the Apostles for sunset and Gibson Steps at low tide.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/" class="btn-secondary">Back to overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

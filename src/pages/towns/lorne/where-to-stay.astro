@@ -1,0 +1,265 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Lorne: Hotels, B&Bs & Apartments";
+const description =
+  "Where to stay in Lorne — luxury beachfront resorts, boutique apartments, mid-range motels, family-friendly caravan parks. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is the best place to stay in Lorne?",
+    a: "Mountjoy Parade or the streets immediately behind. Staying on or just behind the main strip puts every café, the pier, and the beach within a 5-minute walk. The premium options sit beachfront on Mountjoy itself; mid-range motels and apartments cluster on the streets one block back; budget caravan parks hold the foreshore at the bay's quieter ends.",
+  },
+  {
+    q: "How much does accommodation in Lorne cost?",
+    a: "In high season (December–January, Easter, Australia Day weekend), expect AU$300–500 per night for a mid-range motel and AU$500–1,200 for a premium apartment or beachfront hotel. Off-peak weekdays drop to AU$150–250 mid-range and AU$300–500 premium. Caravan park sites run AU$45–90 per night unpowered, AU$60–120 powered, with cabins from AU$180.",
+  },
+  {
+    q: "When should I book accommodation in Lorne?",
+    a: "12+ months ahead for January and Easter. 6+ months ahead for school holidays. 4+ weeks ahead for any weekend. 1 week ahead for off-peak weekdays. The Mantra Lorne and Cumberland Lorne both book out 6 months out for summer Saturdays. Less famous holiday rentals on Otway Street and up the hills are often available later but the peak-time pricing reflects scarcity.",
+  },
+  {
+    q: "Is there pet-friendly accommodation in Lorne?",
+    a: "Yes. Erskine on the Beach has dog-friendly apartments. Lorne Foreshore Caravan Park has dog-friendly camping sites and cabins. Many privately-listed Airbnb properties on Otway Street and Erskine Avenue accept pets — filter for 'pets allowed' when searching. Note that the main beach in Lorne has dog-restriction times in summer.",
+  },
+  {
+    q: "What's the best Lorne accommodation for families?",
+    a: "Cumberland Lorne and Mantra Lorne both have multi-bedroom apartments and pools. Lorne Foreshore Caravan Park is the budget family pick — direct beach access, playground, and you can park the car next to the cabin. Lorne YHA (now closed but listed for context) has been replaced by some excellent multi-bed Airbnb listings up Erskine Avenue with bunk rooms.",
+  },
+  {
+    q: "Is Mantra Lorne worth it?",
+    a: "Yes if the pricing aligns with your trip. Mantra Lorne sits on the original 1880s Erskine House site — a 100-acre absolute-beachfront property with multiple pools, a tennis court, and direct beach access. The rooms are dated in places but the location, grounds, and on-site facilities are unbeatable. Best value for 3+ night family stays.",
+  },
+  {
+    q: "Can you camp in Lorne?",
+    a: "Yes, at Lorne Foreshore Caravan Park — the largest caravan park system on the Great Ocean Road, with six separate sections along the foreshore. Sites range from tent-only at the quieter ends to powered RV sites and serviced cabins. The Lorne Foreshore Caravan Park is the only accommodation literally on the beach. Free camping is not permitted in Lorne.",
+  },
+  {
+    q: "Are there boutique accommodation options in Lorne?",
+    a: "Yes. Allenvale Cottages (just outside town in the Otway hills, heritage cottages with fireplaces). Lorne Bay Apartments (mid-range boutique on Mountjoy). Multiple high-end private rentals on the hill above town offer 3-bedroom homes with full bay views — search Airbnb or Stayz for 'Lorne hilltop view' or 'Lorne Otway Avenue' to find them.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Lorne",
+    description: "Complete guide to Lorne accommodation along Australia's Great Ocean Road — premium, mid-range, budget, family-friendly and pet-friendly options.",
+    url: new URL("/towns/lorne/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/lorne-pier-sunrise-loutit-bay.webp", SITE.url).toString(),
+    mainEntityOfPage: {
+      "@type": "Place",
+      name: "Lorne",
+      address: { "@type": "PostalAddress", addressLocality: "Lorne", addressRegion: "VIC", addressCountry: "AU" },
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/lorne/where-to-stay/" ogImage="/images/lorne-pier-sunrise-loutit-bay.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Lorne accommodation"
+    heading="Where to stay in Lorne"
+    sub="From the iconic Mantra beachfront to a tent on the foreshore — every accommodation tier in Lorne, ranked by what you actually need from a stay."
+    image="/images/lorne-pier-sunrise-loutit-bay.webp"
+    imageAlt="Lorne pier at sunrise over calm Loutit Bay along the Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Lorne overview", href: "/towns/lorne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Lorne", href: "/towns/lorne/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="lorne" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The short answer</span>
+      <h2 class="text-h2 mt-3">Stay on Mountjoy if you can</h2>
+      <p>
+        Lorne is small enough that walkability decides almost everything. Stay on Mountjoy Parade or the streets immediately behind it and you can reach every café, the pier, and the beach in under five minutes on foot — no parking, no driving, no checking weather before deciding what to do. Lorne becomes the town it's meant to be when you don't need a car for 24 hours.
+      </p>
+      <p>
+        That walkability comes at a cost: Mountjoy is the most expensive accommodation strip on the entire Great Ocean Road outside of premium retreats. The trade-off is real, especially in summer. If you're price-sensitive, the streets one or two blocks back (Otway Street, Smith Street) are still 5–10 minutes' walk and routinely 30–40% cheaper. The hills above town (Erskine Avenue, Hardy Avenue) are even cheaper, and the views from up there are some of the best in town — but you'll need a car for everything.
+      </p>
+      <p>
+        Below is the full breakdown by tier, with what each property is good for. Booking ahead matters in summer (assume December and Easter are sold out 6 months in advance); off-peak weekdays you'll often find rooms within a week.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Premium</span>
+      <h2 class="text-h2 mt-3 mb-6">Beachfront resorts and boutique stays</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Mantra Lorne</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · 100-acre beachfront site</p>
+          <p class="mt-4">The flagship Lorne stay. Built on the original 1880s Erskine House site, the property covers 100 acres of beachfront land with multiple pools, a tennis court, restaurants, and direct beach access. Rooms range from standard motel-style to multi-bedroom apartments. Best for: 2+ night stays, families, anyone who wants the resort experience without leaving the property.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night midweek off-peak; AU$650+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Cumberland Lorne</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Apartment-style premium</p>
+          <p class="mt-4">Apartment hotel on the central stretch of Mountjoy with full kitchens, indoor pool and gym. Less polished than Mantra but better positioned for the cafés. Best for: couples, foodie weekends, families wanting a kitchen.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night midweek; AU$700+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Allenvale Cottages</h3>
+          <p class="text-small text-mist mt-1">Allenvale, just outside Lorne · Heritage</p>
+          <p class="mt-4">A handful of restored heritage cottages set in a 1860s Otway hillside settlement five minutes' drive inland. Wood fires, country gardens, and proper rural quiet. Best for: couples, autumn/winter weekends, anyone who wants Lorne without Lorne's noise.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night, often weekend-minimums.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Hilltop Airbnbs</h3>
+          <p class="text-small text-mist mt-1">Erskine Ave / Hardy Ave / Otway Street</p>
+          <p class="mt-4">A dozen privately-listed properties on the steep streets above town. The best 3- and 4-bedroom homes have wraparound bay views from a deck, fireplaces, and full kitchens. Best for: groups of 4–8, multi-day stays, photographers wanting a sunset deck.</p>
+          <p class="mt-4 text-small text-mist">From AU$450/night weeknight, AU$800+ summer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Mid-range</span>
+      <h2 class="text-h2 mt-3 mb-6">Motels and apartments</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lorne Bay View Motel</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Real bay views</p>
+          <p class="mt-4">A clean, modern, family-run motel with proper bay-facing rooms (not "ocean glimpse" — actual views). Walking distance to everything. Reliable middle option. Best for: couples, single-night stays, travellers who don't need apartment-style.</p>
+          <p class="mt-4 text-small text-mist">From AU$190/night midweek off-peak; AU$420+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Erskine on the Beach</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Apartments, dog-friendly options</p>
+          <p class="mt-4">Apartment-style accommodation directly on the foreshore at the eastern end of Mountjoy. Some units accept dogs (rare in Lorne premium). Slightly older fit-out than Cumberland but better value.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night midweek off-peak; AU$520+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lorne Beachfront Apartments</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Multiple boutique buildings</p>
+          <p class="mt-4">A cluster of small boutique apartment buildings (Lorne Hotel Apartments, Mountjoy Apartments, Pacific Apartments) with 1- and 2-bedroom units, kitchens, and walking distance to everything. Vary in fit-out — read recent reviews carefully.</p>
+          <p class="mt-4 text-small text-mist">From AU$210/night to AU$450/night depending on building and season.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sandridge Motel</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade (eastern end)</p>
+          <p class="mt-4">Older motel near the river end of Mountjoy. Recently refurbished. Quieter than the main strip but still walking distance. Often the best mid-range value when the bigger names are full.</p>
+          <p class="mt-4 text-small text-mist">From AU$170/night midweek off-peak.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Budget</span>
+      <h2 class="text-h2 mt-3 mb-6">Caravan parks and backpackers</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <Figure
+          src="/images/lorne-main-beach-loutit-bay.webp"
+          alt="Lorne main beach on Loutit Bay with forested hills behind"
+          caption="The Foreshore Caravan Park stretches along the bay — sites within 50 metres of the sand."
+        />
+        <div class="prose-content">
+          <h3 class="text-h4 text-ocean-700">Lorne Foreshore Caravan Park</h3>
+          <p>The largest caravan park system on the Great Ocean Road, with six separate sections strung along the bay foreshore. Tent sites at the quieter ends (Erskine, Top Bank, Ocean Road), powered RV sites and cabins centrally (Queens Park, Sutherland Way). All within walking distance of Mountjoy. Some sites accept dogs.</p>
+          <p>Sites: AU$45–90 unpowered, AU$60–120 powered. Cabins from AU$180 (basic) to AU$400 (deluxe family).</p>
+
+          <h3 class="text-h4 text-ocean-700 mt-8">Great Ocean Road Backpackers</h3>
+          <p>Clean, well-run backpackers on Erskine Avenue. Dorm beds, a few private rooms. Social, central, suited to solo travellers and short stays.</p>
+          <p>Dorm from AU$45/night, private from AU$140/night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Booking strategy</span>
+      <h2 class="text-h2 mt-3">When to book, when to be flexible</h2>
+      <p>
+        Lorne accommodation has three distinct booking-window patterns:
+      </p>
+      <ul>
+        <li><strong>12+ months out</strong> — January, Easter, Australia Day, Lorne Pier to Pub weekend (early January), Falls Festival weekend (in good years).</li>
+        <li><strong>6+ months out</strong> — Victorian school holidays (April, July, September, December), summer weekends generally.</li>
+        <li><strong>4+ weeks out</strong> — any non-school-holiday weekend.</li>
+        <li><strong>1 week out (or less)</strong> — autumn/winter weekdays. You'll often find good last-minute deals.</li>
+      </ul>
+      <p>
+        For ultimate flexibility on price, target Tuesday–Thursday nights in March, May, September, or November. Mid-range rooms drop 40–50% off summer rates and you'll often have the cafés to yourselves.
+      </p>
+      <p>
+        Stretch your dollar: longer stays at apartment-style accommodation (Cumberland, Erskine on the Beach, Mantra apartments) almost always work out cheaper per night than nightly rates because of the included kitchen — you don't need to eat every meal out.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Related Lorne pages</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/lorne/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do in Lorne</h3>
+          <p class="mt-3 text-foam/85 text-small">The full list — every walk, every viewpoint, every activity. Plus what to skip.</p>
+        </a>
+        <a href="/towns/lorne/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">Where to eat — breakfast, lunch, dinner, drinks. The Mountjoy strip ranked.</p>
+        </a>
+        <a href="/towns/lorne/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive times from Melbourne, parking, public transport options.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Lorne accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Once accommodation is booked, plan the trip around it</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/towns/lorne/" class="btn-secondary">Back to Lorne overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

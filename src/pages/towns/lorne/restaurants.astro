@@ -1,0 +1,247 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Lorne Restaurants & Cafés: The Best Eats on Mountjoy";
+const description =
+  "Lorne restaurants and cafés — the full Mountjoy strip ranked: best brunch, best dinner, best coffee, best pizza, best wine bar. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the best restaurants in Lorne?",
+    a: "Ipsos Lorne for upscale modern Greek dinner, Pizza Pizza for Neapolitan slices, Bottle of Milk for the iconic burger queue, Lorne Beach Pavilion for brunch with a view, Bay Leaf Café for breakfast, Movida (in summer) for tapas, and the Bottle Shop & Wine Bar for natural wine and small plates. Six or seven serious options sit on a four-block strip — denser than any other town on the road.",
+  },
+  {
+    q: "Do you need to book restaurants in Lorne?",
+    a: "In summer (December–February), Easter, and any school holiday — yes, book 1–2 days ahead for dinner at the bigger names (Ipsos, Cumberland, Lorne Beach Pavilion). In off-peak weekdays you can usually walk in. Bottle of Milk and Pizza Pizza don't take bookings — expect a 20–40 min queue at peak summer dinner times.",
+  },
+  {
+    q: "Where can you get good coffee in Lorne?",
+    a: "Bay Leaf Café opens earliest (6:30am most days) and pulls the most reliable shot. Kafe Kaos is the long-running local staple. Lorne Beach Pavilion does decent coffee with the best view in town. Mantra Lorne's Mountjoy Cafe is the best for early-morning grab-and-go if you're staying there.",
+  },
+  {
+    q: "What's the best café in Lorne for breakfast?",
+    a: "Bay Leaf Café (open 6:30am, full breakfast menu, the local staple) or Lorne Beach Pavilion (great brunch menu, on the foreshore, often busy on weekends). Bottle of Milk does breakfast burgers from 8am. Mountjoy Cafe at Mantra opens early. For a proper feed before a hike to Erskine Falls, Bay Leaf is the move.",
+  },
+  {
+    q: "Are there family-friendly restaurants in Lorne?",
+    a: "Yes — most of Mountjoy is kid-friendly. The Lorne Hotel does generous counter meals and has a bistro with a kids' menu. Pizza Pizza accommodates families easily. Lorne Beach Pavilion has high chairs. The Cumberland's restaurant has a kids' menu. Avoid Ipsos with very young children at peak times — it's a more adults-focused dining room.",
+  },
+  {
+    q: "Where can you get pizza in Lorne?",
+    a: "Pizza Pizza on Mountjoy. Wood-fired Neapolitan-style, family-run, busy every night. Other towns have pizza but Lorne's Pizza Pizza is genuinely worth eating at — comparable to good Melbourne pizza. Takeaway available; expect a 20-min wait at peak times.",
+  },
+  {
+    q: "What about pubs in Lorne?",
+    a: "Lorne Hotel is the main pub of the town — central foreshore position, big public bar, weekend live music, reliable bistro food. Recently refurbished. Crows Nest at Mantra is a smarter cocktail option. The Bottle Shop & Wine Bar (different from the pub) is the natural-wine specialist.",
+  },
+  {
+    q: "Is Lorne expensive for food?",
+    a: "Yes, comparable to inner-Melbourne pricing. A main course at Mountjoy restaurants typically runs AU$28–45. Coffee is AU$5–6. Café breakfast AU$22–32. The premium for being in a tourist town is real but the quality justifies it — Lorne has the highest food-quality-to-price ratio on the entire Great Ocean Road. Self-cater if you want to save: there's an IGA Lorne for groceries.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Lorne Restaurants and Cafés",
+    description: "Complete restaurant and café guide for Lorne — every Mountjoy Parade option ranked by what to order, when to book, and what each is best for.",
+    url: new URL("/towns/lorne/restaurants/", SITE.url).toString(),
+    image: new URL("/images/lorne-mountjoy-parade-cafes.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/lorne/restaurants/" ogImage="/images/lorne-mountjoy-parade-cafes.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Lorne dining"
+    heading="Lorne restaurants & cafés"
+    sub="The full Mountjoy Parade strip, ranked. Where to brunch with the bay, where to book for dinner, where to queue for the burger, and where to sneak the natural-wine glass."
+    image="/images/lorne-mountjoy-parade-cafes.webp"
+    imageAlt="Mountjoy Parade café strip in Lorne along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/lorne/where-to-stay/" }}
+    secondaryCta={{ label: "Lorne overview", href: "/towns/lorne/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Lorne", href: "/towns/lorne/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="lorne" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strip</span>
+      <h2 class="text-h2 mt-3">A four-block dining scene that punches well above its weight</h2>
+      <p>
+        For a town of 1,100 permanent residents, Lorne's food scene is exceptional. The vast majority of restaurants and cafés sit on Mountjoy Parade — the four-block beachfront strip that runs along Loutit Bay. Within that small area you'll find the densest collection of legitimately good restaurants on the entire Great Ocean Road, plus a handful of cafés that would hold their own in inner Melbourne.
+      </p>
+      <p>
+        The reason is partly economic: Lorne's summer population swells to 30,000+, and the resort-town tradition stretches back to the 19th century. Operators have been cooking for a moneyed crowd since before the road was paved. The reason is partly geographic: Lorne is the last "sit-down dinner" stop before the road's slower stretches west, so it concentrates restaurant demand from anyone driving the road properly.
+      </p>
+      <p>
+        Below is the full ranked breakdown. Booking ahead matters in summer — assume Friday and Saturday dinners are full from December through February. Off-peak weekdays you can walk in almost everywhere.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Dinner</span>
+      <h2 class="text-h2 mt-3 mb-6">Where to book for dinner</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Ipsos Lorne</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Modern Greek</p>
+          <p class="mt-4">The best dinner in Lorne. Modern Greek small-plates with proper technique — grilled octopus, slow-braised lamb, pita with house labneh. Wine list focuses on small Greek and Australian producers. Book 1–2 weeks ahead for summer weekends, 1–2 days for everything else.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$36–48. Sharing menu AU$95/person.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Pizza Pizza</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Neapolitan pizza</p>
+          <p class="mt-4">Family-run wood-fired Neapolitan pizza. The Margherita is the test — get it; it's excellent. Busy every night summer, no bookings, usual queue 20–40 min at peak times. Takeaway is faster. Walk-in seating typically available off-peak.</p>
+          <p class="mt-4 text-small text-mist">Pizza AU$26–34. Family of four ~AU$110.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Cumberland Restaurant</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Modern Australian, family-friendly</p>
+          <p class="mt-4">Hotel restaurant at the Cumberland Lorne. Reliable modern Australian — fish, steak, pasta, kids' menu. Open to non-guests. Solid, never wow. Useful when other options are booked out.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$32–48.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Movida (summer pop-up)</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Spanish tapas</p>
+          <p class="mt-4">The legendary Melbourne tapas operator runs a Lorne pop-up most summers (verify season-by-season). Everything you'd hope from MoVida — anchovy, ham, jamón, pintxos. Books out fast. Worth the email if you're in town in January or February.</p>
+          <p class="mt-4 text-small text-mist">Tapas AU$8–22 each. ~AU$80/person.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Casual + lunch</span>
+      <h2 class="text-h2 mt-3 mb-6">Where to grab lunch or a casual dinner</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bottle of Milk</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Burgers</p>
+          <p class="mt-4">The iconic Lorne burger institution. Long queues at lunch and dinner in summer. The brisket and the chicken parm burger are the picks. Decent coffee for a burger joint. No bookings.</p>
+          <p class="mt-4 text-small text-mist">Burgers AU$22–28.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lorne Beach Pavilion</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Modern Australian café</p>
+          <p class="mt-4">The best brunch view in Lorne — sits directly on the foreshore. Strong all-day menu (eggs, fish and chips, salads, burgers). Coffee is reliable. Weekends fill from 9am.</p>
+          <p class="mt-4 text-small text-mist">Brunch mains AU$22–32.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bay Leaf Café</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Café, breakfast</p>
+          <p class="mt-4">Opens earliest in town (6:30am most days). Best straight-up breakfast in Lorne — proper eggs benedict, smashed avo, bacon and eggs. Coffee is the most consistent in town. Smaller than Beach Pavilion, easier to get a table.</p>
+          <p class="mt-4 text-small text-mist">Breakfast AU$18–28.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lorne Hotel</h3>
+          <p class="text-small text-mist mt-1">Mountjoy Parade · Pub</p>
+          <p class="mt-4">The main pub. Counter meals, parmas, fish and chips. Live music most weekends. Family-friendly bistro section. Reliable, never special. Useful when everything else is booked or for a casual dinner with kids.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$26–38.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Coffee + drinks</span>
+      <h2 class="text-h2 mt-3 mb-6">For a coffee, a wine, or a beer</h2>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Kafe Kaos</h3>
+          <p class="text-small text-mist mt-1">Mountjoy · Coffee</p>
+          <p class="mt-3 text-small">Long-running local staple. Strong coffee, simple café menu. Older crowd, less Instagram, more morning paper.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Bottle Shop & Wine Bar</h3>
+          <p class="text-small text-mist mt-1">Mountjoy · Wine bar</p>
+          <p class="mt-3 text-small">Natural and small-producer wines, Greek-influenced small plates. Tucked behind the main strip. The "extra glass before dinner" spot.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Crows Nest</h3>
+          <p class="text-small text-mist mt-1">Mantra Lorne · Cocktail bar</p>
+          <p class="mt-3 text-small">Inside Mantra Lorne. Open to non-guests. Decent cocktail list, ocean view from the deck, the smartest drinking room in town.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A perfect day of eating</span>
+      <h2 class="text-h2 mt-3">If you have 24 hours and an appetite</h2>
+      <p>
+        <strong>7:30am</strong> — Coffee and breakfast at <strong>Bay Leaf Café</strong>. Get the eggs benedict and a long black. Be at the pier by 8:30 for the foreshore walk while the bay is still glassy.
+      </p>
+      <p>
+        <strong>10:30am</strong> — Second coffee at <strong>Kafe Kaos</strong> after the walk. Watch the town wake up properly.
+      </p>
+      <p>
+        <strong>12:30pm</strong> — Lunch at <strong>Lorne Beach Pavilion</strong> on the foreshore. Get the fish and chips or the salt-and-pepper squid with a glass of riesling.
+      </p>
+      <p>
+        <strong>3:00pm</strong> — Drive to Erskine Falls. Walk it off.
+      </p>
+      <p>
+        <strong>5:30pm</strong> — Pre-dinner drink at <strong>The Bottle Shop & Wine Bar</strong>. Have whatever's open by the glass.
+      </p>
+      <p>
+        <strong>7:30pm</strong> — Dinner at <strong>Ipsos Lorne</strong>. Order the lamb shoulder for the table, the grilled octopus, and a bottle of assyrtiko.
+      </p>
+      <p>
+        <strong>10:00pm</strong> — Last drink at <strong>The Crows Nest</strong>. Walk back to your room. Sleep with the windows open.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Lorne restaurant FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Eat well in Lorne, then plan the rest of the trip</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/lorne/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/lorne/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

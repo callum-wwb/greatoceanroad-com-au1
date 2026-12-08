@@ -1,0 +1,232 @@
+---
+import TourAvailability from "../components/TourAvailability.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Great Otway National Park: Walks, Waterfalls & Wildlife";
+const description =
+  "Great Otway National Park guide — temperate rainforest, mountain ash, waterfalls, koala forest, glow worm gullies, the Otway Fly. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Great Otway National Park?",
+    a: "Great Otway National Park covers approximately 240,000 hectares of the Otway Ranges in southern Victoria, between the towns of Anglesea, Apollo Bay, and Princetown. It runs from the Surf Coast in the east to the Shipwreck Coast in the west, sitting inland of the Great Ocean Road for most of its length. Multiple entry points exist — major access via Apollo Bay and Lorne.",
+  },
+  {
+    q: "What can you do in Great Otway National Park?",
+    a: "The park's highlights: walk the Otway Fly Treetop Walk, visit Cape Otway Lightstation, see waterfalls (Erskine, Triplet, Hopetoun, Beauchamp, Sheoak, Marriners), spot wild koalas at Cape Otway and Kennett River, do sections of the Great Ocean Walk, see glow worms at Melba Gully, walk the Maits Rest rainforest boardwalk. The park supports a full week of activities.",
+  },
+  {
+    q: "Is Great Otway National Park free to visit?",
+    a: "Most of the park is free — walking tracks, waterfalls, lookouts, and most attractions have no entry fee. Paid attractions inside the park include the Otway Fly Treetop Walk (~AU$30/adult), the Cape Otway Lightstation precinct (~AU$20/adult), and some Parks Victoria camping grounds. Day visitors driving the Great Ocean Road through the park don't need any pass.",
+  },
+  {
+    q: "What waterfalls are in the Otway National Park?",
+    a: "Erskine Falls (10 min from Lorne, the most accessible), Sheoak Falls (5 km from Lorne), Triplet Falls (35 min from Apollo Bay, deep rainforest), Hopetoun Falls (35 min from Apollo Bay, steep walk-down), Beauchamp Falls (45 min from Apollo Bay, larger walk-in), Marriners Falls (15 min from Apollo Bay), Stevenson's Falls (45 min from Apollo Bay), Phantom Falls (30 min from Lorne, off the beaten track).",
+  },
+  {
+    q: "Where can you see koalas in the Otway National Park?",
+    a: "Cape Otway is the most reliable spot — drive Lighthouse Road slowly through the manna gum forest. Kennett River (Grey River Road) is the second-most reliable. Late afternoon (the last 90 minutes before sunset) is the best time. The Cape Otway koala population is recovering from a population stress event some years ago; the animals can be thin. Don't approach closely or feed them.",
+  },
+  {
+    q: "Can you camp in Great Otway National Park?",
+    a: "Yes — Parks Victoria operates several camping grounds inside the park. The popular options include Aire River, Blanket Bay, Johanna Beach, and Sharps Track. Booking through the Parks Victoria website is required for most sites. Free camping outside designated grounds is not permitted within the park boundary.",
+  },
+  {
+    q: "How big is Great Otway National Park?",
+    a: "About 240,000 hectares — one of Victoria's largest national parks. It includes the entire western Otway Ranges plus a coastal strip running from near Anglesea to Princetown. The park's elevation ranges from sea level along the coast to over 600 metres at the highest peaks. It contains some of Australia's tallest hardwood forest.",
+  },
+  {
+    q: "Is Great Otway National Park accessible for less mobile visitors?",
+    a: "Several attractions inside the park are step-free and accessible: the upper Erskine Falls platform, Maits Rest Rainforest boardwalk, the Otway Fly main walkway, the Cape Otway Lightstation grounds (most paths). The waterfall descents (Erskine to base, Hopetoun) and the Otway Fly tower are not accessible. Plan around the accessible options if mobility is a constraint.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Great Otway National Park",
+    description:
+      "240,000-hectare national park covering the Otway Ranges in Victoria — temperate rainforest, mountain ash, waterfalls, koala habitat, the Otway Fly, glow worm gullies, and the Great Ocean Walk eastern end.",
+    url: new URL("/great-otway-national-park/", SITE.url).toString(),
+    image: new URL("/images/great-otway-national-park-rainforest.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.7833, longitude: 143.5333 },
+    address: { "@type": "PostalAddress", addressRegion: "VIC", addressCountry: "AU" },
+    publicAccess: true,
+    isAccessibleForFree: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/great-otway-national-park/" ogImage="/images/great-otway-national-park-rainforest.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Otway hinterland"
+    heading="Great Otway National Park"
+    sub="240,000 hectares of temperate rainforest, mountain ash, waterfalls, koala-thick forest and the canopy walkway — the Great Ocean Road's wild interior."
+    image="/images/great-otway-national-park-rainforest.webp"
+    imageAlt="Great Otway National Park rainforest with mountain ash and tree ferns"
+    primaryCta={{ label: "Apollo Bay base", href: "/towns/apollo-bay/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Great Otway National Park" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">240,000 ha</div><div class="text-small text-mist mt-1">Park area</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">10+ falls</div><div class="text-small text-mist mt-1">Waterfalls in the park</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">110 km</div><div class="text-small text-mist mt-1">Great Ocean Walk thru-hike</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Most park access</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The park</span>
+      <h2 class="text-h2 mt-3">A rainforest the size of a small country</h2>
+      <p>
+        The Great Otway National Park is one of Victoria's largest, covering 240,000 hectares of the Otway Ranges and a coastal strip from near <a href="/towns/anglesea/">Anglesea</a> to <a href="/towns/princetown/">Princetown</a>. It contains some of Australia's tallest hardwood forest — mountain ash trees that routinely exceed 80 metres, second only to the California redwoods globally. Beneath the canopy, dense temperate rainforest of myrtle beech, blackwood, soft tree ferns, and moss-covered fallen logs creates a humid, prehistoric environment that feels distinctly older than the surrounding farmland.
+      </p>
+      <TourAvailability tourId="397432" />
+      <p>
+        For Great Ocean Road travellers, the park is the green hinterland behind the towns. From <a href="/towns/lorne/">Lorne</a>, the park is fifteen minutes inland; from <a href="/towns/apollo-bay/">Apollo Bay</a>, the park begins immediately at the town's edge. The road from Apollo Bay through Lavers Hill to Princetown threads directly through the heart of the park — the most scenic inland section of the entire Great Ocean Road drive.
+      </p>
+      <p>
+        Within the park, the highlights cluster into four groups: the waterfalls (around ten of them, ranging from easy roadside stops to multi-hour hikes); the koala forest at <a href="/cape-otway-lightstation/">Cape Otway</a> and Kennett River; the visitor-engineered attractions like the <a href="/otway-fly/">Otway Fly Treetop Walk</a> and the Cape Otway Lightstation; and the Great Ocean Walk — the 110 km thru-hike that runs from Apollo Bay to the Twelve Apostles. A week in the Otways doesn't exhaust the park; a half-day at minimum is needed to scratch the surface.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/great-otway-national-park-rainforest.webp"
+      alt="Great Otway National Park rainforest with mountain ash and tree ferns"
+      caption="Otway temperate rainforest. The park's hardwood canopy is among the tallest in the world, with mountain ash routinely exceeding 80 metres."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Waterfalls</span>
+        <h2 class="text-h2 mt-3 mb-6">The Otway falls shortlist</h2>
+        <ul>
+          <li><strong><a href="/erskine-falls/">Erskine Falls</a></strong> — 30 m, 230 steps to base, 10 min from Lorne. Most accessible.</li>
+          <li><strong>Sheoak Falls</strong> — short cascade, 30-min return walk, 5 km from Lorne.</li>
+          <li><strong>Triplet Falls</strong> — 1.5 km loop walk, deep rainforest, 35 min from Apollo Bay.</li>
+          <li><strong>Hopetoun Falls</strong> — 30 m cascade, steep walk-down, 35 min from Apollo Bay.</li>
+          <li><strong>Beauchamp Falls</strong> — 45 min from Apollo Bay, longer walk-in, larger volume.</li>
+          <li><strong>Marriners Falls</strong> — 20 m, 30-min return walk, 15 min from Apollo Bay.</li>
+          <li><strong>Stevenson's Falls</strong> — 45 min from Apollo Bay, off the beaten path.</li>
+          <li><strong>Phantom Falls</strong> — 30 min from Lorne, less-visited, technical walk-in.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Other highlights</span>
+        <h2 class="text-h2 mt-3 mb-6">What else fills a day in the park</h2>
+        <ul>
+          <li><strong><a href="/otway-fly/">Otway Fly Treetop Walk</a></strong> — 600-metre canopy walkway, 47-metre spiral tower. Family-friendly, accessible.</li>
+          <li><strong>Maits Rest Rainforest Walk</strong> — 30-minute boardwalk loop. Step-free, the easiest rainforest experience.</li>
+          <li><strong><a href="/cape-otway-lightstation/">Cape Otway Lightstation</a></strong> — mainland Australia's oldest lighthouse plus the famous koala forest drive.</li>
+          <li><strong>Melba Gully</strong> — short walk to a glow worm gully, best at night with a torch.</li>
+          <li><strong>Triplet Falls walk</strong> — 1.5 km loop through one of the densest stands of mountain ash in the park.</li>
+          <li><strong>Aire Crossing</strong> — picnic spot on the Aire River, popular with families.</li>
+          <li><strong>Beauchamp Falls Reserve</strong> — secluded camping ground with falls access.</li>
+          <li><strong>The Great Ocean Walk</strong> — 110 km thru-hike or as day sections.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Wildlife</span>
+      <h2 class="text-h2 mt-3">What lives in the Otway forest</h2>
+      <p>
+        The Otway National Park supports unusually dense populations of several Australian species, partly because the forest is contiguous (less fragmented than most southern Victorian habitats) and partly because the temperate climate suits species that struggle in drier inland forests.
+      </p>
+      <ul>
+        <li><strong>Wild koalas</strong> — densest at <a href="/cape-otway-lightstation/">Cape Otway</a> and Kennett River. Drive Lighthouse Road or Grey River Road slowly in late afternoon for near-guaranteed sightings.</li>
+        <li><strong>Eastern grey kangaroos</strong> — common throughout the park, often grazing near roadsides at dawn and dusk.</li>
+        <li><strong>Glow worms</strong> — Melba Gully holds Australia's largest glow worm population. Visit at night with a torch (red-light filter recommended to avoid disturbing the worms).</li>
+        <li><strong>Echidnas</strong> — frequently seen on quieter walking tracks, particularly in autumn.</li>
+        <li><strong>Wallabies</strong> — common in the inland forest sections, less frequent near the coast.</li>
+        <li><strong>Birds</strong> — yellow-tailed black cockatoos, crimson rosellas, lyrebirds (heard rather than seen). The park is on multiple birdwatching routes.</li>
+        <li><strong>Platypus</strong> — present in some Otway streams (notably the Aire River) but rarely seen.</li>
+      </ul>
+      <p>
+        See the <a href="/wildlife/">wildlife guide</a> for ethical viewing principles, the best months for each species, and the most reliable spots.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Practical</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">Visiting the park</h2>
+      <p class="text-foam/90">
+        <strong>Access:</strong> Multiple entry points along the Great Ocean Road. No central entry — most visitors enter via Apollo Bay, Lorne, or Lavers Hill, then drive to specific attractions. The park covers a large area; allow drive time between sites.
+      </p>
+      <p class="text-foam/90">
+        <strong>Best time of year:</strong> Autumn (March–May) for the most reliable weather and the best waterfall flow without winter storms. Spring (September–November) for wildflowers and active koala viewing. Winter has the fullest waterfalls but short days. Summer can be dry, with reduced waterfall flow.
+      </p>
+      <p class="text-foam/90">
+        <strong>Mobile reception:</strong> Patchy throughout the park. Telstra works in most areas, but expect dead spots in deep gullies and on the inland Otway tracks. Don't rely on phone navigation — download offline maps before driving in.
+      </p>
+      <p class="text-foam/90">
+        <strong>Bushfire safety:</strong> The Otways are a high-fire-danger area in summer. Check the VicEmergency app on Total Fire Ban days. The park can be partially closed during fire warnings; verify before driving in.
+      </p>
+      <p class="text-foam/90">
+        <strong>Camping:</strong> Multiple Parks Victoria camping grounds inside the park (Aire River, Blanket Bay, Johanna Beach, Sharps Track). Booking required for most. Free camping outside designated areas is not permitted.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Suggested day trips</span>
+      <h2 class="text-h2 mt-3">How to spend a day in the park</h2>
+      <p>
+        <strong>From Lorne (a half-day):</strong> Drive to Erskine Falls (15 min). Walk to base and back (45 min). Drive 10 min to Sheoak Falls. Walk (30 min). Coffee back in Lorne by lunchtime.
+      </p>
+      <p>
+        <strong>From Apollo Bay (a full day):</strong> Drive south on Lighthouse Road for koala spotting (60 min). Visit Cape Otway Lightstation (90 min). Lunch at the lightstation or back in Apollo Bay. Afternoon: drive inland to Maits Rest (30-min walk) and Triplet Falls (1.5 km loop). Optional: add the Otway Fly for a longer day.
+      </p>
+      <p>
+        <strong>From Apollo Bay (a hiking day):</strong> Drive to the Apollo Bay end of the Great Ocean Walk. Walk one of the day sections — Apollo Bay to Marengo (5 km return) or Marengo to Elliott Ridge (12 km return). Pack lunch. Half-day to full-day depending on section.
+      </p>
+      <p>
+        <strong>From Apollo Bay (the full Otway hinterland day):</strong> Otway Fly Treetop Walk (90 min). Triplet Falls (45 min). Hopetoun Falls (45 min). Lunch at Lavers Hill Roadhouse. Drive back via Maits Rest. Total: ~6 hours of activity and driving.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Great Otway National Park FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a 2-day Apollo Bay base for the full Otway experience</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/apollo-bay/" class="btn-primary">Apollo Bay base →</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day deep dive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,161 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Port Fairy: Drive, Train & Bus Guide";
+const description =
+  "Getting to Port Fairy — drive routes from Melbourne, V/Line train + bus, parking, EV charging, the western Great Ocean Road. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How long does it take to drive from Melbourne to Port Fairy?",
+    a: "About 3 hours 30 minutes for the 295 km drive via the Princes Highway through Geelong, Colac, and Warrnambool. The fastest route. Via the Great Ocean Road coast route, allow 5+ hours with stops. Most travellers take the highway both ways for Port Fairy-specific trips, or the coast outbound + highway return for combined Great Ocean Road trips.",
+  },
+  {
+    q: "Can you take the train to Port Fairy?",
+    a: "Indirectly. V/Line operates a daily train direct to Warrnambool (3 hours 15 minutes from Melbourne). From Warrnambool, take the local coach service or taxi 30 km west to Port Fairy. Total journey about 4 hours. Less convenient than direct V/Line services elsewhere, but works for non-drivers.",
+  },
+  {
+    q: "What's the fastest route from Melbourne to Port Fairy?",
+    a: "M1 west to Geelong, then Princes Highway (A1) through Colac and Camperdown to Warrnambool, then continue 30 km west on the Princes Highway to Port Fairy. Total 295 km / 3h 30min. There's no realistic faster alternative.",
+  },
+  {
+    q: "Where can you park in Port Fairy?",
+    a: "Most parking is free. Bank Street has free time-limited parking. The wharf and foreshore have free unlimited parking. Hotel guests park within accommodation. East Beach Caravan Park has dedicated guest parking. Folk Festival weekend creates parking pressure — accommodation parking is the safe option then.",
+  },
+  {
+    q: "Are there EV charging stations in Port Fairy?",
+    a: "Limited. One Chargefox AC charger near the visitor centre. Closest fast DC charging is at Warrnambool (30 min east, multiple options). For EV travellers driving onward, top up at Warrnambool rather than relying on Port Fairy's slower AC charging.",
+  },
+  {
+    q: "How long is the drive from Warrnambool to Port Fairy?",
+    a: "About 30 minutes / 30 km via the Princes Highway. The drive is straightforward — mostly two-lane sealed highway through farmland and small settlements. The detour to Tower Hill (15 min east of Port Fairy) adds a wildlife stop to the trip.",
+  },
+  {
+    q: "Is Port Fairy suitable for caravans?",
+    a: "Yes. The Princes Highway in is easy. Multiple caravan-friendly accommodations including East Beach Caravan Park and Gardens Caravan Park. The town's wide streets and free parking accommodate caravans without issues. Folk Festival weekend creates congestion but everyday caravan travel is uncomplicated.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Port Fairy",
+    description: "Driving and travelling to Port Fairy — drive routes from Melbourne, V/Line train + bus, parking, EV charging.",
+    url: new URL("/towns/port-fairy/getting-here/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-driving-curve.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-fairy/getting-here/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Port Fairy"
+    heading="How to get to Port Fairy"
+    sub="295 km from Melbourne via Princes Highway (3.5 hours) — the natural extension of any Great Ocean Road trip that reaches Warrnambool."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-fairy/where-to-stay/" }}
+    secondaryCta={{ label: "Port Fairy overview", href: "/towns/port-fairy/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Fairy", href: "/towns/port-fairy/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-fairy" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">295 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3h 30</div><div class="text-small text-mist mt-1">Direct drive (highway)</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">V/Line</div><div class="text-small text-mist mt-1">Train + bus to town</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Most parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">Two routes from Melbourne</h2>
+      <p>
+        Port Fairy sits 30 km west of Warrnambool — the natural extension of any trip that reaches the official Great Ocean Road western end. The drive options:
+      </p>
+      <p>
+        <strong>Princes Highway (recommended for direct travel).</strong> M1 west out of Melbourne to Geelong, then Princes Highway (A1) through Colac, Camperdown, and Warrnambool to Port Fairy. Total: 295 km, about 3 hours 30 minutes. Mostly dual carriageway. The default for Port Fairy-specific trips.
+      </p>
+      <p>
+        <strong>Great Ocean Road coast (the trip itself).</strong> M1 to Geelong, then south through Torquay, Lorne, Apollo Bay, the Otway forest, the Shipwreck Coast, and Warrnambool to Port Fairy. Total: 350 km / 5+ hours direct (much more with stops). This is the trip-as-destination route.
+      </p>
+      <p>
+        Most Great Ocean Road travellers approach Port Fairy via the coast outbound (treating it as the trip's western endpoint) and return via the highway. For Port Fairy-specific weekends, the highway is the practical choice both ways.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distances</span>
+        <h2 class="text-h2 mt-3 mb-6">Port Fairy distances</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Port Fairy (highway):</strong> 295 km, 3h 30min</li>
+          <li><strong>Geelong → Port Fairy:</strong> 220 km, 2h 45min</li>
+          <li><strong>Warrnambool → Port Fairy:</strong> 30 km, 30 min</li>
+          <li><strong>Apollo Bay → Port Fairy:</strong> 160 km, 2h via coast</li>
+          <li><strong>Port Campbell → Port Fairy:</strong> 95 km, 1h 15min</li>
+          <li><strong>Port Fairy → Twelve Apostles:</strong> 95 km, 1h 30min</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">By train + bus</span>
+        <h2 class="text-h2 mt-3 mb-6">V/Line public transport</h2>
+        <p>V/Line train to Warrnambool (3h 15min from Melbourne, AU$30–50 one way). From Warrnambool, local coach service or taxi 30 km west to Port Fairy. Total journey about 4 hours.</p>
+        <p>Less convenient than V/Line direct services to Warrnambool, but workable for non-drivers wanting to reach Port Fairy. Once in Port Fairy, the town is walkable — no car needed for in-town activities.</p>
+        <p>For Folk Festival weekend, special bus services from Melbourne and Warrnambool are typically organised; check the festival website for current options.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Parking + EV</span>
+      <h2 class="text-h2 mt-3">In town</h2>
+      <p>
+        Port Fairy parking is uncomplicated outside Folk Festival weekend. Bank Street has free time-limited parking. The wharf and foreshore have free unlimited parking. Hotel guests park within accommodation. Folk Festival weekend creates parking pressure across the town; accommodation-only parking is the practical option that weekend.
+      </p>
+      <p>
+        EV charging in Port Fairy is limited — one Chargefox AC charger. The closest fast DC option is Warrnambool (30 min east, multiple charging options). For EV travellers, top up at Warrnambool before continuing west or returning to Melbourne.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Port Fairy FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now book accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-fairy/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/port-fairy/" class="btn-secondary">Port Fairy overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

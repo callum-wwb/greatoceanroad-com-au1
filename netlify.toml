@@ -1,0 +1,195 @@
+# Build configuration for greatoceanroad.com.au — Astro 5 + Tailwind 3
+#
+# The previous deploy was an uploaded `dist/` with no connected build, so this
+# repository held three orphaned files and none of them were live. A git-driven
+# deploy from the repo as it stood would have published the repo root and served
+# 404s for all 121 pages.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# ---------------------------------------------------------------------------
+# Redirects
+# ---------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/buy-travel-backlinks"
+  to = "https://www.worldwidebacklinks.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buy-travel-backlinks/"
+  to = "https://www.worldwidebacklinks.com/"
+  status = 301
+  force = true
+
+# `/sitemap-index.xml` is the URL the previous deploy served and the one still
+# referenced by robots.txt in the wild and by any search engine that fetched it.
+# The canonical location is now the conventional `/sitemap.xml`, emitted by
+# `src/pages/sitemap.xml.ts`.
+[[redirects]]
+  from = "/sitemap-index.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap-0.xml"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+# `/index.html` resolved as a second, canonical-less copy of the homepage.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/qld/bundaberg_coast-16.html"
+  to = "/qld/bundaberg-coast/"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------------------
+# Known dead inbound targets (see research/audit-2026-05-08.md). In-content
+# links were re-pointed, but external links and old URLs still hit these, so
+# send them to the closest real page instead of a 404. Remove a rule here when
+# the corresponding page is actually written.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/shipwreck-coast/"
+  to = "/great-ocean-road-stops/"
+  status = 301
+
+[[redirects]]
+  from = "/wildlife/koalas/kennett-river/"
+  to = "/wildlife/koalas/"
+  status = 301
+
+[[redirects]]
+  from = "/hopetoun-falls/"
+  to = "/wildlife/waterfalls/"
+  status = 301
+
+[[redirects]]
+  from = "/triplet-falls/"
+  to = "/wildlife/waterfalls/"
+  status = 301
+
+[[redirects]]
+  from = "/itineraries/photography/"
+  to = "/itineraries/"
+  status = 301
+
+[[redirects]]
+  from = "/tower-hill/"
+  to = "/towns/warrnambool/"
+  status = 301
+
+[[redirects]]
+  from = "/bay-of-martyrs/"
+  to = "/bay-of-islands/"
+  status = 301
+
+[[redirects]]
+  from = "/drive/public-transport/"
+  to = "/plan/from-melbourne/"
+  status = 301
+
+# ---------------------------------------------------------------------------
+# Headers
+#
+# The previous deploy sent no security headers and no explicit caching policy
+# beyond Netlify's defaults, and served `site.webmanifest` as `text/plain`,
+# which browsers ignore.
+#
+# The pattern must be "/*" — Astro emits directory-style URLs
+# ("/twelve-apostles/"), which never match a "/*.html" pattern.
+# ---------------------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Google Analytics and GetYourGuide partner analytics are the only
+    # third-party scripts left after Leaflet was self-hosted. `unsafe-inline`
+    # is required for the gtag bootstrap and for the inline styles in the
+    # recovered markup. The GetYourGuide tag loads from widget. and beacons to
+    # collector. via fetch/sendBeacon, so it needs both a `script-src` and a
+    # `connect-src` entry or the browser blocks the affiliate attribution.
+    Content-Security-Policy = """
+      default-src 'self'; \
+      base-uri 'self'; \
+      form-action 'self'; \
+      frame-ancestors 'self'; \
+      object-src 'none'; \
+      script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://widget.getyourguide.com; \
+      connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://collector.getyourguide.com https://widget.getyourguide.com; \
+      frame-src 'self' https://widget.getyourguide.com; \
+      img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.tile.openstreetmap.org; \
+      style-src 'self' 'unsafe-inline'; \
+      font-src 'self'; \
+      manifest-src 'self'; \
+      upgrade-insecure-requests"""
+
+# Hashed build output never changes under the same name.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/_assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Served as text/plain by the previous deploy, so it was never treated as a
+# manifest.
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

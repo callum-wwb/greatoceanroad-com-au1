@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Port Fairy: Historic Harbour, Bluestone Cottages & Folk Town";
+const description =
+  "Port Fairy on the Great Ocean Road: things to do, where to eat and how it fits your drive. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Port Fairy worth visiting?",
+    a: "Yes — Port Fairy is widely considered Victoria's prettiest historic town and one of the most photogenic in Australia. The combination of working fishing harbour, restored 19th-century bluestone cottages, the Griffiths Island shearwater colony, and a strong dining scene makes it a destination in its own right rather than just a stop. Most travellers stay 1-2 nights as a relaxed western trip endpoint.",
+  },
+  {
+    q: "How far is Port Fairy from Melbourne?",
+    a: "295 km via the Princes Highway through Geelong, Colac, and Warrnambool. About 3 hours 30 minutes direct. From Warrnambool, Port Fairy is just 30 km / 30 minutes further west along the coast.",
+  },
+  {
+    q: "What is there to do in Port Fairy?",
+    a: "Walk the wharf and historic harbour, walk Griffiths Island for the shearwater colony at dusk, browse the bluestone cottages and historic streets, eat at Merrijig Inn or Coffin Sally, swim at Pea Soup beach (sheltered) or East Beach (patrolled), visit during the Port Fairy Folk Festival in March. The town has more accommodation and dining than its size suggests.",
+  },
+  {
+    q: "When is Port Fairy Folk Festival?",
+    a: "Held annually on the Labour Day long weekend in early March. One of Australia's largest and longest-running folk music festivals, attracting 60,000+ visitors over four days. Accommodation books out 12+ months ahead for festival weekend; the entire town is booked solid. Plan accordingly.",
+  },
+  {
+    q: "What's the Griffiths Island shearwater colony?",
+    a: "Short-tailed shearwaters (mutton birds) breed on Griffiths Island from September to April. Each evening at dusk during the season, hundreds of thousands of birds return to their burrows on the island in dramatic streams. The Griffiths Island walking circuit (3 km loop) takes you through the colony; visit at sunset for the spectacle. Free, year-round access.",
+  },
+  {
+    q: "Where should I stay in Port Fairy?",
+    a: "Merrijig Inn for premium heritage stays (multiple awards). Drift House for boutique. Multiple historic cottages on the heritage streets. Caravan parks at East Beach Caravan Park and Gardens Caravan Park. Holiday rentals throughout the town. Bigger accommodation pool than smaller Great Ocean Road towns.",
+  },
+  {
+    q: "How long should I stay in Port Fairy?",
+    a: "One night minimum to experience the wharf, harbour, and Griffiths Island. Two nights lets you slow down at the cafés, walk multiple sections of the East Beach foreshore, and properly enjoy the historic-town atmosphere. As an endpoint to a 7-day Great Ocean Road trip, 2 nights is ideal. As a standalone Victorian destination, 2-3 nights works well.",
+  },
+  {
+    q: "Is Port Fairy on the Great Ocean Road?",
+    a: "Technically no — Port Fairy is 30 km west of the official Great Ocean Road's western end at Allansford/Warrnambool. But it's almost universally included in Great Ocean Road itineraries as the natural extension of any trip that reaches Warrnambool. The town's character matches the road's spirit even if the technical road designation doesn't.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": new URL("/towns/port-fairy/", SITE.url).toString(),
+    name: "Port Fairy",
+    description: "Historic harbour town 30 km west of Warrnambool, considered Victoria's prettiest small town with bluestone cottages, working harbour, and the Griffiths Island shearwater colony.",
+    url: new URL("/towns/port-fairy/", SITE.url).toString(),
+    image: new URL("/images/port-fairy-historic-harbour.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.3870, longitude: 142.2378 },
+    address: { "@type": "PostalAddress", addressLocality: "Port Fairy", addressRegion: "VIC", postalCode: "3284", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-fairy/" ogImage="/images/port-fairy-historic-harbour.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Victoria's prettiest historic town"
+    heading="Port Fairy"
+    sub="A working fishing harbour in 19th-century bluestone — restored heritage cottages, the Griffiths Island shearwater colony, and the road's most beautiful western extension."
+    image="/images/port-fairy-historic-harbour.webp"
+    imageAlt="Port Fairy historic harbour with fishing boats and bluestone buildings"
+    primaryCta={{ label: "7-day deep dive", href: "/itineraries/7-day/" }}
+    secondaryCta={{ label: "All towns", href: "/towns/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Fairy" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-fairy" heading="Port Fairy deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">295 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3,500</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1843</div><div class="text-small text-mist mt-1">Founded</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Heritage</div><div class="text-small text-mist mt-1">Most preserved Vic town</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">A 19th-century maritime town that never lost itself</h2>
+      <p>
+        Port Fairy was settled in 1843 as a whaling and sealing port, and grew rapidly in the gold-rush era as a key entry point for Victorian goods and migration. The town's bluestone cottages, hotels, and warehouses were built in the 1850s and 1860s — and have been preserved to an unusual degree. Walk the streets between the wharf and the Moyne River and you're walking through a working coastal community that hasn't lost its 19th-century bones. Over 50 buildings are heritage-listed.
+      </p>
+      <p>
+        That preservation gives Port Fairy a character unlike anywhere else on the Great Ocean Road. While Lorne and Apollo Bay developed as 20th-century resort towns and Warrnambool grew into a regional city, Port Fairy stayed deliberately small and historically intact. The trade-off is the town's modest size (3,500 residents) — but the payoff is a coastal town that feels like a working community rather than a tourism construct.
+      </p>
+      <p>
+        Beyond the heritage architecture, Port Fairy's three main draws are <strong>the working harbour</strong> (still active fishing port, with daily catches of tuna, snapper, and crayfish), <strong>Griffiths Island</strong> (the offshore island with a 3 km walking loop and a major shearwater colony), and the <strong>Folk Festival</strong> (held each March and one of Australia's biggest cultural events).
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/port-fairy-historic-harbour.webp"
+      alt="Port Fairy historic harbour with fishing boats and bluestone buildings"
+      caption="Port Fairy's working harbour. The fleet still goes out daily for crayfish, tuna, and snapper — turning the wharf into a living connection between the heritage town and the working ocean."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A typical day</span>
+      <h2 class="text-h2 mt-3">What fills a stop in Port Fairy</h2>
+      <p>
+        For a brief stop, focus on three things: a <strong>walk along the Moyne River wharf</strong> (free, 30 minutes, takes you past historic warehouses and the working fishing fleet), a <strong>walk on Griffiths Island</strong> (3 km loop, free, dusk-best for shearwaters Sep–Apr), and lunch at the <strong>Coffin Sally</strong> pizza restaurant or the <strong>Stump</strong> pub bistro.
+      </p>
+      <p>
+        For an overnight, add dinner at <strong>Merrijig Inn</strong> (one of Victoria's best regional restaurants), a slow morning at one of the wharf cafés, and a sunrise photography session along the Moyne River. For multi-day stays, day trips to Tower Hill (15 min east), the Bay of Islands (50 min east), or Mt Eccles National Park (45 min north) extend the experience.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">The food scene</h2>
+        <ul>
+          <li><strong>Merrijig Inn</strong> — fine-dining heritage hotel, the road's premier dinner table.</li>
+          <li><strong>Coffin Sally</strong> — wood-fired pizza in a restored heritage building.</li>
+          <li><strong>The Stump</strong> — pub bistro with strong food and craft beer.</li>
+          <li><strong>Bank St Bistro</strong> — modern Australian bistro on the heritage strip.</li>
+          <li><strong>Conlan's Wine Store</strong> — wine bar with small plates.</li>
+          <li><strong>Time and Tide</strong> — café with the best coffee in town.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/port-fairy/restaurants/">Full Port Fairy restaurants guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Merrijig Inn</strong> — premium heritage stays.</li>
+          <li><strong>Drift House</strong> — boutique design hotel.</li>
+          <li><strong>Comfort Inn Port Fairy</strong> — full-service.</li>
+          <li><strong>Heritage cottages</strong> — multiple historic stays.</li>
+          <li><strong>East Beach Caravan Park</strong> — family caravan park.</li>
+          <li><strong>Gardens Caravan Park</strong> — second caravan option.</li>
+          <li><strong>Holiday rentals</strong> — wide selection in heritage streets.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/port-fairy/where-to-stay/">Full Port Fairy accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="grid gap-6 md:grid-cols-3 mt-2">
+        <a href="/towns/warrnambool/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Warrnambool</h3>
+          <p class="mt-3 text-foam/85 text-small">30 km east. The road's official western end with the Logans Beach whales.</p>
+        </a>
+        <a href="/wildlife/whales/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Whale Watching</h3>
+          <p class="mt-3 text-foam/85 text-small">Logans Beach Whale Nursery — 35 min east, free public viewing platform.</p>
+        </a>
+        <a href="/itineraries/7-day/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">7-day itinerary</h3>
+          <p class="mt-3 text-foam/85 text-small">Port Fairy is the natural endpoint of the deep-dive trip.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Fairy FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">End your road trip in Port Fairy</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/7-day/" class="btn-primary">7-day itinerary →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

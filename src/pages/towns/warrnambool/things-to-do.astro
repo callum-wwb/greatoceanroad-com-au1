@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Warrnambool: Whales, Flagstaff Hill & Tower";
+const description =
+  "Things to do in Warrnambool — Logans Beach Whale Nursery, Flagstaff Hill Maritime Village, Lady Bay, Tower Hill kangaroos. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Warrnambool?",
+    a: "Logans Beach Whale Nursery (free, June–October), Flagstaff Hill Maritime Village (paid entry, ~AU$25/adult), Lady Bay foreshore walks, Tower Hill Wildlife Reserve (15 min east), the Mahogany Ship walking trail, and the regional restaurant scene. Combined: a relaxed two-day stay with proper attractions to fill the time.",
+  },
+  {
+    q: "What is Flagstaff Hill Maritime Village?",
+    a: "A recreated 1850s harbour-side village showing how the Shipwreck Coast looked during the peak shipwreck era. Includes period-furnished buildings, the Loch Ard Peacock (the actual recovered ceramic peacock from the famous 1878 wreck), maritime artefacts, and an evening sound-and-light show during peak season. Around AU$25/adult; allow 2-3 hours.",
+  },
+  {
+    q: "When can you see whales at Warrnambool?",
+    a: "Late May to early October. Peak viewing is July to September when southern right whales calve in the warm shallows off Logans Beach. The cliff-top viewing platform is free and gives sustained close-range views. See our full whale watching guide.",
+  },
+  {
+    q: "What is Tower Hill Wildlife Reserve?",
+    a: "An extinct volcano crater turned wildlife reserve, 15 minutes east of Warrnambool. Drive into the crater on a sealed road and find roaming kangaroos, emus, koalas in the trees, and birdlife. Free entry, picnic areas, walking trails. One of the easiest places to see Australian wildlife at close range.",
+  },
+  {
+    q: "Are there beaches to swim at in Warrnambool?",
+    a: "Yes. Lady Bay is the patrolled main beach with gentle waves, family-friendly. Pertobe Beach is more sheltered. Logans Beach is more exposed (but the whale nursery cliff is above). Most travellers swim at Lady Bay; the sandy crescent has good facilities.",
+  },
+  {
+    q: "What's the Mahogany Ship?",
+    a: "A 35 km walking trail along the coast east of Warrnambool, named after the legendary 'Mahogany Ship' — a Portuguese or Spanish wreck supposedly buried in the dunes near here, never proven to exist. The trail is more about coastal walking than the legend, but the historical curiosity adds character. Day-section walks work well.",
+  },
+  {
+    q: "Are there family activities in Warrnambool?",
+    a: "Yes. Tower Hill is excellent for kids (kangaroos, emus, accessible). Flagstaff Hill engages most children with the village set-up. Lady Bay has a family playground and patrolled swimming. The Pertobe Reserve has BBQ areas and picnic facilities. Warrnambool's family-friendliness rivals Anglesea on the eastern Surf Coast.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Warrnambool",
+    description: "Things to do in Warrnambool — whale nursery, Flagstaff Hill Maritime Village, Lady Bay, Tower Hill, the Mahogany Ship walk.",
+    url: new URL("/towns/warrnambool/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/logans-beach-southern-right-whale.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/warrnambool/things-to-do/" ogImage="/images/logans-beach-southern-right-whale.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Warrnambool activities"
+    heading="Things to do in Warrnambool"
+    sub="Whale watching at Logans Beach, the heritage Flagstaff Hill Maritime Village, Tower Hill kangaroos in an extinct volcano, and the Lady Bay foreshore."
+    image="/images/logans-beach-southern-right-whale.webp"
+    imageAlt="Southern right whale and calf at Logans Beach Warrnambool"
+    primaryCta={{ label: "Where to stay", href: "/towns/warrnambool/where-to-stay/" }}
+    secondaryCta={{ label: "Warrnambool overview", href: "/towns/warrnambool/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Warrnambool", href: "/towns/warrnambool/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="warrnambool" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>
+        Warrnambool's activity list is more substantial than the smaller resort towns east. As a regional city with year-round tourism plus its own economy, Warrnambool has more proper attractions (Flagstaff Hill, Tower Hill) and fewer "town strips" relative to size. Most travellers fit two or three major activities into a 1-2 night stay.
+      </p>
+      <ol>
+        <li><strong>Logans Beach Whale Nursery</strong> — free cliff-top viewing, June–October. <a href="/wildlife/whales/">Whales guide</a>.</li>
+        <li><strong>Flagstaff Hill Maritime Village</strong> — recreated 1850s harbour, the Loch Ard Peacock, ~AU$25/adult.</li>
+        <li><strong>Tower Hill Wildlife Reserve</strong> — drive into a volcano, kangaroos and emus, free.</li>
+        <li><strong>Lady Bay foreshore walk</strong> — patrolled beach, foreshore reserve, family-friendly.</li>
+        <li><strong>Mahogany Ship walking trail</strong> — coastal day walks, multiple section options.</li>
+        <li><strong>Regional dining</strong> — Pickled Pig, Standard Dave, Bohemia. <a href="/towns/warrnambool/restaurants/">Restaurants guide</a>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Walking distance from CBD</h2>
+        <ul>
+          <li><strong>Logans Beach Whale Nursery</strong> — eastern edge, 5-min drive.</li>
+          <li><strong>Flagstaff Hill Maritime Village</strong> — central, 2-3 hour visit.</li>
+          <li><strong>Lady Bay + foreshore</strong> — patrolled main beach.</li>
+          <li><strong>Pertobe Reserve</strong> — playground, BBQs, family beach.</li>
+          <li><strong>Liebig Street</strong> — heritage main street with restaurants and shops.</li>
+          <li><strong>Warrnambool Botanic Gardens</strong> — established 1879, free walking.</li>
+          <li><strong>Allansford Cheese World</strong> — 5 min east, regional cheese specialty.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Day-trip</span>
+        <h2 class="text-h2 mt-3 mb-6">Within 30 minutes' drive</h2>
+        <ul>
+          <li><strong>Tower Hill Wildlife Reserve</strong> — 15 min east, drive among kangaroos.</li>
+          <li><strong>Bay of Islands</strong> — 35 min east. <a href="/bay-of-islands/">Bay of Islands guide</a>.</li>
+          <li><strong>The Grotto</strong> — 40 min east. <a href="/the-grotto/">The Grotto guide</a>.</li>
+          <li><strong>London Arch</strong> — 45 min east. <a href="/london-arch/">London Arch guide</a>.</li>
+          <li><strong>Port Fairy</strong> — 30 min west. <a href="/towns/port-fairy/">Port Fairy guide</a>.</li>
+          <li><strong>Twelve Apostles</strong> — 1h drive east. <a href="/twelve-apostles/">Apostles guide</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Warrnambool things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Time your visit for whale season</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/wildlife/whales/" class="btn-primary">Whales guide →</a>
+        <a href="/towns/warrnambool/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

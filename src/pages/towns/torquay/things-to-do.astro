@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Torquay: Bells, Museum & Surf Lessons";
+const description =
+  "Things to do in Torquay — Bells Beach, Australian Surfing Museum, surf schools, the Surf Coast Walk, retail outlets. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Torquay?",
+    a: "Watch surfers at Bells Beach (6 km south, world-famous reef break), visit the Australian National Surfing Museum (the only major surfing museum in the southern hemisphere), take a surf lesson at Front Beach or Jan Juc, walk the Surf Coast Walk, browse the Surf City Plaza factory outlets (Rip Curl, Quiksilver, Billabong), and eat your way through the Front Beach café strip.",
+  },
+  {
+    q: "Can you take a surf lesson in Torquay?",
+    a: "Yes — multiple operators run beginner-to-intermediate surf lessons at Front Beach and Jan Juc, where the sand-bottom waves are gentler than the reef breaks at Bells. Group lessons typically AU$70–90 for 2 hours including board and wetsuit hire. The Torquay Surf Academy and Go Ride a Wave are the established operators.",
+  },
+  {
+    q: "Is the Australian National Surfing Museum worth visiting?",
+    a: "Yes for surf-curious travellers. The museum tells the history of Australian surfing, has a substantial collection of vintage boards (including the iconic boards from the early Bells era), and houses the Australian Surfing Walk of Fame. Entry around AU$15/adult. Allow 60–90 minutes. Located at Beach Road in Torquay.",
+  },
+  {
+    q: "What is there to do in Torquay if you don't surf?",
+    a: "Plenty. Walk the Surf Coast Walk along the cliff-tops. Visit the Surfing Museum (interesting even for non-surfers). Watch professionals surf at Bells from the cliff-top platform. Browse the surf retail outlets at Surf City Plaza. Swim at the patrolled Front Beach. Explore Anglesea (30 min east) for kangaroos at the golf course. Have dinner on the foreshore strip.",
+  },
+  {
+    q: "How long is the Surf Coast Walk from Torquay?",
+    a: "The full Surf Coast Walk is 44 km from Torquay to Aireys Inlet. Most people walk day sections. From Torquay, the most popular is Torquay to Bells Beach (3 km one way, 1.5 hours each direction) or the longer Bells to Jan Juc loop (5 km, 2.5 hours). All sections offer cliff-top ocean views and are well-marked.",
+  },
+  {
+    q: "When is the Rip Curl Pro at Bells Beach?",
+    a: "Late March or early April, over 10 days during the Easter period (exact dates vary year-to-year based on swell forecasts). Spectator viewing from the cliff-top is free. Accommodation in Torquay books out 12+ months ahead for Rip Curl Pro week. The contest is the third stop on the World Surf League Championship Tour.",
+  },
+  {
+    q: "What's a good day trip from Torquay?",
+    a: "Drive south on the Great Ocean Road to Anglesea (30 min) for the kangaroos at the golf course, then Aireys Inlet (45 min) for Split Point Lighthouse, then Lorne (1 hr 15 min) for lunch on Mountjoy Parade. Round trip with stops fills 6–8 hours. Alternative day trip: Geelong (25 min north) for the waterfront and the You Yangs Regional Park beyond.",
+  },
+  {
+    q: "Are there family activities in Torquay?",
+    a: "Yes — Front Beach is patrolled in summer with gentle sand-bottom waves suitable for kids. Soulful Brunch and the Esplanade cafés cater to families. The Torquay Skate Park is excellent. Surf schools run kids' programs. Bells Beach Backpackers in Jan Juc has a kid-friendly pool. The Surfing Museum engages most children for at least an hour.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Torquay",
+    description: "Things to do in Torquay — Bells Beach, Australian National Surfing Museum, surf lessons, the Surf Coast Walk, factory outlets and family activities.",
+    url: new URL("/towns/torquay/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/bells-beach-surfer-wave.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/torquay/things-to-do/" ogImage="/images/bells-beach-surfer-wave.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Torquay activities"
+    heading="Things to do in Torquay"
+    sub="Australia's surf capital has more for travellers than just the famous break — a world-class surfing museum, a 44 km coastal walk, factory outlets, and three patrolled beaches."
+    image="/images/bells-beach-surfer-wave.webp"
+    imageAlt="Surfer on a peeling wave at Bells Beach with sandstone cliff backdrop"
+    primaryCta={{ label: "Where to stay", href: "/towns/torquay/where-to-stay/" }}
+    secondaryCta={{ label: "Torquay overview", href: "/towns/torquay/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Torquay", href: "/towns/torquay/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="torquay" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>Torquay's appeal splits into three streams: surf-focused activities (Bells, the Surfing Museum, surf lessons), road-trip-launchpad activities (the foreshore café strip, Surf Coast Walk, retail outlets), and family activities (Front Beach, Skate Park, kids' surf programs). Most travellers do something from each stream during a 1-2 night stop.</p>
+      <ol>
+        <li><strong>Bells Beach</strong> — 6 km south. Cliff-top viewing platform, the world's longest-running surf contest. <a href="/bells-beach/">Bells Beach guide</a>.</li>
+        <li><strong>Australian National Surfing Museum</strong> — vintage boards, the Bells history, free Walk of Fame outside. ~90 minutes.</li>
+        <li><strong>Surf lesson at Jan Juc</strong> — 2-hour beginner lesson AU$70–90, includes board and wetsuit. Multiple operators.</li>
+        <li><strong>Surf Coast Walk: Torquay to Bells</strong> — 3 km cliff-top section, ocean views the entire way. 1.5 hours each direction.</li>
+        <li><strong>Surf City Plaza outlets</strong> — Rip Curl, Quiksilver, Billabong factory stores. Real factory pricing.</li>
+        <li><strong>Front Beach swim</strong> — patrolled, sheltered, family-friendly.</li>
+        <li><strong>Foreshore café crawl</strong> — Bomboras, The Salty, Soulful Brunch, Bottle Rocket Pizza.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Surf-focused</span>
+        <h2 class="text-h2 mt-3 mb-6">For surfers and surf-curious</h2>
+        <ul>
+          <li><strong>Bells Beach cliff-top viewing</strong> — watch the locals surf or the pros at Easter. Free.</li>
+          <li><strong>Australian National Surfing Museum</strong> — the definitive surf history collection.</li>
+          <li><strong>Australian Surfing Walk of Fame</strong> — outside the museum, free.</li>
+          <li><strong>Surf lesson</strong> — Front Beach or Jan Juc, multiple operators.</li>
+          <li><strong>Board hire</strong> — Lorne Surf Shop or Torquay surf shops have boards from AU$30/day.</li>
+          <li><strong>Watch the Rip Curl Pro</strong> — held over 10 days at Easter. Free spectating.</li>
+          <li><strong>Surf retail at Surf City Plaza</strong> — Rip Curl, Quiksilver, Billabong factory outlets.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Beyond surfing</span>
+        <h2 class="text-h2 mt-3 mb-6">For everyone else</h2>
+        <ul>
+          <li><strong>Surf Coast Walk sections</strong> — 44 km total, multiple day-section options.</li>
+          <li><strong>Front Beach swim</strong> — patrolled, gentle, family-friendly.</li>
+          <li><strong>Cosy Corner</strong> — quieter sheltered swimming spot at the southern end.</li>
+          <li><strong>Torquay Skate Park</strong> — one of Victoria's best, free entry.</li>
+          <li><strong>Whites Beach</strong> — quieter beach 2 km south of Front Beach.</li>
+          <li><strong>Anglesea kangaroos</strong> (30 min east) — wild kangaroos on the golf course fairways.</li>
+          <li><strong>Foreshore café crawl</strong> — strong restaurant strip on The Esplanade and Pearl Street.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/bells-beach-surfer-wave.webp"
+        alt="Surfer on a peeling wave at Bells Beach with sandstone cliff backdrop"
+        caption="Bells Beach in autumn — the prime swell window. Drive 6 km south from Torquay to the cliff-top viewing platform."
+      />
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">A perfect day in Torquay</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">If you have 24 hours</h2>
+      <p class="text-foam/90"><strong>7:30am</strong> — Coffee and breakfast at <strong>Soulful Brunch</strong> or <strong>The Salty</strong>.</p>
+      <p class="text-foam/90"><strong>9:00am</strong> — Drive 6 km south to <strong>Bells Beach</strong> for the cliff-top platform. 30 min.</p>
+      <p class="text-foam/90"><strong>10:00am</strong> — <strong>Surf Coast Walk</strong> from Bells to Jan Juc and back (5 km loop, 2.5 hours).</p>
+      <p class="text-foam/90"><strong>1:00pm</strong> — Lunch back in town at <strong>Bottle Rocket Pizza</strong> or <strong>Bomboras</strong>.</p>
+      <p class="text-foam/90"><strong>2:30pm</strong> — Visit the <strong>Australian National Surfing Museum</strong>. 90 min.</p>
+      <p class="text-foam/90"><strong>4:30pm</strong> — Beer at <strong>Blackman's Brewery</strong>.</p>
+      <p class="text-foam/90"><strong>6:00pm</strong> — Sunset walk on Front Beach.</p>
+      <p class="text-foam/90"><strong>7:30pm</strong> — Dinner at <strong>Bomboras</strong> on the foreshore.</p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Torquay things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair Torquay with a 3-day road trip</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/torquay/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

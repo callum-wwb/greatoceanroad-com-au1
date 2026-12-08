@@ -1,0 +1,109 @@
+{
+  "path": "/things-to-do-near/apollo-bay/",
+  "slug": "things-to-do-near__apollo-bay",
+  "title": "Things to Do Near Apollo Bay: Cape Otway & Otway Fly",
+  "description": "Things to do near Apollo Bay — Cape Otway koalas, Otway Fly, Maits Rest, Twelve Apostles, Lorne, all within 90 minutes",
+  "originalTitle": "🐨 Things to Do Near Apollo Bay: Cape Otway, Otway Fly & Apostles 🌲✨",
+  "originalDescription": "🐨 Things to do near Apollo Bay — Cape Otway koalas, Otway Fly, Maits Rest, Twelve Apostles, Lorne, all within 90 minutes 🌲✨",
+  "heading": "Things to do near Apollo Bay",
+  "canonical": "https://greatoceanroad.com.au/things-to-do-near/apollo-bay/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/apollo-bay-aerial-coastal-town.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Things to do near...",
+      "url": "https://greatoceanroad.com.au/things-to-do/"
+    },
+    {
+      "name": "Apollo Bay",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/apollo-bay/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Things to Do Near Apollo Bay",
+      "description": "Things to do near Apollo Bay — Cape Otway, Otway Fly, Maits Rest, Twelve Apostles.",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/apollo-bay/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can you do near Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cape Otway lighthouse and koala drive (35 min south), Otway Fly Treetop Walk (45 min inland), Maits Rest Rainforest Walk (15 min west), Triplet Falls and Hopetoun Falls (35-45 min inland), Mariners Lookout (5 min uphill), Twelve Apostles (1.5 hours west), Lorne (1 hour east). The road's strongest single base."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far is Cape Otway from Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 35 minutes south via the Great Ocean Road then south on Lighthouse Road. The 12 km road through the manna gum forest is the famous koala drive — drive slowly, near-guaranteed wildlife. Combined with the lightstation visit, plan 4 hours total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Otway Fly close to Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 45 minutes inland from Apollo Bay via the Great Ocean Road inland turn-off. The 600m elevated steel walkway 25m above the rainforest canopy plus the 47m spiral lookout tower. Plan 90 minutes on-site plus driving — half-day commitment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you see the Twelve Apostles from Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — the Apostles are 95 km west and require a separate trip. From Apollo Bay, plan a 90-minute drive each way for a half-day visit, or use Apollo Bay as a launching point and continue west to overnight at Port Campbell. The 3-day classic itinerary uses Apollo Bay night 1 + Port Campbell night 2."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there walks near Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many. Mariners Lookout (10 min uphill walk for aerial bay view). Marriners Falls (30-min return walk). Maits Rest 30-min boardwalk. Triplet Falls 1.5 km loop. Hopetoun Falls steep walk-down. Sections of the 110 km Great Ocean Walk eastern start. Apollo Bay is the trail-head town for the entire Otway region."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Apollo Bay a good base for the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — the strongest single base on the road. Geographic midpoint, best food scene, gateway to the Otway forest, walking distance from harbour and beach, full caravan park infrastructure for families. Most travellers stay 1-2 nights here. The 3-day classic uses Apollo Bay night 1; the 7-day deep dive uses Apollo Bay nights 2-4."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there waterfalls near Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Marriners Falls (15 min, 30-min return walk). Triplet Falls (35 min, 1.5 km loop). Hopetoun Falls (35 min, steep walk-down to base). Beauchamp Falls (45 min, larger walk-in). Stevenson's Falls (45 min). The Otway hinterland behind Apollo Bay is the road's waterfall capital."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 556,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/apollo-bay-aerial-coastal-town.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of Apollo Bay coastal town with crescent beach and Otway hills\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day-trip ideas</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Things to do near Apollo Bay </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Cape Otway koala drive 35 min south, Otway Fly 45 min inland, Maits Rest just west, the Apostles 90 min further. Apollo Bay is the strongest day-trip base on the road. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/apollo-bay/\" class=\"btn-primary text-body\"> Apollo Bay base </a> <a href=\"/attractions/\" class=\"btn-secondary text-body\"> All attractions </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/things-to-do/\" class=\"text-mist hover:text-cliff-500 no-underline\">Things to do near...</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Apollo Bay</span> </li>  </ol> </nav>  <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Top things to do near Apollo Bay</h2> <div class=\"grid gap-5 md:grid-cols-2 lg:grid-cols-3\"> <a href=\"/cape-otway-lightstation/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Cape Otway Lightstation</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Mainland Australia&#39;s oldest lighthouse + koala drive.</p> <span class=\"mt-3 chip-cliff\">25 km · 35 min</span> </a><a href=\"/otway-fly/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Otway Fly</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Steel walkway above the rainforest canopy.</p> <span class=\"mt-3 chip-cliff\">45 km · 45 min</span> </a><a href=\"/great-otway-national-park/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Maits Rest</h3> <p class=\"mt-2 text-small text-mist leading-snug\">30-min step-free rainforest boardwalk loop.</p> <span class=\"mt-3 chip-cliff\">15 km · 15 min</span> </a><a href=\"/towns/apollo-bay/things-to-do/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Mariners Lookout</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Aerial-style view of Apollo Bay.</p> <span class=\"mt-3 chip-cliff\">5 km · 5 min</span> </a><a href=\"/twelve-apostles/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Twelve Apostles</h3> <p class=\"mt-2 text-small text-mist leading-snug\">The signature Great Ocean Road stop.</p> <span class=\"mt-3 chip-cliff\">95 km · 1h 30min</span> </a><a href=\"/towns/lorne/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Lorne foreshore</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Pretty beach town with pier and café strip.</p> <span class=\"mt-3 chip-cliff\">45 km · 1h</span> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Things to do near Apollo Bay FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What can you do near Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Cape Otway lighthouse and koala drive (35 min south), Otway Fly Treetop Walk (45 min inland), Maits Rest Rainforest Walk (15 min west), Triplet Falls and Hopetoun Falls (35-45 min inland), Mariners Lookout (5 min uphill), Twelve Apostles (1.5 hours west), Lorne (1 hour east). The road&#39;s strongest single base.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How far is Cape Otway from Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">About 35 minutes south via the Great Ocean Road then south on Lighthouse Road. The 12 km road through the manna gum forest is the famous koala drive — drive slowly, near-guaranteed wildlife. Combined with the lightstation visit, plan 4 hours total.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is the Otway Fly close to Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">About 45 minutes inland from Apollo Bay via the Great Ocean Road inland turn-off. The 600m elevated steel walkway 25m above the rainforest canopy plus the 47m spiral lookout tower. Plan 90 minutes on-site plus driving — half-day commitment.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you see the Twelve Apostles from Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No — the Apostles are 95 km west and require a separate trip. From Apollo Bay, plan a 90-minute drive each way for a half-day visit, or use Apollo Bay as a launching point and continue west to overnight at Port Campbell. The 3-day classic itinerary uses Apollo Bay night 1 + Port Campbell night 2.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there walks near Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Many. Mariners Lookout (10 min uphill walk for aerial bay view). Marriners Falls (30-min return walk). Maits Rest 30-min boardwalk. Triplet Falls 1.5 km loop. Hopetoun Falls steep walk-down. Sections of the 110 km Great Ocean Walk eastern start. Apollo Bay is the trail-head town for the entire Otway region.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Apollo Bay a good base for the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — the strongest single base on the road. Geographic midpoint, best food scene, gateway to the Otway forest, walking distance from harbour and beach, full caravan park infrastructure for families. Most travellers stay 1-2 nights here. The 3-day classic uses Apollo Bay night 1; the 7-day deep dive uses Apollo Bay nights 2-4.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there waterfalls near Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes. Marriners Falls (15 min, 30-min return walk). Triplet Falls (35 min, 1.5 km loop). Hopetoun Falls (35 min, steep walk-down to base). Beauchamp Falls (45 min, larger walk-in). Stevenson&#39;s Falls (45 min). The Otway hinterland behind Apollo Bay is the road&#39;s waterfall capital.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Apollo Bay base for the strongest Otway day trips</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/towns/apollo-bay/\" class=\"btn-primary\">Apollo Bay overview →</a> <a href=\"/towns/apollo-bay/where-to-stay/\" class=\"btn-secondary\">Where to stay</a> </div> </div> </section> <section class=\"section pt-0\"> <div class=\"container-content\"> <div class=\"rounded-3xl bg-sand ring-1 ring-surf p-6 md:p-8\"> <p class=\"eyebrow\">Keep reading</p> <h2 class=\"mt-2 font-display text-h3 font-bold text-ocean-700\">Things to do in Apollo Bay itself</h2> <p class=\"mt-3 text-body text-kelp max-w-2xl\">This page covers the day-trip radius. For the walks, beaches and places inside Apollo Bay, the town guide goes deeper.</p> <a href=\"/towns/apollo-bay/things-to-do/\" class=\"btn-secondary mt-6 text-body\">Things to do in Apollo Bay</a> </div> </div> </section>"
+}

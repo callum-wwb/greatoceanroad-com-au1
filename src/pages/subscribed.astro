@@ -1,0 +1,96 @@
+---
+/**
+ * Where the footer's newsletter form lands.
+ *
+ * `/contact/thank-you/` already existed but its copy is written for a contact
+ * enquiry ("The editorial team will read it"), so pointing a subscription at it
+ * would confirm the wrong thing. Noindexed for the same reason the contact
+ * thank-you is: it is a post-action page, not a search result.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const crumbs = [
+  { name: 'Great Ocean Road', url: '/' },
+  { name: "You're subscribed", url: '/subscribed/' },
+];
+---
+
+<BaseLayout
+  title="You're subscribed"
+  description="You're on the list. We'll email when road conditions, closures or walks on the Great Ocean Road actually change — nothing else."
+  path="/subscribed/"
+  robots="noindex, follow"
+  mainClass="pt-20"
+>
+  <section class="section">
+    <div class="container-narrow">
+      <Breadcrumbs crumbs={crumbs} />
+
+      <div
+        class="mt-8 inline-flex items-center justify-center w-20 h-20 rounded-full bg-wave-100 text-wave-600"
+        aria-hidden="true"
+      >
+        <svg
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h1 class="mt-8">You're on the list</h1>
+      <p class="mt-5 text-body text-kelp max-w-2xl">
+        You'll hear from us when something on this coast actually changes &mdash; a road or
+        track closure, a new walk worth the detour, a season worth planning around. Not
+        weekly, not sponsored, and one click to leave whenever you like.
+      </p>
+
+      <p class="mt-6 text-body text-mist max-w-2xl">
+        In the meantime, the three pages most people read next:
+      </p>
+
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        <li>
+          <a href="/itineraries/3-day/" class="card block p-5 no-underline">
+            <span class="eyebrow">Itinerary</span>
+            <span class="mt-2 block font-display text-h5 font-bold text-ocean-700">
+              The 3-day drive
+            </span>
+            <span class="mt-2 block text-small text-mist">
+              The length most people should give it, sequenced west-bound.
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="/drive/conditions/" class="card block p-5 no-underline">
+            <span class="eyebrow">Before you go</span>
+            <span class="mt-2 block font-display text-h5 font-bold text-ocean-700">
+              Road conditions
+            </span>
+            <span class="mt-2 block text-small text-mist">
+              What to check the morning you drive, and what closes when.
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="/map/" class="card block p-5 no-underline">
+            <span class="eyebrow">Orientation</span>
+            <span class="mt-2 block font-display text-h5 font-bold text-ocean-700">
+              The interactive map
+            </span>
+            <span class="mt-2 block text-small text-mist">
+              Every stop on the road, in the order you'll meet them.
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,117 @@
+{
+  "path": "/accommodation/pet-friendly/",
+  "slug": "accommodation__pet-friendly",
+  "title": "Great Ocean Road Pet-Friendly Accommodation: Dogs Welcome",
+  "description": "Pet-friendly Great Ocean Road accommodation — caravan parks, motels, holiday rentals that welcome dogs across every town along the road",
+  "originalTitle": "🐕 Great Ocean Road Pet-Friendly Accommodation: Dogs Welcome 🌊✨",
+  "originalDescription": "🐕 Pet-friendly Great Ocean Road accommodation — caravan parks, motels, holiday rentals that welcome dogs across every town along the road 🌊✨",
+  "heading": "Pet-friendly Great Ocean Road stays",
+  "canonical": "https://greatoceanroad.com.au/accommodation/pet-friendly/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/anglesea-coastal-town-beach.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Accommodation",
+      "url": "https://greatoceanroad.com.au/accommodation/"
+    },
+    {
+      "name": "Pet-friendly",
+      "url": "https://greatoceanroad.com.au/accommodation/pet-friendly/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Great Ocean Road Pet-Friendly Accommodation",
+      "description": "Pet-friendly accommodation guide — caravan parks, motels, holiday rentals that welcome dogs across the Great Ocean Road.",
+      "url": "https://greatoceanroad.com.au/accommodation/pet-friendly/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Great Ocean Road pet-friendly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly yes — multiple accommodation options across every town accept dogs. Dog-friendly beaches exist at most towns (with seasonal restrictions during summer patrol hours). National parks have stricter rules — dogs are not permitted in Great Otway National Park or Port Campbell National Park. Plan around the parks if your dog is on the trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find pet-friendly accommodation on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most caravan parks have dog-friendly camp sites and selected dog-friendly cabins (Anglesea, Apollo Bay, Lorne, Port Campbell, Warrnambool, Port Fairy all have options). Several motels accept dogs (Sandpiper Motel Apollo Bay is consistently dog-friendly). Many Airbnb and Stayz holiday rentals filter for pets. Check current listings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are dogs allowed on Great Ocean Road beaches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most town beaches have dog-friendly hours (typically before 9am and after 5pm in summer; less restricted outside summer). Specific beaches have year-round dog-friendly zones. The exact rules vary by town and council — always check current signage. National park beaches (Twelve Apostles, Loch Ard Gorge) do not allow dogs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I take my dog to the Twelve Apostles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — Port Campbell National Park does not permit dogs at any of the Shipwreck Coast viewpoints (Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, The Grotto, Bay of Islands). If your dog is on the trip, you'll need to plan around this — leave the dog at the accommodation and visit unaccompanied, or skip the Apostles section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there pet-friendly cafés on the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many — outdoor seating typically welcomes dogs across all major towns. Café operators on the foreshore strips at Lorne, Apollo Bay, Anglesea, and Port Fairy often have water bowls and welcome leashed dogs at outdoor tables. Indoor seating typically does not allow dogs (food safety regulations). Always ask before bringing the dog."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the cost difference for pet-friendly accommodation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically AU$15-30/night pet fee at properties that allow dogs. Some properties include the fee in the room rate; others charge separately. Caravan parks often have lower or no pet fees on dedicated dog-friendly sites. Multi-night stays sometimes negotiate the fee down."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I walk my dog along the Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most foreshore promenades welcome leashed dogs (Lorne, Apollo Bay, Torquay, Anglesea, Warrnambool, Port Fairy). The Surf Coast Walk has dog-friendly sections (check specific signage). The Otway hinterland trails generally don't allow dogs (national park rules). Outside national parks, most coastal walks accommodate dogs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there dog-friendly tour operators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Limited. Most coach tours and small-group tours do not accept pets. Some private tour operators accommodate well-behaved dogs on request — confirm at booking. For pet-owning travellers, self-drive remains the practical option. Boarding kennels exist in Geelong and Warrnambool if you want to leave the dog for specific day trips."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 891,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Anglesea coastal town and beach along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Dogs welcome</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Pet-friendly Great Ocean Road stays </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Caravan parks, motels, and holiday rentals that welcome dogs across every town — plus the practical knowledge of where you can and can&#39;t walk them. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/accommodation/\" class=\"btn-primary text-body\"> All accommodation </a> <a href=\"/towns/\" class=\"btn-secondary text-body\"> All towns </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/accommodation/\" class=\"text-mist hover:text-cliff-500 no-underline\">Accommodation</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Pet-friendly</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The pet-friendly reality</span> <h2 class=\"text-h2 mt-3\">More options than you'd expect, with one big constraint</h2> <p>\nThe Great Ocean Road is broadly pet-friendly. Most towns have dog-friendly accommodation across multiple tiers — caravan parks, motels, holiday rentals all commonly accept dogs. Beaches generally have dog-friendly hours or year-round zones. Café outdoor seating typically welcomes leashed dogs.\n</p> <p>\nThe constraint is national parks. Both <strong>Great Otway National Park</strong> (the entire Otway forest, koala spotting at Cape Otway, all the waterfalls) and <strong>Port Campbell National Park</strong> (the entire Twelve Apostles section including Loch Ard Gorge, Gibson Steps, London Arch, The Grotto, Bay of Islands) prohibit dogs. If your dog is on the trip, you'll need to plan accommodation, beach time, and town visits around the parks.\n</p> <p>\nFor most pet-owning travellers, the practical approach is to base in dog-friendly accommodation in towns (Apollo Bay, Lorne, Anglesea), do beach walks and town activities with the dog, and either skip the national park attractions or visit them while the dog rests at accommodation.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Pet-friendly accommodation by town</h2> <div class=\"grid gap-6 md:grid-cols-2\"> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Torquay</h3> <p class=\"text-small text-mist mt-1\">Multiple options</p> <p class=\"mt-4 text-small\">Torquay Foreshore Caravan Park (dog-friendly sites + cabins), Bell's Holiday Park, multiple Airbnb rentals. Beach has dog-friendly hours. <a href=\"/towns/torquay/where-to-stay/\">Torquay accommodation guide</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Anglesea</h3> <p class=\"text-small text-mist mt-1\">Family caravan focus</p> <p class=\"mt-4 text-small\">Anglesea Family Caravan Park (dog-friendly camp sites + cabins), holiday rentals on residential streets. Beach has off-leash zones. <a href=\"/towns/anglesea/where-to-stay/\">Anglesea accommodation</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Aireys Inlet</h3> <p class=\"text-small text-mist mt-1\">Smaller pool but solid</p> <p class=\"mt-4 text-small\">Aireys Inlet Holiday Park, multiple holiday rentals. Beach allows dogs outside summer patrol hours. <a href=\"/towns/aireys-inlet/where-to-stay/\">Aireys Inlet accommodation</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Lorne</h3> <p class=\"text-small text-mist mt-1\">Caravan park + Erskine on the Beach</p> <p class=\"mt-4 text-small\">Lorne Foreshore Caravan Park (multiple sections, dog-friendly), Erskine on the Beach apartments, holiday rentals up the cliff streets. <a href=\"/towns/lorne/where-to-stay/\">Lorne accommodation</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Apollo Bay</h3> <p class=\"text-small text-mist mt-1\">Caravan parks + Sandpiper Motel</p> <p class=\"mt-4 text-small\">Apollo Bay Holiday Park, Pisces Caravan Park, Sandpiper Motel (dog-friendly rooms), multiple holiday rentals. <a href=\"/towns/apollo-bay/where-to-stay/\">Apollo Bay accommodation</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Port Campbell</h3> <p class=\"text-small text-mist mt-1\">Limited but available</p> <p class=\"mt-4 text-small\">Port Campbell Holiday Park (dog-friendly sections), some Airbnb rentals. National park surrounds make dog walks limited. <a href=\"/towns/port-campbell/where-to-stay/\">Port Campbell accommodation</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Warrnambool</h3> <p class=\"text-small text-mist mt-1\">Best variety on the western end</p> <p class=\"mt-4 text-small\">Surfside Holiday Park (dog-friendly), multiple motels and rentals accept dogs. Regional-city scale gives more options. <a href=\"/towns/warrnambool/where-to-stay/\">Warrnambool accommodation</a>.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">Port Fairy</h3> <p class=\"text-small text-mist mt-1\">Heritage town with options</p> <p class=\"mt-4 text-small\">East Beach Caravan Park, Gardens Caravan Park, multiple heritage cottage rentals. Beach has dog-friendly zones. <a href=\"/towns/port-fairy/where-to-stay/\">Port Fairy accommodation</a>.</p> </article> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Pet-friendly FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is the Great Ocean Road pet-friendly?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Mostly yes — multiple accommodation options across every town accept dogs. Dog-friendly beaches exist at most towns (with seasonal restrictions during summer patrol hours). National parks have stricter rules — dogs are not permitted in Great Otway National Park or Port Campbell National Park. Plan around the parks if your dog is on the trip.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where can I find pet-friendly accommodation on the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Most caravan parks have dog-friendly camp sites and selected dog-friendly cabins (Anglesea, Apollo Bay, Lorne, Port Campbell, Warrnambool, Port Fairy all have options). Several motels accept dogs (Sandpiper Motel Apollo Bay is consistently dog-friendly). Many Airbnb and Stayz holiday rentals filter for pets. Check current listings.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are dogs allowed on Great Ocean Road beaches?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Most town beaches have dog-friendly hours (typically before 9am and after 5pm in summer; less restricted outside summer). Specific beaches have year-round dog-friendly zones. The exact rules vary by town and council — always check current signage. National park beaches (Twelve Apostles, Loch Ard Gorge) do not allow dogs.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can I take my dog to the Twelve Apostles?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No — Port Campbell National Park does not permit dogs at any of the Shipwreck Coast viewpoints (Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, The Grotto, Bay of Islands). If your dog is on the trip, you&#39;ll need to plan around this — leave the dog at the accommodation and visit unaccompanied, or skip the Apostles section.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there pet-friendly cafés on the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Many — outdoor seating typically welcomes dogs across all major towns. Café operators on the foreshore strips at Lorne, Apollo Bay, Anglesea, and Port Fairy often have water bowls and welcome leashed dogs at outdoor tables. Indoor seating typically does not allow dogs (food safety regulations). Always ask before bringing the dog.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the cost difference for pet-friendly accommodation?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Typically AU$15-30/night pet fee at properties that allow dogs. Some properties include the fee in the room rate; others charge separately. Caravan parks often have lower or no pet fees on dedicated dog-friendly sites. Multi-night stays sometimes negotiate the fee down.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Where can I walk my dog along the Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Most foreshore promenades welcome leashed dogs (Lorne, Apollo Bay, Torquay, Anglesea, Warrnambool, Port Fairy). The Surf Coast Walk has dog-friendly sections (check specific signage). The Otway hinterland trails generally don&#39;t allow dogs (national park rules). Outside national parks, most coastal walks accommodate dogs.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there dog-friendly tour operators?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Limited. Most coach tours and small-group tours do not accept pets. Some private tour operators accommodate well-behaved dogs on request — confirm at booking. For pet-owning travellers, self-drive remains the practical option. Boarding kennels exist in Geelong and Warrnambool if you want to leave the dog for specific day trips.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Plan a road trip with the dog included</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/itineraries/3-day/\" class=\"btn-primary\">3-day itinerary →</a> <a href=\"/accommodation/\" class=\"btn-secondary\">All accommodation</a> </div> </div> </section>"
+}

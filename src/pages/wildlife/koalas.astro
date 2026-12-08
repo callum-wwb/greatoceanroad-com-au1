@@ -1,0 +1,178 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Wild Koalas on the Great Ocean Road: Spotting Guide & Tips";
+const description =
+  "Where to see wild koalas on the Great Ocean Road — Cape Otway, Kennett River, the best times of day, ethical viewing rules. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where can you see wild koalas on the Great Ocean Road?",
+    a: "Two proven spots: Cape Otway (drive Lighthouse Road slowly through the manna gum forest, 12 km off the Great Ocean Road) and Kennett River (drive Grey River Road slowly inland from the small town of Kennett River). Both have free road access and almost-guaranteed sightings during the right time of day.",
+  },
+  {
+    q: "What's the best time of day to see koalas?",
+    a: "The last 90 minutes before sunset is the most reliable window. Koalas are crepuscular and primarily nocturnal — they sleep up to 20 hours a day, mostly during daylight, and become active for feeding and movement at dusk. Early morning (first 90 minutes after sunrise) is the second-best window. Mid-day is the worst — koalas tuck high into tree forks and barely move.",
+  },
+  {
+    q: "Are Cape Otway koalas wild?",
+    a: "Yes. The koalas at Cape Otway and Kennett River are wild populations, not enclosed in any park or reserve. They live in the manna gum forest and move freely between trees. The 'wild' aspect makes sightings rewarding but also unpredictable — you may see five in 30 minutes or none in an hour. Patience and slow driving help.",
+  },
+  {
+    q: "How do you find a koala in the trees?",
+    a: "Look in the forks of trees — koalas tuck themselves into the V where major branches meet. They're often higher than people expect (8–15 metres up). Look for grey-brown shapes that don't match the leaf colour. Listen for the distinctive grunting/bellowing call at dusk in spring. Pull over wherever you see other cars stopped — that's almost always a sighting.",
+  },
+  {
+    q: "Are Cape Otway koalas healthy?",
+    a: "The Cape Otway population has been recovering from a population stress event some years ago caused by over-browsing of the limited manna gum food source. The animals you see are wild and can appear thin. Don't feed them — well-meaning feeding actually makes the problem worse by drawing them away from natural food. The Kennett River population is in better condition.",
+  },
+  {
+    q: "Can you take photos of wild koalas?",
+    a: "Yes — but use a telephoto lens (200mm+) to keep distance. Don't use flash. Don't approach closely (within 10 metres minimum). Don't shake trees or call out to attract attention. Don't disturb sleeping animals. Stay on the road or marked tracks. The best koala photos are from the ground level looking up at relaxed animals — patience over closeness.",
+  },
+  {
+    q: "Are koalas dangerous?",
+    a: "Generally no. They're slow-moving, quiet, and tend to ignore humans at distance. The main risk is when they descend trees to cross the road or move between trees — startled koalas can scratch. Don't try to touch wild koalas. Don't try to pick up koalas crossing the road; call Wildlife Victoria (1300 094 535) instead.",
+  },
+  {
+    q: "What do I do if I see a sick or injured koala?",
+    a: "Call Wildlife Victoria on 1300 094 535 — Australia's main wildlife emergency line. Note the exact location, condition, and time you saw the animal. Don't try to handle the koala yourself. If on a road, slow oncoming traffic with hazard lights and call before approaching. The local Otway-Apollo Bay Wildlife Rescue group also responds to koala incidents.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Wild Koala Spotting on the Great Ocean Road",
+    description: "Guide to seeing wild koalas at Cape Otway and Kennett River along Australia's Great Ocean Road, with ethical viewing rules and photography tips.",
+    url: new URL("/wildlife/koalas/", SITE.url).toString(),
+    image: new URL("/images/koala-close-up-portrait-cape-otway.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/wildlife/koalas/" ogImage="/images/koala-close-up-portrait-cape-otway.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Wildlife guide"
+    heading="Wild koalas on the Great Ocean Road"
+    sub="Two proven spots, one essential time window, and a set of ethical viewing rules that turn wishful spotting into near-guaranteed sightings."
+    image="/images/koala-close-up-portrait-cape-otway.webp"
+    imageAlt="Close-up portrait of a wild koala in the Cape Otway forest"
+    primaryCta={{ label: "Wildlife overview", href: "/wildlife/" }}
+    secondaryCta={{ label: "Cape Otway guide", href: "/cape-otway-lightstation/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Wildlife", href: "/wildlife/" },
+    { label: "Koalas" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">2 spots</div><div class="text-small text-mist mt-1">Cape Otway + Kennett River</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Last 90 min</div><div class="text-small text-mist mt-1">Before sunset, best window</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">8–15 m</div><div class="text-small text-mist mt-1">Typical viewing height</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">All public road access</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The two reliable spots</span>
+      <h2 class="text-h2 mt-3">Cape Otway and Kennett River</h2>
+      <p>
+        Wild koalas live across the Otway Ranges and along the entire Surf Coast, but two spots stand out as reliable enough to plan a trip around. Both have free road access, dense manna gum populations (the koala's preferred food source), and predictable koala behaviour during the right time of day.
+      </p>
+      <TourAvailability tourId="397432" />
+      <p>
+        <strong>Cape Otway</strong> is the more famous spot. Lighthouse Road runs 12 km south from the Great Ocean Road through the cape's manna gum forest to <a href="/cape-otway-lightstation/">the lightstation</a> on the cliff. The drive in is the koala experience — pull over wherever you see other cars stopped, and look in the forks of trees 8 to 15 metres up. Visiting the lightstation itself is optional; the koala viewing happens entirely on the road in.
+      </p>
+      <p>
+        <strong>Kennett River</strong> is the alternative spot. Drive into the small town of Kennett River (between Lorne and Apollo Bay), then turn inland on Grey River Road. The road climbs into manna gum forest similar to Cape Otway. Same drill: drive slowly, pull over at sightings, look up. Kennett River's koala population is generally in better health than Cape Otway's; sightings are equally reliable but the animals tend to look more substantial.
+      </p>
+      <p>
+        Both spots work year-round, but the time of day matters more than the season. The last 90 minutes before sunset is the prime window. Early morning (the first 90 minutes after sunrise) is the second-best. Mid-day is the worst — koalas sleep up to 20 hours a day, mostly during daylight, and become essentially invisible from below.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/koala-close-up-portrait-cape-otway.webp"
+      alt="Close-up portrait of a wild koala in the Cape Otway forest"
+      caption="A wild koala in the Cape Otway manna gum forest. Most sightings are 8–15 metres up; ground-level encounters at this distance are rare."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">How to spot</span>
+        <h2 class="text-h2 mt-3 mb-6">Practical spotting technique</h2>
+        <ol>
+          <li><strong>Drive slowly</strong> — 30–50 km/h. Hazard lights on if traffic builds behind you. Use the slow-vehicle pull-offs.</li>
+          <li><strong>Look in tree forks</strong> — koalas wedge into the V where major branches meet. They appear as grey-brown lumps that don't match the surrounding leaves.</li>
+          <li><strong>Look high</strong> — most sightings are 8–15 metres up. People underestimate the height; if you're scanning at eye level, you're missing them.</li>
+          <li><strong>Pull over at sightings</strong> — if other cars are stopped, that's almost always a sighting. Use the shoulder; don't block the road.</li>
+          <li><strong>Listen for calls</strong> — at dusk in spring (mating season), koalas make distinctive grunting/bellowing calls audible 50+ metres away.</li>
+          <li><strong>Watch the road too</strong> — koalas occasionally cross between trees. Don't hit them; they take much longer to descend and cross than expected.</li>
+        </ol>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Photography</span>
+        <h2 class="text-h2 mt-3 mb-6">Getting the photo</h2>
+        <ul>
+          <li><strong>Telephoto lens (200mm+)</strong> — keeps you at appropriate distance. 70-200mm or 100-400mm zooms work well.</li>
+          <li><strong>Don't use flash</strong> — disturbing for the animal and produces flat unflattering images.</li>
+          <li><strong>Look for awake koalas</strong> — sleeping koalas are 90% of what you'll see. The 10% that are awake produce dramatically better photos.</li>
+          <li><strong>Shoot from low</strong> — getting the camera lower on the road gives a less compressed angle up to the koala.</li>
+          <li><strong>Wait for face turns</strong> — koalas sometimes shift to look at you. Be ready; the moment is brief.</li>
+          <li><strong>Avoid backlit positions</strong> — strong sunlight behind the koala turns it into a silhouette. Move around the tree if you can.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Ethical rules</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">Watching koalas without harming them</h2>
+      <ul class="text-foam/90">
+        <li><strong>Don't feed</strong> — even leaves you've picked. It draws them out of natural food sources and habituates them dangerously.</li>
+        <li><strong>Don't approach within 10 metres.</strong> Use a telephoto lens instead.</li>
+        <li><strong>Don't shake trees or call out</strong> to wake them up. Sleeping koalas are conserving energy on a low-calorie diet.</li>
+        <li><strong>Don't pick up koalas crossing the road.</strong> Slow oncoming traffic and call Wildlife Victoria (1300 094 535).</li>
+        <li><strong>Keep dogs leashed and away.</strong> Domestic dogs are the second-leading cause of koala mortality in this region after vehicle strikes.</li>
+        <li><strong>Drive slowly</strong> at dawn and dusk. Vehicle strikes are the leading cause of koala mortality.</li>
+        <li><strong>Don't take selfies with koalas.</strong> Wildlife park sanctuary koalas yes; wild koalas no.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Koala spotting FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Build koala spotting into a 3-day road trip</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/cape-otway-lightstation/" class="btn-secondary">Cape Otway guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

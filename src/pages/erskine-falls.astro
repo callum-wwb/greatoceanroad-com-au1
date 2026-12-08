@@ -1,0 +1,212 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Erskine Falls: Lorne Waterfall, 230 Steps & Walks";
+const description =
+  "Erskine Falls guide — the most accessible Otway waterfall, 30-metre cascade behind Lorne, 230-step descent, walks. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Erskine Falls?",
+    a: "Erskine Falls sits in the Great Otway National Park, about 10 kilometres inland from Lorne via Erskine Falls Road. The drive takes 15 minutes from central Lorne. The car park has free parking with toilets; from there a short walk leads to the upper viewing platform and a 230-step descent to the base of the falls.",
+  },
+  {
+    q: "How many steps to Erskine Falls?",
+    a: "230 wooden steps from the car park down to the base of the falls. The descent is steep but well-graded with handrails. Same number going back up. Allow 10–15 minutes each way at a relaxed pace, with the option of pausing at intermediate viewing platforms for photos.",
+  },
+  {
+    q: "How tall is Erskine Falls?",
+    a: "About 30 metres. The Erskine River drops over a cliff of basalt rock into a deep tree-fern gully. After heavy rain, the volume can be impressive; in dry summer the flow reduces to a thin trickle. Best after winter or spring rain.",
+  },
+  {
+    q: "Is Erskine Falls worth visiting?",
+    a: "Yes — it's the most accessible Otway waterfall and the easiest day-trip from any of the Surf Coast towns. The combination of the waterfall, the deep tree-fern gully, and the moss-covered rock setting is photogenic in any weather, and especially atmospheric in light rain. Allow 90 minutes round-trip from Lorne including the drive.",
+  },
+  {
+    q: "Can you swim at Erskine Falls?",
+    a: "Officially no — the pool at the base is small, the water is cold year-round (around 8–14°C), and Parks Victoria advises against swimming due to underwater obstacles and unstable rocks. People do dip their feet in on hot summer days; full swimming isn't safe. The water is also particularly cold even in summer.",
+  },
+  {
+    q: "Are Erskine Falls accessible for wheelchairs?",
+    a: "The upper viewing platform is step-free and accessible from the car park via a short paved path. The descent to the base is via 230 wooden steps and is not wheelchair accessible. The upper view shows the full waterfall — visitors with mobility needs still get a proper experience without descending.",
+  },
+  {
+    q: "What's the best time to visit Erskine Falls?",
+    a: "After heavy rain — the falls run hardest in winter and spring. Mid-morning to early afternoon when light filters into the gully (not full sun, which creates harsh contrast). Light drizzle is genuinely the most atmospheric weather for the falls; waterproofs help. Avoid mid-summer dry spells when the water flow can be minimal.",
+  },
+  {
+    q: "Are there other waterfalls near Erskine Falls?",
+    a: "Yes — the Otways are full of them. Sheoak Falls (5 km from Lorne) is a 30-min return walk to a smaller cascade. Cora Lynn Cascades (12 km return walk from a trailhead near Lorne) is a longer hike to multiple cascades. Hopetoun Falls and Beauchamp Falls (both ~45 min west of Apollo Bay) are deeper rainforest experiences.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Erskine Falls",
+    description:
+      "30-metre waterfall in the Great Otway National Park, the most accessible waterfall along the Great Ocean Road, 10 km inland from Lorne.",
+    url: new URL("/erskine-falls/", SITE.url).toString(),
+    image: new URL("/images/erskine-falls-otway-rainforest.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.5066, longitude: 143.9384 },
+    address: { "@type": "PostalAddress", addressLocality: "Lorne", addressRegion: "VIC", addressCountry: "AU" },
+    isAccessibleForFree: true,
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/erskine-falls/" ogImage="/images/erskine-falls-otway-rainforest.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Otway waterfall"
+    heading="Erskine Falls"
+    sub="The most accessible Otway waterfall — 30 metres of cascade dropping into a tree-fern gully fifteen minutes inland from Lorne."
+    image="/images/erskine-falls-otway-rainforest.webp"
+    imageAlt="Erskine Falls cascading through temperate rainforest in Great Otway National Park"
+    primaryCta={{ label: "Lorne base", href: "/towns/lorne/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Erskine Falls" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">30 m</div><div class="text-small text-mist mt-1">Waterfall height</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">230 steps</div><div class="text-small text-mist mt-1">To the base</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">10 km</div><div class="text-small text-mist mt-1">From Lorne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Entry, parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">A waterfall in the deepest tree-fern gully on the road</h2>
+      <p>
+        The Otway Ranges are temperate rainforest country — the wettest part of mainland Australia, dominated by towering mountain ash trees and dense undergrowth of tree ferns and mosses. Within that landscape, the Erskine River cuts a deep gully that runs east-west for 15 kilometres before reaching the sea at Lorne. Where the river meets a basalt cliff midway along its course, it drops 30 metres straight down into a fern-lined plunge pool. That's Erskine Falls.
+      </p>
+      <p>
+        The falls are the most-visited natural attraction in the Otway hinterland and the most accessible waterfall on the entire Great Ocean Road. The drive from Lorne is 15 minutes via Erskine Falls Road. The walk from the car park to the upper viewpoint is paved and step-free. Even the descent to the base is well-built — 230 steps with sturdy handrails and intermediate viewing platforms.
+      </p>
+      <p>
+        That accessibility means Erskine Falls gets crowded in summer holidays and on weekends, but it's also why so many travellers manage to fit the falls into a Great Ocean Road trip without a major detour. Allow 90 minutes round-trip from Lorne — drive, walk down, photograph, walk back up, drive home. Three minutes of waterfall viewing in your highlight reel.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/lorne-erskine-falls-gully.webp"
+      alt="Erskine Falls cascading through tree-fern gully near Lorne"
+      caption="Erskine Falls from the lower viewing platform. The 230 steps drop into a deep tree-fern gully where the temperature is reliably cooler than the surrounding forest."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">The walk down, the walk up, the rest of the area</h2>
+        <p>
+          Drive from Lorne via Mountjoy Parade onto Erskine Falls Road. The road climbs into the Otways immediately and runs through eucalyptus and tree-fern forest for 8 km before the Erskine Falls turn-off. Follow the signs to the car park.
+        </p>
+        <p>
+          Park in the free car park (~40 spaces, free, with toilets). A short paved path leads to the upper viewing platform — 100 metres, 2 minutes, fully step-free. From the upper viewpoint you see the full waterfall from the cliff top.
+        </p>
+        <p>
+          From the upper platform, the wooden staircase begins. 230 steps drop into the gully, with intermediate platforms at roughly 80 and 160 steps in. Pause for photos; the pause is also useful for the climb back up.
+        </p>
+        <p>
+          The base of the falls is the strongest viewpoint — the cascade towers 30 metres above you, the spray cools the air dramatically, and the surrounding tree ferns and moss create a contained rainforest space that feels separate from the world. Stay 10–15 minutes; longer is fine if it's not crowded.
+        </p>
+        <p>
+          Climbing back up takes 10–15 minutes for most people. The grade is steep but the steps are well-graded — slow, steady pace works better than rushing. Bring water in summer.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Erskine Falls Rd, Lorne VIC 3232</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">24 hours, free entry</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, ~40 spaces, with toilets</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Walk</dt><dd class="text-mist">230 steps each way · 30 min round trip</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best after</dt><dd class="text-mist">Heavy rain (winter/spring)</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Mobile</dt><dd class="text-mist">Patchy reception</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Accessibility</dt><dd class="text-mist">Upper viewpoint step-free; descent is not</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Photography</span>
+      <h2 class="text-h2 mt-3">Photographing waterfalls in deep gully light</h2>
+      <p>
+        The Erskine Falls gully is a photographer's tricky lighting environment. The narrow walls block direct sun for most of the day; the canopy above filters into dappled patches; the cascade itself is bright white against the dark gully walls. The standard solution is to embrace the dimness rather than fight it.
+      </p>
+      <ul>
+        <li><strong>Use a tripod and long exposure</strong> (1–4 seconds) — smooths the cascade into a silky sheet of water and accommodates the low light without bumping ISO.</li>
+        <li><strong>Polariser</strong> — cuts glare on the wet rocks, saturates the moss greens and the water colour.</li>
+        <li><strong>ND filter for daylight long exposure</strong> — 6 or 10-stop ND lets you do 2–4 second exposures even in full daylight at the base.</li>
+        <li><strong>Cloudy or drizzly weather is best</strong> — even diffused light reduces contrast across the scene. Bring a microfiber cloth for the lens.</li>
+        <li><strong>Composition: include the gully walls</strong> — frame the waterfall with the tree-fern walls on either side. The gully context tells the rainforest story; just the falls feels generic.</li>
+        <li><strong>Avoid mid-day in summer</strong> — direct overhead sun creates harsh contrast that destroys the composition. Cloudy days are dramatically easier.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Other Otway waterfalls and walks</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/great-otway-national-park/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Great Otway National Park</h3>
+          <p class="mt-3 text-foam/85 text-small">240,000 hectares of rainforest including all the Otway waterfalls, glow worms and the Otway Fly.</p>
+        </a>
+        <a href="/otway-fly/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Otway Fly</h3>
+          <p class="mt-3 text-foam/85 text-small">600-metre steel walkway 25 metres above the rainforest canopy. 45 min inland from Apollo Bay.</p>
+        </a>
+        <a href="/towns/lorne/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">More Lorne walks</h3>
+          <p class="mt-3 text-foam/85 text-small">Sheoak Falls, Teddy's Lookout, Cora Lynn Cascades — Lorne's full walking shortlist.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Erskine Falls FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Build the falls into your Lorne morning</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/lorne/" class="btn-primary">Lorne overview →</a>
+        <a href="/attractions/" class="btn-secondary">All attractions</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

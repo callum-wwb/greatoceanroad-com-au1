@@ -1,0 +1,161 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Family Itinerary: Multi-Gen Trip Plan";
+const description =
+  "Multi-generation Great Ocean Road family itinerary — accessible viewpoints, easier driving, family caravan parks. Plan your trip and book tours.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best Great Ocean Road itinerary for multi-generation families?",
+    a: "4 nights with mostly accessible attractions: Anglesea or Lorne night 1 (kid-friendly + accessible foreshore), Apollo Bay nights 2-3 (Otway Fly + Cape Otway both have step-free options + harbour activities), Port Campbell night 4 (Twelve Apostles cliff-top is wheelchair-accessible). Avoid the deeper Otway hiking and the steep beach descents.",
+  },
+  {
+    q: "Are Great Ocean Road attractions accessible for grandparents?",
+    a: "Many — Twelve Apostles cliff-top boardwalk (step-free), Loch Ard Gorge upper viewpoint (step-free), London Arch (step-free), Memorial Arch (drive-up), Maits Rest 30-min rainforest walk (step-free), Otway Fly walkway (mostly accessible, tower has stairs), Cape Otway lightstation grounds (mostly step-free). Avoid: beach descents (Gibson Steps, Loch Ard beach, Erskine Falls base), Hopetoun Falls.",
+  },
+  {
+    q: "What does a family itinerary differ from a kids itinerary?",
+    a: "Family itineraries balance kid-friendly activities with grandparent-accessible viewpoints. Kids itineraries can include longer Otway walks and beach descents that don't suit older relatives. Family itineraries prioritise accessible viewpoints, shorter walks, family-friendly accommodation with multiple sleeping arrangements, and easier driving days.",
+  },
+  {
+    q: "What's the best family accommodation?",
+    a: "Multi-bedroom holiday rentals are the standout for multi-gen families — full kitchens, multiple bedrooms, often yards. Mantra Lorne has family-friendly rooms with multiple beds. Family caravan park cabins (Anglesea, Apollo Bay) accommodate 2-3 generations comfortably. <a href=\"/accommodation/family/\">Family accommodation guide</a>.",
+  },
+  {
+    q: "How do you balance kids and grandparents on the trip?",
+    a: "Pick attractions everyone can do (the Twelve Apostles cliff-top, Cape Otway koala drive, Otway Fly walkway, family beaches). Avoid attractions that split the group (long bushwalks, steep stair descents). Allow longer at each stop than a couples or photographer itinerary. Build in down time at accommodation each day. Eat early dinners.",
+  },
+  {
+    q: "How long should a multi-gen Great Ocean Road trip be?",
+    a: "4-5 nights. Less than 4 and the driving days exhaust grandparents and very young kids. More than 5 and energy levels drop. The 4-day Anglesea + Apollo Bay × 2 + Port Campbell structure works well.",
+  },
+  {
+    q: "Are there Great Ocean Road tours for families?",
+    a: "Yes — small-group day tours (12-22 people, ~AU$200-320/person) work for older kids and energetic grandparents. Private day tours (AU$1,500-3,500/day, suits 4-6 people) give the most flexibility. Avoid large coach tours with multi-generation groups — the rigid timing doesn't suit varied energy levels.",
+  },
+  {
+    q: "What's the best time of year for family trips?",
+    a: "Spring (October-November) and autumn (March-April). Mild settled weather, manageable crowds, the strongest light, and accommodation booking is realistic. Avoid summer school holidays (busy + expensive) and winter (too cold for outdoor family activities). Easter is busy but works for school-age families.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: "Great Ocean Road Family Itinerary",
+    description: "Multi-generation Great Ocean Road family itinerary — accessible viewpoints, easier driving, kid-and-grandparent friendly stops.",
+    url: new URL("/itineraries/family/", SITE.url).toString(),
+    image: new URL("/images/anglesea-coastal-town-beach.webp", SITE.url).toString(),
+    touristType: "Multi-generation families",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/itineraries/family/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Multi-generation trip"
+    heading="Great Ocean Road family itinerary"
+    sub="An itinerary that works for kids and grandparents together — accessible viewpoints, easier driving days, multi-bedroom accommodation, balanced activities."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "Family accommodation", href: "/accommodation/family/" }}
+    secondaryCta={{ label: "Other itineraries", href: "/itineraries/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Itineraries", href: "/itineraries/" },
+    { label: "Family" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">4-5 nights</div><div class="text-small text-mist mt-1">Multi-gen sweet spot</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Accessible</div><div class="text-small text-mist mt-1">Step-free viewpoints</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Multi-BR</div><div class="text-small text-mist mt-1">Holiday rentals best</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Spring/autumn</div><div class="text-small text-mist mt-1">Best months</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why it works for multi-gen families</span>
+      <h2 class="text-h2 mt-3">Activities that span generations</h2>
+      <p>
+        The Great Ocean Road has a higher proportion of multi-generation-friendly attractions than most Australian road trips. The major viewpoints (Twelve Apostles, Loch Ard Gorge upper, London Arch, Memorial Arch) are step-free and accessible. The major wildlife experiences (Cape Otway koala drive, Anglesea Golf Course kangaroos, Tower Hill, Logans Beach whales) involve mostly drive-up access. Even the more active attractions (Otway Fly, lighthouse tours) have accessible alternatives.
+      </p>
+      <p>
+        That makes the road work for trips with grandparents, parents, and kids together — without splitting the group constantly. The trade-off is skipping some of the more strenuous experiences (Great Ocean Walk hiking sections, the Loch Ard beach descent, the steep waterfall walks). What you keep: 80% of the road's emotional highlights.
+      </p>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  <section class="section bg-sand/40">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow">Recommended structure</span>
+      <h2 class="text-h2 mt-3 mb-6">A 4-night multi-gen family itinerary</h2>
+
+      <h3 class="text-h3 mt-8">Night 1 — Anglesea (Family Caravan Park or holiday rental)</h3>
+      <p>Easy drive from Melbourne (~1.5 hours). Anglesea Golf Course kangaroos. Patrolled main beach. Family-friendly playground. Low-key first night to let grandparents settle.</p>
+
+      <h3 class="text-h3 mt-8">Night 2 — Apollo Bay (multi-bedroom holiday rental or Mantra Lorne)</h3>
+      <p>Drive south via Lorne (pier walk, café stop). Cliff section south of Lorne. Arrive Apollo Bay early afternoon. Foreshore play time + harbour visit at 4pm.</p>
+
+      <h3 class="text-h3 mt-8">Night 3 — Apollo Bay full day</h3>
+      <p>Cape Otway koala drive in the morning (everyone can do this). Maits Rest 30-min boardwalk (step-free). Otway Fly Treetop Walk in the afternoon (mostly accessible). Back in Apollo Bay for dinner.</p>
+
+      <h3 class="text-h3 mt-8">Night 4 — Port Campbell (multi-bedroom rental or Best Western family room)</h3>
+      <p>Drive west via Lavers Hill. Lunch in Lavers Hill. Afternoon: Loch Ard Gorge cliff-top viewpoints + Twelve Apostles in late afternoon (skip the strict sunset rush with mixed-energy group; mid-afternoon works).</p>
+
+      <h3 class="text-h3 mt-8">Day 5 — Slow morning + return home</h3>
+      <p>Easy morning at Port Campbell. Drive home via Princes Highway with lunch in Camperdown or Geelong. Home by mid-afternoon. Avoid the long return drive after sunset for grandparents and young kids.</p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Multi-gen activity shortlist</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">What works for everyone</h2>
+      <ul class="text-foam/90">
+        <li><strong>Twelve Apostles cliff-top</strong> — step-free, full pram and wheelchair access.</li>
+        <li><strong>Loch Ard Gorge upper viewpoint</strong> — step-free, the cliff-top circuit doesn't require beach descent.</li>
+        <li><strong>Cape Otway koala drive</strong> — drive Lighthouse Road slowly, view from car.</li>
+        <li><strong>Anglesea Golf Course kangaroos</strong> — drive-up, no walking required.</li>
+        <li><strong>Tower Hill Wildlife Reserve</strong> — drive among kangaroos and emus.</li>
+        <li><strong>Maits Rest Rainforest Walk</strong> — 30-min boardwalk loop, step-free.</li>
+        <li><strong>Otway Fly Treetop Walk</strong> — main walkway is accessible (the tower has stairs).</li>
+        <li><strong>Apollo Bay foreshore</strong> — flat paved promenade, full pram access.</li>
+        <li><strong>Lorne pier</strong> — flat, easy walk for all ages.</li>
+        <li><strong>Logans Beach Whale Nursery</strong> (June-Oct) — accessible cliff platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Family itinerary FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Find a multi-bedroom rental and plan around it</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/accommodation/family/" class="btn-primary">Family accommodation →</a>
+        <a href="/itineraries/with-kids/" class="btn-secondary">Kids itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

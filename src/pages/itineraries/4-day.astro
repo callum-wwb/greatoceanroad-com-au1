@@ -1,0 +1,138 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road 4-Day Itinerary: Slow Coast Trip";
+const description =
+  "The complete 4-day Great Ocean Road itinerary — three nights, slower pace, includes the Otway Fly, Erskine Falls, sunset. Plan your trip and book tours.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is 4 days enough for the Great Ocean Road?",
+    a: "Yes — 4 days gives you everything the 3-day classic covers plus an extra day to slow down at the Otway forest attractions or to extend Apollo Bay. The most common 4-day structure: Lorne night 1 (Surf Coast slow morning), Apollo Bay nights 2-3 (Otway hinterland depth + Cape Otway), Port Campbell night 4 (Apostles sunset + sunrise). Allows real time at every major attraction.",
+  },
+  {
+    q: "What's the best 4-day Great Ocean Road structure?",
+    a: "Day 1: Melbourne to Lorne via Surf Coast (light first day). Day 2: Lorne to Apollo Bay via Erskine Falls + cliff section. Day 3: Apollo Bay full day — Cape Otway koalas + Otway Fly + Maits Rest. Day 4: Apollo Bay to Port Campbell via Twelve Apostles sunset + Loch Ard Gorge. Day 5 morning: Apostles sunrise then Princes Highway home.",
+  },
+  {
+    q: "What does a 4-day trip add over 3 days?",
+    a: "Time. The 3-day classic feels paced; the 4-day adds breathing room at every stop. Key additions: longer Lorne morning, the Otway Fly Treetop Walk, an extra Otway waterfall (Triplet or Hopetoun), and a slower start to Day 4 from Apollo Bay. For travellers who hate rushing, 4 days is genuinely better than 3.",
+  },
+  {
+    q: "How much driving is in a 4-day trip?",
+    a: "About 700 km total — slightly more than 3-day due to the extra Otway hinterland exploration. Day 3 has the most internal driving (Apollo Bay base to Cape Otway and Otway Fly).",
+  },
+  {
+    q: "How much does a 4-day trip cost?",
+    a: "For two adults at mid-range: AU$700-1,200 in accommodation (3 nights), AU$300-500 in food, AU$120-180 in fuel, plus optional extras. Total: AU$1,200-2,000 for two adults. Slightly more than 3-day classic; significantly less than 7-day.",
+  },
+  {
+    q: "Is 4 days too long for a first Great Ocean Road trip?",
+    a: "Not at all. For first-timers, 4 days is the genuine sweet spot if you can spare it. The 3-day classic is the recommended minimum but feels paced; the 4-day version gives you proper time at every stop without the depth-of-week commitment of 7 days. Strong choice for travellers wanting quality over efficiency.",
+  },
+  {
+    q: "Can you do the Great Ocean Walk in 4 days?",
+    a: "No — the full Great Ocean Walk (110 km) needs 6-8 days minimum. With 4 days for a road trip, you can do day sections of the walk (Apollo Bay to Marengo is a popular short section) but not the thru-hike. For thru-hiking specifically, plan an 8-day trip.",
+  },
+  {
+    q: "What's the best 4-day trip for photographers?",
+    a: "Time the Twelve Apostles for both sunset (Day 4 evening) and sunrise (Day 5 morning), with Port Campbell as overnight base. Prioritise Loch Ard Gorge in morning light (Day 4 or 5). Add an Apollo Bay sunrise at Mariners Lookout. Skip the Otway Fly if photography is the focus — the canopy walkway is engaging but not strictly photogenic.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: "Great Ocean Road 4-Day Itinerary",
+    description: "The 4-day Great Ocean Road itinerary — three nights across Lorne, Apollo Bay, and Port Campbell with the Otway Fly and time to slow down.",
+    url: new URL("/itineraries/4-day/", SITE.url).toString(),
+    image: new URL("/images/twelve-apostles-aerial-hero.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/itineraries/4-day/" ogImage="/images/twelve-apostles-aerial-hero.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Slower-paced trip"
+    heading="4 days on the Great Ocean Road"
+    sub="Three nights across Lorne, Apollo Bay, and Port Campbell — adds the Otway Fly, more waterfalls, and proper time at every stop without the week-long commitment."
+    image="/images/twelve-apostles-aerial-hero.webp"
+    imageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+    primaryCta={{ label: "All itineraries", href: "/itineraries/" }}
+    secondaryCta={{ label: "3-day version", href: "/itineraries/3-day/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Itineraries", href: "/itineraries/" },
+    { label: "4-day slower" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">~700 km</div><div class="text-small text-mist mt-1">Total driving</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3 nights</div><div class="text-small text-mist mt-1">Lorne, Apollo Bay × 2, Port Campbell</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">15+ stops</div><div class="text-small text-mist mt-1">Major attractions</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">$1,200+</div><div class="text-small text-mist mt-1">Mid-range, two adults</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shape</span>
+      <h2 class="text-h2 mt-3">The slower-paced alternative to the 3-day classic</h2>
+      <p>
+        4 days adds breathing room to the standard Great Ocean Road structure. Where the 3-day version times every move tightly, the 4-day pace lets you actually enjoy each stop. Add a slow Lorne morning. Add the Otway Fly Treetop Walk. Add an extra Otway waterfall. Slow down at every meal. The trade-off is one extra night's accommodation; the gain is dramatically reduced rush.
+      </p>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  <section class="section bg-sand/40">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow">Day-by-day</span>
+      <h2 class="text-h2 mt-3 mb-6">The 4-day breakdown</h2>
+
+      <h3 class="text-h3 mt-8">Day 1 — Melbourne → Lorne via Surf Coast</h3>
+      <p>~145 km, easy first day. Bells Beach + Memorial Arch + Split Point Lighthouse. Arrive Lorne mid-afternoon. Pier walk + dinner at Ipsos. Sleep: Lorne.</p>
+
+      <h3 class="text-h3 mt-8">Day 2 — Lorne → Apollo Bay via Erskine Falls</h3>
+      <p>~90 km. Slow Lorne morning. Erskine Falls 230-step descent. Lunch back in Lorne. Drive cliff section south. Kennett River koalas. Arrive Apollo Bay late afternoon. Sleep: Apollo Bay.</p>
+
+      <h3 class="text-h3 mt-8">Day 3 — Apollo Bay full Otway day</h3>
+      <p>~120 km. Cape Otway lighthouse + koala drive (90 min). Maits Rest 30-min walk. Otway Fly Treetop Walk (90 min). Triplet Falls 1.5 km loop. Back in Apollo Bay for dinner. Sleep: Apollo Bay.</p>
+
+      <h3 class="text-h3 mt-8">Day 4 — Apollo Bay → Port Campbell via Apostles</h3>
+      <p>~95 km. Slow Apollo Bay morning. Drive west via Lavers Hill. Lunch in Lavers Hill. Afternoon: Gibson Steps + Loch Ard Gorge. Sunset at the Twelve Apostles. Stay 30 min after for blue hour. Dinner in Port Campbell. Sleep: Port Campbell.</p>
+
+      <h3 class="text-h3 mt-8">Day 5 morning — Sunrise at Apostles, return home</h3>
+      <p>~270 km. Sunrise at the Twelve Apostles eastern lookout. Breakfast Port Campbell. Optional western loop (London Arch + The Grotto). Drive home via Princes Highway. Home by 4-6pm.</p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">4-day itinerary FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">For more depth, the 7-day version</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic</a>
+        <a href="/itineraries/7-day/" class="btn-primary">7-day deep dive →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

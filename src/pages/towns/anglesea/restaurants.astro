@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Anglesea Restaurants: Captain Moonlite, Four Kings & Pub";
+const description =
+  "Anglesea restaurants — Captain Moonlite Anglesea, Four Kings, Anglesea Hotel, Boat Builders. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the best restaurants in Anglesea?",
+    a: "Captain Moonlite Anglesea for modern Australian dinner, Four Kings for café and brunch, the Anglesea Hotel for pub bistro and family meals, and The Boat Builders for riverside café. Smaller strip than Lorne or Torquay but solid family-friendly options at every meal.",
+  },
+  {
+    q: "Where can you get coffee in Anglesea?",
+    a: "Four Kings is the local benchmark — strong coffee, good brunch menu. The Boat Builders by the river is the alternative. Captain Moonlite serves café coffee during the day. Most cafés open by 7am or 7:30am for early travellers.",
+  },
+  {
+    q: "Is Anglesea family-friendly for dining?",
+    a: "Yes. The Anglesea Hotel has a kids' menu, kids' play area, and casual atmosphere. Four Kings is family-friendly. The Boat Builders welcomes families. Captain Moonlite Anglesea is more adult-oriented at peak dinner times but accommodates kids at lunch. Family-focused dining is one of Anglesea's strengths.",
+  },
+  {
+    q: "Do you need to book restaurants in Anglesea?",
+    a: "In summer (December–February) and over Easter — yes, book 1–2 days ahead for Captain Moonlite. Off-peak weekdays you can usually walk in everywhere. The Anglesea Hotel always has counter dining without booking.",
+  },
+  {
+    q: "Where can you eat after sunset in Anglesea?",
+    a: "Captain Moonlite (until ~9pm in summer), Anglesea Hotel bistro (until ~9pm), and the foreshore takeaway options. Anglesea is generally a quieter dining town than Lorne — late dinner past 9pm is harder to find. Plan accordingly.",
+  },
+  {
+    q: "Is there a brewery in Anglesea?",
+    a: "No dedicated brewery in town. Blackman's Brewery in Torquay (15 km north) is the closest. The Anglesea Hotel has a craft beer rotation including local Surf Coast and Otway-region producers. Captain Moonlite serves boutique Australian beers.",
+  },
+  {
+    q: "Where can you pack a picnic in Anglesea?",
+    a: "Anglesea IGA on the main strip for groceries. Four Kings or Boat Builders for sandwiches and pastries. The bakery near the foreshore for pies and pastries. Combined: easy to pack a picnic for the kangaroo viewing or a Surf Coast Walk section.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Anglesea Restaurants",
+    description: "Anglesea restaurants and cafés guide — Captain Moonlite, Four Kings, Anglesea Hotel, Boat Builders.",
+    url: new URL("/towns/anglesea/restaurants/", SITE.url).toString(),
+    image: new URL("/images/anglesea-coastal-town-beach.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/anglesea/restaurants/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Anglesea dining"
+    heading="Anglesea restaurants & cafés"
+    sub="A relaxed family-friendly food strip with one good modern Australian dinner option, two solid cafés, and a reliable pub — sufficient rather than spectacular."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/anglesea/where-to-stay/" }}
+    secondaryCta={{ label: "Anglesea overview", href: "/towns/anglesea/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Anglesea", href: "/towns/anglesea/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="anglesea" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strip</span>
+      <h2 class="text-h2 mt-3">Family-focused, sufficient, no surprises</h2>
+      <p>
+        Anglesea's food scene is more pragmatic than aspirational — solid breakfast options, a proper sit-down dinner restaurant, a reliable pub, and the convenience of an IGA for self-cater. Compared to Lorne's tourism-driven café strip or Apollo Bay's seafood-driven scene, Anglesea is more like a small coastal town that happens to feed travellers rather than one built around them.
+      </p>
+      <p>
+        That makes it strong for families who want to eat without complications, and weaker for foodies looking for stand-out meals. For destination dining, drive 30 minutes south to Lorne (Ipsos, Bottle of Milk, Lorne Beach Pavilion) or 20 minutes north to Torquay (Bomboras, Bottle Rocket Pizza, Blackman's Brewery).
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Best dinner</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Captain Moonlite Anglesea</h3>
+          <p class="text-small text-mist mt-1">Modern Australian</p>
+          <p class="mt-4">The town's go-to dinner table. Modern Australian menu with Mediterranean leanings, decent wine list. Open for lunch and dinner. Less formal than its Aireys Inlet sister venue.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$30–42.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Four Kings</h3>
+          <p class="text-small text-mist mt-1">Café · Brunch staple</p>
+          <p class="mt-4">The town's best café. Strong coffee, full breakfast/brunch menu, family-friendly. Opens early. Reliable for travellers heading out for a Surf Coast Walk section or kangaroo viewing.</p>
+          <p class="mt-4 text-small text-mist">Brunch AU$18–28.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Anglesea Hotel</h3>
+          <p class="text-small text-mist mt-1">Pub bistro</p>
+          <p class="mt-4">The town pub. Counter meals, parmas, fish and chips, kids' menu, kids' play area. Live music some weekends. Reliable family-friendly counter food.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$24–34.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Boat Builders</h3>
+          <p class="text-small text-mist mt-1">Riverside café</p>
+          <p class="mt-4">Café by the Anglesea River. Casual breakfast and lunch menu, popular with locals. Outdoor seating with river views. Strong family-friendly atmosphere.</p>
+          <p class="mt-4 text-small text-mist">Brunch AU$18–28.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Anglesea restaurants FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Eat at Captain Moonlite, see the kangaroos at dusk</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/anglesea/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/anglesea/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Princetown: The Closest Village to the Twelve Apostles";
+const description =
+  "Princetown guide — the tiny village 10 km from the Twelve Apostles, Gellibrand River wetlands, the Great Ocean Walk. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Princetown worth visiting?",
+    a: "For travellers wanting the absolute closest accommodation to the Twelve Apostles — yes. Princetown is just 10 km east of the main Apostles lookout, making it the closest village base. The town itself is tiny (population ~100) with limited amenities, but the proximity to the Apostles and the Gellibrand River wetlands make it the strategic stop for serious photographers and Great Ocean Walk hikers.",
+  },
+  {
+    q: "How far is Princetown from the Twelve Apostles?",
+    a: "10 km / about 10 minutes' drive east of the main Twelve Apostles lookout. Closer than Port Campbell (12 km west). For travellers wanting to be at the Apostles for sunrise without driving far, Princetown is the absolute closest accommodation base.",
+  },
+  {
+    q: "What is there to do in Princetown?",
+    a: "Visit the Twelve Apostles (10 minutes east), Gibson Steps (5 km east), and Loch Ard Gorge (15 minutes west). Walk the Princetown wetlands trails — the Gellibrand River estuary supports a strong birdlife population. The Great Ocean Walk ends here. Beyond proximity to the major attractions, the town itself has minimal activities — the appeal is what's nearby.",
+  },
+  {
+    q: "Where can you stay in Princetown?",
+    a: "Princetown Recreation Reserve (free or near-free camping with basic facilities — toilets, water). Macka's Farm Holiday Park (caravan park with cabins). A handful of B&Bs and small cottage rentals. Total accommodation is ~50-80 rooms across all options. Book ahead in summer — supply is limited.",
+  },
+  {
+    q: "Is there food in Princetown?",
+    a: "Limited. The Princetown General Store has groceries and basic café-style food (sandwiches, pies). For proper dinner, drive 10 minutes east to Port Campbell or 15 minutes west to the Twelve Apostles area for the visitor centre café. Most travellers staying in Princetown self-cater or drive into Port Campbell for evening meals.",
+  },
+  {
+    q: "Can you camp in Princetown?",
+    a: "Yes — Princetown Recreation Reserve offers free or low-cost camping with basic facilities. Macka's Farm Holiday Park has powered sites and cabins. Camping in Princetown is the cheapest accommodation option for travellers wanting to stay close to the Twelve Apostles.",
+  },
+  {
+    q: "What's the Great Ocean Walk connection?",
+    a: "Princetown is the western terminus of the 110 km Great Ocean Walk. Hikers finish the trail at Princetown after walking 16 km from Devils Kitchen on Day 8, then continue another 5-7 km to the Twelve Apostles. The town has minimal infrastructure for thru-hikers — most catch shuttles immediately to Port Campbell or Apollo Bay rather than overnighting.",
+  },
+  {
+    q: "Are there activities for kids in Princetown?",
+    a: "Limited within the village itself. The wetland walks and river estuary engage some kids; the proximity to the Twelve Apostles and Gibson Steps fills daytime activity. For a family stay, Apollo Bay or Port Campbell offer more variety; Princetown is more strategic-photographer territory.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    name: "Princetown",
+    description: "Tiny village 10 km from the Twelve Apostles, the western terminus of the Great Ocean Walk.",
+    url: new URL("/towns/princetown/", SITE.url).toString(),
+    image: new URL("/images/princetown-village-gellibrand-river.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.7034, longitude: 143.1474 },
+    address: { "@type": "PostalAddress", addressLocality: "Princetown", addressRegion: "VIC", postalCode: "3269", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/princetown/" ogImage="/images/princetown-village-gellibrand-river.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Closest village to the Apostles"
+    heading="Princetown"
+    sub="A tiny village 10 km from the Twelve Apostles — the strategic stop for sunrise photographers and the Great Ocean Walk's western terminus."
+    image="/images/princetown-village-gellibrand-river.webp"
+    imageAlt="Princetown village and Gellibrand River near the Twelve Apostles"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All towns", href: "/towns/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Princetown" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="princetown" heading="Princetown deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">10 km</div><div class="text-small text-mist mt-1">To Twelve Apostles</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">~100</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">GOW end</div><div class="text-small text-mist mt-1">110 km walk terminus</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">275 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">A village whose value is its proximity</h2>
+      <p>
+        Princetown isn't really a destination — it's a strategic stop. The village has perhaps a hundred permanent residents, a single general store, no restaurants, and minimal infrastructure beyond a recreation reserve and a holiday park. What it has, instead, is geography: it sits 10 kilometres east of the <a href="/twelve-apostles/">Twelve Apostles</a> main lookout, making it the absolute closest accommodation to the formation.
+      </p>
+      <TourAvailability tourId="1519329" />
+      <p>
+        For most travellers, that proximity isn't worth the trade-off — Port Campbell is 12 km west of the Apostles with proper restaurants and a wider accommodation pool, and most travellers prefer to base there. But for serious photographers wanting sunrise at the Apostles without a long drive, and for Great Ocean Walk thru-hikers finishing the trail, Princetown's position becomes essential.
+      </p>
+      <p>
+        The Gellibrand River wetlands at the village edge add a quiet ecological dimension — strong birdlife, walking paths, and a different perspective on the coast. Most travellers underestimate this aspect; the wetlands are genuinely engaging for an hour at sunrise or sunset.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">Limited options</h2>
+        <ul>
+          <li><strong>Princetown General Store</strong> — groceries, basic café food, opens early.</li>
+          <li><strong>Drive to Port Campbell</strong> — 10 minutes west for full restaurant options.</li>
+          <li><strong>Twelve Apostles visitor centre café</strong> — basic food, useful between walks.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/princetown/restaurants/">Full Princetown food guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Princetown Recreation Reserve</strong> — free/low-cost camping.</li>
+          <li><strong>Macka's Farm Holiday Park</strong> — caravan park with cabins.</li>
+          <li><strong>Small B&Bs and cottage rentals</strong> — limited but available.</li>
+          <li><strong>Port Campbell backup</strong> — 12 minutes west for more options.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/princetown/where-to-stay/">Full Princetown accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Princetown FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Sleep closest to the Apostles for sunrise</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/twelve-apostles/" class="btn-primary">Twelve Apostles guide →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

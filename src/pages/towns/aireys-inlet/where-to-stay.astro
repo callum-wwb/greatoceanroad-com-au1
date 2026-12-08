@@ -1,0 +1,213 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Aireys Inlet: Cottages, B&Bs & Cabins";
+const description =
+  "Where to stay in Aireys Inlet — Lighthouse Keepers Cottages, boutique B&Bs, holiday rentals. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best place to stay in Aireys Inlet?",
+    a: "Lighthouse Keepers Cottages for heritage character (the actual cottages at Split Point Lighthouse). Aireys Cliff Side for modern apartments with headland views. The residential streets near the cliff for holiday rentals with full kitchens. Aireys Inlet Holiday Park for budget caravan and cabin stays. Smaller accommodation pool than Lorne, so book ahead.",
+  },
+  {
+    q: "How much does Aireys Inlet accommodation cost?",
+    a: "Peak summer (December–January, Easter): AU$240–450/night for boutique stays, AU$400–700 for premium lighthouse cottages. Off-peak weekdays: AU$160–260 boutique, AU$280–500 premium. Generally similar to Lorne pricing for premium options; cheaper for mid-range. Caravan park sites AU$45–95, cabins from AU$170.",
+  },
+  {
+    q: "When should I book Aireys Inlet accommodation?",
+    a: "12+ months ahead for January and Easter — the Lighthouse Keepers Cottages and the better holiday rentals book out far in advance. 6+ months for school holidays. 4+ weeks for any weekend in shoulder season. Off-peak weekdays you can usually find something within a week, particularly at the Holiday Park.",
+  },
+  {
+    q: "Can you stay at Split Point Lighthouse?",
+    a: "Yes — the heritage Lighthouse Keepers Cottages have been restored as overnight accommodation. Self-contained, sleep up to 6, and offer the rare experience of being inside the lighthouse precinct after the day visitors leave. Books 6+ months out for summer; the most atmospheric stay on the Surf Coast.",
+  },
+  {
+    q: "Is Aireys Inlet or Lorne better for staying overnight?",
+    a: "Depends on priorities. Aireys Inlet is quieter, has the lighthouse and cliff walks on your doorstep, has fewer crowds, and is better for couples wanting a slower pace. Lorne (12 km south) is bigger, has a wider restaurant scene, more accommodation options, and a more 'beach town' feel. For a one-night Surf Coast stay, both work; many travellers split a 2-night stay across both.",
+  },
+  {
+    q: "Are there pet-friendly stays in Aireys Inlet?",
+    a: "Yes — Aireys Inlet Holiday Park has dog-friendly camp sites and cabins. Several Airbnb and Stayz properties on the residential streets allow pets. Lighthouse Keepers Cottages typically don't accept pets. Aireys Inlet beach has dog-friendly hours; check current Surf Coast Shire signage.",
+  },
+  {
+    q: "Are there family-friendly hotels in Aireys Inlet?",
+    a: "Yes. Aireys Inlet Holiday Park is the family standout — direct beach access, cabins of various sizes, playground, family-friendly atmosphere. Aireys Cliff Side has 2-bedroom apartments suitable for small families. Multi-bedroom holiday rentals on the side streets work well for groups of 4–6.",
+  },
+  {
+    q: "Where can you find boutique stays in Aireys Inlet?",
+    a: "Lighthouse Keepers Cottages (the obvious pick). Aireys Cliff Side (modern boutique apartments). Hop Hill Beach House (premium private rental). Several smaller B&Bs on the cliff streets. The town doesn't have a 'big resort' option — premium stays here are character-driven rather than amenity-rich.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Aireys Inlet",
+    description: "Aireys Inlet accommodation guide — Lighthouse Keepers Cottages, boutique B&Bs, holiday rentals, the quieter Surf Coast alternative to Lorne.",
+    url: new URL("/towns/aireys-inlet/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/split-point-lighthouse-aireys-inlet.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/aireys-inlet/where-to-stay/" ogImage="/images/split-point-lighthouse-aireys-inlet.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Aireys Inlet accommodation"
+    heading="Where to stay in Aireys Inlet"
+    sub="Heritage lighthouse cottages, boutique cliff-side stays, holiday rentals, and a foreshore caravan park — the quieter Surf Coast accommodation alternative to Lorne."
+    image="/images/split-point-lighthouse-aireys-inlet.webp"
+    imageAlt="Split Point Lighthouse on the Aireys Inlet headland along the Great Ocean Road"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Aireys Inlet overview", href: "/towns/aireys-inlet/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Aireys Inlet", href: "/towns/aireys-inlet/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="aireys-inlet" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic answer</span>
+      <h2 class="text-h2 mt-3">Smaller pool, higher quality, more character</h2>
+      <p>
+        Aireys Inlet has perhaps a tenth of the rooms that Torquay or Lorne offers — but what's available is generally high-quality and character-driven. The town deliberately limits new development, so the accommodation here skews toward heritage cottages, boutique B&Bs, and well-maintained holiday rentals rather than chain hotels or resort complexes.
+      </p>
+      <p>
+        That makes booking ahead more important than in larger towns. The standout stays — Lighthouse Keepers Cottages, Aireys Cliff Side, the better cliff-street holiday rentals — book out 6+ months in advance for summer weekends. The trade-off for that scarcity is privacy, quiet, and the rare experience of staying somewhere that hasn't been over-developed.
+      </p>
+      <p>
+        Below is the full breakdown by tier. For travellers who can't get into Aireys Inlet, the natural fallback is Lorne 12 km south, which has dramatically more rooms across all tiers.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Premium</span>
+      <h2 class="text-h2 mt-3 mb-6">Heritage and boutique</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Lighthouse Keepers Cottages</h3>
+          <p class="text-small text-mist mt-1">Split Point Lighthouse · Heritage stay</p>
+          <p class="mt-4">Restored 19th-century cottages at the actual lighthouse precinct. Self-contained, sleep up to 6, with original features and modern fit-out. The most atmospheric stay on the Surf Coast — you have the lighthouse to yourself after day visitors leave.</p>
+          <p class="mt-4 text-small text-mist">From AU$420/night, weekend-minimums in summer.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Aireys Cliff Side</h3>
+          <p class="text-small text-mist mt-1">Cliff streets · Modern apartments</p>
+          <p class="mt-4">Modern 1- and 2-bedroom apartments with headland views and full kitchens. Walking distance to the lighthouse and the main strip. Best for couples and small families who want apartment-style accommodation with character.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night midweek, AU$520+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Hop Hill Beach House</h3>
+          <p class="text-small text-mist mt-1">Premium holiday rental · 4 bedrooms</p>
+          <p class="mt-4">Premium beachfront private rental sleeping up to 8. Full kitchen, multiple living spaces, ocean-facing decks. Best for groups of 6+ on multi-night stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$650/night, often weekly minimums.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Cliff-street Airbnb rentals</h3>
+          <p class="text-small text-mist mt-1">Inlet Crescent and surrounds</p>
+          <p class="mt-4">A handful of premium private rentals on the headland streets. Big homes, ocean views, full kitchens, garaging. Best for: groups of 4+, multi-day stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$380/night for 3BR.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Mid-range + budget</span>
+      <h2 class="text-h2 mt-3 mb-6">B&Bs and family stays</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Aireys Inlet Getaway</h3>
+          <p class="text-small text-mist mt-1">B&B</p>
+          <p class="mt-4">Small boutique B&B with character rooms and home-cooked breakfasts. Walking distance to the cliff and the main strip. Suits couples wanting a more personal stay than chain accommodation.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night, breakfast included.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Aireys Inlet Holiday Park</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Caravan park</p>
+          <p class="mt-4">The town's main caravan park, on the foreshore. Powered and unpowered sites, range of cabins from basic to deluxe. Family-friendly, dog-friendly sections. Direct beach access.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45–95, cabins from AU$170.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals (Inlet Crescent)</h3>
+          <p class="text-small text-mist mt-1">Mid-range private rentals</p>
+          <p class="mt-4">Multiple 2-3 bedroom holiday rentals on the residential streets. Full kitchens, gardens, parking. Best value for families and groups of 4–6.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night for 2BR.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lorne backup</h3>
+          <p class="text-small text-mist mt-1">12 km south · More options</p>
+          <p class="mt-4">If Aireys Inlet is fully booked (common in summer), Lorne sits 12 km south with dramatically more accommodation. You can stay in Lorne and day-trip to Aireys for the lighthouse and cliff walk.</p>
+          <p class="mt-4 text-small text-mist">See <a href="/towns/lorne/where-to-stay/">Lorne accommodation guide</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Related Aireys Inlet pages</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/aireys-inlet/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">Split Point Lighthouse, Eagle Rock walk, Pulpit Rock — every activity within walking distance.</p>
+        </a>
+        <a href="/towns/aireys-inlet/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">A La Grecque, Captain Moonlite, the Aireys Pub — small but excellent strip.</p>
+        </a>
+        <a href="/towns/aireys-inlet/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes from Melbourne, V/Line bus options, parking, EV charging.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Aireys Inlet accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lock the room, then plan around the lighthouse</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/towns/aireys-inlet/" class="btn-secondary">Aireys Inlet overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

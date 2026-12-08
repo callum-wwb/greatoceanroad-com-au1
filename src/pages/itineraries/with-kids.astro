@@ -1,0 +1,156 @@
+---
+import TourAffiliateCard from "../../components/TourAffiliateCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road With Kids: Family Itinerary & Tips";
+const description =
+  "Great Ocean Road family itinerary with kids — koala drives, Otway Fly, beaches, kid-friendly walks, family caravan parks. Plan your trip and book tours.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is the Great Ocean Road good for kids?",
+    a: "Yes — one of Australia's most family-friendly road trips. Reliable wildlife (koalas at Cape Otway, kangaroos at Anglesea Golf Course and Tower Hill). Engaging attractions (Otway Fly, Twelve Apostles, helicopter scenic flights). Multiple patrolled family beaches. Strong family caravan parks across every major town. Mostly easy driving with regular stops.",
+  },
+  {
+    q: "What's the best Great Ocean Road itinerary for kids?",
+    a: "3 nights minimum with families: Anglesea night 1 (kangaroos at the golf course, family caravan park), Apollo Bay nights 2-3 (Otway Fly + Cape Otway koalas + working harbour). Avoid the Twelve Apostles sunset rush with very young kids — the long return drive is exhausting. For families with older kids (8+), the 3-day classic itinerary works well.",
+  },
+  {
+    q: "What attractions are best for kids?",
+    a: "Otway Fly Treetop Walk (the 600m steel walkway is a hit with most kids, accessible). Cape Otway koala drive (almost-guaranteed wildlife). Tower Hill Wildlife Reserve (drive among kangaroos and emus). Anglesea Golf Course kangaroos (free, immediate). Patrolled main beaches at Apollo Bay, Lorne, Anglesea. The Twelve Apostles helicopter flight (15 min, AU$165/person, kids love it).",
+  },
+  {
+    q: "Where should families stay?",
+    a: "Anglesea Family Caravan Park is the family standout — direct beach, large playground, family cabins. Apollo Bay Holiday Park has the Otway gateway position. Mantra Lorne for full beachfront resort experience. Peppers The Sands Torquay for kids' club. Multi-bedroom holiday rentals with kitchens work well for self-catering families. <a href=\"/accommodation/family/\">Family accommodation guide</a>.",
+  },
+  {
+    q: "Are the walks suitable for kids?",
+    a: "Many. Maits Rest 30-min boardwalk loop (step-free, easy for prams). Erskine Falls upper viewpoint (accessible, the descent is harder). Cape Otway lightstation grounds (mostly accessible). Mariners Lookout (5-min drive then short walk). Avoid: Loch Ard Gorge beach descent with toddlers (100+ stairs), Hopetoun Falls (steep), longer Great Ocean Walk sections.",
+  },
+  {
+    q: "How long should a family Great Ocean Road trip be?",
+    a: "3-5 days is the sweet spot for most families. Less than 3 days and the long Day 1 + Day 3 driving exhausts everyone. More than 5 days and even active kids run out of patience. The 4-day variation with Anglesea + Apollo Bay × 2 + Port Campbell suits most families well.",
+  },
+  {
+    q: "What's the best time to take kids to the Great Ocean Road?",
+    a: "Spring (October-November) for active wildlife, baby koalas, mild weather. Autumn (March-April) for settled weather and reduced crowds. Avoid summer school holidays unless you book accommodation 6+ months ahead — the road gets busy and prices climb. Winter is too cold for beach time with kids.",
+  },
+  {
+    q: "What should you pack for kids on a Great Ocean Road trip?",
+    a: "Layers (coastal weather shifts quickly), swimwear, sturdy shoes for short walks, sun protection, snacks for between-stop sections, basic first-aid, water bottles, books or screens for the longer drive sections. Most family caravan parks have kids' play equipment so you don't need to bring much beyond clothing and your own bedding for cabin stays.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: "Great Ocean Road With Kids",
+    description: "Family-friendly Great Ocean Road itinerary — koala drives, Otway Fly, beaches, kid-friendly walks, family caravan parks.",
+    url: new URL("/itineraries/with-kids/", SITE.url).toString(),
+    image: new URL("/images/wild-koala-cape-otway-eucalyptus.webp", SITE.url).toString(),
+    touristType: "Families",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/itineraries/with-kids/" ogImage="/images/wild-koala-cape-otway-eucalyptus.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Family itinerary"
+    heading="Great Ocean Road with kids"
+    sub="Wild koalas, the Otway Fly canopy walk, kangaroos at Tower Hill, family caravan parks, easier driving days — the trip structured around what kids actually love."
+    image="/images/wild-koala-cape-otway-eucalyptus.webp"
+    imageAlt="Wild koala in eucalyptus tree at Cape Otway along the Great Ocean Road"
+    primaryCta={{ label: "Family accommodation", href: "/accommodation/family/" }}
+    secondaryCta={{ label: "Other itineraries", href: "/itineraries/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Itineraries", href: "/itineraries/" },
+    { label: "With kids" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3-5 days</div><div class="text-small text-mist mt-1">Family sweet spot</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Wildlife</div><div class="text-small text-mist mt-1">Reliable koalas + kangaroos</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Caravan parks</div><div class="text-small text-mist mt-1">Family standouts</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Spring/autumn</div><div class="text-small text-mist mt-1">Best months</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why it works for families</span>
+      <h2 class="text-h2 mt-3">The Great Ocean Road's family-friendly fundamentals</h2>
+      <p>
+        Three things make the Great Ocean Road one of Australia's strongest family road trips. <strong>Reliable wildlife</strong>: koalas at Cape Otway and Kennett River are near-guaranteed; kangaroos at Anglesea Golf Course and Tower Hill are reliable; whales at Logans Beach in winter are a guaranteed hit. <strong>Engaging engineered attractions</strong>: the Otway Fly Treetop Walk, the Twelve Apostles helicopter scenic flight, the lighthouse tower tours all engage kids without demanding effort. <strong>Strong family caravan park infrastructure</strong>: every major town has at least one family caravan park with playgrounds, family cabins, and direct beach access.
+      </p>
+      <p>
+        The downsides are also predictable. The Twelve Apostles sunset rush is hard with very young kids (long return drive in dark). The cliff section south of Lorne is winding for car-sick prone kids. Some Otway hinterland walks are too long for under-8s. With those caveats accommodated, the road delivers consistently for families.
+      </p>
+    </div>
+  </section>
+
+  <TourAffiliateCard />
+
+  <section class="section bg-sand/40">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow">Recommended structure</span>
+      <h2 class="text-h2 mt-3 mb-6">A 4-day family itinerary</h2>
+
+      <h3 class="text-h3 mt-8">Day 1 — Melbourne → Anglesea</h3>
+      <p>~110 km, easy first day. Bells Beach 15-min stop. Anglesea Golf Course kangaroos (free, immediate hit). Family check-in at Anglesea Family Caravan Park. Beach time + playground. Dinner at Anglesea Hotel. Sleep: Anglesea.</p>
+
+      <h3 class="text-h3 mt-8">Day 2 — Anglesea → Apollo Bay via Otway Fly</h3>
+      <p>~120 km. Slow morning at Anglesea. Drive west via Lorne (coffee + pier walk). Continue to Otway Fly Treetop Walk (90 min). Arrive Apollo Bay late afternoon. Family caravan park check-in. Foreshore play + harbour visit. Sleep: Apollo Bay.</p>
+
+      <h3 class="text-h3 mt-8">Day 3 — Apollo Bay full day</h3>
+      <p>~80 km internal. Cape Otway koala drive (the headline activity for kids). Maits Rest 30-min boardwalk. Lunch back at Apollo Bay. Beach time on the foreshore. Pizza at Casalinga for dinner. Sleep: Apollo Bay.</p>
+
+      <h3 class="text-h3 mt-8">Day 4 — Apollo Bay → Twelve Apostles → home</h3>
+      <p>~370 km. Drive west to the Twelve Apostles in mid-afternoon (skip the sunset rush with young kids). 1 hour at the Apostles + Loch Ard Gorge. Drive home via Princes Highway, arriving by ~8pm. Earlier-than-sunset timing is the key adjustment for families.</p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Family activity shortlist</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">What kids genuinely love</h2>
+      <ul class="text-foam/90">
+        <li><strong>Cape Otway koala drive</strong> — drive Lighthouse Road slowly, almost-guaranteed wildlife.</li>
+        <li><strong>Otway Fly Treetop Walk</strong> — 600m steel walkway in the rainforest canopy.</li>
+        <li><strong>Anglesea Golf Course kangaroos</strong> — free, immediate, dozens visible from the road.</li>
+        <li><strong>Tower Hill Wildlife Reserve</strong> — drive among kangaroos and emus inside an extinct volcano.</li>
+        <li><strong>Twelve Apostles helicopter flight</strong> — 15-min scenic flight, ~AU$165/person, kids hit.</li>
+        <li><strong>Apollo Bay harbour</strong> — fishing boats, a working pier, fresh fish and chips.</li>
+        <li><strong>Patrolled family beaches</strong> — Anglesea, Apollo Bay, Lorne, Port Campbell.</li>
+        <li><strong>Logans Beach whales</strong> — June-October, free cliff-top platform, easy for kids.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Family itinerary FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a family trip with the right base</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/accommodation/family/" class="btn-primary">Family accommodation →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

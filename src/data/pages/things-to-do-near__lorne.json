@@ -1,0 +1,109 @@
+{
+  "path": "/things-to-do-near/lorne/",
+  "slug": "things-to-do-near__lorne",
+  "title": "Things to Do Near Lorne: Erskine Falls, Apollo Bay & More",
+  "description": "Things to do near Lorne — Erskine Falls, Teddy's Lookout, Aireys Inlet, Apollo Bay, the Otway hinterland — within an hour of Lorne",
+  "originalTitle": "🌅 Things to Do Near Lorne: Erskine Falls, Apollo Bay & More 🌊✨",
+  "originalDescription": "🌅 Things to do near Lorne — Erskine Falls, Teddy's Lookout, Aireys Inlet, Apollo Bay, the Otway hinterland — within an hour of Lorne 🌊✨",
+  "heading": "Things to do near Lorne",
+  "canonical": "https://greatoceanroad.com.au/things-to-do-near/lorne/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/lorne-pier-sunrise-loutit-bay.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Things to do near...",
+      "url": "https://greatoceanroad.com.au/things-to-do/"
+    },
+    {
+      "name": "Lorne",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/lorne/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Things to Do Near Lorne",
+      "description": "Things to do near Lorne — Erskine Falls, Teddy's Lookout, Aireys Inlet, Apollo Bay.",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/lorne/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can you do near Lorne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Erskine Falls (15 min inland — the most accessible Otway waterfall), Teddy's Lookout (3 km west), Aireys Inlet and Split Point Lighthouse (25 min north), Memorial Arch (12 min north), Anglesea kangaroos (45 min north), Apollo Bay and Cape Otway (1-1.5 hours south). Strong central position with attractions in every direction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far is Lorne from Apollo Bay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "45 km / about 1 hour south via the Great Ocean Road. The drive is the cliff section south of Lorne — the most scenic 45 km on the entire road. Plenty of pull-off opportunities. With stops, allow 1.5-2 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Erskine Falls worth visiting from Lorne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — 10 km / 15 minutes inland from Lorne via Erskine Falls Road. The 230-step descent into a tree-fern gully is the cleanest waterfall experience on the Great Ocean Road. Allow 90 minutes including the drive. Best after rain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you see kangaroos near Lorne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anglesea Golf Course (45 min north) is the closest reliable kangaroo spotting. Kennett River (30 min south) has koalas reliably and occasional kangaroo sightings. For wildlife in volume, drive south to Cape Otway or north to Anglesea/Tower Hill."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to drive to the Twelve Apostles from Lorne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 2.5 hours one way (135 km via the Great Ocean Road). Day trips from Lorne to the Apostles work but make a long day. For the Apostles specifically, an overnight at Apollo Bay or Port Campbell is more practical."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there walks near Lorne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many. Erskine Falls trail. Sheoak Falls and Sheoak River walks. Cora Lynn Cascades (12 km return). Teddy's Lookout cliff path. Sections of the Great Ocean Walk. The Otway hinterland behind Lorne is rich in walking trails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Lorne a good base for the whole Great Ocean Road?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's a good base for the eastern Great Ocean Road — Surf Coast attractions and the Lorne hinterland are all within an hour. For the western half (Apostles, Loch Ard Gorge, Shipwreck Coast), Lorne is too far east. Most travellers split overnight stays — Lorne first, then Apollo Bay or Port Campbell west."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 514,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/lorne-pier-sunrise-loutit-bay.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Lorne pier at sunrise over calm Loutit Bay along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day-trip ideas</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Things to do near Lorne </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Erskine Falls 15 minutes inland, Teddy&#39;s Lookout 5 minutes west, Aireys Inlet north, Apollo Bay south. Lorne&#39;s central position makes day trips to most major attractions easy. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/lorne/\" class=\"btn-primary text-body\"> Lorne base </a> <a href=\"/attractions/\" class=\"btn-secondary text-body\"> All attractions </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/things-to-do/\" class=\"text-mist hover:text-cliff-500 no-underline\">Things to do near...</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Lorne</span> </li>  </ol> </nav>  <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Top things to do near Lorne</h2> <div class=\"grid gap-5 md:grid-cols-2 lg:grid-cols-3\"> <a href=\"/erskine-falls/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Erskine Falls</h3> <p class=\"mt-2 text-small text-mist leading-snug\">30-metre Otway waterfall, 230-step descent.</p> <span class=\"mt-3 chip-cliff\">10 km · 15 min</span> </a><a href=\"/towns/lorne/things-to-do/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Teddy&#39;s Lookout</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Cliff-top river-mouth view 3 km west of Lorne.</p> <span class=\"mt-3 chip-cliff\">3 km · 5 min</span> </a><a href=\"/memorial-arch/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Memorial Arch</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Wooden gateway marking the road&#39;s start.</p> <span class=\"mt-3 chip-cliff\">12 km · 12 min</span> </a><a href=\"/split-point-lighthouse/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Split Point Lighthouse</h3> <p class=\"mt-2 text-small text-mist leading-snug\">1891 &#39;White Queen&#39; on the Aireys Inlet headland.</p> <span class=\"mt-3 chip-cliff\">12 km · 25 min</span> </a><a href=\"/towns/apollo-bay/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Apollo Bay</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Midpoint town with the road&#39;s best food scene.</p> <span class=\"mt-3 chip-cliff\">45 km · 1h</span> </a><a href=\"/cape-otway-lightstation/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Cape Otway koalas</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Reliable wild koala viewing on the lighthouse drive.</p> <span class=\"mt-3 chip-cliff\">60 km · 1h 20min</span> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Things to do near Lorne FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What can you do near Lorne?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Erskine Falls (15 min inland — the most accessible Otway waterfall), Teddy&#39;s Lookout (3 km west), Aireys Inlet and Split Point Lighthouse (25 min north), Memorial Arch (12 min north), Anglesea kangaroos (45 min north), Apollo Bay and Cape Otway (1-1.5 hours south). Strong central position with attractions in every direction.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How far is Lorne from Apollo Bay?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">45 km / about 1 hour south via the Great Ocean Road. The drive is the cliff section south of Lorne — the most scenic 45 km on the entire road. Plenty of pull-off opportunities. With stops, allow 1.5-2 hours.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Erskine Falls worth visiting from Lorne?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — 10 km / 15 minutes inland from Lorne via Erskine Falls Road. The 230-step descent into a tree-fern gully is the cleanest waterfall experience on the Great Ocean Road. Allow 90 minutes including the drive. Best after rain.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you see kangaroos near Lorne?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Anglesea Golf Course (45 min north) is the closest reliable kangaroo spotting. Kennett River (30 min south) has koalas reliably and occasional kangaroo sightings. For wildlife in volume, drive south to Cape Otway or north to Anglesea/Tower Hill.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How long does it take to drive to the Twelve Apostles from Lorne?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">About 2.5 hours one way (135 km via the Great Ocean Road). Day trips from Lorne to the Apostles work but make a long day. For the Apostles specifically, an overnight at Apollo Bay or Port Campbell is more practical.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there walks near Lorne?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Many. Erskine Falls trail. Sheoak Falls and Sheoak River walks. Cora Lynn Cascades (12 km return). Teddy&#39;s Lookout cliff path. Sections of the Great Ocean Walk. The Otway hinterland behind Lorne is rich in walking trails.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Lorne a good base for the whole Great Ocean Road?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">It&#39;s a good base for the eastern Great Ocean Road — Surf Coast attractions and the Lorne hinterland are all within an hour. For the western half (Apostles, Loch Ard Gorge, Shipwreck Coast), Lorne is too far east. Most travellers split overnight stays — Lorne first, then Apollo Bay or Port Campbell west.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Lorne base for the central Surf Coast</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/towns/lorne/\" class=\"btn-primary\">Lorne overview →</a> <a href=\"/towns/lorne/where-to-stay/\" class=\"btn-secondary\">Where to stay</a> </div> </div> </section> <section class=\"section pt-0\"> <div class=\"container-content\"> <div class=\"rounded-3xl bg-sand ring-1 ring-surf p-6 md:p-8\"> <p class=\"eyebrow\">Keep reading</p> <h2 class=\"mt-2 font-display text-h3 font-bold text-ocean-700\">Things to do in Lorne itself</h2> <p class=\"mt-3 text-body text-kelp max-w-2xl\">This page covers the day-trip radius. For the walks, beaches and places inside Lorne, the town guide goes deeper.</p> <a href=\"/towns/lorne/things-to-do/\" class=\"btn-secondary mt-6 text-body\">Things to do in Lorne</a> </div> </div> </section>"
+}

@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Aireys Inlet: Lighthouse, Eagle Rock & Walks";
+const description =
+  "Things to do in Aireys Inlet — Split Point Lighthouse, Eagle Rock walk, Pulpit Rock, Round the Twist locations. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Aireys Inlet?",
+    a: "Climb the Split Point Lighthouse tower (45-min guided tour), walk the cliff loop linking Eagle Rock and Pulpit Rock (45 min), find the Round the Twist filming locations, swim at the patrolled town beach, eat at A La Grecque, and walk a section of the longer Surf Coast Walk. Combined: a relaxed half-day or a full day if you slow down.",
+  },
+  {
+    q: "Is the Split Point Lighthouse tour worth it?",
+    a: "Yes for travellers wanting context and the climb to the gallery. Tours run daily 11am–3pm, around AU$20/adult, and include the climb up 132 stairs to the lamp room and external balcony. The view from the top stretches from Bells Beach to Cape Otway on a clear day. Booking ahead recommended in summer school holidays.",
+  },
+  {
+    q: "How long is the Eagle Rock cliff walk?",
+    a: "The signposted Split Point loop is about 2 km return and takes 45 minutes. It links the lighthouse to Eagle Rock (a striking offshore stack), Pulpit Rock, and the Steps Beach lookout. The path is mostly flat coastal heath with one short climb back to the car park; suitable for most fitness levels.",
+  },
+  {
+    q: "Where are the Round the Twist filming locations?",
+    a: "The lighthouse keeper's cottage at Split Point Lighthouse appears in nearly every episode — it's the actual cottage, restored as accommodation. The cliffs and rock pools below the lighthouse feature throughout the four series. Eagle Rock and Pulpit Rock both make recurring appearances. The most direct way to find filming locations is to do the cliff loop walk; you'll recognise multiple shots from the show theme song.",
+  },
+  {
+    q: "Can you swim at Aireys Inlet?",
+    a: "Yes — the main town beach is patrolled in summer (typically late November to Easter, 10am–5pm). The exposed coastal aspect means waves can be larger than at sheltered Lorne. For gentler swimming, Stephens Beach (just north) and the protected coves between Aireys and Anglesea offer alternatives. Always swim between the flags during patrol hours.",
+  },
+  {
+    q: "What's the Surf Coast Walk?",
+    a: "A 44 km walking trail running from Torquay to Aireys Inlet through coastal heath and clifftop sections. Aireys Inlet sits at the western end of the official trail. Day sections work well — the Aireys to Anglesea section (16 km, 4–5 hours one-way) is the most popular for fit walkers. Shuttle services available between trailheads.",
+  },
+  {
+    q: "Are there things to do in Aireys Inlet for kids?",
+    a: "Yes. The cliff walk loop is mostly flat and step-free, suitable for prams and small children. Lighthouse tours engage most kids. The patrolled beach is family-friendly. Aireys Inlet Holiday Park has a playground and family-focused atmosphere. Hang-gliding tandem flights from Eagle Rock cliffs are an older-kid option (operator-dependent).",
+  },
+  {
+    q: "What can you do in Aireys Inlet when it's raining?",
+    a: "Lighthouse tours run in light rain. A La Grecque is excellent for sit-and-watch-the-rain afternoons. The Aireys Pub for an indoor afternoon. The lighthouse precinct interpretation centre is undercover. The town doesn't have a major indoor attraction — heavy rain days are best spent driving 12 km south to Lorne for the wider café scene.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Aireys Inlet",
+    description: "Things to do in Aireys Inlet — Split Point Lighthouse, Eagle Rock cliff walk, Pulpit Rock, Round the Twist locations, the Surf Coast Walk.",
+    url: new URL("/towns/aireys-inlet/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/aireys-inlet-eagle-rock-beach.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/aireys-inlet/things-to-do/" ogImage="/images/aireys-inlet-eagle-rock-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Aireys Inlet activities"
+    heading="Things to do in Aireys Inlet"
+    sub="A 1891 lighthouse with daily tours, a cliff walk linking Eagle Rock and Pulpit Rock, the cult Round the Twist filming spots, and a small but excellent café strip."
+    image="/images/aireys-inlet-eagle-rock-beach.webp"
+    imageAlt="Aireys Inlet beach with Eagle Rock formation"
+    primaryCta={{ label: "Where to stay", href: "/towns/aireys-inlet/where-to-stay/" }}
+    secondaryCta={{ label: "Aireys Inlet overview", href: "/towns/aireys-inlet/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Aireys Inlet", href: "/towns/aireys-inlet/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="aireys-inlet" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>
+        Aireys Inlet is small enough that the activity list is short, but every entry on the list is genuinely worth doing. The town's appeal is concentrated rather than sprawling — the lighthouse, the cliff walks, and the café strip are the three anchors, and they sit within 10 minutes' walk of each other.
+      </p>
+      <ol>
+        <li><strong>Split Point Lighthouse</strong> — daily tower tours and the cliff-walk trailhead. <a href="/split-point-lighthouse/">Full lighthouse guide</a>.</li>
+        <li><strong>Eagle Rock + Pulpit Rock cliff walk</strong> — 2 km loop, 45 minutes, the strongest single experience in town.</li>
+        <li><strong>Round the Twist filming locations</strong> — found along the cliff walk; the lighthouse keeper cottages are the actual filming site.</li>
+        <li><strong>Aireys Inlet beach</strong> — patrolled in summer, walking distance from the main strip.</li>
+        <li><strong>A La Grecque</strong> — modern Greek lunch or dinner, the road's strongest café-restaurant outside the larger towns.</li>
+        <li><strong>Surf Coast Walk section</strong> — multi-hour day walk option for fit travellers. Aireys to Anglesea is the most popular.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within walking distance</h2>
+        <ul>
+          <li><strong>Split Point Lighthouse grounds</strong> — free, 24 hours.</li>
+          <li><strong>Lighthouse tower tour</strong> — daily 11am–3pm, ~AU$20/adult.</li>
+          <li><strong>Eagle Rock + Pulpit Rock cliff loop</strong> — 2 km, 45 min.</li>
+          <li><strong>Aireys Inlet beach</strong> — patrolled summer, family-friendly.</li>
+          <li><strong>Stephens Beach</strong> — quieter alternative, walk-down access.</li>
+          <li><strong>Aireys Inlet Historical Society</strong> — small free local-history museum.</li>
+          <li><strong>Main strip café crawl</strong> — A La Grecque, Captain Moonlite, the General Store.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Just outside town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within a 30-minute drive</h2>
+        <ul>
+          <li><strong>Memorial Arch</strong> (5 km north) — 10-min photo stop. <a href="/memorial-arch/">Memorial Arch guide</a>.</li>
+          <li><strong>Anglesea Golf Course kangaroos</strong> (15 km north).</li>
+          <li><strong>Bells Beach</strong> (20 km north) — cliff-top viewing platform. <a href="/bells-beach/">Bells Beach guide</a>.</li>
+          <li><strong>Lorne foreshore</strong> (12 km south) — pier, café strip, swimming bay.</li>
+          <li><strong>Erskine Falls</strong> (25 km south-west) — most accessible Otway waterfall. <a href="/erskine-falls/">Erskine Falls guide</a>.</li>
+          <li><strong>Surf Coast Walk to Anglesea</strong> (16 km one-way) — full day hike.</li>
+          <li><strong>Hang-gliding from Eagle Rock</strong> — tandem flights with operators (weather-dependent).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/split-point-lighthouse-aireys-inlet.webp"
+        alt="Split Point Lighthouse on the Aireys Inlet headland along the Great Ocean Road"
+        caption="The 1891 'White Queen' on the southern headland. Daily tower tours plus the 2 km cliff walk loop start from the lighthouse car park."
+      />
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">A perfect day in Aireys Inlet</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">If you have 24 hours</h2>
+      <p class="text-foam/90"><strong>7:30am</strong> — Coffee at the General Store. Walk down to the beach for sunrise.</p>
+      <p class="text-foam/90"><strong>9:00am</strong> — Drive 5 minutes to Memorial Arch for the photo.</p>
+      <p class="text-foam/90"><strong>10:00am</strong> — Split Point Lighthouse tower tour.</p>
+      <p class="text-foam/90"><strong>11:30am</strong> — Walk the Eagle Rock cliff loop. Find the Round the Twist spots.</p>
+      <p class="text-foam/90"><strong>1:00pm</strong> — Lunch at A La Grecque.</p>
+      <p class="text-foam/90"><strong>3:00pm</strong> — Drive 15 minutes north to Anglesea Golf Course for the kangaroos. Or south to Lorne for the pier.</p>
+      <p class="text-foam/90"><strong>5:30pm</strong> — Sunset on the Aireys cliff path.</p>
+      <p class="text-foam/90"><strong>7:30pm</strong> — Dinner at A La Grecque or Captain Moonlite.</p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Aireys Inlet things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan an Aireys Inlet stop into your road trip</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/aireys-inlet/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

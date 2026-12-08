@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Plan Your Great Ocean Road Trip: Days, Dates & Drives";
+const description =
+  "Plan your Great Ocean Road trip — how many days, when to visit, direction, dog-friendly, family, EV, road conditions. Find the best places to eat.";
+
+const PLANNERS = [
+  {
+    href: "/plan/how-many-days/",
+    title: "How many days?",
+    blurb: "1-day blitz vs 3-day classic vs 7-day deep dive — what each duration actually delivers, and which travellers should pick which.",
+    icon: "📅",
+  },
+  {
+    href: "/plan/when-to-visit/",
+    title: "When to visit",
+    blurb: "Month-by-month breakdown of weather, crowds, prices, wildlife and the best window for photography.",
+    icon: "🌤️",
+  },
+  {
+    href: "/plan/from-melbourne/",
+    title: "From Melbourne",
+    blurb: "How to get there, departure timing, day-trip vs overnight, public transport options, V/Line trains and tour pickups.",
+    icon: "🏙️",
+  },
+  {
+    href: "/plan/dog-friendly/",
+    title: "Dog-friendly trip",
+    blurb: "Where dogs are welcome, where they're not (national parks), dog beaches, pet-friendly accommodation, and trip-planning tips.",
+    icon: "🐕",
+  },
+  {
+    href: "/guides/great-ocean-road-after-asia-flights/",
+    title: "After Asia flights",
+    blurb: "Landed via Singapore, Tokyo, Hong Kong or Bangkok? Jet-lag rules, day coach vs self-drive, and protecting the Apostles light.",
+    icon: "✈️",
+  },
+  {
+    href: "/drive/",
+    title: "Driving guide",
+    blurb: "Best direction, road conditions, mobile black spots, caravan tips and the case for the Princes Highway alternative.",
+    icon: "🚗",
+  },
+  {
+    href: "/drive/conditions/",
+    title: "Road conditions",
+    blurb: "Live conditions, seasonal closures, fire-season checks, fog and storm advice, and where to look before you drive.",
+    icon: "⚠️",
+  },
+  {
+    href: "/wildlife/",
+    title: "Wildlife planning",
+    blurb: "Where to see koalas, whales, kangaroos, echidnas and platypus — and the best months and times of day for each.",
+    icon: "🐨",
+  },
+  {
+    href: "/map/",
+    title: "Interactive map",
+    blurb: "Every major stop plotted at real coordinates with popups linking to the full guide for each one.",
+    icon: "🗺️",
+  },
+];
+
+const FAQS: FAQ[] = [
+  {
+    q: "How far in advance should I plan a Great Ocean Road trip?",
+    a: "For peak season (December–February, Easter, school holidays), book 6+ months ahead — accommodation in Apollo Bay, Lorne and Port Campbell sells out completely. Shoulder season (March–May, September–November) needs 6–10 weeks of lead time. Off-peak (June–August) can be planned 2–4 weeks out, but rules change for Saturday nights when locals book away weekends.",
+  },
+  {
+    q: "What's the ideal length for a Great Ocean Road trip?",
+    a: "Three days is the sweet spot for first-time visitors: Day 1 Melbourne to Lorne, Day 2 Lorne to Port Campbell via the Otways, Day 3 Twelve Apostles + return to Melbourne. One day is doable but exhausting and rushed; seven days is the deep-dive option that includes the Great Ocean Walk, wildlife, and the lesser-known Shipwreck Coast endings beyond Port Campbell.",
+  },
+  {
+    q: "What's the cheapest way to do the Great Ocean Road?",
+    a: "Self-drive in shoulder or off-peak season with one mid-range accommodation in Apollo Bay (~AU$180/night) plus self-catering for breakfasts and a couple of pub-meal dinners. Total per couple over three days: around AU$600 including fuel, food and accommodation. Bus tours cost AU$170–250 per person but lock you into the operator's schedule.",
+  },
+  {
+    q: "Do I need to book accommodation in advance?",
+    a: "Yes for peak and shoulder season. Apollo Bay, Lorne and Port Campbell are the three main overnight bases — they all sell out 6+ months ahead for summer and Easter. For walk-up flexibility, base in Warrnambool (more capacity, often last-minute availability) or Geelong (cheaper, more options, but adds 1.5 hours daily to your driving).",
+  },
+  {
+    q: "Should I drive or take a tour?",
+    a: "Drive if you're confident on winding coastal roads, want flexibility for sunrise/sunset stops, or are travelling with kids who need bathroom and snack breaks. Take a tour if you're solo, want to drink at lunch, are not used to driving on the left, or specifically want photography stops you can't easily find yourself. Both work — the road has good infrastructure for both.",
+  },
+  {
+    q: "Is the Great Ocean Road good for families?",
+    a: "Yes. The 3-day classic itinerary suits families well: short driving days, frequent attraction stops, walk-friendly viewpoints, and the wildlife encounters (koalas at Cape Otway, kangaroos at Anglesea Golf Club) are reliable hits with kids. The Twelve Apostles, Otway Fly treetop walk and Aireys Inlet's Split Point Lighthouse all deliver for families. Avoid the Great Ocean Walk and very long Otway loops with younger children.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: new URL("/plan/", SITE.url).toString(),
+    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/plan/" schema={schema} bareTop>
+  <Hero
+    eyebrow="Trip planning hub"
+    heading="Plan your Great Ocean Road trip"
+    sub="Nine planning angles in one place — duration, season, direction, family, dog-friendly, arriving from Asia, conditions, and the interactive map. Pick your starting question."
+    image="/images/great-ocean-road-aerial-winding-coast.webp"
+    imageAlt="Aerial view of the winding Great Ocean Road along the southern Victorian coastline"
+    primaryCta={{ label: "How many days?", href: "/plan/how-many-days/" }}
+    secondaryCta={{ label: "When to visit", href: "/plan/when-to-visit/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Plan" },
+  ]} />
+
+  <section class="container-content section">
+    <div class="max-w-3xl">
+      <span class="eyebrow">Nine planning angles</span>
+      <h2 class="text-h2 mt-3">Pick your question, follow the thread</h2>
+      <p class="text-h5 text-mist mt-4">
+        Every Great Ocean Road plan starts with one of these decisions. Pick the question that matches your situation and follow it through to the practical answers.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {PLANNERS.map((p) => (
+        <a href={p.href} class="card p-6 md:p-7 group block">
+          <div class="text-4xl">{p.icon}</div>
+          <h3 class="text-h5 mt-4 text-ocean-700 group-hover:text-cliff-500 transition">{p.title}</h3>
+          <p class="mt-3 text-body text-kelp">{p.blurb}</p>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-cliff-500 group-hover:gap-3 transition-all">
+            Open
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Trip planning FAQs</h2>
+      <FAQAccordion items={FAQS} schema={false} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Already know how long you've got?</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Jump straight to the itinerary that matches your trip length.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/1-day/" class="btn-secondary">1-day blitz</a>
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day deep dive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

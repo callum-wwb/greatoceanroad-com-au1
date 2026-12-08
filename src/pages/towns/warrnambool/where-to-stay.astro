@@ -1,0 +1,178 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Warrnambool: Hotels, Motels & Resorts";
+const description =
+  "Where to stay in Warrnambool — full-service hotels, beachfront motels, family caravan parks, the Great Ocean Road. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best place to stay in Warrnambool?",
+    a: "Mid City Motor Inn for premium boutique stays, Quality Hotel Mid City for full-service hotel comfort, Lady Bay Resort for apartment-style on the foreshore, Surfside Holiday Park for family caravan stays. Warrnambool's regional-city scale gives it the most accommodation options of any town along the Great Ocean Road.",
+  },
+  {
+    q: "How much does Warrnambool accommodation cost?",
+    a: "Peak whale season (Jul–Sep) and summer (Dec–Jan): AU$220–380/night for mid-range hotels, AU$380–650 for premium boutique. Off-peak: AU$140–220 mid-range, AU$280–450 premium. Caravan park sites AU$45–95, cabins from AU$170. Warrnambool is generally cheaper than the smaller resort towns east — the regional-city competition keeps prices competitive.",
+  },
+  {
+    q: "When should I book Warrnambool accommodation?",
+    a: "6+ months ahead for the May Race weekend, July school holidays, and major whale season weekends. 4+ weeks for any other weekend. 1 week ahead for off-peak weekdays. The May Race weekend is the busiest single fixture each year.",
+  },
+  {
+    q: "Are there family-friendly hotels in Warrnambool?",
+    a: "Yes. Lady Bay Resort has 1- and 2-bedroom apartments suitable for families. Surfside Holiday Park is the family caravan standout — direct beach access, playgrounds, family cabins. Quality Hotel Mid City has family rooms with multiple beds. Multiple holiday rentals on the streets near Lady Bay accommodate families.",
+  },
+  {
+    q: "Is Warrnambool good for budget travellers?",
+    a: "Yes — multiple budget options. Backpacker hostels at Warrnambool Beach Backpackers and Stuffed Backpackers. Surfside Holiday Park's basic cabins. Older motels along the Princes Highway corridor. The town's regional-city size means budget options are real, unlike some of the smaller resort towns.",
+  },
+  {
+    q: "Can you find pet-friendly accommodation in Warrnambool?",
+    a: "Yes. Surfside Holiday Park has dog-friendly camp sites and cabins. Multiple Airbnb and Stayz rentals filter for pets. Some motel options on the Princes Highway corridor accept dogs. Warrnambool has more dog-friendly options than the smaller resort towns east.",
+  },
+  {
+    q: "Where can you stay near Logans Beach for whale watching?",
+    a: "Logans Beach is at the eastern edge of Warrnambool, about 5 minutes' drive from the town centre. There's no accommodation directly at Logans Beach itself — you'd stay in central Warrnambool and drive across. Lady Bay Resort and the Mid City hotels are 5-10 minutes from the whale platform.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Warrnambool",
+    description: "Warrnambool accommodation guide — hotels, motels, resorts, family caravan parks at the Great Ocean Road's western end.",
+    url: new URL("/towns/warrnambool/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/warrnambool-coastal-aerial.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/warrnambool/where-to-stay/" ogImage="/images/warrnambool-coastal-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Warrnambool accommodation"
+    heading="Where to stay in Warrnambool"
+    sub="A regional city with the road's broadest accommodation pool — full-service hotels, beachfront motels, family caravan parks, holiday rentals across every tier."
+    image="/images/warrnambool-coastal-aerial.webp"
+    imageAlt="Aerial view of Warrnambool coastal town and Lady Bay"
+    primaryCta={{ label: "7-day itinerary", href: "/itineraries/7-day/" }}
+    secondaryCta={{ label: "Warrnambool overview", href: "/towns/warrnambool/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Warrnambool", href: "/towns/warrnambool/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="warrnambool" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic answer</span>
+      <h2 class="text-h2 mt-3">The road's most flexible accommodation hub</h2>
+      <p>
+        Warrnambool's regional-city scale (population 35,000) gives it dramatically more accommodation options than the smaller resort towns east. Full-service hotels, mid-range motels along multiple corridors, family caravan parks, boutique B&Bs, holiday rentals across every size — and unlike Apollo Bay or Port Campbell, you can usually book within 1–2 weeks of travel even in summer.
+      </p>
+      <p>
+        The accommodation breaks into three rough zones: <strong>Lady Bay foreshore</strong> for travellers wanting beach access, <strong>central CBD</strong> for restaurant-and-museum walkability, and the <strong>Princes Highway corridor</strong> for budget-friendly chain motels. Each works for different trip types.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to stay — full breakdown</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Mid City Motor Inn</h3>
+          <p class="text-small text-mist mt-1">Central · Premium boutique</p>
+          <p class="mt-4">Best boutique-tier option. Modern rooms, central position walking distance to Liebig Street restaurants. Good for couples and short stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Quality Hotel Mid City</h3>
+          <p class="text-small text-mist mt-1">Central · Full-service hotel</p>
+          <p class="mt-4">Full-service hotel with restaurant, bar, gym, family rooms. Walking distance to CBD. Reliable mid-to-premium option.</p>
+          <p class="mt-4 text-small text-mist">From AU$200/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Lady Bay Resort</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Apartment-style</p>
+          <p class="mt-4">1- and 2-bedroom apartments with full kitchens, on the Lady Bay foreshore. Best for families and groups wanting a kitchen.</p>
+          <p class="mt-4 text-small text-mist">From AU$240/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Quamby Park</h3>
+          <p class="text-small text-mist mt-1">Boutique B&B</p>
+          <p class="mt-4">Heritage-style B&B in a historic building. Couples-focused, character-driven. Smaller and more personal than the bigger hotels.</p>
+          <p class="mt-4 text-small text-mist">From AU$260/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Surfside Holiday Park</h3>
+          <p class="text-small text-mist mt-1">Lady Bay · Caravan park</p>
+          <p class="mt-4">Foreshore caravan park with sites and cabins from basic to deluxe family. Direct beach access. The family budget standout.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45–95, cabins from AU$170.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals</h3>
+          <p class="text-small text-mist mt-1">Various locations</p>
+          <p class="mt-4">Strong selection of 2-4 bedroom houses across town and at Lady Bay. Best value for groups of 4+ on multi-night stays.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night for 2BR.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="grid gap-6 md:grid-cols-3 mt-2">
+        <a href="/towns/warrnambool/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">Whales, Flagstaff Hill, Lady Bay, Tower Hill, regional dining.</p>
+        </a>
+        <a href="/towns/warrnambool/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">Pickled Pig, Standard Dave, Bohemia, regional dining at its best.</p>
+        </a>
+        <a href="/towns/warrnambool/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes, V/Line train, parking, EV charging.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Warrnambool accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lock in the room, then time the whales</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/wildlife/whales/" class="btn-primary">Whales guide →</a>
+        <a href="/towns/warrnambool/" class="btn-secondary">Warrnambool overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

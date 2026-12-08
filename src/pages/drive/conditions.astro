@@ -1,0 +1,258 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Great Ocean Road Conditions: Closures, Fog & Storms";
+const description =
+  "Live road conditions for the Great Ocean Road — seasonal closures, fire advice, fog warnings, storm cleanup. Find the best places to eat.";
+
+const SEASONAL = [
+  { season: "Summer (Dec–Feb)", risk: "Fire & heat", note: "Total Fire Ban days possible. Check Vic Emergency app before driving on high-risk days. Crashes more common due to congestion and tourist drivers." },
+  { season: "Autumn (Mar–May)", risk: "Generally clear", note: "The most reliable driving season. Mild weather, no school holidays after late April. Occasional storm cleanup days but recovery is fast." },
+  { season: "Winter (Jun–Aug)", risk: "Storms & rockfalls", note: "Major rain events can cause rockfalls, fallen trees and short-term closures on the cliff section between Lorne and Apollo Bay. Allow extra time. Daylight short — avoid finishing drives after 5:00 pm." },
+  { season: "Spring (Sep–Nov)", risk: "Variable, improving", note: "Storm risk into October; settled weather by late November. School holidays late September drive crowds up. Wildlife on roads increases (kangaroos, wallabies, echidnas) at dawn and dusk." },
+];
+
+const HOTSPOTS = [
+  { spot: "Lorne–Apollo Bay cliff section", risk: "Highest", reason: "Tight coastal cliffs prone to rockfall after rain. Most likely to have short closures in winter. Drive cautious; signed 80 km/h often realistically 50–60." },
+  { spot: "Lavers Hill–Apollo Bay (C155)", risk: "Moderate", reason: "Otway forest road; fallen trees after storms common. Often lasts a few hours only. Use Princes Highway alternative if uncertain." },
+  { spot: "Cape Otway road", risk: "Moderate", reason: "Narrow 12 km dead-end through dense forest. Wildlife strikes common. Slow drivers and tourists slow traffic at peak times." },
+  { spot: "Princetown–Twelve Apostles", risk: "Low", reason: "Open coastal landscape, modern road. Mostly unaffected by weather. Crashes here are usually tourist-related rather than condition-related." },
+  { spot: "Warrnambool–Port Fairy", risk: "Low", reason: "Open agricultural land, straight roads. The most reliable section even in poor weather." },
+];
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where do I check Great Ocean Road conditions before I drive?",
+    a: "Three sources: VicTraffic (traffic.vicroads.vic.gov.au) for live road status and any closures; VicEmergency app for fire warnings, storms and emergency incidents; Bureau of Meteorology (bom.gov.au) for weather. Set the VicEmergency app to alert you for the south-west region while you're travelling. The road's official Twitter/X feed (@VicRoads) also pushes incidents.",
+  },
+  {
+    q: "Does the Great Ocean Road close?",
+    a: "Occasionally, briefly. The most common cause is rockfall on the Lorne–Apollo Bay cliff section after heavy rain. Closures usually last hours rather than days, and the inland Princes Highway provides a 90-minute detour. Major closures (multi-day) are rare — last significant ones were after the 2020 storms. The road is sealed and maintained year-round.",
+  },
+  {
+    q: "Is the Great Ocean Road safe to drive in winter?",
+    a: "Yes, with care. Winter is wet and windy, with reduced visibility on cliff sections and a higher risk of fallen trees and rockfall. Daylight is short — sunset around 5:30 pm in mid-winter. Drive the cliff section earlier in the day, allow extra time, check VicTraffic before setting out, and pack layers in case you're delayed. The road is genuinely beautiful in winter storm light if you're not in a rush.",
+  },
+  {
+    q: "What about fire season on the Great Ocean Road?",
+    a: "December to March is fire season. On Total Fire Ban days, avoid driving inland Otway forest roads and through forested cliff sections — these carry the highest risk. Stay on the open coast road, check VicEmergency continuously, and have a clear pre-decided route to a safe location (Apollo Bay foreshore, Warrnambool, Geelong are all unsuitable for direct fire risk). Don't drive through bushfire-affected areas. The 'Code Red' warnings should always lead to a postponed trip.",
+  },
+  {
+    q: "Are there fog hazards on the Great Ocean Road?",
+    a: "Yes — particularly in the Otway sections (Lavers Hill, Cape Otway road) and in winter early mornings on the Surf Coast. Fog can reduce visibility to 50 metres on the cliff bends. Drive at the signed speed or slower, use low beam (high beam reflects), and take advantage of the slow-vehicle pull-offs to let traffic past. Fog usually burns off by 10 am.",
+  },
+  {
+    q: "What if I hit wildlife on the Great Ocean Road?",
+    a: "Stay calm, pull over safely, check yourself and your passengers, then call Wildlife Victoria 03 8400 7300. They send a vetted volunteer to assess and rescue. Don't try to move the animal yourself — kangaroos can injure even when stunned. If the animal has died, check for joeys (kangaroos and wallabies). Report the incident to Vic Roads if vehicle damage exceeds AU$3,000 or anyone is injured. Never approach injured snakes or bats.",
+  },
+  {
+    q: "Are caravans allowed on the Great Ocean Road?",
+    a: "Yes, but with caution on the cliff section. The Lorne–Apollo Bay stretch has tight bends and limited overtaking opportunities — long caravans frustrate following traffic. Use the slow-vehicle pull-offs whenever possible. The Princes Highway is the better choice for very long rigs. Holiday parks at Anglesea, Apollo Bay, Port Campbell, Warrnambool and Port Fairy have caravan sites; book ahead in peak season.",
+  },
+  {
+    q: "What should I do if a road closure affects my trip?",
+    a: "First, take the inland Princes Highway alternative — it parallels the coast 30–60 km inland and connects all the same towns via secondary roads. Closures rarely affect the Princes Highway. Second, if you're already past the closure, stay put and wait — most cliff-section closures clear within a few hours. Third, contact your accommodation to let them know — most are flexible about late arrivals due to road conditions.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: new URL("/drive/conditions/", SITE.url).toString(),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/drive/conditions/" schema={schema} bareTop>
+  <Hero
+    eyebrow="Drive · Road conditions"
+    heading="Great Ocean Road conditions"
+    sub="Where to check before you drive, what to expect by season, and the cliff-section hotspots that occasionally close. The road is reliable — but check the day-of."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the cliff-section bend of the Great Ocean Road"
+    primaryCta={{ label: "Live VicTraffic", href: "https://traffic.vicroads.vic.gov.au/" }}
+    secondaryCta={{ label: "VicEmergency", href: "https://www.emergency.vic.gov.au/respond/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Drive", href: "/drive/" },
+    { label: "Conditions" },
+  ]} />
+
+  {/* Live-check panel */}
+  <section class="container-content mt-12">
+    <div class="rounded-3xl bg-ocean-700 text-foam p-8 md:p-10">
+      <span class="eyebrow text-cliff-300">Check before you drive</span>
+      <h2 class="text-h3 text-foam mt-3 max-w-2xl">Three official sources for current conditions</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <a href="https://traffic.vicroads.vic.gov.au/" class="rounded-2xl bg-foam/10 hover:bg-foam/15 backdrop-blur ring-1 ring-foam/20 p-6 transition no-underline group">
+          <div class="text-3xl">🚧</div>
+          <div class="mt-3 text-h5 text-foam group-hover:text-cliff-300 transition">VicTraffic</div>
+          <p class="mt-2 text-small text-foam/80">Live road status, current closures, traffic incidents.</p>
+        </a>
+        <a href="https://www.emergency.vic.gov.au/respond/" class="rounded-2xl bg-foam/10 hover:bg-foam/15 backdrop-blur ring-1 ring-foam/20 p-6 transition no-underline group">
+          <div class="text-3xl">🔥</div>
+          <div class="mt-3 text-h5 text-foam group-hover:text-cliff-300 transition">VicEmergency</div>
+          <p class="mt-2 text-small text-foam/80">Fire warnings, severe weather, all emergency incidents. App-based alerts available.</p>
+        </a>
+        <a href="https://www.bom.gov.au/" class="rounded-2xl bg-foam/10 hover:bg-foam/15 backdrop-blur ring-1 ring-foam/20 p-6 transition no-underline group">
+          <div class="text-3xl">🌦️</div>
+          <div class="mt-3 text-h5 text-foam group-hover:text-cliff-300 transition">BoM</div>
+          <p class="mt-2 text-small text-foam/80">Bureau of Meteorology — south-west Victoria forecast, storm warnings.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Seasonal table */}
+  <section class="section">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Seasonal driving conditions</span>
+        <h2 class="text-h2 mt-3">What to expect by season</h2>
+        <p class="text-h5 text-mist mt-4">
+          Each season brings different risks. None should put you off the trip — they're just things to plan around.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {SEASONAL.map((s) => (
+          <article class="card p-7">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-h4 text-ocean-700">{s.season}</h3>
+              <span class="chip-cliff text-small font-semibold">{s.risk}</span>
+            </div>
+            <p class="mt-4 text-body text-kelp">{s.note}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Section-by-section risk */}
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Section-by-section risk</span>
+        <h2 class="text-h2 mt-3">The hotspots most likely to close</h2>
+        <p class="text-h5 text-mist mt-4">
+          Most of the road is reliable in any weather. A few sections demand more attention.
+        </p>
+      </div>
+
+      <div class="mt-10 overflow-x-auto -mx-5 md:mx-0 rounded-3xl ring-1 ring-surf bg-foam shadow-card">
+        <table class="w-full text-small">
+          <thead class="bg-ocean-700 text-foam">
+            <tr>
+              <th class="text-left px-4 py-4 font-semibold">Section</th>
+              <th class="text-left px-4 py-4 font-semibold whitespace-nowrap">Risk</th>
+              <th class="text-left px-4 py-4 font-semibold">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {HOTSPOTS.map((h, i) => {
+              const map = {
+                Highest: "bg-wave-50 text-wave-600",
+                Moderate: "bg-cliff-50 text-cliff-600",
+                Low: "bg-otway-400/15 text-otway-500",
+              };
+              return (
+                <tr class={i % 2 === 0 ? "bg-foam" : "bg-sand/40"}>
+                  <td class="px-4 py-4 font-semibold text-ocean-700 align-top">{h.spot}</td>
+                  <td class="px-4 py-4 align-top"><span class={`chip ${map[h.risk]}`}>{h.risk}</span></td>
+                  <td class="px-4 py-4 text-kelp align-top">{h.reason}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/great-ocean-road-aerial-winding-coast.webp"
+      alt="Aerial view of the Great Ocean Road coast"
+      caption="The coastal cliff stretch between Lorne and Apollo Bay — most beautiful and most occasionally closed. Check VicTraffic if you're driving in winter or after heavy rain."
+    />
+  </section>
+
+  {/* Inland alternative */}
+  <section class="section">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Plan B</span>
+        <h2 class="text-h2 mt-3">The Princes Highway alternative</h2>
+        <p>
+          When the cliff section is closed or weather is severe, the inland Princes Highway (M1 then A1) is your safe alternative. It parallels the coast 30–60 km inland and connects all the same towns via secondary roads — Geelong → Colac → Camperdown → Warrnambool, with branches to Apollo Bay (via Forrest), Port Campbell (via Cobden) and Port Fairy.
+        </p>
+        <p>
+          The Princes Highway is sealed dual carriageway for most of the way, with much higher reliability in storms. It's the route truck traffic uses. Driving Melbourne → Warrnambool inland takes about 3.5 hours versus 5 hours on the coast — useful when you need to get west fast.
+        </p>
+        <p>
+          Treat the inland route as the practical option for arriving and the coastal route as the scenic option for the experience. Many travellers do exactly this: inland out to a Port Campbell base, then drive the coast eastward back to Melbourne.
+        </p>
+      </div>
+      <div class="rounded-3xl bg-sand/60 ring-1 ring-surf p-7">
+        <h3 class="text-h4 text-ocean-700">Time comparison</h3>
+        <dl class="mt-5 space-y-4 text-small">
+          <div class="grid grid-cols-2 gap-3">
+            <dt class="text-mist">Melbourne → Warrnambool (coast)</dt>
+            <dd class="font-semibold text-ocean-700 text-right">~5 h driving</dd>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-surf">
+            <dt class="text-mist">Melbourne → Warrnambool (inland)</dt>
+            <dd class="font-semibold text-ocean-700 text-right">~3.5 h driving</dd>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-surf">
+            <dt class="text-mist">Melbourne → Apollo Bay (coast)</dt>
+            <dd class="font-semibold text-ocean-700 text-right">~3.5 h driving</dd>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-surf">
+            <dt class="text-mist">Melbourne → Apollo Bay (inland via Forrest)</dt>
+            <dd class="font-semibold text-ocean-700 text-right">~3 h driving</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Driving conditions FAQs</h2>
+      <FAQAccordion items={FAQS} schema={false} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Confident on conditions — what's next?</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/drive/" class="btn-primary">Full driving guide</a>
+        <a href="/plan/from-melbourne/" class="btn-secondary">From Melbourne</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

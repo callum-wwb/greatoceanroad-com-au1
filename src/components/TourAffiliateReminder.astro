@@ -1,0 +1,19 @@
+---
+import { affiliateDisclosure, featuredTourPath, tourAffiliateUrl, tourCampaign } from "../data/tour-affiliates";
+
+const tourUrl = tourAffiliateUrl(featuredTourPath, tourCampaign(Astro.url.pathname, "primary"));
+---
+
+<aside class="mt-5" aria-label="Small-group tour from Melbourne">
+  <p class="rounded-xl border-l-4 border-cliff-400 bg-sand/70 px-5 py-4 text-small text-ocean-700">
+    Staying in Melbourne?
+    <a
+      href={tourUrl}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      class="font-semibold underline underline-offset-4 hover:text-ocean-900"
+      aria-label="Check dates and book the reverse-route tour on GetYourGuide (opens in a new tab)"
+    >Great Ocean Road Boutique Tour in Reverse — check dates &amp; book</a>
+  </p>
+  <p class="mt-2 text-small text-mist">{affiliateDisclosure}</p>
+</aside>

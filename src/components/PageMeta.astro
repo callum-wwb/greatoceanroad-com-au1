@@ -1,0 +1,46 @@
+---
+/**
+ * The dateline that closes every content page.
+ *
+ * The previous build showed no revision date anywhere, on a site whose value
+ * depends on being current -- opening hours, closure notices, patrol seasons,
+ * road conditions. Google has said for years that it uses the visible date on
+ * the page as one input, and a reader deciding whether to trust a "check before
+ * you drive" page wants to know when it was last looked at. This also restates
+ * the independence policy from /about/ at the point of use, which is what an
+ * E-E-A-T reviewer is looking for.
+ */
+import { SITE } from '../data/site';
+
+interface Props {
+  /** Skipped on utility pages that have nothing to review. */
+  section?: string;
+}
+
+const { section } = Astro.props;
+
+const reviewed = new Date(SITE.contentRevised + 'T00:00:00Z').toLocaleDateString('en-AU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<footer class="section pt-0">
+  <div class="container-content">
+    <div
+      class="rounded-2xl border-t border-surf bg-foam px-0 pt-6 text-small text-mist md:flex md:items-baseline md:justify-between md:gap-6"
+    >
+      <p>
+        Last reviewed <time datetime={SITE.contentRevised}>{reviewed}</time>
+        {section && <> &middot; <span>{section}</span></>}
+      </p>
+      <p class="mt-2 md:mt-0">
+        Written and maintained by the <a href="/about/" class="text-wave-500 underline">{SITE.name}</a>
+        team. Recommendations remain editorially independent; some disclosed links are affiliate links &mdash; if something has
+        changed on the ground, <a href="/contact/" class="text-wave-500 underline">tell us</a>.
+      </p>
+    </div>
+  </div>
+</footer>

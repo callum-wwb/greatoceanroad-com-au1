@@ -1,0 +1,138 @@
+---
+import GreatOceanRoadActivities from "../../components/GreatOceanRoadActivities.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import AttractionCard from "../../components/AttractionCard.astro";
+import { ATTRACTIONS, SITE } from "../../data/site";
+
+const title = "Great Ocean Road Attractions: Top Stops & Things to See";
+const description =
+  "All Great Ocean Road attractions in one place — Twelve Apostles, Loch Ard Gorge, Bells Beach, Cape Otway. Find the best places to eat.";
+
+// Group by region
+const surfCoast = ATTRACTIONS.filter((a) => a.region === "surf-coast");
+const otways = ATTRACTIONS.filter((a) => a.region === "otways");
+const shipwreckCoast = ATTRACTIONS.filter((a) => a.region === "shipwreck-coast");
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Great Ocean Road Attractions",
+    description: "Complete list of attractions along Australia's Great Ocean Road, organised by region.",
+    url: new URL("/attractions/", SITE.url).toString(),
+    itemListElement: ATTRACTIONS.map((a, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: a.title,
+      url: new URL(a.href, SITE.url).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/attractions/" ogImage="/images/twelve-apostles-aerial-hero.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The full list"
+    heading="Great Ocean Road attractions"
+    sub="Every major stop along the road, organised by region — from the Surf Coast through the Otway forest to the Shipwreck Coast."
+    image="/images/twelve-apostles-aerial-hero.webp"
+    imageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "See the map", href: "/map/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions" },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">How to use this page</span>
+      <h2 class="text-h2 mt-3">Three regions, ten major attractions, one road</h2>
+      <p>
+        The Great Ocean Road has three distinct character zones, each with its own attractions. The <strong>Surf Coast</strong> from Torquay to Lorne is wide beaches and surfing icons. The <strong>Otway region</strong> between Lorne and Apollo Bay shifts inland into rainforest, koalas and waterfalls. The <strong>Shipwreck Coast</strong> from Princetown to Warrnambool is the limestone cliff country dominated by the Twelve Apostles and Loch Ard Gorge.
+      </p>
+      <p>
+        Pick attractions by region rather than by ranking. A typical 3-day trip hits 2–3 attractions in each region; a 7-day trip can cover almost all of them. Each card below links to a full guide with parking, timings, photography tips and FAQ.
+      </p>
+    </div>
+  </section>
+
+  <GreatOceanRoadActivities />
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow text-cliff-500">Region one</span>
+      <h2 class="text-h2 mt-3">Surf Coast</h2>
+      <p class="text-h5 text-mist mt-4 mb-10 max-w-2xl">Torquay to Lorne — wide beaches, surfing icons, the official road's start, and the most accessible stretch from Melbourne.</p>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {surfCoast.map((a) => (
+          <AttractionCard
+            title={a.title}
+            blurb={a.blurb}
+            href={a.href}
+            image={a.image}
+            alt={a.alt}
+            chip={a.chip}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow text-otway-400">Region two</span>
+      <h2 class="text-h2 mt-3">Otways</h2>
+      <p class="text-h5 text-mist mt-4 mb-10 max-w-2xl">Lorne through Apollo Bay to Lavers Hill — temperate rainforest, koalas, waterfalls, the heritage Cape Otway Lightstation, and the slowest, quietest stretch of the road.</p>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {otways.map((a) => (
+          <AttractionCard
+            title={a.title}
+            blurb={a.blurb}
+            href={a.href}
+            image={a.image}
+            alt={a.alt}
+            chip={a.chip}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow text-wave-500">Region three</span>
+      <h2 class="text-h2 mt-3">Shipwreck Coast</h2>
+      <p class="text-h5 text-mist mt-4 mb-10 max-w-2xl">Princetown to Warrnambool — limestone giants, hidden coves, and the densest cluster of world-class viewpoints on the entire road.</p>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {shipwreckCoast.map((a) => (
+          <AttractionCard
+            title={a.title}
+            blurb={a.blurb}
+            href={a.href}
+            image={a.image}
+            alt={a.alt}
+            chip={a.chip}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan your route through the attractions</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Choose an itinerary length and we'll show you which attractions fit, in what order, at what time of day.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/itineraries/" class="btn-secondary">All itineraries</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

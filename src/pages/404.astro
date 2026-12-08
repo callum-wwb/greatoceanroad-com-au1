@@ -1,0 +1,101 @@
+---
+/**
+ * The previous 404 was a dead end: a heading, a line of text and no way onward
+ * except the browser back button. This one offers the routes people actually
+ * arrive looking for, plus search.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import nav from '../data/nav.json';
+
+const popular = [
+  { href: '/twelve-apostles/', label: 'The Twelve Apostles', note: 'The road’s signature stop' },
+  { href: '/itineraries/3-day/', label: 'The 3-day itinerary', note: 'The most-used plan' },
+  { href: '/map/', label: 'Interactive map', note: 'Every stop, in order' },
+  { href: '/drive/', label: 'Driving the road', note: 'Direction, fuel, EV charging' },
+  { href: '/towns/', label: 'The ten coastal towns', note: 'Where to base yourself' },
+  { href: '/wildlife/koalas/', label: 'Where to see koalas', note: 'Cape Otway and beyond' },
+];
+---
+
+<BaseLayout
+  title="Page not found — Great Ocean Road Guide"
+  description="That page has moved or never existed. Jump to the Twelve Apostles, the itineraries, the interactive map or search the whole guide."
+  path="/404/"
+  robots="noindex, follow"
+  ogImageAlt="The Great Ocean Road winding along the Victorian coastline"
+  mainClass="pt-20"
+>
+  <section class="section">
+    <div class="container-content">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="mt-3">That page isn’t here</h1>
+      <p class="mt-6 text-body text-mist">
+        The link may be out of date, or the address may have a typo. Nothing on
+        the road has gone anywhere — here is the way back to it.
+      </p>
+
+      <form class="mt-9 max-w-xl" role="search" action="/search/" method="get">
+        <label for="q" class="sr-only">Search the Great Ocean Road guide</label>
+        <div class="relative">
+          <input
+            type="search"
+            id="q"
+            name="q"
+            placeholder="Twelve Apostles, Lorne, 3-day itinerary…"
+            class="w-full rounded-full bg-foam py-4 pl-5 pr-32 text-body text-kelp ring-1 ring-ocean-200 placeholder:text-mist/70 focus:ring-2 focus:ring-ocean-700"
+          />
+          <button
+            type="submit"
+            class="btn-primary absolute right-1.5 top-1/2 -translate-y-1/2 py-2.5 text-small"
+          >
+            Search
+          </button>
+        </div>
+      </form>
+
+      <h2 class="mt-16 text-h4">Most-visited pages</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          popular.map((item) => (
+            <li>
+              <a href={item.href} class="card block p-5 no-underline">
+                <span class="block text-body font-semibold text-ocean-700">{item.label}</span>
+                <span class="mt-1 block text-small text-mist">{item.note}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="mt-16 text-h4">Or browse by section</h2>
+      <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          nav.primary.map((section) => (
+            <nav aria-label={section.label}>
+              <p class="eyebrow">{section.label}</p>
+              <ul class="mt-3 space-y-2 text-small">
+                {section.columns?.[0]?.links.slice(0, 5).map((link) => (
+                  <li>
+                    <a href={link.href} class="text-wave-500 no-underline hover:underline">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={section.href} class="font-semibold text-wave-500 no-underline hover:underline">
+                    All of {section.label.toLowerCase()} <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+
+      <p class="mt-16 text-body">
+        Still stuck? <a href="/contact/">Tell us which link sent you here</a> and
+        we’ll fix it.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

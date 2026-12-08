@@ -1,0 +1,225 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Port Campbell: Hotels, Restaurants & Twelve Apostles Base";
+const description =
+  "Port Campbell guide — the closest town to the Twelve Apostles, with a protected harbour, proper restaurants. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Port Campbell worth staying in?",
+    a: "Yes — for any traveller who wants to be at the Twelve Apostles for sunset and back at sunrise, Port Campbell is the only sensible base. It's 12 minutes' drive from the main lookout, has a proper restaurant strip, and the protected harbour is a quiet alternative to the bigger Surf Coast towns. It's small (population 600) but punches above its weight on accommodation and food.",
+  },
+  {
+    q: "How far is Port Campbell from the Twelve Apostles?",
+    a: "Port Campbell is 12 km / 12 minutes' drive west of the Twelve Apostles main lookout, along the Great Ocean Road. Loch Ard Gorge is even closer — about 8 km / 8 minutes east of town. The drive takes you past several other Shipwreck Coast formations: the Razorback, Mutton Bird Island, and the Loch Ard cemetery.",
+  },
+  {
+    q: "What is there to do in Port Campbell?",
+    a: "The protected harbour and beach are the centre — walk the foreshore, swim if calm, watch fishing boats. Beyond town: London Arch (8 km west), The Grotto (12 km west), Bay of Islands (20 km west), Bay of Martyrs (15 km west), the Loch Ard Gorge area (8 km east), and the Twelve Apostles (12 km east). Helicopter flights from the Twelve Apostles helipad are also bookable.",
+  },
+  {
+    q: "Where should I eat in Port Campbell?",
+    a: "Forage on the Foreshore for breakfast and brunch. 12 Rocks Beach Bar Cafe for casual all-day dining with harbour views. Wreck Diver Restaurant at the Best Western for a proper dinner. Port Campbell Hotel for pub meals and the local crowd. The strip is small — six or seven places — but consistently good. Book ahead for dinner in summer.",
+  },
+  {
+    q: "Where should I stay in Port Campbell?",
+    a: "Best Western Great Ocean Road Motor Inn (central, mid-range, the workhorse option). Sea Foam B&B for boutique stays. Port Campbell Hostel for backpackers. Port Campbell Holiday Park for caravans and cabins right on the foreshore. For larger groups, the holiday rentals on Lord Street or up the hill on Cairns Street are walking distance to everything.",
+  },
+  {
+    q: "Can you swim at Port Campbell?",
+    a: "Yes — Port Campbell beach is one of the few safe swimming options on the Shipwreck Coast. The bay is enclosed by sandstone cliffs that protect it from the open ocean swell, and there's a small patrolled section in summer. Don't expect surf — this is calm, sheltered swimming. For surf, head 30 km east to Apollo Bay or further to the Surf Coast.",
+  },
+  {
+    q: "How long should I stay in Port Campbell?",
+    a: "One night is the strategic minimum — that's enough to do the Twelve Apostles at sunset, sleep, and return at sunrise. Two nights lets you explore the entire Shipwreck Coast properly (London Arch, The Grotto, Bay of Islands) without rushing. Three nights is excessive unless you're using it as a writing retreat.",
+  },
+  {
+    q: "Are there ATMs and supermarkets in Port Campbell?",
+    a: "Limited but present. The IGA Express has groceries and a small ATM. There's a single Bendigo Bank branch with ATM. Petrol at the United station as you enter from the east. The town is small enough that you'll want to fill up at Apollo Bay or Warrnambool either side, but day-to-day essentials are covered.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": new URL("/towns/port-campbell/", SITE.url).toString(),
+    name: "Port Campbell",
+    description:
+      "Coastal town and protected harbour 12 km west of Australia's Twelve Apostles — the closest base for sunrise and sunset visits to the Shipwreck Coast.",
+    url: new URL("/towns/port-campbell/", SITE.url).toString(),
+    image: new URL("/images/port-campbell-harbour-cove.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.6181, longitude: 142.9959 },
+    address: { "@type": "PostalAddress", addressLocality: "Port Campbell", addressRegion: "VIC", postalCode: "3269", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-campbell/" ogImage="/images/port-campbell-harbour-cove.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The Apostles base"
+    heading="Port Campbell"
+    sub="Twelve minutes from the Twelve Apostles, with a protected harbour, proper restaurants, and the strategic position that makes the difference between a rushed visit and a great one."
+    image="/images/port-campbell-harbour-cove.webp"
+    imageAlt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All towns", href: "/towns/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Campbell" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-campbell" heading="Port Campbell deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">12 min</div><div class="text-small text-mist mt-1">To Twelve Apostles</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">600</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Protected</div><div class="text-small text-mist mt-1">Harbour beach</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">285 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">A small harbour with outsized strategic value</h2>
+      <p>
+        Port Campbell is tiny — six hundred residents, a single main street, a protected cove between sandstone cliffs that opens onto the Southern Ocean. There is no resort feel here, no boutique shopping, no surf culture. What there is, instead, is the closest accommodation cluster to the most photographed coastline in Australia — and that's exactly the appeal.
+      </p>
+      <p>
+        The town wraps a sheltered inlet that's protected on three sides by cliffs. The original 1840s settlement was a port for shipping cattle and timber to Melbourne; today the harbour mostly holds recreational fishing boats and a few professional crayfish operators. The single beach is the only safe swimming spot for 60 km of coastline in either direction, which means the town quietly fills with families on summer weekends.
+      </p>
+      <p>
+        For the typical Great Ocean Road traveller, though, Port Campbell is a strategic stop, not a destination. You stay here so you can be at <a href="/twelve-apostles/">the Twelve Apostles</a> for sunset (12 minutes' drive), at <a href="/loch-ard-gorge/">Loch Ard Gorge</a> in morning light (8 minutes), and have the entire <a href="/great-ocean-road-stops/">Shipwreck Coast</a> on your doorstep. That positioning is worth the otherwise-modest town offering.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/port-campbell-harbour-cove.webp"
+      alt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+      caption="The protected harbour at Port Campbell — the only safe swimming beach for 60 km in either direction along the Shipwreck Coast."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Things to do</span>
+      <h2 class="text-h2 mt-3">A morning, an afternoon, an evening</h2>
+      <p>
+        <strong>Morning</strong>: drive 8 km east to Loch Ard Gorge for the cove in mid-morning light, then on to Gibson Steps and the Twelve Apostles main lookout. Allow 2.5 hours for the loop. The viewpoints are far quieter pre-10am than they are by lunchtime.
+      </p>
+      <p>
+        <strong>Lunch back in Port Campbell</strong>: 12 Rocks for harbour views, or Forage on the Foreshore for cooked-fresh casual.
+      </p>
+      <p>
+        <strong>Afternoon</strong>: head west. London Arch (8 km west), The Grotto (12 km west), Bay of Islands (20 km west), Bay of Martyrs (15 km west). All within 25 minutes of town, all worth seeing, all visited by far fewer travellers than the Apostles. Allow at least 2 hours.
+      </p>
+      <p>
+        <strong>Evening</strong>: back at the Twelve Apostles by 90 minutes before sunset. Park at the main car park, walk to the eastern viewpoint, watch the colour change. Stay 30 minutes after sunset for blue hour — typically the strongest single window of the day for photography. Drive back to Port Campbell for dinner.
+      </p>
+      <p>
+        <strong>Sunrise option</strong>: alarm at 5am. Coffee from the 24-hour BP, or pack the night before. Drive 12 minutes to the Twelve Apostles eastern lookout. The light hits from the east at sunrise and it's an angle you can't shoot any other time of day. The lookouts are usually empty.
+      </p>
+      <p>
+        For the helicopter option: 12 Apostles Helicopters runs scenic flights from the helipad next to the main car park. 15-minute Apostles flight is the standard pick (~AU$165), though longer flights take you further along the Shipwreck Coast.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">The strip</h2>
+        <ul>
+          <li><strong>Forage on the Foreshore</strong> — breakfast and brunch staple, opens early.</li>
+          <li><strong>12 Rocks Beach Bar Cafe</strong> — casual all-day, harbour views, kids welcome.</li>
+          <li><strong>Wreck Diver Restaurant</strong> — at the Best Western, the proper dinner option, book ahead.</li>
+          <li><strong>Port Campbell Hotel</strong> — pub meals, local crowd, reliable counter food.</li>
+          <li><strong>Black Bear Café</strong> — small but solid coffee and casual breakfast.</li>
+          <li><strong>Waves Café</strong> — beachfront casual, fish and chips done well.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Best Western Great Ocean Road</strong> — the workhorse mid-range, central, restaurant on-site.</li>
+          <li><strong>Sea Foam B&B</strong> — boutique stay, premium tier.</li>
+          <li><strong>Port Campbell Guesthouse</strong> — heritage building, good for couples.</li>
+          <li><strong>Port Campbell Hostel</strong> — clean, central, the budget pick.</li>
+          <li><strong>Port Campbell Holiday Park</strong> — caravans and cabins right on the foreshore.</li>
+          <li><strong>Holiday rentals</strong> — Lord Street, Cairns Street, plenty of small two-bedroom houses on Airbnb.</li>
+          <li><strong>Princetown</strong> — 10 km east, the alternative if Port Campbell is full.</li>
+        </ul>
+        <p class="text-small mt-4">
+          Booking lead time: 6+ months for any summer or school holiday weekend, 4+ weeks for off-peak weekends, 1 week for off-peak weekdays.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Within 20 km of Port Campbell</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/twelve-apostles/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Twelve Apostles</h3>
+          <p class="mt-3 text-foam/85 text-small">12 km east. The signature stop. Sunset is the move.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Apostles guide →</span>
+        </a>
+        <a href="/loch-ard-gorge/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Loch Ard Gorge</h3>
+          <p class="mt-3 text-foam/85 text-small">8 km east. Turquoise cove, beach access, the 1878 shipwreck story.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">Loch Ard Gorge →</span>
+        </a>
+        <a href="/london-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">London Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">8 km west. Formerly London Bridge — quieter than the Apostles, just as dramatic.</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-cliff-300 font-semibold">London Arch →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Campbell FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Use Port Campbell to capture the Apostles in the right light</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        The 3-day classic itinerary stops here for night two — sunset at the Apostles, sleep ten minutes away, sunrise the next morning.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

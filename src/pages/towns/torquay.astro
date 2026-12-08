@@ -1,0 +1,215 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Torquay: Surf Capital, Bells Beach & Road's Start";
+const description =
+  "Torquay on the Great Ocean Road: things to do, where to eat and how it fits your drive. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Torquay the start of the Great Ocean Road?",
+    a: "Yes — Torquay is the official eastern start of the Great Ocean Road. The road's symbolic gateway, Memorial Arch, sits 10 km south at Eastern View, but the road itself technically begins at the southern edge of Torquay. Most travellers consider the trip 'started' once they pass Bells Beach a few minutes south of town.",
+  },
+  {
+    q: "Why is Torquay called the surf capital of Australia?",
+    a: "Torquay is the headquarters of Rip Curl and Quiksilver — both founded here in the 1960s — and home to the Australian National Surfing Museum. Bells Beach, 6 km south, is Australia's most famous surf break and host of the Rip Curl Pro since 1961. The town's surf culture is the densest in the country: surf shops, surf schools, surf retail outlets, and a beach-first lifestyle that pervades every street.",
+  },
+  {
+    q: "How far is Torquay from Melbourne?",
+    a: "About 100 km from Melbourne CBD, or 1 hour 15 minutes by car via the M1 to Geelong then south on the Surf Coast Highway. From Melbourne airport, allow another 30 minutes via the Western Ring Road. V/Line buses run from Geelong to Torquay multiple times daily.",
+  },
+  {
+    q: "What is there to do in Torquay?",
+    a: "Surf at Front Beach or Jan Juc, watch professional surfers at Bells Beach, visit the Australian National Surfing Museum, browse the Surf City Plaza outlets (Rip Curl, Quiksilver, Billabong factory stores), walk the Surf Coast Walk, eat at the strong café strip on the foreshore, and base out of town for trips along the Great Ocean Road. Combined: a full day or a relaxed two-night stay.",
+  },
+  {
+    q: "Is Torquay worth visiting?",
+    a: "Yes — for surf-focused travellers, Torquay is the definitive starting point on the road. For non-surfers, Torquay works as a comfortable last-amenity stop before the road begins (good restaurants, full retail, surf-museum-as-attraction). It's not as visually dramatic as Lorne or Apollo Bay, but it has the strongest infrastructure of any Surf Coast town.",
+  },
+  {
+    q: "Where should I stay in Torquay?",
+    a: "Front Beach area for walkability to cafés and surf, Jan Juc for quieter family stays, the residential streets behind the foreshore for holiday rentals, the Surf Coast Highway corridor for budget motels. Premium options include RACV Torquay Resort and Peppers The Sands. Caravan parks at Torquay Foreshore and Bell's.",
+  },
+  {
+    q: "How long should I stay in Torquay?",
+    a: "One night minimum if you're combining it with a Great Ocean Road trip — that's enough for surf, dinner on the foreshore, and a morning museum visit before driving south. Two nights lets you take a surf lesson, walk the Surf Coast Walk, and explore Bells properly. As a standalone destination, two nights is the sweet spot.",
+  },
+  {
+    q: "Is Torquay good for families?",
+    a: "Yes — one of the most family-friendly Surf Coast towns. Front Beach is patrolled and gentle. Jan Juc is wider and quieter. The Surf Coast Walk has accessible sections suitable for prams. Multiple surf schools run kids' learn-to-surf programs. The restaurant strip caters to families with kids' menus and outdoor seating.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": new URL("/towns/torquay/", SITE.url).toString(),
+    name: "Torquay",
+    description:
+      "Australia's surf capital and the official start of the Great Ocean Road — home of Bells Beach, Rip Curl, Quiksilver, and the Australian National Surfing Museum.",
+    url: new URL("/towns/torquay/", SITE.url).toString(),
+    image: new URL("/images/torquay-surf-coast-aerial.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.3300, longitude: 144.3219 },
+    address: { "@type": "PostalAddress", addressLocality: "Torquay", addressRegion: "VIC", postalCode: "3228", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/torquay/" ogImage="/images/torquay-surf-coast-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The road's start"
+    heading="Torquay"
+    sub="Australia's surf capital and the gateway to the Great Ocean Road — Rip Curl, Quiksilver, the Surfing Museum, and the launching point for every road trip."
+    image="/images/torquay-surf-coast-aerial.webp"
+    imageAlt="Aerial view of Torquay surf coast at the start of the Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All towns", href: "/towns/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Torquay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="torquay" heading="Torquay deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">100 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">18,000</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Surf capital</div><div class="text-small text-mist mt-1">Of Australia</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">6 km</div><div class="text-small text-mist mt-1">To Bells Beach</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">Where Australian surf culture was built</h2>
+      <p>
+        Torquay isn't just on the Great Ocean Road — it's where the road's culture starts. By the late 1960s, two surf-clothing companies had set up shop in town: Rip Curl in 1969, Quiksilver in 1969 as well. Both grew into global brands without ever moving their headquarters elsewhere. The town's identity, even six decades later, remains anchored to the international surfing economy that grew out of those two garages.
+      </p>
+      <TourAvailability tourId="174198" />
+      <p>
+        Today Torquay is a town of about 18,000 — by far the largest of the Surf Coast settlements — with a year-round economy that runs on surf retail, surf schools, professional surfing, and the steady stream of road-trippers heading south. The Surf City Plaza on the highway holds the original Rip Curl, Quiksilver and Billabong factory outlets. The Australian National Surfing Museum is in town. And Bells Beach — the world's most famous surf break — is six kilometres south.
+      </p>
+      <p>
+        For travellers, Torquay sits at a strange intersection: it's the practical "last full-amenity town" before the road begins, but it's also a destination in its own right for anyone interested in surfing or surf culture. Most road-trippers spend an hour here on the way through. Surf-focused travellers spend two or three days. The town accommodates both, with a strong restaurant strip on the foreshore, family-friendly beaches, and accommodation across every tier from caravan parks to boutique hotels.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/torquay-surf-coast-aerial.webp"
+      alt="Aerial view of Torquay surf coast at the start of the Great Ocean Road"
+      caption="Torquay from above. The town sits at the eastern edge of the Surf Coast, with Front Beach (left), Cosy Corner, and the Bells Beach headlands curving south."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Things to do</span>
+      <h2 class="text-h2 mt-3">A day, two days, a long weekend</h2>
+      <p>
+        For a quick stop on a Great Ocean Road trip, focus on three things: <strong>Bells Beach cliff-top viewing</strong> (15-min stop, 6 km south), <strong>the Australian National Surfing Museum</strong> (45 mins on Beach Road), and <strong>lunch on the foreshore</strong> at one of the cafés along The Esplanade.
+      </p>
+      <p>
+        For a full day, add a <strong>Surf Coast Walk section</strong> — the path runs from Torquay through Bells, Jan Juc, and beyond, with the Bells-Torquay section being the most accessible. Add a swim at <strong>Front Beach</strong> (patrolled) or a learn-to-surf lesson at Jan Juc. Browse the <strong>Surf City Plaza</strong> outlets if you want surf retail at factory prices.
+      </p>
+      <p>
+        For multiple days, the options open up: hire a board and surf the local breaks, watch the pros at Bells Beach during the Rip Curl Pro (Easter), drive 30 minutes east to <a href="/towns/anglesea/">Anglesea</a> for the kangaroos at the golf course, head 10 minutes north to <strong>Point Addis</strong> for a quieter beach, or use Torquay as a base for day-trips along the Great Ocean Road as far west as Apollo Bay.
+      </p>
+      <p>
+        See the <a href="/towns/torquay/things-to-do/">full Torquay things-to-do guide</a> for the complete shortlist.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">A solid food scene</h2>
+        <p>The Torquay strip on The Esplanade and Pearl Street has the strongest restaurant cluster on the Surf Coast outside of Lorne.</p>
+        <ul>
+          <li><strong>Bomboras</strong> — modern Australian dinner with sea views.</li>
+          <li><strong>The Salty</strong> — café and brunch staple.</li>
+          <li><strong>Soulful Brunch</strong> — wholefoods café, surfer favourite.</li>
+          <li><strong>Bottle Rocket Pizza</strong> — wood-fired Neapolitan.</li>
+          <li><strong>Torquay Hotel</strong> — pub bistro, local crowd.</li>
+          <li><strong>Blackman's Brewery</strong> — local craft brewery, taproom and food.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/torquay/restaurants/">Full Torquay restaurants guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>RACV Torquay Resort</strong> — premium hotel with golf course and pool.</li>
+          <li><strong>Peppers The Sands</strong> — beachfront resort, family-friendly.</li>
+          <li><strong>Torquay Tropicana Motel</strong> — mid-range motel with pool.</li>
+          <li><strong>Wyndham Resort Torquay</strong> — apartment-style accommodation.</li>
+          <li><strong>Torquay Foreshore Caravan Park</strong> — direct beach access.</li>
+          <li><strong>Bell's Holiday Park</strong> — second caravan park, quieter.</li>
+          <li><strong>Holiday rentals</strong> on Pearl Street and Esplanade.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/torquay/where-to-stay/">Full Torquay accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Day-trip from Torquay</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/bells-beach/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Bells Beach</h3>
+          <p class="mt-3 text-foam/85 text-small">6 km south. Australia's most famous surf break, host of the Rip Curl Pro.</p>
+        </a>
+        <a href="/memorial-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Memorial Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">15 km south. The wooden gateway marking the road's symbolic start.</p>
+        </a>
+        <a href="/towns/lorne/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Lorne</h3>
+          <p class="mt-3 text-foam/85 text-small">45 km south. The pretty café town with Erskine Falls in the hinterland.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Torquay FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Use Torquay as the launchpad</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

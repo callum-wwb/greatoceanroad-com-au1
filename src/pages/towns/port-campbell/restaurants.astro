@@ -1,0 +1,191 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Port Campbell Restaurants: Wreck Diver, 12 Rocks & More";
+const description =
+  "Port Campbell restaurants and cafés — Wreck Diver Restaurant, 12 Rocks Beach Bar, Forage on the Foreshore, the harbour pub. Find the best places to eat.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the best restaurants in Port Campbell?",
+    a: "Wreck Diver Restaurant at the Best Western (proper sit-down dinner option), 12 Rocks Beach Bar Cafe (casual all-day, harbour views), Forage on the Foreshore (breakfast and brunch), and the Port Campbell Hotel (counter meals, pub atmosphere). Six or seven serious options on a small main street — book ahead in summer.",
+  },
+  {
+    q: "Where can you get fresh seafood in Port Campbell?",
+    a: "12 Rocks does excellent fish and chips and seafood baskets with proper view of the harbour. Wreck Diver has plated seafood mains. The local seafood scene isn't on the same scale as Apollo Bay's Co-op (no professional fishing fleet here) but the smaller harbour does land a daily catch — ask what's local before ordering.",
+  },
+  {
+    q: "Do you need to book restaurants in Port Campbell?",
+    a: "In summer (December–February), Easter, and any school holidays — yes, book 1–2 days ahead for Wreck Diver and 12 Rocks at dinner. Off-peak weekdays you can usually walk in. The Port Campbell Hotel always has counter dining available without booking.",
+  },
+  {
+    q: "Where can you get breakfast in Port Campbell?",
+    a: "Forage on the Foreshore is the breakfast standout — opens early, full breakfast menu, decent coffee. 12 Rocks does brunch from later in the morning. Black Bear Café for a smaller-scale coffee-and-pastry option. Apollo Bay Bakery (in Apollo Bay, 60 min east) is the better destination if you're driving through early.",
+  },
+  {
+    q: "What's open early in Port Campbell?",
+    a: "Forage on the Foreshore opens by 7am most days for travellers heading out for sunrise at the Twelve Apostles. The 24-hour United fuel station has snacks and basic coffee from a vending machine. Otherwise, plan to grab provisions the night before if you're up before 7am.",
+  },
+  {
+    q: "Are there pubs in Port Campbell?",
+    a: "Yes — Port Campbell Hotel is the main pub. Counter meals, public bar, weekend live music in summer. Family-friendly bistro section with kids' menu. Reliable, never special — useful when other options are booked.",
+  },
+  {
+    q: "Is there fine dining in Port Campbell?",
+    a: "Not strictly fine dining, but Wreck Diver Restaurant at the Best Western is the proper sit-down option in town with table service, a thought-out wine list, and modern Australian mains. For genuinely fine dining you'd drive 60 minutes east to Chris's Beacon Point in Apollo Bay or 30 minutes west toward Warrnambool's regional dining scene.",
+  },
+  {
+    q: "Where can you eat with kids in Port Campbell?",
+    a: "Port Campbell Hotel has a kids' menu and a play area. 12 Rocks Beach Bar is family-friendly with high chairs and outdoor seating. Forage on the Foreshore welcomes kids at breakfast. Casual is the default in Port Campbell — you won't be unwelcome with young children at any venue.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Port Campbell Restaurants",
+    description: "Where to eat in Port Campbell — Wreck Diver, 12 Rocks Beach Bar, Forage on the Foreshore, Port Campbell Hotel.",
+    url: new URL("/towns/port-campbell/restaurants/", SITE.url).toString(),
+    image: new URL("/images/port-campbell-main-street.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-campbell/restaurants/" ogImage="/images/port-campbell-main-street.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Campbell dining"
+    heading="Port Campbell restaurants & cafés"
+    sub="A small main strip with surprisingly good food — sit-down dinner at Wreck Diver, casual harbour views at 12 Rocks, breakfast at Forage."
+    image="/images/port-campbell-main-street.webp"
+    imageAlt="Port Campbell main street with seaside cafés along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-campbell/where-to-stay/" }}
+    secondaryCta={{ label: "Port Campbell overview", href: "/towns/port-campbell/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Campbell", href: "/towns/port-campbell/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-campbell" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The food story</span>
+      <h2 class="text-h2 mt-3">A small town with surprisingly serious food</h2>
+      <p>
+        Port Campbell has roughly six restaurants and cafés clustered on or just behind Lord Street — the main road through town. For a population of 600, that's a lot. The town's food scene runs on the predictable Great Ocean Road tourism cycle: busy in summer (when reservations matter), comfortable through autumn and spring, and a sleepy slowdown in winter when several places drop to limited hours.
+      </p>
+      <p>
+        The standouts are the Wreck Diver Restaurant inside the Best Western (proper sit-down dinner with a thoughtful menu) and 12 Rocks Beach Bar Cafe (casual all-day with the best harbour view in town). For breakfast, Forage on the Foreshore is the early-opening go-to. The Port Campbell Hotel handles every other meal need with reliable counter food and a public bar.
+      </p>
+      <p>
+        Don't expect Apollo Bay-level depth — there's no Italian dinner option to match La Bimba, and there's no pizza specialist to match Pizza Pizza. Port Campbell's food is sufficient rather than exceptional. The trade-off is being twelve minutes from the Twelve Apostles, which most travellers happily accept.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Best dinner</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Wreck Diver Restaurant</h3>
+          <p class="text-small text-mist mt-1">Best Western · Modern Australian</p>
+          <p class="mt-4">The proper sit-down dinner option in town. Table service, modern Australian menu, decent wine list. Located inside the Best Western Great Ocean Road Motor Inn. Open to non-guests; book 1–2 days ahead in summer.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$32–48.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">12 Rocks Beach Bar Cafe</h3>
+          <p class="text-small text-mist mt-1">Lord Street · All-day casual</p>
+          <p class="mt-4">Harbour-view all-day venue. Lunch staples, fish and chips, salads, burgers. Family-friendly with outdoor seating. Best lunch view in town.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$22–32.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Forage on the Foreshore</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Breakfast / brunch</p>
+          <p class="mt-4">Opens early — the breakfast option for travellers heading to the Apostles for sunrise. Full breakfast menu, decent coffee, brunch from mid-morning.</p>
+          <p class="mt-4 text-small text-mist">Breakfast AU$18–28.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Port Campbell Hotel</h3>
+          <p class="text-small text-mist mt-1">Lord Street · Pub</p>
+          <p class="mt-4">The town pub. Counter meals, parmas, fish and chips, kids' menu, weekend live music in summer. Reliable, family-friendly. Useful when other options are booked.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$26–36.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Black Bear Café</h3>
+          <p class="text-small text-mist mt-1">Lord Street · Coffee + pastries</p>
+          <p class="mt-4">Smaller-scale coffee shop with light café food and a pastry case. Quick stop on the way out of town.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Waves Café</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Casual fish and chips</p>
+          <p class="mt-4">Beachfront casual spot. Fish and chips, ice cream, holiday-energy lunch. Good summer afternoon stop after a swim.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A perfect day of eating</span>
+      <h2 class="text-h2 mt-3">If you've planned a sunrise + sunset Apostles trip</h2>
+      <p>
+        <strong>5:30am</strong> — Coffee from your room or grab takeaway from <strong>Forage on the Foreshore</strong> (opens 7am — earlier in summer; verify season-by-season). Drive to the Twelve Apostles for sunrise.
+      </p>
+      <p>
+        <strong>8:00am</strong> — Proper breakfast back at <strong>Forage on the Foreshore</strong>. Eggs, coffee, watch the foreshore wake up.
+      </p>
+      <p>
+        <strong>1:00pm</strong> — Lunch at <strong>12 Rocks Beach Bar Cafe</strong> with the harbour view. Order the seafood basket or fish and chips.
+      </p>
+      <p>
+        <strong>5:00pm</strong> — Pre-sunset coffee at <strong>Black Bear Café</strong>. Drive to the Twelve Apostles 90 minutes before sunset.
+      </p>
+      <p>
+        <strong>8:30pm</strong> — Dinner at <strong>Wreck Diver Restaurant</strong>. Two-course modern Australian, glass of regional wine.
+      </p>
+      <p>
+        <strong>10:00pm</strong> — Walk back to the room. Plan the next day around the Shipwreck Coast western circuit.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Campbell restaurants FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Eat well, sleep close to the Apostles</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-campbell/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/port-campbell/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

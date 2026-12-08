@@ -1,0 +1,58 @@
+---
+/**
+ * An <img> routed through the Netlify Image CDN with a matching `srcset`.
+ *
+ * `width`/`height` are always emitted so the browser reserves the right box
+ * before the file arrives. The old build declared dimensions that disagreed
+ * with the real file on 756 images, which is a layout-shift source rather than
+ * a fix for one.
+ */
+import { cdnSrcset, cdnUrl, isTransformable } from '../lib/cdn';
+
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string;
+  /** Intrinsic width of the source file, so we never request an upscale. */
+  sourceWidth?: number;
+  class?: string;
+  priority?: boolean;
+  quality?: number;
+  fit?: 'cover' | 'contain' | 'fill';
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  sizes,
+  sourceWidth,
+  class: className,
+  priority = false,
+  quality,
+  fit = 'cover',
+} = Astro.props;
+
+const aspect = width / height;
+const transformable = isTransformable(src);
+const resolved = transformable ? cdnUrl(src, { width, height, fit, quality }) : src;
+const srcset = transformable
+  ? cdnSrcset(src, width, { aspect, fit, quality, sourceWidth })
+  : '';
+---
+
+<img
+  src={resolved}
+  srcset={srcset || undefined}
+  sizes={srcset ? (sizes ?? `${width}px`) : undefined}
+  alt={alt}
+  width={width}
+  height={height}
+  class={className}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding={priority ? 'sync' : 'async'}
+/>

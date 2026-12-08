@@ -1,0 +1,182 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Peterborough: Sheltered Cove Between Bay of Islands";
+const description =
+  "Peterborough guide — small fishing village between London Arch and Bay of Islands, sheltered swim cove, family caravan stays. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Peterborough worth visiting?",
+    a: "For travellers exploring the western Shipwreck Coast — yes. Peterborough sits between London Arch (5 km east) and Bay of Islands (5 km west), making it the natural base for the western circuit. It also has one of the few protected swimming coves on the entire Shipwreck Coast. The town is small (population ~200) but more developed than Princetown.",
+  },
+  {
+    q: "How far is Peterborough from the Twelve Apostles?",
+    a: "About 30 km / 30 minutes east. Further from the Apostles than Port Campbell (closer) or Princetown (closest), but better positioned for the western Shipwreck Coast attractions (London Arch, The Grotto, Bay of Islands).",
+  },
+  {
+    q: "What is there to do in Peterborough?",
+    a: "Visit London Arch, The Grotto, Bay of Islands, and Bay of Martyrs (all within 5-15 minutes). Swim at the protected harbour cove. Walk the foreshore and clifftop trails. Fish from the local pier and rocks. The fishing village atmosphere itself is part of the appeal — quieter and more authentic than Port Campbell.",
+  },
+  {
+    q: "Where can you stay in Peterborough?",
+    a: "Peterborough Caravan Park is the main option (sites + cabins). Several B&Bs and small cottage rentals. Limited compared to Port Campbell but more accommodation than Princetown. Suits travellers who want to be specifically near the western Shipwreck Coast attractions.",
+  },
+  {
+    q: "Can you swim at Peterborough?",
+    a: "Yes — Peterborough has one of the few protected swimming coves on the Shipwreck Coast. The harbour beach is sheltered by sandstone cliffs and offers calm-water swimming on most days. Not patrolled, but the sheltered geography makes it the safest swim option west of Port Campbell. Drop-offs and currents at the cove mouth — stay near the beach.",
+  },
+  {
+    q: "Is Peterborough or Port Campbell better for the western Shipwreck Coast?",
+    a: "Peterborough — slightly. London Arch, The Grotto, Bay of Islands, and Bay of Martyrs are all within 5-15 minutes of Peterborough. From Port Campbell, the same drive is 15-30 minutes. For a focused western-coast trip, Peterborough wins on proximity. Port Campbell wins on amenities, restaurants, and accommodation pool.",
+  },
+  {
+    q: "How long should I stay in Peterborough?",
+    a: "One night is enough to see London Arch + Bay of Islands and walk the local foreshore. Two nights lets you add Bay of Martyrs, the protected swim cove, and a slower morning. Beyond two nights, the western Shipwreck Coast is fully explored — most travellers continue west to Warrnambool for whale season or east to Port Campbell for the Apostles.",
+  },
+  {
+    q: "Are there restaurants in Peterborough?",
+    a: "Limited but present. The Schomberg pub has bistro food. A small café on the main street. The Peterborough General Store for groceries and basic café food. For a wider restaurant scene, drive 15 minutes east to Port Campbell.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    name: "Peterborough",
+    description: "Small fishing village between London Arch and Bay of Islands on the Great Ocean Road's Shipwreck Coast.",
+    url: new URL("/towns/peterborough/", SITE.url).toString(),
+    image: new URL("/images/peterborough-fishing-village.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.6053, longitude: 142.8767 },
+    address: { "@type": "PostalAddress", addressLocality: "Peterborough", addressRegion: "VIC", postalCode: "3270", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/peterborough/" ogImage="/images/peterborough-fishing-village.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Western Shipwreck Coast"
+    heading="Peterborough"
+    sub="A small fishing village between London Arch and Bay of Islands — one of the few protected swimming coves on the Shipwreck Coast and the best base for the western circuit."
+    image="/images/peterborough-fishing-village.webp"
+    imageAlt="Peterborough fishing village along the Great Ocean Road"
+    primaryCta={{ label: "All towns", href: "/towns/" }}
+    secondaryCta={{ label: "Bay of Islands", href: "/bay-of-islands/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Peterborough" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="peterborough" heading="Peterborough deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">~200</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">5 km</div><div class="text-small text-mist mt-1">To London Arch + Bay of Islands</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">305 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Sheltered</div><div class="text-small text-mist mt-1">Swimming cove</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">The fishing village in the middle of the Shipwreck Coast</h2>
+      <p>
+        Peterborough sits on the Shipwreck Coast between two of its most-photographed attractions: London Arch (5 km east) and Bay of Islands (5 km west). The village has perhaps 200 permanent residents, a working fishing operation, a single pub, a general store, and a small but established accommodation base. It's larger than Princetown but smaller than Port Campbell — a middle-ground town that suits specific traveller priorities.
+      </p>
+      <p>
+        Peterborough's defining feature is geographical: a sheltered cove at the village's south side, where sandstone cliffs create one of the few safe swimming environments on the Shipwreck Coast. For travellers wanting to be on the Shipwreck Coast and actually swim during their stay, Peterborough is the answer.
+      </p>
+      <p>
+        For most Great Ocean Road travellers, Peterborough is one night between the Twelve Apostles area and Warrnambool. For dedicated western Shipwreck Coast explorers — photographers, walkers, fishers — Peterborough's position is genuinely strategic.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/peterborough-fishing-village.webp"
+      alt="Peterborough fishing village along the Great Ocean Road"
+      caption="Peterborough's sheltered cove. The sandstone headlands break the open Shipwreck Coast swell, creating one of the few safe swimming environments along this stretch."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">Limited but present</h2>
+        <ul>
+          <li><strong>The Schomberg</strong> — pub bistro with reliable counter food and craft beer.</li>
+          <li><strong>Peterborough General Store</strong> — groceries, café-style food, opens early.</li>
+          <li><strong>Small café on the main street</strong> — coffee and light meals.</li>
+          <li><strong>Drive to Port Campbell</strong> — 15 minutes east for full restaurant scene.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/peterborough/restaurants/">Full Peterborough food guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Peterborough Caravan Park</strong> — main accommodation option, sites and cabins.</li>
+          <li><strong>Schomberg accommodation</strong> — pub-attached rooms.</li>
+          <li><strong>Small B&Bs</strong> — handful of options on residential streets.</li>
+          <li><strong>Holiday rentals</strong> — limited but available via Airbnb and Stayz.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/peterborough/where-to-stay/">Full Peterborough accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="grid gap-6 md:grid-cols-3 mt-2">
+        <a href="/london-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">London Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">5 km east. Formerly London Bridge — the inland span collapsed in 1990.</p>
+        </a>
+        <a href="/bay-of-islands/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Bay of Islands</h3>
+          <p class="mt-3 text-foam/85 text-small">5 km west. The Apostles' wider, quieter sibling.</p>
+        </a>
+        <a href="/the-grotto/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">The Grotto</h3>
+          <p class="mt-3 text-foam/85 text-small">3 km east. Sea-arch viewing platform near sea level.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Peterborough FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Stay between London Arch and Bay of Islands</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/7-day/" class="btn-primary">7-day itinerary →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

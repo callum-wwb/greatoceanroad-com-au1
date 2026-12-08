@@ -1,0 +1,37 @@
+---
+import StopCard from "./StopCard.astro";
+import type { Stop } from "../data/site";
+
+export interface Props {
+  /** Region heading, e.g. "Surf Coast". */
+  title: string;
+  /** Eyebrow above the heading, e.g. "Region one". */
+  eyebrow?: string;
+  /** Region description / lead paragraph. */
+  intro: string;
+  /** Filtered list of stops in this region. */
+  stops: Stop[];
+  /** Tailwind color utility for the eyebrow accent (default: cliff). */
+  accent?: "cliff" | "wave" | "otway";
+}
+const { title, eyebrow, intro, stops, accent = "cliff" } = Astro.props;
+
+const ACCENT_TEXT: Record<string, string> = {
+  cliff: "text-cliff-500",
+  wave: "text-wave-500",
+  otway: "text-otway-400",
+};
+---
+
+<section class="section">
+  <div class="container-content">
+    <div class="max-w-3xl mb-10">
+      {eyebrow && <span class={`eyebrow ${ACCENT_TEXT[accent]}`}>{eyebrow}</span>}
+      <h2 class="text-h2 mt-3">{title}</h2>
+      <p class="text-h5 text-mist mt-4">{intro}</p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {stops.map((s) => <StopCard stop={s} />)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,714 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import WalkInteractiveMap from "../components/WalkInteractiveMap.astro";
+import WalkGallery from "../components/WalkGallery.astro";
+import WalkDayPanel from "../components/WalkDayPanel.astro";
+import WalkPathwayCard from "../components/WalkPathwayCard.astro";
+import GearChecklist from "../components/GearChecklist.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Great Ocean Walk: Interactive 110 km Trail Guide";
+const description =
+  "Great Ocean Walk guide: the 110 km coastal trail from Apollo Bay toward the Twelve Apostles, stages, access and planning tips.";
+
+// Day sections — drives map markers, polyline AND day-section panels below.
+const WALK_SECTIONS = [
+  {
+    day: 1, title: "Apollo Bay → Elliott Ridge",
+    from: "Apollo Bay", to: "Elliott Ridge",
+    distanceKm: 10, difficulty: "Easy" as const,
+    estHours: "3–4 h", ascentM: 280,
+    highlights: [
+      "Marengo seal colony viewing platform",
+      "First long views west along the Otway coast",
+      "Coastal heath wildflowers in Oct–Nov",
+    ],
+    camp: "Elliott Ridge campground (book Parks Vic)",
+    terrain: { coast: 60, forest: 30, beach: 10 },
+    lat: -38.78, lng: 143.65,
+    image: "/images/great-ocean-walk-trail-marker.webp",
+    imageAlt: "Great Ocean Walk trail marker on the opening Apollo Bay to Elliott Ridge section",
+  },
+  {
+    day: 2, title: "Elliott Ridge → Blanket Bay",
+    from: "Elliott Ridge", to: "Blanket Bay",
+    distanceKm: 12, difficulty: "Moderate" as const,
+    estHours: "4–5 h", ascentM: 360,
+    highlights: [
+      "Otway forest interior — towering mountain ash",
+      "Cool fern gully sections",
+      "Final descent to a hidden beach campground",
+    ],
+    camp: "Blanket Bay campground (rainforest-fringed)",
+    terrain: { coast: 25, forest: 60, beach: 15 },
+    lat: -38.83, lng: 143.55,
+    image: "/images/great-otway-national-park-rainforest.webp",
+    imageAlt: "Tall mountain ash and ferns in the Great Otway National Park section of the trail",
+  },
+  {
+    day: 3, title: "Blanket Bay → Cape Otway",
+    from: "Blanket Bay", to: "Cape Otway",
+    distanceKm: 10, difficulty: "Moderate" as const,
+    estHours: "4–5 h", ascentM: 320,
+    highlights: [
+      "Parker Inlet estuary crossing",
+      "Eucalyptus stands with reliable koala spotting",
+      "Cape Otway Lightstation at trail's end",
+    ],
+    camp: "Cape Otway Lightstation cottages or nearby walk-in camp",
+    terrain: { coast: 40, forest: 50, beach: 10 },
+    lat: -38.86, lng: 143.51,
+    image: "/images/great-ocean-walk-cape-otway-section.webp",
+    imageAlt: "Hikers near Cape Otway with the historic lightstation in the distance",
+  },
+  {
+    day: 4, title: "Cape Otway → Aire River",
+    from: "Cape Otway", to: "Aire River",
+    distanceKm: 10, difficulty: "Moderate" as const,
+    estHours: "4 h", ascentM: 200,
+    highlights: [
+      "Castle Cove cliff lookout",
+      "Rainbow Falls hidden detour",
+      "Aire River estuary — kayak hire option",
+    ],
+    camp: "Aire River campground (estuary-edge, large tent platforms)",
+    terrain: { coast: 60, forest: 30, beach: 10 },
+    lat: -38.79, lng: 143.45,
+    image: "/images/aire-river-great-ocean-walk.webp",
+    imageAlt: "Aire River estuary along the Great Ocean Walk, calm water meeting the Southern Ocean",
+  },
+  {
+    day: 5, title: "Aire River → Johanna",
+    from: "Aire River", to: "Johanna",
+    distanceKm: 14, difficulty: "Challenging" as const,
+    estHours: "5–6 h", ascentM: 540,
+    highlights: [
+      "Castle Cove rim — the trail's tallest cliffs",
+      "Long Johanna Beach end-to-end walk (5 km of sand)",
+      "Wide dune crossings at Johanna",
+    ],
+    camp: "Johanna campground (back from the dunes)",
+    terrain: { coast: 35, forest: 20, beach: 45 },
+    lat: -38.75, lng: 143.38,
+    image: "/images/johanna-beach-great-ocean-walk.webp",
+    imageAlt: "Wide dune-backed Johanna Beach on Day 5 of the Great Ocean Walk",
+  },
+  {
+    day: 6, title: "Johanna → Ryans Den",
+    from: "Johanna", to: "Ryans Den",
+    distanceKm: 14, difficulty: "Challenging" as const,
+    estHours: "6–7 h", ascentM: 680,
+    highlights: [
+      "Milanesia Beach — accessible only to walkers",
+      "The trail's steepest coastal climbs",
+      "Most remote-feeling section of the walk",
+    ],
+    camp: "Ryans Den campground (cliff-edge lookouts)",
+    terrain: { coast: 70, forest: 15, beach: 15 },
+    lat: -38.72, lng: 143.30,
+    image: "/images/great-ocean-walk-hikers-viewpoint.webp",
+    imageAlt: "Hikers resting at a remote Great Ocean Walk coastal viewpoint near Ryans Den",
+  },
+  {
+    day: 7, title: "Ryans Den → Devils Kitchen",
+    from: "Ryans Den", to: "Devils Kitchen",
+    distanceKm: 13, difficulty: "Moderate" as const,
+    estHours: "5 h", ascentM: 380,
+    highlights: [
+      "Wreck Beach detour — 350 steps to shipwreck anchors",
+      "Cliff-top heath with Bass Strait views",
+      "First glimpses of the Twelve Apostles ahead",
+    ],
+    camp: "Devils Kitchen campground (forest-fringed)",
+    terrain: { coast: 65, forest: 25, beach: 10 },
+    lat: -38.68, lng: 143.20,
+    image: "/images/great-ocean-walk-coastal-camping.webp",
+    imageAlt: "Walk-in coastal campsite at the Great Ocean Walk Devils Kitchen section",
+  },
+  {
+    day: 8, title: "Devils Kitchen → Twelve Apostles",
+    from: "Devils Kitchen", to: "Twelve Apostles",
+    distanceKm: 16, difficulty: "Moderate" as const,
+    estHours: "5–6 h", ascentM: 220,
+    highlights: [
+      "Princetown wetlands and Gellibrand River",
+      "Gibson Steps beach detour beneath the Apostles",
+      "Triumphant arrival at the Twelve Apostles",
+    ],
+    camp: "End of trail — accommodation in Port Campbell or Princetown",
+    terrain: { coast: 60, forest: 5, beach: 35 },
+    lat: -38.66, lng: 143.10,
+    image: "/images/twelve-apostles-aerial-hero.webp",
+    imageAlt: "The Twelve Apostles seen from the air at the end of the Great Ocean Walk",
+  },
+];
+
+const TOTAL_KM = WALK_SECTIONS.reduce((sum, s) => sum + s.distanceKm, 0);
+const TOTAL_ASCENT = WALK_SECTIONS.reduce((sum, s) => sum + (s.ascentM || 0), 0);
+
+// Image gallery — mosaic of trail moments
+const GALLERY = [
+  { src: "/images/great-ocean-walk-cape-otway-section.webp", alt: "Hikers walking the trail near Cape Otway", caption: "Day 3 — coastal cliff approach to Cape Otway" },
+  { src: "/images/johanna-beach-great-ocean-walk.webp", alt: "Wide dune-backed Johanna Beach on the trail", caption: "Day 5 — Johanna Beach, 5 km of open sand" },
+  { src: "/images/great-ocean-walk-hikers-viewpoint.webp", alt: "Hikers at a coastal viewpoint", caption: "Day 6 — clifftop reward near Ryans Den" },
+  { src: "/images/great-ocean-walk-coastal-camping.webp", alt: "Walk-in coastal camping along the trail", caption: "Walk-in camps — booked through Parks Victoria" },
+  { src: "/images/aire-river-great-ocean-walk.webp", alt: "Aire River estuary on the Great Ocean Walk", caption: "Day 4 — Aire River estuary" },
+  { src: "/images/great-ocean-walk-trail-marker.webp", alt: "Great Ocean Walk trail marker", caption: "Trail markers spaced along all 8 sections" },
+  { src: "/images/great-otway-national-park-rainforest.webp", alt: "Tall trees inside the Great Otway National Park", caption: "Day 2 — Otway forest interior" },
+  { src: "/images/twelve-apostles-aerial-hero.webp", alt: "The Twelve Apostles from above", caption: "Day 8 — the Twelve Apostles finish line" },
+];
+
+// Pathway choices
+const PATHWAYS = [
+  {
+    title: "Self-supported camping",
+    cost: "AU$300–500",
+    duration: "8 days",
+    bestFor: "Experienced hikers with their own gear",
+    description: "The classic thru-hike. Carry everything; book Parks Victoria walk-in campgrounds; refuel from rainwater tanks; total freedom on pace.",
+    inclusions: [
+      "Parks Vic camp bookings",
+      "Self-catered meals from packed food",
+      "Apollo Bay & Twelve Apostles end-shuttle",
+    ],
+    tradeoffs: [
+      "Pack 12–16 kg including food",
+      "Tank water needs filtering or boiling",
+      "Wet/cold weather risk Apr–Sep",
+    ],
+    image: "/images/great-ocean-walk-coastal-camping.webp",
+    imageAlt: "Walk-in coastal camp on the Great Ocean Walk",
+    accent: "otway" as const,
+    badge: "Most flexible",
+  },
+  {
+    title: "Bothfeet luxury hike",
+    cost: "AU$3,500–4,500",
+    duration: "6 nights",
+    bestFor: "First-time multi-day hikers seeking comfort",
+    description: "The only luxury walking lodge directly on the trail. Eco-cabin returns each night, three-course dinners, sommelier wine list, daily shuttle drop-offs and pickups.",
+    inclusions: [
+      "Bothfeet Lodge accommodation × 6 nights",
+      "All meals + wine pairings",
+      "Daily shuttles + pack-light day walks",
+      "Local guide on multi-day option",
+    ],
+    tradeoffs: [
+      "Most expensive option",
+      "Books out 9–12 months ahead",
+      "Walking same days as group",
+    ],
+    image: "/images/great-ocean-road-luxury-suite-interior.webp",
+    imageAlt: "Luxury hiking lodge interior near the Great Ocean Walk",
+    accent: "cliff" as const,
+    badge: "Premium",
+  },
+  {
+    title: "Day-section sampler",
+    cost: "AU$80–250",
+    duration: "1–3 days",
+    bestFor: "Travellers without a week to spare",
+    description: "Pick the strongest 1–3 day sections (Castle Cove, Johanna Beach, Princetown→Apostles). Shuttles drop you at one trailhead and collect at the next.",
+    inclusions: [
+      "Pre-booked shuttle drop & pickup",
+      "Day-pack only — no camp gear",
+      "Choose any number of sections",
+    ],
+    tradeoffs: [
+      "Misses the cumulative arc",
+      "Shuttle scheduling adds complexity",
+      "Not the same achievement as full thru-hike",
+    ],
+    image: "/images/great-ocean-walk-hikers-viewpoint.webp",
+    imageAlt: "Day hikers on a coastal section of the Great Ocean Walk",
+    accent: "ocean" as const,
+    badge: "Time-efficient",
+  },
+];
+
+// Gear checklist groups
+const GEAR_GROUPS = [
+  {
+    title: "Sleep & shelter",
+    items: [
+      { label: "Lightweight 2-person tent (≤2.5 kg)", essential: true, note: "Free-standing tents work best at the platform-style campsites." },
+      { label: "Sleeping bag rated to 5°C", essential: true },
+      { label: "Inflatable sleeping mat", essential: true },
+      { label: "Inflatable pillow or stuff sack" },
+      { label: "Earplugs and eye mask" },
+    ],
+  },
+  {
+    title: "Cooking & water",
+    items: [
+      { label: "Lightweight stove + canister", essential: true, note: "Fire bans common Nov–Mar — stove only." },
+      { label: "Pot + lid + spork" },
+      { label: "Water filter or purification tablets", essential: true, note: "Tank water at camps is untreated." },
+      { label: "3-litre water capacity", essential: true },
+      { label: "Lightweight day food + 8 dinners + 8 breakfasts", essential: true },
+    ],
+  },
+  {
+    title: "Clothing",
+    items: [
+      { label: "Sturdy hiking boots, broken in", essential: true },
+      { label: "Wool/synthetic hiking socks × 3" },
+      { label: "Hiking pants + shorts" },
+      { label: "Wool/synthetic base layers × 2", essential: true },
+      { label: "Insulating fleece or puffy jacket", essential: true },
+      { label: "Waterproof jacket + pants", essential: true },
+      { label: "Sun hat + warm beanie" },
+      { label: "Gaiters (snake season Oct–Apr)" },
+    ],
+  },
+  {
+    title: "Navigation & safety",
+    items: [
+      { label: "Parks Vic Great Ocean Walk paper map", essential: true },
+      { label: "Offline GPS app (e.g. Gaia, OsmAnd)", essential: true, note: "Phone reception drops in Otway gullies." },
+      { label: "Headlamp + spare batteries", essential: true },
+      { label: "First aid kit incl. snake bandages", essential: true },
+      { label: "Whistle + emergency space blanket" },
+      { label: "Personal locator beacon (PLB) — recommended" },
+    ],
+  },
+  {
+    title: "Personal & extras",
+    items: [
+      { label: "Sunscreen SPF 50+" },
+      { label: "Insect repellent (March flies, mozzies)" },
+      { label: "Lightweight quick-dry towel" },
+      { label: "Toothbrush + biodegradable soap" },
+      { label: "Toilet trowel + toilet paper" },
+      { label: "Camera or phone + power bank" },
+    ],
+  },
+  {
+    title: "Documents & bookings",
+    items: [
+      { label: "Parks Vic campground booking confirmation", essential: true },
+      { label: "Shuttle bookings (start + end)", essential: true },
+      { label: "Bushwalker registration with VicEmergency app", essential: true },
+      { label: "Cash for any en-route accommodation upgrades" },
+      { label: "Travel insurance documentation" },
+    ],
+  },
+];
+
+// FAQs
+const FAQS: FAQ[] = [
+  {
+    q: "How long is the Great Ocean Walk?",
+    a: "The Great Ocean Walk is 110 kilometres long, running from Apollo Bay to the Twelve Apostles in southern Victoria. It typically takes 6–8 days for thru-hikers, with most walkers completing it in 8 days using the official campgrounds spaced along the trail. Day-section walkers can do it in shorter pieces from various access points.",
+  },
+  {
+    q: "How difficult is the Great Ocean Walk?",
+    a: "Moderate overall, with two challenging sections. Most days involve 10–16 km of walking with elevation changes between coastal cliff-tops and forest gullies. Days 5 (Aire River → Johanna) and 6 (Johanna → Ryans Den) include the steepest climbs and longest distances; total ascent across the 8 days is about 3,000 m. Reasonable fitness is essential — the walk isn't a first-time multi-day hike — but experienced day hikers manage it well.",
+  },
+  {
+    q: "Do you need to book the Great Ocean Walk?",
+    a: "Yes, for the campgrounds. The official walk-in hike-only campgrounds are managed by Parks Victoria and require booking through their website. Bookings open well in advance for peak season (October–April); 6+ months ahead for popular months. Day-walking sections don't require booking. The walk itself doesn't require a permit — your campsite booking acts as your permit.",
+  },
+  {
+    q: "What's the best time to do the Great Ocean Walk?",
+    a: "October to April. Peak season is November to April when the weather is most settled and the trail is at its driest. Spring (October–November) offers wildflowers; autumn (March–April) offers stable weather and reduced bush flies. Winter is wet and cold with possible trail closures and dangerous river crossings. Summer school holidays book out earliest.",
+  },
+  {
+    q: "Can you do the Great Ocean Walk without camping?",
+    a: "Yes — multiple supported options exist. Bothfeet Walking Lodge is the only luxury lodge directly on the trail, returning to the same eco-cabin each night with shuttle support. Auswalk, Walk 91 and several other operators run B&B-based versions with daily shuttle transfers between accommodation along the route. Cost: typically AU$1,500–4,500 per person depending on comfort level, versus AU$300–500 self-supported camping.",
+  },
+  {
+    q: "Do you need a shuttle for the Great Ocean Walk?",
+    a: "For thru-hikers, you'll need transport at start and end. From Apollo Bay (start), drive yourself or take V/Line. From the Twelve Apostles (end), shuttle services run back to Apollo Bay or Port Campbell — bookable in advance, AU$80–150 per person one-way. Day-walking sections need shuttle support to avoid retracing steps; multiple operators run shuttle networks across all access points.",
+  },
+  {
+    q: "What gear do you need for the Great Ocean Walk?",
+    a: "Standard multi-day hiking kit: lightweight tent, sleeping bag rated to 5°C, sleeping mat, lightweight stove and fuel, 3-litre water capacity (top up at campgrounds), sturdy hiking boots, layered clothing including waterproof outer, navigation (paper map + offline GPS), first aid kit, headlamp, food for the days. Total pack weight typically 12–16 kg. Use the gear checklist on this page to track your packing.",
+  },
+  {
+    q: "Can you do day sections of the Great Ocean Walk?",
+    a: "Yes — multiple access points let you walk day sections without committing to the full 8 days. Popular day sections: Apollo Bay to Marengo (5 km return), Aire River to Castle Cove (8 km return), Johanna Beach return, Wreck Beach detour from the Devils Kitchen section, and Princetown to Twelve Apostles (16 km one-way). Multiple shuttle operators support point-to-point day walking.",
+  },
+  {
+    q: "Is the Great Ocean Walk dog-friendly?",
+    a: "No. The Great Ocean Walk passes through Great Otway National Park and Port Campbell National Park, where dogs (other than registered assistance dogs) are not permitted. Take your dog on the public Great Ocean Road and dog-friendly beaches like Apollo Bay's leash-on foreshore beach, Johanna Beach (off-leash zone outside the national park section), or Lorne's North Beach instead.",
+  },
+  {
+    q: "Are there toilets and water on the Great Ocean Walk?",
+    a: "Yes — every Parks Vic campground has a basic pit toilet and a rainwater tank. Tank water is untreated; bring a filter, purification tablets, or boil before drinking. Toilet paper is sometimes supplied but bring your own as backup. There are no shops or formal water stops between Apollo Bay and the Twelve Apostles other than at Aire River (cafe nearby) and Cape Otway Lightstation.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Great Ocean Walk",
+    description:
+      "110 km long-distance walking trail from Apollo Bay to the Twelve Apostles along Australia's Great Ocean Road, typically completed over 6–8 days.",
+    url: new URL("/great-ocean-walk/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-walk-cape-otway-section.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.78, longitude: 143.4 },
+    address: { "@type": "PostalAddress", addressRegion: "VIC", addressCountry: "AU" },
+    publicAccess: true,
+    isAccessibleForFree: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/great-ocean-walk/"
+  ogImage="/images/great-ocean-walk-cape-otway-section.webp"
+  schema={schema}
+  bareTop
+>
+  <link rel="stylesheet" slot="head" href="/vendor/leaflet/leaflet.css" />
+
+  <section class="relative isolate overflow-hidden bg-ocean-900 text-foam">
+    <img
+      src="/images/great-ocean-walk-cape-otway-section.webp"
+      alt="Hikers along the Great Ocean Walk near Cape Otway"
+      width="1920"
+      height="1080"
+      class="absolute inset-0 -z-10 h-full w-full object-cover"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/55 via-ocean-900/40 to-ocean-900/95"></div>
+
+    <div class="absolute right-6 top-28 hidden lg:flex flex-col gap-3 z-10 max-w-[180px]">
+      <div class="rounded-2xl overflow-hidden ring-1 ring-foam/20 shadow-elev aspect-[4/3] hover:scale-[1.03] transition">
+        <img src="/images/johanna-beach-great-ocean-walk.webp" alt="Johanna Beach on the walk" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="rounded-2xl overflow-hidden ring-1 ring-foam/20 shadow-elev aspect-[4/3] hover:scale-[1.03] transition">
+        <img src="/images/great-ocean-walk-hikers-viewpoint.webp" alt="Coastal viewpoint along the walk" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="rounded-2xl overflow-hidden ring-1 ring-foam/20 shadow-elev aspect-[4/3] hover:scale-[1.03] transition">
+        <img src="/images/twelve-apostles-aerial-hero.webp" alt="The Twelve Apostles end of trail" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+    <div class="container-content min-h-[92vh] py-32 flex flex-col justify-end">
+      <span class="eyebrow text-cliff-300">110 km · 8 days · Apollo Bay → 12 Apostles</span>
+      <h1 class="mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl">The Great Ocean Walk</h1>
+      <p class="mt-6 text-body md:text-h5 text-foam/90 max-w-2xl text-pretty">
+        Australia's most-loved coastal thru-hike — cliff-top heath, hidden Otway forest, walk-in beaches, and a finish at the Twelve Apostles. Built modular: explore by interactive map, by day, by photo, or by pathway.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#interactive-map" class="btn-primary text-body">Open the trail map</a>
+        <a href="#day-sections" class="btn-ghost text-body ring-1 ring-foam/40">See day-by-day →</a>
+      </div>
+
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl">
+        <div class="rounded-2xl bg-foam/10 backdrop-blur-md ring-1 ring-foam/15 p-4">
+          <div class="text-h4 font-display font-extrabold text-foam leading-none">110 km</div>
+          <div class="text-small text-foam/70 mt-1">Total trail</div>
+        </div>
+        <div class="rounded-2xl bg-foam/10 backdrop-blur-md ring-1 ring-foam/15 p-4">
+          <div class="text-h4 font-display font-extrabold text-foam leading-none">8 days</div>
+          <div class="text-small text-foam/70 mt-1">Standard duration</div>
+        </div>
+        <div class="rounded-2xl bg-foam/10 backdrop-blur-md ring-1 ring-foam/15 p-4">
+          <div class="text-h4 font-display font-extrabold text-foam leading-none">~3,000 m</div>
+          <div class="text-small text-foam/70 mt-1">Total ascent</div>
+        </div>
+        <div class="rounded-2xl bg-foam/10 backdrop-blur-md ring-1 ring-foam/15 p-4">
+          <div class="text-h4 font-display font-extrabold text-foam leading-none">Oct–Apr</div>
+          <div class="text-small text-foam/70 mt-1">Best season</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-12 bg-gradient-to-t from-foam to-transparent"></div>
+  </section>
+
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "Great Ocean Walk" }]} />
+
+  <section class="section">
+    <div class="container-content grid gap-12 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 prose-content">
+        <span class="eyebrow">The walk story</span>
+        <h2 class="text-h2 mt-3">A coast walked for tens of thousands of years, formalised in 2005</h2>
+        <p>
+          The Great Ocean Walk opened officially in 2005 as a 110-kilometre long-distance hiking trail running along the coast from Apollo Bay to the Twelve Apostles. The route stitches together coastal cliff-top heath, Otway rainforest interior, hidden beaches accessible only on foot, and a string of remote walk-in campgrounds. For multi-day hikers, it's one of the strongest experiences in southern Australia.
+        </p>
+        <p>
+          The trail isn't new to walking. Indigenous communities — primarily Gadubanud / Katubanut and Eastern Maar — walked these coastal and forest tracks for tens of thousands of years before European arrival. The modern Great Ocean Walk follows traditional routes where possible, with interpretive signs along the trail explaining cultural and ecological significance.
+        </p>
+        <p>
+          Most thru-hikers take 8 days using the official walk-in campgrounds spaced 10–16 km apart. Some experienced hikers compress the route to 6 days; ultra-fast hikers have completed it in 4. For most travellers wanting depth rather than speed, 8 days is the right pacing.
+        </p>
+      </div>
+
+      <aside class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="rounded-3xl bg-sand p-6 md:p-7 ring-1 ring-surf shadow-card">
+          <span class="eyebrow">At a glance</span>
+          <h3 class="text-h4 mt-2 text-ocean-700">Trail snapshot</h3>
+          <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-small">
+            <dt class="text-mist">Trailhead</dt>
+            <dd class="font-semibold text-ocean-700">Apollo Bay (east)</dd>
+            <dt class="text-mist">Trail end</dt>
+            <dd class="font-semibold text-ocean-700">Twelve Apostles (west)</dd>
+            <dt class="text-mist">Direction</dt>
+            <dd class="font-semibold text-ocean-700">East → West</dd>
+            <dt class="text-mist">Walk-in camps</dt>
+            <dd class="font-semibold text-ocean-700">7 sites</dd>
+            <dt class="text-mist">Booking body</dt>
+            <dd class="font-semibold text-ocean-700">Parks Victoria</dd>
+            <dt class="text-mist">Hardest day</dt>
+            <dd class="font-semibold text-ocean-700">Day 6 — Ryans Den</dd>
+            <dt class="text-mist">Easiest day</dt>
+            <dd class="font-semibold text-ocean-700">Day 1 — Elliott Ridge</dd>
+            <dt class="text-mist">Permit fee</dt>
+            <dd class="font-semibold text-ocean-700">Camp booking only</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="interactive-map" class="container-content scroll-mt-24">
+    <div class="flex items-end justify-between gap-6 mb-6 flex-wrap">
+      <div>
+        <span class="eyebrow">Interactive trail map</span>
+        <h2 class="text-h2 mt-3 max-w-3xl">The full 110 km mapped — click any day for the section guide</h2>
+      </div>
+      <p class="text-small text-mist max-w-md">
+        Polylines are coloured by difficulty. Switch to satellite to see the actual coastline and Otway forest cover. Tap markers to jump to a day.
+      </p>
+    </div>
+    <WalkInteractiveMap sections={WALK_SECTIONS} />
+  </section>
+
+  <section class="section bg-sand/30 mt-20">
+    <WalkGallery
+      eyebrow="Photo gallery"
+      heading="Eight days of the Southern Ocean — what you'll actually see"
+      images={GALLERY}
+    />
+  </section>
+
+  <section id="day-sections" class="section scroll-mt-24">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Day by day</span>
+        <h2 class="text-h2 mt-3">The 8 official day sections</h2>
+        <p class="text-h5 text-mist mt-4">
+          Every day links a previous campground to the next, with daily distances tailored to the 10–16 km range that most thru-hikers manage comfortably with full packs.
+        </p>
+      </div>
+
+      <div class="mt-16">
+        {WALK_SECTIONS.map((s, i) => (
+          <WalkDayPanel
+            day={s.day}
+            title={s.title}
+            from={s.from}
+            to={s.to}
+            distanceKm={s.distanceKm}
+            difficulty={s.difficulty}
+            estHours={s.estHours}
+            ascentM={s.ascentM}
+            highlights={s.highlights}
+            camp={s.camp}
+            terrain={s.terrain}
+            image={s.image}
+            imageAlt={s.imageAlt}
+            layout={i % 2 === 0 ? "image-right" : "image-left"}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Pacing comparison</span>
+      <h2 class="text-h2 mt-3 mb-3 max-w-3xl">All 8 days side-by-side</h2>
+      <p class="text-h5 text-mist max-w-3xl mb-10">
+        Distances, ascent and difficulty at a glance. Total trail: {TOTAL_KM} km of marked walking plus the Apollo Bay and Twelve Apostles approach.
+      </p>
+
+      <div class="overflow-x-auto -mx-5 md:mx-0 rounded-3xl ring-1 ring-surf bg-foam shadow-card">
+        <table class="w-full text-small">
+          <thead class="bg-ocean-700 text-foam">
+            <tr>
+              <th class="text-left px-4 py-4 font-semibold whitespace-nowrap">Day</th>
+              <th class="text-left px-4 py-4 font-semibold">From → to</th>
+              <th class="text-left px-4 py-4 font-semibold">Distance</th>
+              <th class="text-left px-4 py-4 font-semibold">Ascent</th>
+              <th class="text-left px-4 py-4 font-semibold">Hours</th>
+              <th class="text-left px-4 py-4 font-semibold">Difficulty</th>
+            </tr>
+          </thead>
+          <tbody>
+            {WALK_SECTIONS.map((s, i) => (
+              <tr class={i % 2 === 0 ? "bg-foam" : "bg-sand/50"}>
+                <td class="px-4 py-3 font-display font-extrabold text-ocean-700">{String(s.day).padStart(2, "0")}</td>
+                <td class="px-4 py-3 text-kelp"><a href={`#day-${s.day}`} class="text-wave-500 underline">{s.from} → {s.to}</a></td>
+                <td class="px-4 py-3 font-semibold text-ocean-700">{s.distanceKm} km</td>
+                <td class="px-4 py-3 text-mist">↑ {s.ascentM} m</td>
+                <td class="px-4 py-3 text-mist">{s.estHours}</td>
+                <td class="px-4 py-3">
+                  <span class={`chip ${
+                    s.difficulty === "Easy" ? "bg-otway-400/15 text-otway-500" :
+                    s.difficulty === "Moderate" ? "bg-cliff-50 text-cliff-600" :
+                    "bg-wave-50 text-wave-600"
+                  }`}>{s.difficulty}</span>
+                </td>
+              </tr>
+            ))}
+            <tr class="bg-ocean-700 text-foam font-semibold">
+              <td class="px-4 py-3">∑</td>
+              <td class="px-4 py-3">8 days · Apollo Bay → 12 Apostles</td>
+              <td class="px-4 py-3">{TOTAL_KM} km</td>
+              <td class="px-4 py-3">↑ {TOTAL_ASCENT} m</td>
+              <td class="px-4 py-3">~38–42 h walking</td>
+              <td class="px-4 py-3">Moderate avg.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Choose your version</span>
+        <h2 class="text-h2 mt-3">Three ways to walk the Great Ocean Walk</h2>
+        <p class="text-h5 text-mist mt-4">
+          Self-supported camping for the freedom; luxury lodge for the comfort; day-section sampler if a week off is impossible. The trail accommodates all three.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-3">
+        {PATHWAYS.map((p) => (<WalkPathwayCard {...p} />))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/johanna-beach-great-ocean-walk.webp"
+      alt="Johanna Beach along the Great Ocean Walk"
+      caption="Johanna Beach — a 5 km stretch of wild dune-backed sand walked end-to-end on Day 5. Most thru-hikers describe this beach as the trip's emotional centre."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-8 lg:grid-cols-3">
+      <article class="card p-6 md:p-7">
+        <div class="text-3xl">🎟️</div>
+        <h3 class="text-h4 mt-4 text-ocean-700">Booking</h3>
+        <p class="mt-3 text-body text-kelp">
+          The seven walk-in campgrounds (Elliott Ridge, Blanket Bay, Cape Otway, Aire River, Johanna, Ryans Den, Devils Kitchen) book through Parks Victoria. The booking window opens 6+ months ahead of peak season; spring and autumn weekends fill quickly.
+        </p>
+        <p class="mt-3 text-small text-mist">One booking per night per campsite covers your "permit." No additional walking permit required.</p>
+      </article>
+
+      <article class="card p-6 md:p-7">
+        <div class="text-3xl">🚐</div>
+        <h3 class="text-h4 mt-4 text-ocean-700">Shuttles</h3>
+        <p class="mt-3 text-body text-kelp">
+          Walk Apollo Bay, Apollo Bay Eco Lodge, Walk 91 and Otway Discovery run scheduled and on-demand shuttles between Apollo Bay, Cape Otway, Aire River, Johanna, and the Twelve Apostles. AU$80–150 one-way per person.
+        </p>
+        <p class="mt-3 text-small text-mist">Book end-shuttle (Twelve Apostles back to Apollo Bay) at the same time as your campgrounds — last departures are early afternoon.</p>
+      </article>
+
+      <article class="card p-6 md:p-7">
+        <div class="text-3xl">⚠️</div>
+        <h3 class="text-h4 mt-4 text-ocean-700">Practical realities</h3>
+        <ul class="mt-3 space-y-2 text-small text-kelp">
+          <li><strong>Water:</strong> rainwater tanks at every camp — filter, treat or boil.</li>
+          <li><strong>Fires:</strong> banned most warm months; stove only.</li>
+          <li><strong>Phone:</strong> patchy. Telstra is best on cliff-tops.</li>
+          <li><strong>Tides:</strong> some beach sections tide-dependent.</li>
+          <li><strong>Snakes:</strong> active Oct–Apr; gaiters recommended.</li>
+          <li><strong>Trail closures:</strong> check Parks Vic before starting.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <div class="max-w-3xl mb-10">
+        <span class="eyebrow">Pack-list builder</span>
+        <h2 class="text-h2 mt-3">Tick off your gear as you pack</h2>
+        <p class="text-h5 text-mist mt-4">
+          Six categories, around 35 items, with the essentials starred. Your progress saves automatically in your browser so you can come back to it.
+        </p>
+      </div>
+      <GearChecklist groups={GEAR_GROUPS} />
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content grid gap-12 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 prose-content">
+        <span class="eyebrow text-cliff-300">If 8 days is too much</span>
+        <h2 class="text-h2 text-foam mt-3">Day-section alternatives</h2>
+        <p class="text-foam/90">
+          Not every traveller has 8 days. The good news: most of the trail's strongest moments are accessible as day walks from various trailheads. Multiple shuttle operators support point-to-point day walking.
+        </p>
+        <ul class="text-foam/85">
+          <li><strong class="text-foam">Apollo Bay → Marengo</strong> — 5 km return, easy. The trail's eastern start, accessible from Apollo Bay accommodation.</li>
+          <li><strong class="text-foam">Castle Cove + Rainbow Falls</strong> — 8 km return from Aire River, moderate. Coastal cliffs and a hidden waterfall.</li>
+          <li><strong class="text-foam">Johanna Beach end-to-end</strong> — 10 km return. The best single-beach experience in the Otways.</li>
+          <li><strong class="text-foam">Wreck Beach detour</strong> — short but steep (350 steps) descent to a wild beach with shipwreck anchors.</li>
+          <li><strong class="text-foam">Princetown → Twelve Apostles</strong> — 16 km one-way, the trail's celebrated finish.</li>
+        </ul>
+      </div>
+      <aside class="lg:col-span-5 rounded-3xl bg-foam/10 backdrop-blur ring-1 ring-foam/20 p-6 md:p-8">
+        <h3 class="text-h4 text-foam">Best one-day taster</h3>
+        <p class="mt-3 text-foam/85">
+          Princetown to the Twelve Apostles — the trail's culminating 16 km. Cliffs, the Gellibrand River wetlands, Gibson Steps and the Apostles arrival. Shuttle from Twelve Apostles back to your starting car.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/itineraries/3-day/" class="btn-primary text-small">3-day road trip</a>
+          <a href="/twelve-apostles/" class="btn-secondary text-small">Twelve Apostles guide</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Great Ocean Walk FAQs</h2>
+      <FAQAccordion items={FAQS} schema={false} />
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Ready to book?</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Use Apollo Bay as your eastern base for the start, and look at the 7-day road trip if you want to drive the full coast in either direction afterwards.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/apollo-bay/" class="btn-primary">Apollo Bay base →</a>
+        <a href="/itineraries/7-day/" class="btn-secondary">7-day road trip</a>
+        <a href="/wildlife/" class="btn-secondary">Wildlife on the trail</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

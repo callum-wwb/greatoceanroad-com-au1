@@ -1,0 +1,48 @@
+---
+import type { FAQ } from "../data/site";
+
+export interface Props {
+  items: FAQ[];
+  /** Outputs FAQPage JSON-LD when true (true by default). */
+  schema?: boolean;
+  /** Optional heading above the accordion. */
+  heading?: string;
+}
+const { items, schema = true, heading } = Astro.props;
+const ldjson = schema
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((it) => ({
+        "@type": "Question",
+        name: it.q,
+        acceptedAnswer: { "@type": "Answer", text: it.a },
+      })),
+    }
+  : null;
+---
+
+{heading && <h2 class="text-h2 font-bold text-ocean-700 mb-8">{heading}</h2>}
+
+<dl class="divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf">
+  {items.map((it, i) => (
+    <details class="group" open={i === 0}>
+      <summary class="cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition">
+        <dt class="text-h5 font-semibold text-ocean-700">{it.q}</dt>
+        <span class="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </span>
+      </summary>
+      <dd class="px-6 pb-6 text-body text-kelp/85 max-w-none">
+        {it.a}
+      </dd>
+    </details>
+  ))}
+</dl>
+
+{ldjson && (
+  <script type="application/ld+json" set:html={JSON.stringify(ldjson)} />
+)}

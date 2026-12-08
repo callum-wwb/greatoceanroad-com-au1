@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Peterborough: Drive Guide & Parking";
+const description =
+  "Getting to Peterborough — drive routes from Melbourne, Princes Highway and Great Ocean Road options, parking, EV charging. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How long does it take to drive from Melbourne to Peterborough?",
+    a: "About 3 hours via the Princes Highway (305 km, the inland route) or 5+ hours via the Great Ocean Road (340 km, the scenic route). Most travellers approach via the coast outbound and return via the highway.",
+  },
+  {
+    q: "What's the best route from Melbourne to Peterborough?",
+    a: "M1 west to Geelong, then Princes Highway (A1) through Colac and Camperdown, then south to Peterborough. Total 305 km / 3 hours direct. The fastest route. For the scenic alternative, the Great Ocean Road coast route adds 2+ hours and is the trip itself.",
+  },
+  {
+    q: "Can you take public transport to Peterborough?",
+    a: "Limited. V/Line operates a coach service that runs along the Great Ocean Road but Peterborough services are sparse. The closest reliable V/Line stop is Warrnambool (3h 15min train from Melbourne, 30 min coach to Peterborough). Most non-driver travellers take a tour or hire a car at Warrnambool.",
+  },
+  {
+    q: "Where can you park in Peterborough?",
+    a: "Free parking throughout the village. The harbour cove has dedicated free parking. The Schomberg pub has a car park. The General Store has parking. Even at peak summer, parking is rarely a problem.",
+  },
+  {
+    q: "Are there EV charging stations in Peterborough?",
+    a: "Limited. Some accommodation properties offer slow AC charging. The closest fast DC charging is at Warrnambool (30 min west, multiple options). EV travellers should top up at Warrnambool before continuing east.",
+  },
+  {
+    q: "How long is the drive from Peterborough to the Twelve Apostles?",
+    a: "About 30 minutes / 30 km east via the Great Ocean Road. Most travellers stop at Bay of Islands and London Arch on the way (both within 5 minutes of Peterborough).",
+  },
+  {
+    q: "Is Peterborough caravan-friendly?",
+    a: "Yes. The drive in (highway from Melbourne or coast road from Apollo Bay) is uncomplicated for caravans. Peterborough Caravan Park accommodates caravans with full facilities. Wide village streets and free parking make caravan stays easy.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Peterborough",
+    description: "Driving to Peterborough — drive routes from Melbourne, parking, EV charging.",
+    url: new URL("/towns/peterborough/getting-here/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/peterborough/getting-here/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Peterborough"
+    heading="How to get to Peterborough"
+    sub="305 km from Melbourne via inland highway (3 hours), 340 km via Great Ocean Road coast (5+ hours). Plus parking, EV options and onward routes."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Where to stay", href: "/towns/peterborough/where-to-stay/" }}
+    secondaryCta={{ label: "Peterborough overview", href: "/towns/peterborough/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Peterborough", href: "/towns/peterborough/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="peterborough" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">305 km</div><div class="text-small text-mist mt-1">Highway from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3 hrs</div><div class="text-small text-mist mt-1">Direct drive</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">5 km</div><div class="text-small text-mist mt-1">To London Arch + Bay of Islands</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Village parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">Two routes from Melbourne</h2>
+      <p>
+        <strong>Princes Highway (recommended for direct travel).</strong> M1 west out of Melbourne to Geelong, then Princes Highway through Colac and Camperdown, then south to Peterborough. Total: 305 km / 3 hours direct. The default for travellers wanting to reach Peterborough efficiently.
+      </p>
+      <p>
+        <strong>Great Ocean Road coast (the scenic route).</strong> M1 to Geelong, then south through Torquay, Lorne, Apollo Bay, the Otway forest, and the full Shipwreck Coast to Peterborough. Total: 340 km / 5+ hours direct, more with stops. The trip-as-destination route.
+      </p>
+      <p>
+        Most travellers approach Peterborough via the coast outbound (treating it as a stop on the trip) and return via the highway. For travellers visiting Peterborough specifically (western Shipwreck Coast focus), the highway is the practical choice.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distances</span>
+        <h2 class="text-h2 mt-3 mb-6">Peterborough distances</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Peterborough (highway):</strong> 305 km, 3h</li>
+          <li><strong>Melbourne CBD → Peterborough (coast):</strong> 340 km, 5h direct</li>
+          <li><strong>Peterborough → Twelve Apostles:</strong> 30 km, 30 min</li>
+          <li><strong>Peterborough → London Arch:</strong> 5 km, 5 min</li>
+          <li><strong>Peterborough → The Grotto:</strong> 3 km, 4 min</li>
+          <li><strong>Peterborough → Bay of Islands:</strong> 5 km, 5 min</li>
+          <li><strong>Peterborough → Bay of Martyrs:</strong> 3 km, 4 min</li>
+          <li><strong>Peterborough → Port Campbell:</strong> 12 km, 15 min</li>
+          <li><strong>Peterborough → Warrnambool:</strong> 30 km, 30 min</li>
+          <li><strong>Peterborough → Port Fairy:</strong> 60 km, 1h</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Parking + EV</span>
+        <h2 class="text-h2 mt-3 mb-6">In Peterborough</h2>
+        <p>
+          Free parking throughout the village. The harbour cove has dedicated parking near the swimming beach. The Schomberg pub has a car park; the General Store has parking. Caravan park guests park within accommodation. Parking is rarely a constraint.
+        </p>
+        <p>
+          EV charging is limited — some accommodation properties offer slow AC charging. The closest fast DC charging is at Warrnambool (30 min west, multiple options). For EV travellers driving the full road, top up at Warrnambool before continuing east, or at Apollo Bay before the Otway-to-Shipwreck-Coast leg.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Peterborough FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now book accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/peterborough/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/peterborough/" class="btn-secondary">Peterborough overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

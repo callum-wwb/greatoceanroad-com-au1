@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Anglesea: Family Caravans & Apartments";
+const description =
+  "Where to stay in Anglesea — family caravan parks, beachfront apartments, holiday rentals. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What's the best place to stay in Anglesea?",
+    a: "Anglesea Family Caravan Park for families — direct foreshore position with cabin range from basic to deluxe. Anglesea Surf Coast Resort for apartment-style mid-range. Debonair Beach Front for boutique stays. Holiday rentals on the residential streets behind the foreshore. Smaller pool than Torquay or Lorne, so book ahead.",
+  },
+  {
+    q: "How much does Anglesea accommodation cost?",
+    a: "Peak summer (Dec–Jan, Easter): AU$220–420/night for apartments, AU$400–650 for premium holiday rentals. Off-peak: AU$140–240 for apartments. Caravan park sites AU$45–95 unpowered, AU$60–120 powered. Cabins from AU$170. Generally similar to Lorne for premium; cheaper for mid-range and family options.",
+  },
+  {
+    q: "Is Anglesea family-friendly for accommodation?",
+    a: "Yes — the most family-friendly Surf Coast accommodation hub. Anglesea Family Caravan Park has direct beach access, large playground, family-focused atmosphere, and cabins of multiple sizes. Surf Coast Resort has 2-bedroom apartments. Multiple holiday rentals on side streets accommodate families with kitchens, yards, and bunk rooms.",
+  },
+  {
+    q: "When should I book Anglesea accommodation?",
+    a: "12+ months ahead for January and Easter — caravan park beachfront sites book out far in advance. 6+ months for school holidays. 4+ weeks for any weekend in shoulder season. Weekday off-peak is usually available within a week.",
+  },
+  {
+    q: "Are there pet-friendly stays in Anglesea?",
+    a: "Yes. Anglesea Family Caravan Park has dog-friendly camp sites and several dog-friendly cabins. Multiple Airbnb and Stayz rentals filter for pets. Anglesea beach has dog-friendly off-leash zones; check current Surf Coast Shire signage for hours.",
+  },
+  {
+    q: "Where can you find boutique or premium stays?",
+    a: "Anglesea is more family-and-mid-range focused than premium. The standout boutique options are Debonair Beach Front and a handful of high-end private rentals on the cliff streets above town. For luxury Surf Coast stays, Torquay (RACV Resort, Peppers The Sands) is the better target.",
+  },
+  {
+    q: "Can you camp in Anglesea?",
+    a: "Yes — Anglesea Family Caravan Park is the main option, on the foreshore at the eastern end of town. Anglesea Beachfront Family Caravan Park is a second smaller park. Both have powered and unpowered sites plus cabins. Free camping is not permitted within the town boundary.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Anglesea",
+    description: "Anglesea accommodation guide — family caravan parks, apartments, holiday rentals, family-friendly Surf Coast stays.",
+    url: new URL("/towns/anglesea/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/anglesea-coastal-town-beach.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/anglesea/where-to-stay/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Anglesea accommodation"
+    heading="Where to stay in Anglesea"
+    sub="Family-friendly caravan parks on the foreshore, mid-range apartments, holiday rentals on the side streets — the Surf Coast's most family-focused accommodation hub."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Anglesea overview", href: "/towns/anglesea/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Anglesea", href: "/towns/anglesea/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="anglesea" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic answer</span>
+      <h2 class="text-h2 mt-3">Family caravan park or holiday rental — both work</h2>
+      <p>
+        Anglesea's accommodation skews toward families and self-contained stays. The town has three caravan parks, multiple apartment-style hotels, and a strong selection of 2-4 bedroom holiday rentals on the residential streets. Premium boutique options exist but are limited; for luxury Surf Coast stays, Torquay's RACV Resort or Peppers The Sands are the better targets.
+      </p>
+      <p>
+        For families, Anglesea Family Caravan Park is the obvious pick — direct beach access, cabins of every size, playground, family-focused atmosphere. For couples or smaller groups, the apartment-style options (Surf Coast Resort, Debonair Beach Front) offer more privacy. For groups of 4+, the holiday rentals on the streets behind the foreshore deliver the best value per person.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to stay — full breakdown</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top family pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Anglesea Family Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Direct beach access</p>
+          <p class="mt-4">The town's main caravan park. Powered and unpowered sites plus cabins from basic to deluxe family. Playground, camp kitchen, dog-friendly sections. The most family-friendly stay on the Surf Coast.</p>
+          <p class="mt-4 text-small text-mist">Sites AU$45–95, cabins from AU$170.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Anglesea Surf Coast Resort</h3>
+          <p class="text-small text-mist mt-1">Apartment-style mid-range</p>
+          <p class="mt-4">2-bedroom apartments with kitchens, indoor pool. Family-friendly. Walking distance to beach and cafés. Strong mid-range option for families wanting a kitchen.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night midweek, AU$420+ summer.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Debonair Beach Front</h3>
+          <p class="text-small text-mist mt-1">Boutique apartments</p>
+          <p class="mt-4">Boutique 1- and 2-bedroom apartments with ocean-facing balconies. The boutique premium pick in town. Best for couples and small families.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals</h3>
+          <p class="text-small text-mist mt-1">Streets behind the foreshore</p>
+          <p class="mt-4">Strong selection of 2-4 bedroom houses on the residential streets. Many have full kitchens, yards, parking. Best value for groups of 4+. Filter for ocean views and walking distance to beach.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night for 2BR.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Anglesea Beachfront Family Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Smaller second park</p>
+          <p class="mt-4">Smaller, quieter caravan park option. Sites and cabins. Suitable for families wanting less crowd than the main park during peak summer.</p>
+          <p class="mt-4 text-small text-mist">Similar pricing to the main park.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Riverview Family Caravan Park</h3>
+          <p class="text-small text-mist mt-1">Anglesea River side</p>
+          <p class="mt-4">Riverside park slightly back from the beach but with calm-water swimming for very young children. Sites and cabins. Quieter than the main foreshore park.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="grid gap-6 md:grid-cols-3 mt-2">
+        <a href="/towns/anglesea/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">Kangaroos at the golf course, beaches, fishing, Surf Coast Walk.</p>
+        </a>
+        <a href="/towns/anglesea/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">Captain Moonlite, Four Kings, Anglesea Hotel, Boat Builders.</p>
+        </a>
+        <a href="/towns/anglesea/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes from Melbourne, V/Line bus, parking, EV charging.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Anglesea accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lock in the family caravan park, plan around the kangaroos</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/towns/anglesea/" class="btn-secondary">Anglesea overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,203 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import { SITE } from "../data/site";
+import type { FAQ } from "../data/site";
+
+const title = "Bay of Islands: Sea Stacks Panorama on the GOR";
+const description =
+  "Bay of Islands guide — wide stretch of limestone sea stacks west of Port Campbell, the Apostles. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is Bay of Islands?",
+    a: "Bay of Islands sits in Bay of Islands Coastal Park, about 20 kilometres west of Port Campbell town. It's signposted from the Great Ocean Road, with a free car park and paved paths leading to multiple cliff-top viewpoints. The 'islands' are actually offshore limestone sea stacks similar in formation to the Twelve Apostles.",
+  },
+  {
+    q: "Is Bay of Islands worth visiting?",
+    a: "Yes — and it's typically far quieter than the Twelve Apostles. Bay of Islands has a wider panorama (more stacks visible at once), smaller crowds, and the same dramatic limestone landscape. Most travellers spend 30 minutes here. Combine with London Arch, The Grotto, and Bay of Martyrs for a full western Shipwreck Coast loop.",
+  },
+  {
+    q: "How is Bay of Islands different from the Twelve Apostles?",
+    a: "Bay of Islands is wider but less concentrated. The Twelve Apostles cluster eight stacks within a small area (visually impactful, photographed millions of times). Bay of Islands spreads its stacks across a larger panorama (less iconic, more peaceful). Photography-wise, the Apostles produce vertical-feeling compositions; Bay of Islands produces panoramic, horizontal compositions.",
+  },
+  {
+    q: "How many sea stacks are at Bay of Islands?",
+    a: "About a dozen substantial offshore stacks plus numerous smaller formations. The exact count changes over time as the Southern Ocean continues to erode the cliffs. The viewpoint shows roughly 8–12 distinct stacks depending on tide and angle. The total formation field stretches several kilometres along the coast.",
+  },
+  {
+    q: "Are there walking tracks at Bay of Islands?",
+    a: "Yes — multiple short cliff-top walking trails connect different viewpoints within the coastal park. The full circuit takes 45–60 minutes. The trails are mostly step-free with railings at edge points. There's also Childers Cove, a hidden cove access about 8 km west, requiring a longer walk down to the beach.",
+  },
+  {
+    q: "What's the best time to photograph Bay of Islands?",
+    a: "Late afternoon for warm side light on the stacks. The formation faces roughly south-west, similar to the Twelve Apostles, so the same golden-hour timing applies. Bay of Islands also works well at sunrise — the lookouts face east, giving you direct sunrise light on the seaward face of the stacks. Both windows are far less crowded than the Apostles equivalents.",
+  },
+  {
+    q: "Is Bay of Islands accessible?",
+    a: "Most viewpoints are step-free and accessible from the car park via paved paths. Some of the lower platforms have steps. Childers Cove (a quieter cove access nearby) requires a substantial walk down and is not accessible. The main Bay of Islands viewpoint accommodates wheelchairs and prams.",
+  },
+  {
+    q: "How long do you spend at Bay of Islands?",
+    a: "Allow 30 minutes for the main viewpoints, 45–60 minutes if you walk the full cliff-top circuit. For photographers, 90 minutes lets you experience the colour change at golden hour or blue hour. The full Bay of Islands Coastal Park is large enough to fill a half-day if you have time and interest.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "Bay of Islands",
+    description:
+      "Wide panoramic field of offshore limestone sea stacks in Bay of Islands Coastal Park, the quieter sibling of the Twelve Apostles along Australia's Great Ocean Road.",
+    url: new URL("/bay-of-islands/", SITE.url).toString(),
+    image: new URL("/images/bay-of-islands-sea-stacks-panorama.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.6249, longitude: 142.8500 },
+    address: { "@type": "PostalAddress", addressLocality: "Peterborough", addressRegion: "VIC", addressCountry: "AU" },
+    isAccessibleForFree: true,
+    publicAccess: true,
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/bay-of-islands/" ogImage="/images/bay-of-islands-sea-stacks-panorama.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Shipwreck Coast"
+    heading="Bay of Islands"
+    sub="A wider, quieter panorama of limestone sea stacks 20 km west of the Twelve Apostles — the same dramatic erosion, far smaller crowds, and a coastal park most travellers miss."
+    image="/images/bay-of-islands-sea-stacks-panorama.webp"
+    imageAlt="Bay of Islands sea stacks panorama along the Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Port Campbell base", href: "/towns/port-campbell/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Attractions", href: "/attractions/" },
+    { label: "Bay of Islands" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">~12 stacks</div><div class="text-small text-mist mt-1">Visible from main viewpoint</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">20 km</div><div class="text-small text-mist mt-1">West of Port Campbell</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">30 min</div><div class="text-small text-mist mt-1">Recommended visit</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Entry, parking, viewing</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">The Apostles' wider, quieter sibling</h2>
+      <p>
+        Bay of Islands is the Twelve Apostles for travellers who want the same dramatic limestone landscape without the crowds. Located 20 kilometres west of Port Campbell — the western limit of where most coach tours and day-trippers reach — the formation gets a fraction of the Twelve Apostles' visitor numbers despite producing arguably more impressive panoramic views.
+      </p>
+      <p>
+        The 'islands' are actually offshore limestone sea stacks formed by the same erosion process that created the Apostles. The bay's shape — a long, gently curving section of coast — means the stacks spread across a panoramic field rather than clustering tightly. From the main viewpoint, you can see roughly 12 substantial stacks plus dozens of smaller formations. The wider panorama produces different photography compositions: horizontal, sweeping, less iconic but more meditative than the Twelve Apostles' tight vertical feel.
+      </p>
+      <p>
+        Bay of Islands sits within the Bay of Islands Coastal Park, a smaller protected area than Port Campbell National Park. Multiple viewpoints connect via cliff-top walking trails, and a few hundred metres of clifftop walks separate the main lookouts from quieter alternative angles. Allow at least 30 minutes; longer if you want the full cliff-top circuit.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/bay-of-islands-sea-stacks-panorama.webp"
+      alt="Bay of Islands sea stacks panorama along the Great Ocean Road"
+      caption="Bay of Islands at golden hour. The stacks spread across a wider panorama than the more famous Twelve Apostles 20 km east, often with significantly fewer visitors."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 prose-content">
+        <span class="eyebrow">How to visit</span>
+        <h2 class="text-h2 mt-3">The viewpoints, the cliff trails, and Childers Cove</h2>
+        <p>
+          Park at the signposted free car park (about 40 spaces). From the car park, paved paths radiate to multiple viewpoints — the main panoramic lookout (most visitors stop only here), and several smaller platforms that show different angles of the stack field. The full cliff-top circuit takes 45–60 minutes if you do all the platforms.
+        </p>
+        <p>
+          Walking trails connect Bay of Islands to nearby Bay of Martyrs (3 km east, similar formation). The full Bay of Islands Coastal Park trail loop is about 5 km return, mostly along cliff-top heath with occasional descent into protected coves. For a quieter experience, Childers Cove (8 km west, separate small access) requires a walk down to a hidden cove that sees a fraction of the visitors of the main bay.
+        </p>
+        <p>
+          Combine Bay of Islands with London Arch (12 km east) and The Grotto (8 km east) for a single 90-minute western Shipwreck Coast circuit. Most travellers do this loop either as a morning circuit before sunset at the Twelve Apostles, or as a sunrise circuit before driving home via the inland Princes Highway.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-foam p-6 ring-1 ring-surf shadow-card h-fit">
+        <h3 class="text-h5 text-ocean-700 mb-4">Quick visitor info</h3>
+        <dl class="space-y-3 text-small">
+          <div><dt class="font-semibold text-ocean-700">Address</dt><dd class="text-mist">Great Ocean Rd, Peterborough VIC 3270</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Open</dt><dd class="text-mist">24 hours, free entry</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Parking</dt><dd class="text-mist">Free, ~40 spaces</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Best time</dt><dd class="text-mist">Late afternoon or sunrise</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Visit length</dt><dd class="text-mist">30 min main, 60 min full circuit</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Toilets</dt><dd class="text-mist">No — at Port Campbell or Peterborough</dd></div>
+          <div><dt class="font-semibold text-ocean-700">Accessibility</dt><dd class="text-mist">Main viewpoints step-free</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Photography</span>
+      <h2 class="text-h2 mt-3">Wide panoramic compositions</h2>
+      <ul>
+        <li><strong>Wide horizontal panorama</strong> — 24-35mm focal length captures the spread of stacks across a single frame. Use the leading curve of the cliff edge to draw the eye through.</li>
+        <li><strong>Telephoto compression</strong> — 70-100mm tightens onto specific stack groupings, removing the wider context for a more abstract composition.</li>
+        <li><strong>Late afternoon side light</strong> — same warm angle as the Twelve Apostles. The seaward face of the stacks lights up amber.</li>
+        <li><strong>Sunrise (east-facing lookouts)</strong> — direct light on the stacks, dramatically less crowded than the Apostles equivalent.</li>
+        <li><strong>Long exposure</strong> — 1–4 seconds smooths the surf around the stacks. ND filter for daylight long exposure.</li>
+        <li><strong>Cloudy weather</strong> — diffused light works for the broad panoramic compositions where strong directional light can flatten the scene.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">The full Shipwreck Coast western circuit</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/the-grotto/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">The Grotto</h3>
+          <p class="mt-3 text-foam/85 text-small">8 km east. Sea-arch viewing platform that sits below sea level at high tide.</p>
+        </a>
+        <a href="/london-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">London Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">12 km east. Formerly London Bridge — the inland span collapsed in 1990.</p>
+        </a>
+        <a href="/twelve-apostles/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Twelve Apostles</h3>
+          <p class="mt-3 text-foam/85 text-small">20 km east. The famous sibling. Combine in a sunset-and-sunrise loop based at Port Campbell.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Bay of Islands FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Skip the Apostles crowds — visit Bay of Islands instead</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/towns/port-campbell/" class="btn-secondary">Port Campbell base</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

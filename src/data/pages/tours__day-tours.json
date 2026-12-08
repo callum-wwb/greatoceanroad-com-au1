@@ -1,0 +1,117 @@
+{
+  "path": "/tours/day-tours/",
+  "slug": "tours__day-tours",
+  "title": "Great Ocean Road Day Tours: Coach vs Small Group vs Private",
+  "description": "Great Ocean Road day tours compared — coach, small-group, private, sunset photography tours, prices and what suits which traveller best",
+  "originalTitle": "🚌 Great Ocean Road Day Tours: Coach vs Small Group vs Private 🌊✨",
+  "originalDescription": "🚌 Great Ocean Road day tours compared — coach, small-group, private, sunset photography tours, prices and what suits which traveller best 🌊✨",
+  "heading": "Great Ocean Road day tour types",
+  "canonical": "https://greatoceanroad.com.au/tours/day-tours/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/great-ocean-road-aerial-winding-coast.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Tours",
+      "url": "https://greatoceanroad.com.au/tours/"
+    },
+    {
+      "name": "Day tour comparison",
+      "url": "https://greatoceanroad.com.au/tours/day-tours/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Great Ocean Road Day Tours Compared",
+      "description": "Day tour comparison — coach, small-group, private, sunset photography tours with prices, inclusions, and who they suit best.",
+      "url": "https://greatoceanroad.com.au/tours/day-tours/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What's the difference between coach tours and small-group tours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coach tours have 30-50 passengers in a large bus, follow tight schedules, give limited stop times, and typically don't include lunch. Small-group tours have 12-22 passengers in a smaller vehicle, offer longer stops, often include lunch, and handle the road's tight bends better. Coach tours cost AU$120-180/person; small-group AU$200-320/person."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are private day tours worth it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For groups of 4-6 splitting the cost — yes, very. Works out around AU$300-500 per person for a fully customised day. Better than premium small-group tours for: photographers wanting specific light windows, families with young kids needing flexibility, special-occasion travellers, anyone with mobility needs. Less compelling for solo travellers or budget-focused trips."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there photography-focused Great Ocean Road tours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — specialty photography tours operate from Melbourne and Apollo Bay. Cost typically AU$400-800 per person for full-day experiences focused on golden-hour timing, specific lookout sequencing, and tutoring on technique. Most are small group (4-8 photographers) and include extended stops at sunset locations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there sunset Great Ocean Road tours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Some private tour operators run sunset-focused day tours that time the Twelve Apostles for golden hour and return to Melbourne late in the evening (around 11pm-midnight). Cost premium over standard day tours. Best option for travellers wanting the iconic sunset photography moment but no driving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take a multi-day tour from Melbourne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — multi-day small-group tours mirror self-drive itineraries with hotel pickups, scheduled stops, accommodation, and sometimes meals included. 2-day tours from AU$700-1,200 per person; 3-day tours from AU$1,000-1,500. Less flexible than self-drive but useful for non-drivers who want zero planning. Common operators include Bunyip Tours, Ride Tours, Otway Discovery, and various small-group specialists."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do day tours include lunch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small-group tours typically include lunch (usually at Apollo Bay). Coach tours typically don't — passengers buy their own at the lunch stop. Private tours include or exclude based on the package; specify at booking. Helicopter tours don't include meals (it's a 15-45 min flight, not a meal experience)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the most popular Great Ocean Road tour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard day coach tour from Melbourne CBD covering Memorial Arch, Lorne, Apollo Bay, Twelve Apostles, and Loch Ard Gorge. Multiple operators run this exact route daily. The most-booked option simply because it's the cheapest way to see the highlights with no driving — AU$120-180 per person, 13-15 hour day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you book day tours last-minute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often yes, off-peak. Most operators have same-day or next-day availability outside summer school holidays and Easter. In summer (December-February), book 1-2 weeks ahead. For specific sunset or photography tours with limited capacity, book further ahead."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 766,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the Great Ocean Road winding along the Victorian coastline\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day tour comparison</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Great Ocean Road day tour types </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Coach, small-group, private, photography-focused — every day tour type explained, with the trade-offs that matter for picking the right one. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/tours/from-melbourne/\" class=\"btn-primary text-body\"> From Melbourne </a> <a href=\"/tours/\" class=\"btn-secondary text-body\"> All tours </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/tours/\" class=\"text-mist hover:text-cliff-500 no-underline\">Tours</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Day tour comparison</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Picking the right tour</span> <h2 class=\"text-h2 mt-3\">Match the tour type to your trip</h2> <p>\nThe right Great Ocean Road tour depends on your traveller type more than which operator you book with. Within each tour-type category, operator quality varies but all serve the same general experience. Pick the type, then pick the operator within it.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">The five day-tour types</h2> <div class=\"grid gap-6 md:grid-cols-2\"> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">1. Coach day tour</h3> <p class=\"text-small text-mist mt-1\">30-50 passengers · AU$120-180/person</p> <p class=\"mt-4 text-small\">Large bus, hotel pickup, fixed schedule, photo-stop format. Cheapest way to see the highlights without driving. Suits solo travellers, budget trips, and anyone willing to share the experience with a bigger group.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">2. Small-group day tour</h3> <p class=\"text-small text-mist mt-1\">12-22 passengers · AU$200-320/person</p> <p class=\"mt-4 text-small\">Smaller vehicle handles tight bends better, longer stops, lunch typically included. The premium one-day option for most travellers. Suits couples, mature travellers, and anyone wanting quality over price.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">3. Private day tour</h3> <p class=\"text-small text-mist mt-1\">2-6 passengers · AU$1,500-3,500 total</p> <p class=\"mt-4 text-small\">Your own guide-driver, your own vehicle, your own pace. Full customisation. Better value for groups of 4+ splitting cost. Suits special occasions, photography, families with young kids.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">4. Photography-focused tour</h3> <p class=\"text-small text-mist mt-1\">4-8 photographers · AU$400-800/person</p> <p class=\"mt-4 text-small\">Specialty photography tours from Melbourne or Apollo Bay. Golden-hour timing, technique tuition, extended stops at sunset locations. Suits serious photographers wanting more than postcard images.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">5. Sunset / twilight tour</h3> <p class=\"text-small text-mist mt-1\">Variable group size · AU$250-500/person</p> <p class=\"mt-4 text-small\">Times the Twelve Apostles for golden hour, returns late evening. Premium private operators offer this format. Suits travellers wanting the iconic sunset photo without driving.</p> </article> <article class=\"card p-6\"> <h3 class=\"text-h4 text-ocean-700\">6. Helicopter add-on</h3> <p class=\"text-small text-mist mt-1\">Add to any tour · AU$165-450/person</p> <p class=\"mt-4 text-small\">Not a replacement tour — a 15-45 minute scenic flight that complements any day tour. Operators time tours to allow optional helicopter add-ons at the Twelve Apostles helipad. <a href=\"/tours/helicopter/\">Helicopter tours guide</a>.</p> </article> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Day tour comparison FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the difference between coach tours and small-group tours?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Coach tours have 30-50 passengers in a large bus, follow tight schedules, give limited stop times, and typically don&#39;t include lunch. Small-group tours have 12-22 passengers in a smaller vehicle, offer longer stops, often include lunch, and handle the road&#39;s tight bends better. Coach tours cost AU$120-180/person; small-group AU$200-320/person.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are private day tours worth it?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">For groups of 4-6 splitting the cost — yes, very. Works out around AU$300-500 per person for a fully customised day. Better than premium small-group tours for: photographers wanting specific light windows, families with young kids needing flexibility, special-occasion travellers, anyone with mobility needs. Less compelling for solo travellers or budget-focused trips.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there photography-focused Great Ocean Road tours?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — specialty photography tours operate from Melbourne and Apollo Bay. Cost typically AU$400-800 per person for full-day experiences focused on golden-hour timing, specific lookout sequencing, and tutoring on technique. Most are small group (4-8 photographers) and include extended stops at sunset locations.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there sunset Great Ocean Road tours?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes. Some private tour operators run sunset-focused day tours that time the Twelve Apostles for golden hour and return to Melbourne late in the evening (around 11pm-midnight). Cost premium over standard day tours. Best option for travellers wanting the iconic sunset photography moment but no driving.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you take a multi-day tour from Melbourne?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — multi-day small-group tours mirror self-drive itineraries with hotel pickups, scheduled stops, accommodation, and sometimes meals included. 2-day tours from AU$700-1,200 per person; 3-day tours from AU$1,000-1,500. Less flexible than self-drive but useful for non-drivers who want zero planning. Common operators include Bunyip Tours, Ride Tours, Otway Discovery, and various small-group specialists.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Do day tours include lunch?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Small-group tours typically include lunch (usually at Apollo Bay). Coach tours typically don&#39;t — passengers buy their own at the lunch stop. Private tours include or exclude based on the package; specify at booking. Helicopter tours don&#39;t include meals (it&#39;s a 15-45 min flight, not a meal experience).</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the most popular Great Ocean Road tour?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Standard day coach tour from Melbourne CBD covering Memorial Arch, Lorne, Apollo Bay, Twelve Apostles, and Loch Ard Gorge. Multiple operators run this exact route daily. The most-booked option simply because it&#39;s the cheapest way to see the highlights with no driving — AU$120-180 per person, 13-15 hour day.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you book day tours last-minute?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Often yes, off-peak. Most operators have same-day or next-day availability outside summer school holidays and Easter. In summer (December-February), book 1-2 weeks ahead. For specific sunset or photography tours with limited capacity, book further ahead.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Pick the format that matches your group</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/tours/from-melbourne/\" class=\"btn-primary\">From Melbourne</a> <a href=\"/tours/helicopter/\" class=\"btn-secondary\">Helicopter add-on</a> </div> </div> </section>"
+}

@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Anglesea Beaches: Main Beach, Pt Roadknight & Family Swim";
+const description =
+  "Anglesea beaches — patrolled main beach, Pt Roadknight surf, Anglesea River, family swimming, surf safety and dog rules. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Anglesea beach safe for swimming?",
+    a: "Yes — the main beach is patrolled in summer (typically late November to Easter, 10am–5pm). The bay is partially sheltered, with gentle waves suitable for families and beginner swimmers. Swim between the flags during patrol hours. The Anglesea River mouth provides additional calm-water swimming for very young children.",
+  },
+  {
+    q: "What's the best beach in Anglesea for kids?",
+    a: "Anglesea main beach for older kids (patrolled, gentle waves). Anglesea River mouth for toddlers (calm sheltered water, walking-distance from town). Both have proximity to the foreshore caravan park and family-focused amenities including playgrounds and picnic areas.",
+  },
+  {
+    q: "Can you surf at Anglesea?",
+    a: "Yes. Pt Roadknight at the southern end of Anglesea has a rideable left-hander on south-west swell — intermediate-friendly. Anglesea main beach has gentle sand-bottom waves perfect for beginners and surf school lessons. Multiple surf schools operate in summer.",
+  },
+  {
+    q: "Are dogs allowed on Anglesea beach?",
+    a: "Yes, with restrictions. Off-leash zones outside summer patrol hours and in designated areas year-round. The Anglesea River foreshore has additional dog-friendly stretches. Always check current Surf Coast Shire signage — rules can change seasonally.",
+  },
+  {
+    q: "Where can you fish at Anglesea?",
+    a: "The Anglesea River mouth is the most popular spot — bream, mullet, and salmon are common catches. Beach fishing for salmon and tailor on the main beach in summer. Boat fishing offshore through local charter operators. Bait and tackle at the Anglesea Bait & Tackle on the main strip.",
+  },
+  {
+    q: "What's the water temperature at Anglesea?",
+    a: "Cool. Summer (Dec–Feb): 17–19°C. Winter (Jun–Aug): 12–14°C. A 3/2mm wetsuit makes summer comfortable; 4/3mm needed outside summer. Without a wetsuit, you can manage 5–10 minutes of swimming in summer.",
+  },
+  {
+    q: "Are there secret beaches near Anglesea?",
+    a: "Yes. Smiths Beach (3 km south, accessed via a short walk) is quieter. Pt Roadknight Beach (south end of town) has a different swell pattern and fewer crowds. For more solitude, drive 15 minutes south to Aireys Inlet for the cliff beaches at Eagle Rock and Stephens Beach.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Anglesea Beaches",
+    description: "Anglesea beach guide — patrolled main beach, Pt Roadknight surf, Anglesea River, family swimming, surf safety and dog rules.",
+    url: new URL("/towns/anglesea/beaches/", SITE.url).toString(),
+    image: new URL("/images/anglesea-coastal-town-beach.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/anglesea/beaches/" ogImage="/images/anglesea-coastal-town-beach.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Anglesea beaches"
+    heading="Beaches and the Anglesea River"
+    sub="The Surf Coast's most family-friendly beach plus the calm river mouth for toddlers, Pt Roadknight surf at the southern end, and quieter coves nearby."
+    image="/images/anglesea-coastal-town-beach.webp"
+    imageAlt="Anglesea coastal town and beach along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/anglesea/where-to-stay/" }}
+    secondaryCta={{ label: "Anglesea overview", href: "/towns/anglesea/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Anglesea", href: "/towns/anglesea/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="anglesea" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The setting</span>
+      <h2 class="text-h2 mt-3">A sheltered bay plus a calm river mouth</h2>
+      <p>
+        Anglesea sits where the Anglesea River meets the Southern Ocean. That geography produces two distinct swimming environments within walking distance of each other — the main bay beach (gentle waves, patrolled in summer, family-friendly) and the protected river mouth (calm sheltered water, ideal for very young children).
+      </p>
+      <p>
+        Surfers head south to Pt Roadknight, the local intermediate-friendly point break. The full Surf Coast Walk passes through Anglesea, opening up additional cliff-top beach access at Smiths Beach and beyond. Compared to Lorne or Apollo Bay, Anglesea's beach scene is more family-focused and less surf-tourism-driven — a fit for travellers prioritising swimming over photography.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Beaches in detail</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Patrolled</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Anglesea Main Beach</h3>
+          <p class="text-small text-mist mt-1">Foreshore · Town beach</p>
+          <p class="mt-4 text-small">The town's main beach, patrolled in summer (late Nov to Easter, 10am–5pm). Gentle sand-bottom waves, family-friendly. Walking distance from accommodation.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Anglesea River Mouth</h3>
+          <p class="text-small text-mist mt-1">Calm sheltered water</p>
+          <p class="mt-4 text-small">Where the river meets the ocean — calm, sheltered, ideal for toddlers. Walking distance from caravan park and town. Popular fishing spot.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Pt Roadknight</h3>
+          <p class="text-small text-mist mt-1">South end · Surf break</p>
+          <p class="mt-4 text-small">Local point break with rideable left-handers on south-west swell. Intermediate level. Cliff-top viewing for non-surfers.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Smiths Beach</h3>
+          <p class="text-small text-mist mt-1">3 km south · Quieter</p>
+          <p class="mt-4 text-small">Accessed via short walk from a parking pull-off. Quieter alternative to the main beach. Not patrolled. Better for solitude than for swimming with kids.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sunnymeade Beach</h3>
+          <p class="text-small text-mist mt-1">5 km south · Family</p>
+          <p class="mt-4 text-small">Popular family beach further south. Gentler waves. Walking-distance from Aireys Inlet town. Not patrolled.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Boundary Beach</h3>
+          <p class="text-small text-mist mt-1">8 km south · Walking access</p>
+          <p class="mt-4 text-small">Cliff-path walk from the Aireys Inlet area. Often empty. Better for walking than swimming. Spectacular at sunset.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Anglesea beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair the beach with the kangaroo viewing</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/anglesea/things-to-do/" class="btn-primary">Things to do →</a>
+        <a href="/towns/anglesea/where-to-stay/" class="btn-secondary">Where to stay</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

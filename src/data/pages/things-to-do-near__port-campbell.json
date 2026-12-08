@@ -1,0 +1,109 @@
+{
+  "path": "/things-to-do-near/port-campbell/",
+  "slug": "things-to-do-near__port-campbell",
+  "title": "Things to Do Near Port Campbell: Apostles, London Arch & Bay",
+  "description": "Things to do near Port Campbell — Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, The Grotto, Bay of Islands all within 20 minutes",
+  "originalTitle": "🌊 Things to Do Near Port Campbell: Apostles, London Arch & Bay 📍✨",
+  "originalDescription": "🌊 Things to do near Port Campbell — Twelve Apostles, Loch Ard Gorge, Gibson Steps, London Arch, The Grotto, Bay of Islands all within 20 minutes 📍✨",
+  "heading": "Things to do near Port Campbell",
+  "canonical": "https://greatoceanroad.com.au/things-to-do-near/port-campbell/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Things to do near...",
+      "url": "https://greatoceanroad.com.au/things-to-do/"
+    },
+    {
+      "name": "Port Campbell",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/port-campbell/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Things to Do Near Port Campbell",
+      "description": "Things to do near Port Campbell — Twelve Apostles, Loch Ard Gorge, London Arch, Bay of Islands.",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/port-campbell/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can you do near Port Campbell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twelve Apostles (12 minutes east), Loch Ard Gorge (8 min east), Gibson Steps (15 min east), London Arch (8 min west), The Grotto (12 min west), Bay of Islands (20 min west). The strongest concentration of Shipwreck Coast viewpoints anywhere — every major attraction within 20 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far is the Twelve Apostles from Port Campbell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12 km / 12 minutes east via the Great Ocean Road. The closest accommodation hub to the Apostles. From a Port Campbell base you can be at the eastern lookout 15 minutes before sunset and back at the hotel for dinner — the strategic advantage no other town offers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you walk to attractions from Port Campbell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "London Arch and The Grotto require driving (8 km west). Loch Ard Gorge requires driving (8 km east). The Twelve Apostles requires driving (12 km east). Within Port Campbell town itself, the harbour beach, foreshore walk, and small cliff lookouts are walkable. For the major attractions, you need a car."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there other beaches near Port Campbell besides the protected cove?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Few safe ones. Wreck Beach (15 km west, 350 steps down to wild exposed sand). Princetown Beach (10 km east, walk-only access, exposed). Childers Cove (35 km west, hidden cove). The protected Port Campbell harbour cove is the only safe swimming option for 60 km in either direction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should you stay near Port Campbell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1-2 nights. Day 1: sunset at the Apostles. Day 2: morning Shipwreck Coast circuit (London Arch + The Grotto + Bay of Islands), sunrise at the Apostles. 2 nights is enough for the entire western Shipwreck Coast. Beyond 2 nights, the area is fully explored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take helicopter tours from Port Campbell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 12 Apostles helicopter tours operate from the helipad at the Twelve Apostles main car park (12 minutes east of Port Campbell). 15-minute scenic flights from AU$165 per person. Book ahead in summer. Sunset and twilight flights are available at premium prices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there walks near Port Campbell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Several short cliff-top walks. Loch Ard Gorge has a six-stop walking circuit (90 min). Bay of Islands has a connected cliff trail to Bay of Martyrs (5 km west). Port Campbell itself has a heritage walk and harbour foreshore. The Great Ocean Walk's western terminus is at Princetown 10 km east."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 552,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/twelve-apostles-aerial-hero.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day-trip ideas</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Things to do near Port Campbell </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Twelve Apostles 12 minutes east, Loch Ard Gorge 8 minutes east, London Arch 8 minutes west, Bay of Islands 20 minutes west. Every major Shipwreck Coast attraction within 20 minutes. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/port-campbell/\" class=\"btn-primary text-body\"> Port Campbell base </a> <a href=\"/attractions/\" class=\"btn-secondary text-body\"> All attractions </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/things-to-do/\" class=\"text-mist hover:text-cliff-500 no-underline\">Things to do near...</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Port Campbell</span> </li>  </ol> </nav>  <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Top things to do near Port Campbell</h2> <div class=\"grid gap-5 md:grid-cols-2 lg:grid-cols-3\"> <a href=\"/twelve-apostles/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Twelve Apostles</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Eight limestone giants, the road&#39;s signature.</p> <span class=\"mt-3 chip-cliff\">12 km · 12 min</span> </a><a href=\"/loch-ard-gorge/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Loch Ard Gorge</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Turquoise cove + 1878 shipwreck story.</p> <span class=\"mt-3 chip-cliff\">8 km · 8 min</span> </a><a href=\"/gibson-steps/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Gibson Steps</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Beach access beneath the Apostles.</p> <span class=\"mt-3 chip-cliff\">15 km · 15 min</span> </a><a href=\"/london-arch/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">London Arch</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Formerly London Bridge, collapsed 1990.</p> <span class=\"mt-3 chip-cliff\">8 km · 8 min</span> </a><a href=\"/the-grotto/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">The Grotto</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Sea-arch viewing platform near sea level.</p> <span class=\"mt-3 chip-cliff\">12 km · 12 min</span> </a><a href=\"/bay-of-islands/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Bay of Islands</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Wider, quieter sea-stack panorama.</p> <span class=\"mt-3 chip-cliff\">20 km · 20 min</span> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Things to do near Port Campbell FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What can you do near Port Campbell?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Twelve Apostles (12 minutes east), Loch Ard Gorge (8 min east), Gibson Steps (15 min east), London Arch (8 min west), The Grotto (12 min west), Bay of Islands (20 min west). The strongest concentration of Shipwreck Coast viewpoints anywhere — every major attraction within 20 minutes.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How far is the Twelve Apostles from Port Campbell?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">12 km / 12 minutes east via the Great Ocean Road. The closest accommodation hub to the Apostles. From a Port Campbell base you can be at the eastern lookout 15 minutes before sunset and back at the hotel for dinner — the strategic advantage no other town offers.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you walk to attractions from Port Campbell?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">London Arch and The Grotto require driving (8 km west). Loch Ard Gorge requires driving (8 km east). The Twelve Apostles requires driving (12 km east). Within Port Campbell town itself, the harbour beach, foreshore walk, and small cliff lookouts are walkable. For the major attractions, you need a car.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there other beaches near Port Campbell besides the protected cove?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Few safe ones. Wreck Beach (15 km west, 350 steps down to wild exposed sand). Princetown Beach (10 km east, walk-only access, exposed). Childers Cove (35 km west, hidden cove). The protected Port Campbell harbour cove is the only safe swimming option for 60 km in either direction.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How long should you stay near Port Campbell?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">1-2 nights. Day 1: sunset at the Apostles. Day 2: morning Shipwreck Coast circuit (London Arch + The Grotto + Bay of Islands), sunrise at the Apostles. 2 nights is enough for the entire western Shipwreck Coast. Beyond 2 nights, the area is fully explored.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you take helicopter tours from Port Campbell?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">The 12 Apostles helicopter tours operate from the helipad at the Twelve Apostles main car park (12 minutes east of Port Campbell). 15-minute scenic flights from AU$165 per person. Book ahead in summer. Sunset and twilight flights are available at premium prices.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there walks near Port Campbell?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Several short cliff-top walks. Loch Ard Gorge has a six-stop walking circuit (90 min). Bay of Islands has a connected cliff trail to Bay of Martyrs (5 km west). Port Campbell itself has a heritage walk and harbour foreshore. The Great Ocean Walk&#39;s western terminus is at Princetown 10 km east.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Port Campbell base for the Apostles in two light windows</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/towns/port-campbell/\" class=\"btn-primary\">Port Campbell overview →</a> <a href=\"/towns/port-campbell/where-to-stay/\" class=\"btn-secondary\">Where to stay</a> </div> </div> </section> <section class=\"section pt-0\"> <div class=\"container-content\"> <div class=\"rounded-3xl bg-sand ring-1 ring-surf p-6 md:p-8\"> <p class=\"eyebrow\">Keep reading</p> <h2 class=\"mt-2 font-display text-h3 font-bold text-ocean-700\">Things to do in Port Campbell itself</h2> <p class=\"mt-3 text-body text-kelp max-w-2xl\">This page covers the day-trip radius. For the walks, beaches and places inside Port Campbell, the town guide goes deeper.</p> <a href=\"/towns/port-campbell/things-to-do/\" class=\"btn-secondary mt-6 text-body\">Things to do in Port Campbell</a> </div> </div> </section>"
+}

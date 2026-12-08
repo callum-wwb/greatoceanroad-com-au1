@@ -1,0 +1,176 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Twelve Apostles Helicopter Tours: Scenic Flights & Tips";
+const description =
+  "Helicopter tours of the Twelve Apostles — 15-min flights from AU$165, 25-min and 45-min options, what to expect, when to book. Compare and book tours online.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How much does a Twelve Apostles helicopter flight cost?",
+    a: "Standard 15-minute flights covering the Twelve Apostles cluster and Loch Ard Gorge: around AU$165 per person. 25-minute flights extending to London Arch and Bay of Islands: around AU$280 per person. 45-minute flights including the Otway forest perspective: around AU$450 per person. Special twilight and sunset flights at premium prices.",
+  },
+  {
+    q: "Where do helicopter tours leave from?",
+    a: "12 Apostles Helicopters operates from a dedicated helipad next to the Twelve Apostles main car park. The helipad is a 5-minute walk from the cliff-top viewing platforms. Free parking at the visitor centre is shared with helicopter passengers. No long transfer to a separate airfield.",
+  },
+  {
+    q: "Do you need to book helicopter tours in advance?",
+    a: "Recommended in summer (December-February), Easter, and on weekends generally. 1-3 days ahead works most of the year. Same-day bookings sometimes available off-peak but you risk being turned away. Online booking through the operator's website is the standard method.",
+  },
+  {
+    q: "What if the weather is bad?",
+    a: "Helicopter flights cancel for high winds (above 30 knots), low cloud, and rain. Operators offer full refunds or rescheduling. The flights are weather-dependent in a real way — even on overcast days, flights typically run if winds are calm. Check the forecast 2-3 hours before your flight time; the operator will contact you if conditions look marginal.",
+  },
+  {
+    q: "Are helicopter tours suitable for kids?",
+    a: "Yes, with restrictions. Most operators allow children from 3 years old. Children under 12 typically need to sit on a parent's lap or in a window seat with an adult. The flight is a major hit with most kids — short enough not to bore them, dramatic enough to amaze them. Some operators offer family pricing.",
+  },
+  {
+    q: "Can you photograph from a helicopter tour?",
+    a: "Yes — windows are large and openable on some operators' aircraft. Best photography lens: 24-70mm or 24-105mm zoom. Avoid heavy gear or tripods. The flight is short so prioritise specific shots over experimentation. Polariser filter helps with the water colour. Most operators allow window-down operation in calm conditions.",
+  },
+  {
+    q: "Are sunset helicopter tours available?",
+    a: "Yes — premium twilight and sunset flights operate during the right season. Cost typically AU$250-500 per person depending on length. Limited availability; book well in advance. The combination of helicopter perspective with golden-hour light produces extraordinary photographs but the flight time is shorter due to twilight constraints.",
+  },
+  {
+    q: "Is a helicopter flight worth it?",
+    a: "For most travellers visiting the Twelve Apostles, yes — the aerial perspective shows the formation in a way no ground-based viewpoint can. The 15-minute basic flight at AU$165 is the most-booked option and represents fair value for a once-in-a-trip experience. Skip it only if you're on a strict budget or have limited time at the Apostles.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Twelve Apostles Helicopter Tours",
+    description: "Scenic helicopter flights over the Twelve Apostles — 15-minute, 25-minute, and 45-minute options from the dedicated helipad.",
+    url: new URL("/tours/helicopter/", SITE.url).toString(),
+    image: new URL("/images/helicopter-tour-twelve-apostles.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/tours/helicopter/" ogImage="/images/helicopter-tour-twelve-apostles.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Scenic flights"
+    heading="Twelve Apostles helicopter tours"
+    sub="The aerial perspective on the Twelve Apostles, Loch Ard Gorge, and the Shipwreck Coast — 15-minute flights from the dedicated helipad start at AU$165."
+    image="/images/helicopter-tour-twelve-apostles.webp"
+    imageAlt="Helicopter scenic flight over the Twelve Apostles"
+    primaryCta={{ label: "Twelve Apostles guide", href: "/twelve-apostles/" }}
+    secondaryCta={{ label: "All tours", href: "/tours/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Tours", href: "/tours/" },
+    { label: "Helicopter tours" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">From $165</div><div class="text-small text-mist mt-1">15-minute flight</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3 lengths</div><div class="text-small text-mist mt-1">15, 25, 45 min options</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Helipad</div><div class="text-small text-mist mt-1">Next to main lookout</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Daily</div><div class="text-small text-mist mt-1">Weather permitting</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Why fly</span>
+      <h2 class="text-h2 mt-3">The aerial perspective changes everything</h2>
+      <p>
+        Looking down on the Twelve Apostles from a helicopter shows the formation in a way no ground-based viewpoint can. The cluster of stacks reveals its true shape; you see how the formation relates to the coastline; you watch the surf wrap around individual stacks; and you appreciate the scale of the cliff retreat that produced the entire landscape.
+      </p>
+      <TourAvailability tourId="432237" />
+      <p>
+        Most travellers who book a helicopter flight describe it as the highlight of their Great Ocean Road trip. The 15-minute basic flight is the most popular option — long enough to genuinely experience the aerial view, short enough to be affordable as a once-in-a-trip add-on. For travellers wanting more, the 25-minute flight extends west to London Arch and Bay of Islands; the 45-minute flight adds the Otway forest perspective.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/helicopter-tour-twelve-apostles.webp"
+      alt="Helicopter scenic flight over the Twelve Apostles"
+      caption="The 15-minute Twelve Apostles flight covers the main cluster and Loch Ard Gorge from a height that transforms the landscape."
+    />
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Flight options</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <span class="chip-cliff">Most booked</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">15-minute Apostles</h3>
+          <p class="text-small text-mist mt-1">Basic flight</p>
+          <p class="mt-4 text-small">Twelve Apostles cluster, Loch Ard Gorge, immediate Shipwreck Coast. The standard scenic flight.</p>
+          <p class="mt-4 text-small text-mist">From AU$165/person.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">25-minute Shipwreck Coast</h3>
+          <p class="text-small text-mist mt-1">Extended flight</p>
+          <p class="mt-4 text-small">Apostles + Loch Ard + London Arch + Bay of Islands. Better for travellers wanting full coast coverage.</p>
+          <p class="mt-4 text-small text-mist">From AU$280/person.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">45-minute Coast + Otway</h3>
+          <p class="text-small text-mist mt-1">Full experience</p>
+          <p class="mt-4 text-small">Full Shipwreck Coast plus the Otway rainforest perspective. Premium scenic flight option.</p>
+          <p class="mt-4 text-small text-mist">From AU$450/person.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sunset / twilight</h3>
+          <p class="text-small text-mist mt-1">Premium · Limited availability</p>
+          <p class="mt-4 text-small">Helicopter flight in golden-hour light. Limited slots; book well ahead.</p>
+          <p class="mt-4 text-small text-mist">From AU$250-500/person.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Family flights</h3>
+          <p class="text-small text-mist mt-1">Family pricing</p>
+          <p class="mt-4 text-small">Some operators offer family packages. Children from 3 years old typically allowed; under-12 lap-seat or window with adult.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Private charter</h3>
+          <p class="text-small text-mist mt-1">Customised</p>
+          <p class="mt-4 text-small">Private helicopter charter for special occasions, photography sessions, longer experiences. Custom routes and duration.</p>
+          <p class="mt-4 text-small text-mist">From AU$1,500/flight.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Helicopter tour FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Add a helicopter flight to a Twelve Apostles visit</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/twelve-apostles/" class="btn-primary">Twelve Apostles guide →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

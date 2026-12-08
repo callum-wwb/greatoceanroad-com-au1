@@ -1,0 +1,62 @@
+---
+import type { Stop } from "../data/site";
+
+export interface Props {
+  /** All stops to render as hotspots on the map. */
+  stops: Stop[];
+  /** Map background image (the Replicate-generated illustration). */
+  mapSrc: string;
+  mapAlt: string;
+}
+const { stops, mapSrc, mapAlt } = Astro.props;
+
+// Region color tokens for the dot markers
+const REGION_COLORS: Record<string, string> = {
+  "surf-coast": "var(--color-cliff)",
+  "otways": "var(--color-otway)",
+  "shipwreck-coast": "var(--color-wave)",
+};
+---
+
+<figure class="relative my-10 rounded-3xl overflow-hidden ring-1 ring-surf shadow-elev bg-ocean-100" data-stops-map>
+  <img
+    src={mapSrc}
+    alt={mapAlt}
+    width="1707"
+    height="1024"
+    loading="lazy"
+    decoding="async"
+    class="block w-full h-auto"
+  />
+
+  {/* Hotspot layer (positioned percent-based over the image) */}
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="false">
+    {stops.map((s) => (
+      <a
+        href={s.href}
+        class="hotspot pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 group focus-visible:outline-none"
+        style={`left: ${s.mapPosition.x}%; top: ${s.mapPosition.y}%;`}
+        data-region={s.region}
+        aria-label={`${s.title} — ${s.shortBlurb}`}
+      >
+        <span
+          class="hotspot-dot block h-4 w-4 md:h-5 md:w-5 rounded-full ring-2 ring-foam shadow-md transition group-hover:scale-150 group-hover:ring-cliff-300 group-focus-visible:scale-150 group-focus-visible:ring-cliff-300"
+          style={`background-color: ${REGION_COLORS[s.region]};`}
+        ></span>
+        <span class="hotspot-tooltip pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-ocean-700 text-foam text-small font-semibold px-3 py-1.5 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 shadow-elev z-10">
+          {s.title}
+        </span>
+      </a>
+    ))}
+  </div>
+
+  {/* Legend */}
+  <figcaption class="absolute left-4 bottom-4 right-4 md:left-6 md:bottom-6 md:right-auto rounded-2xl bg-foam/95 backdrop-blur shadow-card ring-1 ring-surf p-4 max-w-md">
+    <p class="text-small font-semibold text-ocean-700 mb-2">Tap any dot to open the stop guide.</p>
+    <div class="flex flex-wrap gap-3 text-small">
+      <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background-color: var(--color-cliff);"></span>Surf Coast</span>
+      <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background-color: var(--color-otway);"></span>Otways</span>
+      <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-full" style="background-color: var(--color-wave);"></span>Shipwreck Coast</span>
+    </div>
+  </figcaption>
+</figure>

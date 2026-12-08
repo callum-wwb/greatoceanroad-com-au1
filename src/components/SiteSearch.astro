@@ -1,0 +1,207 @@
+---
+/**
+ * Site search.
+ *
+ * 121 pages with no way to search them: a visitor who wanted "dog friendly
+ * beach Lorne" had to guess which of the six mega-menu sections hid it. The
+ * index is a static JSON file built at the same time as the pages, so search
+ * stays on the CDN with no server or third-party widget.
+ */
+interface Props {
+  /** `header` renders the compact trigger; `page` renders the full form. */
+  variant?: 'header' | 'page';
+}
+const { variant = 'header' } = Astro.props;
+---
+
+{
+  variant === 'header' ? (
+    <button
+      type="button"
+      class="rounded-full p-2 text-current tint-hover"
+      aria-label="Search this guide"
+      aria-expanded="false"
+      aria-controls="site-search-panel"
+      data-search-toggle
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </svg>
+    </button>
+  ) : null
+}
+
+<div
+  id="site-search-panel"
+  class="hidden border-t border-ocean-700/10 bg-foam text-ocean-700"
+  data-search-panel
+>
+  <div class="container-content py-6">
+    <form role="search" action="/search/" method="get" data-search-form>
+      <label for="site-search-input" class="eyebrow mb-2 block">
+        Search the guide
+      </label>
+      <input
+        id="site-search-input"
+        type="search"
+        name="q"
+        autocomplete="off"
+        placeholder="Twelve Apostles, dog-friendly beaches, 3-day itinerary…"
+        class="w-full rounded-full border border-ocean-200 bg-foam px-5 py-3 text-body text-kelp placeholder:text-mist"
+        data-search-input
+      />
+      <p class="mt-2 text-small text-mist" id="site-search-hint">
+        Type at least two letters. Results update as you type.
+      </p>
+    </form>
+    <div
+      class="mt-4"
+      role="region"
+      aria-live="polite"
+      aria-label="Search results"
+      data-search-results
+    >
+    </div>
+  </div>
+</div>
+
+<script>
+  interface SearchEntry {
+    path: string;
+    title: string;
+    description: string;
+    heading: string;
+    keywords: string;
+  }
+
+  const panel = document.querySelector<HTMLElement>('[data-search-panel]');
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const results = document.querySelector<HTMLElement>('[data-search-results]');
+  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-search-toggle]');
+
+  let index: SearchEntry[] | null = null;
+  let loading: Promise<SearchEntry[]> | null = null;
+
+  /** Fetched on first interaction so the index never costs a page load. */
+  function loadIndex(): Promise<SearchEntry[]> {
+    if (index) return Promise.resolve(index);
+    if (!loading) {
+      loading = fetch('/search-index.json')
+        .then((response) => response.json())
+        .then((data: SearchEntry[]) => {
+          index = data;
+          return data;
+        })
+        .catch(() => []);
+    }
+    return loading;
+  }
+
+  function open() {
+    if (!panel) return;
+    panel.classList.remove('hidden');
+    toggles.forEach((t) => t.setAttribute('aria-expanded', 'true'));
+    input?.focus();
+    void loadIndex();
+  }
+
+  function close() {
+    if (!panel) return;
+    panel.classList.add('hidden');
+    toggles.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+  }
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      if (panel?.classList.contains('hidden')) open();
+      else close();
+    });
+  });
+
+  function score(entry: SearchEntry, terms: string[]): number {
+    const title = entry.title.toLowerCase();
+    const heading = entry.heading.toLowerCase();
+    const haystack = `${title} ${heading} ${entry.description} ${entry.keywords}`.toLowerCase();
+    let total = 0;
+    for (const term of terms) {
+      if (!haystack.includes(term)) return 0;
+      if (title.startsWith(term)) total += 8;
+      if (title.includes(term)) total += 5;
+      if (heading.includes(term)) total += 3;
+      total += 1;
+    }
+    return total;
+  }
+
+  function render(query: string, entries: SearchEntry[]) {
+    if (!results) return;
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (terms.join('').length < 2) {
+      results.innerHTML = '';
+      return;
+    }
+    const matches = entries
+      .map((entry) => ({ entry, weight: score(entry, terms) }))
+      .filter((item) => item.weight > 0)
+      .sort((a, b) => b.weight - a.weight)
+      .slice(0, 8);
+
+    if (matches.length === 0) {
+      results.innerHTML =
+        '<p class="text-body text-mist">No pages matched. Try a place name, a number of days, or a wildlife species.</p>';
+      return;
+    }
+
+    const items = matches
+      .map(
+        ({ entry }) => `
+          <li>
+            <a href="${entry.path}" class="block rounded-xl px-4 py-3 no-underline transition hover:bg-sand">
+              <span class="block text-body font-semibold text-ocean-700">${entry.title}</span>
+              <span class="block text-small text-mist">${entry.description}</span>
+            </a>
+          </li>`,
+      )
+      .join('');
+    results.innerHTML = `<p class="sr-only">${matches.length} results</p><ul class="space-y-1">${items}</ul>`;
+  }
+
+  let debounce: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(debounce);
+    debounce = window.setTimeout(() => {
+      void loadIndex().then((entries) => render(input.value, entries));
+    }, 120);
+  });
+
+  // Submitting without JS-driven results still lands somewhere useful.
+  document
+    .querySelector<HTMLFormElement>('[data-search-form]')
+    ?.addEventListener('submit', (event) => {
+      if (index) event.preventDefault();
+    });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel?.classList.contains('hidden')) {
+      close();
+      (toggles[0] as HTMLElement | undefined)?.focus();
+    }
+    // "/" is the conventional shortcut, but not while typing in a field.
+    const target = event.target as HTMLElement | null;
+    const typing = target?.matches('input, textarea, select, [contenteditable]');
+    if (event.key === '/' && !typing) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>

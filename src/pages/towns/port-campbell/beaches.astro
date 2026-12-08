@@ -1,0 +1,219 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Port Campbell Beaches: Sheltered Bay & Shipwreck Coast";
+const description =
+  "Port Campbell beaches — the only safe swimming bay on the Shipwreck Coast, plus Two Mile Bay, Wreck Beach. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Can you swim at Port Campbell?",
+    a: "Yes — Port Campbell beach is one of the few safe swimming options on the entire Shipwreck Coast. The bay is enclosed by sandstone cliffs that protect it from the open ocean swell, and there's a small patrolled section in summer (typically late November to Easter). Don't expect surf — this is calm, sheltered swimming. Outside the patrolled section, treat it as any unpatrolled beach.",
+  },
+  {
+    q: "Why is the Shipwreck Coast so dangerous for swimming?",
+    a: "The 130-kilometre stretch from Princetown to Warrnambool is exposed open coast facing the Southern Ocean. Heavy swell, strong rips, and rocky shorelines combine to make most beaches lethal for swimming. Eight major shipwrecks went down here in the 19th century alone. Port Campbell's protected harbour cove is the rare exception — and even there, swim with care.",
+  },
+  {
+    q: "What's the best beach near Port Campbell?",
+    a: "Port Campbell main beach for swimming. The sand at Loch Ard Gorge is more dramatic but unsafe to swim. Wreck Beach (15 km west, accessed via 350 steps) is wild and exposed but worth the descent for fitness-comfortable visitors at low tide. Two Mile Bay (in town) is a quieter alternative for walking. Princetown Beach (10 km east) is a wide remote stretch of sand at the Gellibrand River mouth.",
+  },
+  {
+    q: "Can you walk on the beach at the Twelve Apostles?",
+    a: "Not at the main lookout — there's no beach access there. But Gibson Steps (2 km east of the Apostles) has 86 wooden steps cut into the cliff that take you down to the sand at the base of two of the stacks. It's the only beach access on the Twelve Apostles stretch.",
+  },
+  {
+    q: "Are dogs allowed on Port Campbell beach?",
+    a: "Yes, with restrictions. Dogs are permitted off-leash on Port Campbell beach outside the patrolled summer hours (before 9am and after 5pm during summer; any time outside the patrolled season). Always check current signage. The beach has dog-friendly sections; the main Loch Ard Gorge and Twelve Apostles areas have stricter restrictions due to fragile coastal habitat.",
+  },
+  {
+    q: "What's the water temperature at Port Campbell?",
+    a: "Cool. Summer (Dec–Feb): 17–19°C. Winter (Jun–Aug): 12–14°C. A 3/2mm wetsuit makes summer comfortable; 4/3mm needed outside summer. Even in summer, the open ocean off Port Campbell rarely warms past 19°C — colder than Lorne or Apollo Bay because of the exposed coastal aspect.",
+  },
+  {
+    q: "Are there secret beaches near Port Campbell?",
+    a: "Yes. Wreck Beach (15 km west) — 350 steps down to a wild beach with two visible shipwreck anchors at low tide. Sherbrook River mouth (8 km west) — short walk to a small protected cove. Childers Cove (35 km west) — quiet protected cove with limited road access. None are patrolled. Don't swim alone.",
+  },
+  {
+    q: "Can you snorkel at Port Campbell?",
+    a: "Limited. The protected Port Campbell beach has a sand bottom with little reef structure, so snorkelling here is more about cool water swimming than wildlife spotting. For better snorkelling along the Great Ocean Road, head to Marengo Reef near Apollo Bay (2 hours east) or wait until you reach the more sheltered Mornington Peninsula on a separate trip.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Port Campbell Beaches",
+    description: "Port Campbell beach guide — sheltered swimming bay, Wreck Beach, Two Mile Bay, dog rules, safety on the Shipwreck Coast.",
+    url: new URL("/towns/port-campbell/beaches/", SITE.url).toString(),
+    image: new URL("/images/port-campbell-harbour-cove.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/port-campbell/beaches/" ogImage="/images/port-campbell-harbour-cove.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Port Campbell beaches"
+    heading="The Shipwreck Coast's safe-swim exception"
+    sub="Port Campbell's protected cove is the only safe swimming beach for 60 km in either direction along this dramatic, dangerous coast — here's how to use it well."
+    image="/images/port-campbell-harbour-cove.webp"
+    imageAlt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+    primaryCta={{ label: "Where to stay", href: "/towns/port-campbell/where-to-stay/" }}
+    secondaryCta={{ label: "Port Campbell overview", href: "/towns/port-campbell/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Port Campbell", href: "/towns/port-campbell/" },
+    { label: "Beaches" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="port-campbell" current="beaches" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The geography</span>
+      <h2 class="text-h2 mt-3">Why Port Campbell is the rare safe swim on the Shipwreck Coast</h2>
+      <p>
+        The 130-kilometre stretch of coast between Princetown and Warrnambool is called the Shipwreck Coast for a reason. The shoreline is mostly exposed sea cliff facing the Southern Ocean, with strong rips, heavy swell, and rocky inshore zones. Eight major shipwrecks went down here in the 19th century alone, including the 1878 wreck of the <a href="/loch-ard-gorge/">Loch Ard</a> that gave its name to the famous gorge.
+      </p>
+      <p>
+        Port Campbell is the geographic exception. The town sits in a small natural inlet — a U-shaped cove cut between two sandstone headlands — that breaks the main swell before it reaches the beach. The result is a sheltered swimming bay surrounded by cliffs on three sides, with calm water on most days even when the open coast outside is hammering.
+      </p>
+      <p>
+        That makes Port Campbell beach the only safe swimming option for 60 kilometres in either direction. Loch Ard Gorge has a beach you can walk on but is unsafe to swim. Gibson Steps has spectacular sand but dangerous currents. Wreck Beach is wild and exposed. The cluster of viewpoints west of Port Campbell — London Arch, The Grotto, Bay of Islands — have no beach access at all. If you want to swim while based on the Shipwreck Coast, you swim in Port Campbell or you don't swim.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Port Campbell main beach</h2>
+        <p>
+          The 200-metre crescent of golden sand inside the protected cove. Drops gently into clear water; sand bottom with occasional small rocks at the cliff edges.
+        </p>
+        <ul>
+          <li><strong>Patrol</strong> — central section between flags, late November to Easter, 10am–5pm daily.</li>
+          <li><strong>Best for</strong> — family swimming, body boarding, kids, photography of the cove from the cliff above.</li>
+          <li><strong>Watch out for</strong> — currents at the cove mouth on big swell days. Stay between the flags.</li>
+          <li><strong>Facilities</strong> — toilets and showers at the foreshore, BBQ areas, playground.</li>
+          <li><strong>Parking</strong> — free along the foreshore.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Around town</span>
+        <h2 class="text-h2 mt-3 mb-6">Other beaches and walks</h2>
+        <ul>
+          <li><strong>Two Mile Bay</strong> — short walk west of town. Quieter alternative for walking.</li>
+          <li><strong>Port Campbell Discovery Walk</strong> — signposted heritage walk along the foreshore with information boards.</li>
+          <li><strong>Cliff lookout</strong> — short uphill walk from Lord Street to the headland for an alternate sunset spot.</li>
+          <li><strong>Foreshore promenade</strong> — paved path runs the full length of the cove.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/port-campbell-harbour-cove.webp"
+        alt="Port Campbell harbour cove with fishing boats and sandstone cliffs"
+        caption="Port Campbell's protected cove — calm even when the open coast outside is hammering. The only safe swimming option for 60 km in either direction."
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Within 30 km</span>
+      <h2 class="text-h2 mt-3 mb-10">Other Shipwreck Coast beaches</h2>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Wreck Beach</h3>
+          <p class="text-small text-mist mt-1">15 km west · Walk down 350 steps</p>
+          <p class="mt-3 text-small">Wild exposed beach with two visible shipwreck anchors at low tide. 350 steps each way. Not for swimming. The most dramatic beach on the Shipwreck Coast.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Princetown Beach</h3>
+          <p class="text-small text-mist mt-1">10 km east · Wide remote stretch</p>
+          <p class="mt-3 text-small">At the mouth of the Gellibrand River. Wide, remote, mostly empty. Walk-only access from Princetown. Not patrolled.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Gibson Steps Beach</h3>
+          <p class="text-small text-mist mt-1">15 km east · 86 steps down</p>
+          <p class="mt-3 text-small">The only beach access on the Twelve Apostles stretch. 86 wooden steps cut into the cliff. Best at low tide. Don't swim — currents are strong.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Loch Ard Gorge Beach</h3>
+          <p class="text-small text-mist mt-1">8 km east · 100 steps down</p>
+          <p class="mt-3 text-small">Walk-down beach inside the protected gorge cove. Photogenic, good for picnics. Not safe for swimming due to swell pulses through the cove mouth.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sherbrook River mouth</h3>
+          <p class="text-small text-mist mt-1">8 km west · Short walk</p>
+          <p class="mt-3 text-small">Small protected cove at the Sherbrook River mouth. Short walk from a parking pull-off. Quiet, less photographed.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Childers Cove</h3>
+          <p class="text-small text-mist mt-1">35 km west · Hidden cove</p>
+          <p class="mt-3 text-small">Far quieter than Bay of Islands. Walk down to the small protected cove. Better for photographing than swimming.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content prose-content max-w-narrow">
+      <span class="eyebrow text-cliff-300">Safety</span>
+      <h2 class="text-h2 text-foam mt-3 mb-6">Reading conditions on the Shipwreck Coast</h2>
+      <p class="text-foam/90">
+        Port Campbell's main beach is safer than the open Shipwreck Coast but not without risk. Three things to check before swimming:
+      </p>
+      <ol class="text-foam/90">
+        <li><strong>Are the flags up?</strong> Patrolled hours late November to Easter, 10am–5pm. Outside that, swim at your own risk.</li>
+        <li><strong>Is the swell over 3 metres?</strong> If yes, the cove mouth gets pulse-driven currents that pull swimmers out. Stay knee-deep or skip the swim.</li>
+        <li><strong>Is the wind from the south or south-west?</strong> Onshore wind chops up the cove and reduces visibility. Often calmer at the eastern (harbour) end on those days.</li>
+      </ol>
+      <p class="text-foam/90">
+        For real-time conditions, check the local Bureau of Meteorology forecast for Port Campbell. The <a href="https://beachsafe.org.au/beach/port-campbell-beach" rel="nofollow noopener" class="text-cliff-300">BeachSafe Port Campbell page</a> shows hazard ratings updated daily during summer.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Port Campbell beaches FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Pair the swim with a sunset Apostles trip</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/port-campbell/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/port-campbell/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

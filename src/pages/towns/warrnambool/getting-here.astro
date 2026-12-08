@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Warrnambool: Drive, Train & Bus Guide";
+const description =
+  "Getting to Warrnambool — drive routes from Melbourne, V/Line train direct, parking, EV charging, the Great Ocean Road. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How long does it take to drive from Melbourne to Warrnambool?",
+    a: "About 3 hours via the Princes Highway (265 km, the inland fast route) or 5 hours via the Great Ocean Road coast route (320 km, with stops). The highway route is most travellers' return leg from a Great Ocean Road trip; the coast route is the trip itself.",
+  },
+  {
+    q: "Can you take the train from Melbourne to Warrnambool?",
+    a: "Yes — V/Line operates a daily train service from Melbourne (Southern Cross Station) direct to Warrnambool. The journey takes about 3 hours 15 minutes. Cost AU$30–50 one way. The most convenient public transport option for non-drivers wanting to base in Warrnambool.",
+  },
+  {
+    q: "What's the fastest route from Melbourne to Warrnambool?",
+    a: "Princes Highway (M1 then A1) via Geelong, Colac, Camperdown. Total: 265 km, about 3 hours direct. Mostly dual carriageway. Use this on the return leg of a Great Ocean Road trip.",
+  },
+  {
+    q: "Where can you park in Warrnambool?",
+    a: "Mostly free. Liebig Street has free time-limited parking. Foreshore lots are free unlimited. Multiple free car parks behind the main retail strip. Hotel guests park within accommodation. Even at peak summer, parking is rarely a problem.",
+  },
+  {
+    q: "Are there EV charging stations in Warrnambool?",
+    a: "Yes — Tesla Destination Chargers at multiple hotels. Chargefox AC and DC chargers at the Warrnambool Civic Green. Multiple Evie Networks DC chargers within town. The Warrnambool charging coverage is the best on the western Great Ocean Road.",
+  },
+  {
+    q: "How long is the drive from Warrnambool to the Twelve Apostles?",
+    a: "About 1 hour / 65 km via the Great Ocean Road through Port Campbell. Most travellers stop at Bay of Islands (35 min from Warrnambool) and Port Campbell (45 min) on the way.",
+  },
+  {
+    q: "Is Warrnambool suitable for caravans?",
+    a: "Yes — easily. The Princes Highway in is a major highway. Multiple caravan-friendly accommodations including Surfside Holiday Park. The town's wide streets and free parking accommodate large rigs without issues.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Warrnambool",
+    description: "Driving and travelling to Warrnambool — drive routes from Melbourne, V/Line train direct, parking, EV charging.",
+    url: new URL("/towns/warrnambool/getting-here/", SITE.url).toString(),
+    image: new URL("/images/great-ocean-road-driving-curve.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/warrnambool/getting-here/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Warrnambool"
+    heading="How to get to Warrnambool"
+    sub="265 km from Melbourne via the inland Princes Highway (3 hours) or 320 km via the scenic Great Ocean Road. Plus direct V/Line train, parking, and EV charging."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Where to stay", href: "/towns/warrnambool/where-to-stay/" }}
+    secondaryCta={{ label: "Warrnambool overview", href: "/towns/warrnambool/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Warrnambool", href: "/towns/warrnambool/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="warrnambool" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">265 km</div><div class="text-small text-mist mt-1">Princes Highway from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3 hrs</div><div class="text-small text-mist mt-1">Direct drive</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">V/Line</div><div class="text-small text-mist mt-1">Direct train from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Most parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">Two routes from Melbourne</h2>
+      <p>
+        Warrnambool's regional-city status means it's better-connected than smaller Great Ocean Road towns. There are two practical drive routes from Melbourne:
+      </p>
+      <p>
+        <strong>Route 1: Princes Highway (recommended for direct travel).</strong> M1 west out of Melbourne to Geelong, then continue on the Princes Highway (A1) through Colac and Camperdown to Warrnambool. Total: 265 km, about 3 hours direct. Mostly dual carriageway, easy driving for any vehicle.
+      </p>
+      <p>
+        <strong>Route 2: Great Ocean Road coast (the scenic option).</strong> M1 to Geelong, then south through Torquay, Lorne, Apollo Bay, the Otway forest, and the full Shipwreck Coast to Warrnambool. Total: 320 km, about 5 hours direct, more with stops. The trip itself for first-time travellers.
+      </p>
+      <p>
+        Most Great Ocean Road travellers approach Warrnambool via the coast outbound and return via the highway. For travellers visiting Warrnambool specifically (whale season, regional dining, family weekend), the highway is the practical choice.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distances</span>
+        <h2 class="text-h2 mt-3 mb-6">Warrnambool distances</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Warrnambool (highway):</strong> 265 km, 3h</li>
+          <li><strong>Melbourne CBD → Warrnambool (coast):</strong> 320 km, 5h direct</li>
+          <li><strong>Geelong → Warrnambool:</strong> 190 km, 2h 15min</li>
+          <li><strong>Apollo Bay → Warrnambool:</strong> 130 km, 1h 45min via coast</li>
+          <li><strong>Port Campbell → Warrnambool:</strong> 65 km, 1h via coast</li>
+          <li><strong>Warrnambool → Port Fairy:</strong> 30 km, 30 min</li>
+          <li><strong>Warrnambool → Twelve Apostles:</strong> 65 km, 1h via coast</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">By train</span>
+        <h2 class="text-h2 mt-3 mb-6">V/Line direct service</h2>
+        <p>V/Line operates a daily direct train from Melbourne (Southern Cross Station) to Warrnambool. The journey takes about 3 hours 15 minutes. Cost AU$30–50 one way.</p>
+        <p>This is the most convenient public transport option to any Great Ocean Road town — direct from CBD without coach connections. From Warrnambool station, you're walking distance to central Liebig Street and 5-10 minutes' drive to most accommodation.</p>
+        <p>The V/Line train also continues west to Mt Gambier, but Warrnambool is the practical end point for Great Ocean Road travellers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Parking + EV</span>
+      <h2 class="text-h2 mt-3">In town</h2>
+      <p>
+        Warrnambool's parking is uncomplicated. Liebig Street has free time-limited parking. The foreshore at Lady Bay has free unlimited parking. Behind the main retail strip, multiple free car parks accommodate longer stays. Even at peak summer, parking is rarely a constraint.
+      </p>
+      <p>
+        EV charging in Warrnambool is the best on the western Great Ocean Road. Tesla Destination Chargers at multiple hotels (Mid City, Quality Hotel). Chargefox AC and DC chargers at the Warrnambool Civic Green. Evie Networks DC chargers in town. EV travellers have multiple options for fast charging.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Warrnambool FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Now book accommodation</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/warrnambool/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/warrnambool/" class="btn-secondary">Warrnambool overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

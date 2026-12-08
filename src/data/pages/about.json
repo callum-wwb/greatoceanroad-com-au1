@@ -1,0 +1,35 @@
+{
+  "path": "/about/",
+  "slug": "about",
+  "title": "About Great Ocean Road Guide: Independent Travel Editorial",
+  "description": "The independent editorial guide to Australia's Great Ocean Road — who we are, how the site works, our editorial standards & contact",
+  "originalTitle": "ℹ️ About Great Ocean Road Guide: Independent Travel Editorial 🌊✨",
+  "originalDescription": "ℹ️ The independent editorial guide to Australia's Great Ocean Road — who we are, how the site works, our editorial standards & contact 🌊✨",
+  "heading": "An independent guide to the Great Ocean Road",
+  "canonical": "https://greatoceanroad.com.au/about/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/great-ocean-road-aerial-winding-coast.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "About",
+      "url": "https://greatoceanroad.com.au/about/"
+    }
+  ],
+  "schema": [],
+  "sitemap": true,
+  "mainClass": "pt-20",
+  "leaflet": false,
+  "wordCount": 240,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the Great Ocean Road winding along Australia's coast\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">About</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> An independent guide to the Great Ocean Road </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> No paid placements, no commercial bias — just everything we&#39;ve learned about every stop, town, walk and detour along the road. </p>  </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">About</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <h2>What this site is</h2> <p>\nGreat Ocean Road Guide is the independent travel editorial for Australia's most spectacular coastal drive — 243 kilometres of cliffs, rainforest, surf beaches and limestone stacks running from Torquay to Allansford. We cover every named attraction, every coastal town, every multi-day itinerary, and the full 110 km Great Ocean Walk thru-hike.\n</p> <h2>Editorial principles</h2> <ul> <li><strong>Independence.</strong> No paid listings, no sponsored content, no affiliate links.</li> <li><strong>Accuracy.</strong> Every page is fact-checked against the original operator (Parks Victoria, official tourism boards, individual businesses) before publication. We update annually for season-sensitive details.</li> <li><strong>Practical.</strong> We answer the questions actual travellers ask — direction, parking, opening hours, dog policies, accessibility — not generic copy.</li> <li><strong>Readable.</strong> Plain English, no padding. If you'd skip it on a road trip blog, we don't write it.</li> </ul> <h2>How the site is organised</h2> <p>\nPages cluster by topic: <a href=\"/attractions/\">attractions</a> for the iconic stops, <a href=\"/towns/\">towns</a> for the ten coastal villages, <a href=\"/itineraries/\">itineraries</a> for sequenced road-trip plans, <a href=\"/wildlife/\">wildlife</a> for koalas/whales/waterfalls, and <a href=\"/plan/\">plan</a> for practical questions like duration, season and pet-friendliness. The <a href=\"/great-ocean-walk/\">Great Ocean Walk</a> has its own modular guide with an interactive map.\n</p> <h2>Get in touch</h2> <p>\nSpotted a factual error or want to tell us about a stop we're missing? Use the <a href=\"/contact/\">contact page</a>. We read everything.\n</p> </div> </section>"
+}

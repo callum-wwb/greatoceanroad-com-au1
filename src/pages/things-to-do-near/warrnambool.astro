@@ -1,0 +1,88 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Things to Do Near Warrnambool: Tower Hill & Apostles";
+const description =
+  "Things to do near Warrnambool — Logans Beach whales, Tower Hill kangaroos, Bay of Islands, Port Fairy, Twelve Apostles. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  { q: "What can you do near Warrnambool?", a: "Logans Beach Whale Nursery (in town, June-October), Flagstaff Hill Maritime Village (in town), Tower Hill Wildlife Reserve (15 min east), Bay of Islands and Bay of Martyrs (35 min east), Port Fairy (30 min west), London Arch (45 min east), Twelve Apostles (1 hour east). The road's western-end day-trip hub." },
+  { q: "Is Tower Hill worth visiting from Warrnambool?", a: "Yes — 15 minutes east. An extinct volcano crater turned wildlife reserve where you drive among kangaroos and emus. Free entry, picnic areas, walking trails. One of Australia's easiest accessible wildlife experiences. Best at dawn or dusk for animal activity." },
+  { q: "How far is Port Fairy from Warrnambool?", a: "30 km / 30 minutes west via the Princes Highway. The natural extension of any Warrnambool stay. Port Fairy's heritage harbour, Griffiths Island shearwater colony, and excellent dining make a strong half- or full-day trip." },
+  { q: "Can you see the Twelve Apostles from Warrnambool?", a: "Not directly, but they're 1 hour east — possible as a day trip. Most travellers fit the Apostles + Loch Ard Gorge + Bay of Islands into a single day from Warrnambool. For sunset at the Apostles, plan to overnight at Port Campbell instead — the return drive in the dark from Warrnambool is long." },
+  { q: "When is whale season near Warrnambool?", a: "Late May to early October. Peak viewing is July to September at the Logans Beach Whale Nursery. Free public viewing from the cliff platform. The whales calve in the warm shallows, often within 100 metres of the cliff. The biggest single Warrnambool draw outside summer." },
+  { q: "Can you take day trips from Warrnambool?", a: "Yes — Tower Hill east (15 min), Port Fairy west (30 min), Bay of Islands east (35 min), Twelve Apostles east (1 hour), Mt Eccles National Park north (45 min). Warrnambool's regional-city scale gives you a strong base with a wide day-trip radius." },
+  { q: "Are there beaches near Warrnambool?", a: "Yes — Lady Bay (in town, patrolled main beach). Logans Beach (eastern edge of town, whale viewing). Pertobe Reserve (foreshore family beach). For wider Shipwreck Coast beaches, drive east to Port Campbell or west to Port Fairy." },
+];
+
+const schema = [{ "@context": "https://schema.org", "@type": "WebPage", name: "Things to Do Near Warrnambool", description: "Things to do near Warrnambool — Tower Hill, Logans Beach whales, Port Fairy, Bay of Islands, Twelve Apostles.", url: new URL("/things-to-do-near/warrnambool/", SITE.url).toString() }];
+
+const NEARBY = [
+  { title: "Logans Beach Whale Nursery", blurb: "Free whale-viewing platform, June-October.", href: "/wildlife/whales/", distance: "In town · 5 min drive" },
+  { title: "Tower Hill Wildlife Reserve", blurb: "Drive among kangaroos in an extinct volcano.", href: "/great-otway-national-park/", distance: "15 km · 15 min" },
+  { title: "Port Fairy", blurb: "Victoria's prettiest historic town.", href: "/towns/port-fairy/", distance: "30 km · 30 min" },
+  { title: "Bay of Islands", blurb: "Wide sea-stack panorama, Apostles' quieter sibling.", href: "/bay-of-islands/", distance: "35 km · 35 min" },
+  { title: "London Arch", blurb: "Formerly London Bridge, collapsed 1990.", href: "/london-arch/", distance: "45 km · 45 min" },
+  { title: "Twelve Apostles", blurb: "The signature Great Ocean Road stop.", href: "/twelve-apostles/", distance: "65 km · 1h" },
+];
+---
+
+<BaseLayout title={title} description={description} path="/things-to-do-near/warrnambool/" ogImage="/images/warrnambool-coastal-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Day-trip ideas"
+    heading="Things to do near Warrnambool"
+    sub="Tower Hill kangaroos 15 minutes east, Port Fairy 30 minutes west, Bay of Islands and Twelve Apostles further east. Plus the Logans Beach whales right in town."
+    image="/images/warrnambool-coastal-aerial.webp"
+    imageAlt="Aerial view of Warrnambool coastal town and Lady Bay"
+    primaryCta={{ label: "Warrnambool base", href: "/towns/warrnambool/" }}
+    secondaryCta={{ label: "All attractions", href: "/attractions/" }}
+  />
+
+  <Breadcrumbs items={[{ label: "Great Ocean Road", href: "/" }, { label: "Things to do near...", href: "/things-to-do/" }, { label: "Warrnambool" }]} />
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <p>Use Warrnambool as a base for Tower Hill, Port Fairy and the western Shipwreck Coast. Explore the nearby attractions below and check availability for a guided experience.</p>
+      <TourAvailability tourId="759942" />
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Top things to do near Warrnambool</h2>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {NEARBY.map((s) => (
+          <a href={s.href} class="card group block no-underline p-5">
+            <h3 class="text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight">{s.title}</h3>
+            <p class="mt-2 text-small text-mist leading-snug">{s.blurb}</p>
+            <span class="mt-3 chip-cliff">{s.distance}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Things to do near Warrnambool FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Warrnambool base for whale season + western day trips</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/warrnambool/" class="btn-primary">Warrnambool overview →</a>
+        <a href="/wildlife/whales/" class="btn-secondary">Whales guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

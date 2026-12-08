@@ -1,0 +1,109 @@
+{
+  "path": "/things-to-do-near/anglesea/",
+  "slug": "things-to-do-near__anglesea",
+  "title": "Things to Do Near Anglesea: Bells, Lighthouse & Lorne",
+  "description": "Things to do near Anglesea — Bells Beach, Memorial Arch, Split Point Lighthouse, Lorne, Surf Coast Walk, all within 30 minutes",
+  "originalTitle": "🦘 Things to Do Near Anglesea: Bells, Lighthouse & Lorne 🌊✨",
+  "originalDescription": "🦘 Things to do near Anglesea — Bells Beach, Memorial Arch, Split Point Lighthouse, Lorne, Surf Coast Walk, all within 30 minutes 🌊✨",
+  "heading": "Things to do near Anglesea",
+  "canonical": "https://greatoceanroad.com.au/things-to-do-near/anglesea/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/anglesea-coastal-town-beach.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Things to do near...",
+      "url": "https://greatoceanroad.com.au/things-to-do/"
+    },
+    {
+      "name": "Anglesea",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/anglesea/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Things to Do Near Anglesea",
+      "description": "Things to do near Anglesea — Bells Beach, Memorial Arch, Split Point Lighthouse, Lorne.",
+      "url": "https://greatoceanroad.com.au/things-to-do-near/anglesea/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can you do near Anglesea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bells Beach (15 min north), Memorial Arch (18 min south), Split Point Lighthouse and Aireys Inlet (15 min south), Lorne (30 min south), Torquay (15 min north), Geelong (40 min north). Anglesea Golf Course kangaroos are right in town — the headline activity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the closest beach to Anglesea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anglesea main beach (in town, patrolled summer). Pt Roadknight (south end of town, surf break). Smiths Beach (3 km south, quieter walk-down). Sunnymeade Beach (5 km south, gentler family beach). The closest beaches that aren't Anglesea's own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the Anglesea kangaroos a day trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — they're in town. The Anglesea Golf Course is on the eastern edge of Anglesea itself. Drive Golf Links Road slowly to see them grazing the fairways. Free, year-round, best at dawn or dusk. Combined with one of the surrounding day trips makes for a full Surf Coast day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Lorne close to Anglesea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "30 minutes south by car (33 km). The drive includes Aireys Inlet and Memorial Arch en route — most travellers stop at both rather than driving direct. Combined with a Lorne café visit, a half-day trip from Anglesea covers most of the central Surf Coast."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you walk from Anglesea to other beaches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — sections of the 44 km Surf Coast Walk pass through Anglesea. The Anglesea to Aireys Inlet section is the standard 16 km one-way day section (4-5 hours, fit walkers). Shorter walks from Anglesea include Pt Roadknight loops and short coast sections."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there family activities near Anglesea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Anglesea kangaroos themselves are the kid-favourite. Plus patrolled beach swimming, Lorne pier, Bells Beach viewing, the Otway Fly (90 min west). The Anglesea Family Caravan Park has playgrounds. Multiple short walks suitable for prams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should you spend exploring near Anglesea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1-2 days. Day 1: kangaroos in the morning, Bells Beach late morning, Memorial Arch + Aireys Inlet afternoon. Day 2: Surf Coast Walk section or south to Lorne for a longer day. Multi-night Anglesea stays let you slow down without missing major attractions."
+          }
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 571,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/anglesea-coastal-town-beach.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Anglesea coastal town and beach along the Great Ocean Road\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Day-trip ideas</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Things to do near Anglesea </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Anglesea sits between Torquay and Lorne, 30 minutes from each. From here, Bells Beach, Memorial Arch, Split Point Lighthouse, and the Surf Coast Walk are all easy day trips. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/towns/anglesea/\" class=\"btn-primary text-body\"> Anglesea base </a> <a href=\"/attractions/\" class=\"btn-secondary text-body\"> All attractions </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/things-to-do/\" class=\"text-mist hover:text-cliff-500 no-underline\">Things to do near...</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Anglesea</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">Within 30 minutes</span> <h2 class=\"text-h2 mt-3\">Day-trip from Anglesea</h2> <p>Anglesea is the central Surf Coast town — between Torquay and Lorne, with the famous wild kangaroos at the golf course right in town. From Anglesea accommodation, you can reach Bells Beach in 15 minutes, the Aireys Inlet lighthouse in 18 minutes, and Lorne in 30 minutes. The town itself is family-focused; the surrounding day trips deliver the major Surf Coast attractions.</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-6\">Top things to do near Anglesea</h2> <div class=\"grid gap-5 md:grid-cols-2 lg:grid-cols-3\"> <a href=\"/bells-beach/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Bells Beach</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Australia&#39;s most famous surf break.</p> <span class=\"mt-3 chip-cliff\">13 km · 15 min</span> </a><a href=\"/memorial-arch/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Memorial Arch</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Wooden gateway marking the road&#39;s start.</p> <span class=\"mt-3 chip-cliff\">15 km · 18 min</span> </a><a href=\"/split-point-lighthouse/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Split Point Lighthouse</h3> <p class=\"mt-2 text-small text-mist leading-snug\">1891 &#39;White Queen&#39; on the Aireys Inlet headland.</p> <span class=\"mt-3 chip-cliff\">15 km · 18 min</span> </a><a href=\"/towns/aireys-inlet/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Aireys Inlet town</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Quietest Surf Coast town with cliff walks.</p> <span class=\"mt-3 chip-cliff\">12 km · 15 min</span> </a><a href=\"/towns/lorne/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Lorne foreshore</h3> <p class=\"mt-2 text-small text-mist leading-snug\">Pretty beach town with pier and café strip.</p> <span class=\"mt-3 chip-cliff\">33 km · 30 min</span> </a><a href=\"/erskine-falls/\" class=\"card group block no-underline p-5\"> <h3 class=\"text-h5 font-bold text-ocean-700 group-hover:text-cliff-500 transition leading-tight\">Erskine Falls</h3> <p class=\"mt-2 text-small text-mist leading-snug\">30-metre Otway waterfall behind Lorne.</p> <span class=\"mt-3 chip-cliff\">45 km · 45 min</span> </a> </div> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-narrow\"> <span class=\"eyebrow\">Frequently asked</span> <h2 class=\"text-h2 mt-3 mb-10\">Things to do near Anglesea FAQs</h2> <dl class=\"divide-y divide-surf rounded-2xl bg-foam ring-1 ring-surf\"><details class=\"group\" open><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What can you do near Anglesea?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Bells Beach (15 min north), Memorial Arch (18 min south), Split Point Lighthouse and Aireys Inlet (15 min south), Lorne (30 min south), Torquay (15 min north), Geelong (40 min north). Anglesea Golf Course kangaroos are right in town — the headline activity.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">What&#39;s the closest beach to Anglesea?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Anglesea main beach (in town, patrolled summer). Pt Roadknight (south end of town, surf break). Smiths Beach (3 km south, quieter walk-down). Sunnymeade Beach (5 km south, gentler family beach). The closest beaches that aren&#39;t Anglesea&#39;s own.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are the Anglesea kangaroos a day trip?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">No — they&#39;re in town. The Anglesea Golf Course is on the eastern edge of Anglesea itself. Drive Golf Links Road slowly to see them grazing the fairways. Free, year-round, best at dawn or dusk. Combined with one of the surrounding day trips makes for a full Surf Coast day.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Is Lorne close to Anglesea?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">30 minutes south by car (33 km). The drive includes Aireys Inlet and Memorial Arch en route — most travellers stop at both rather than driving direct. Combined with a Lorne café visit, a half-day trip from Anglesea covers most of the central Surf Coast.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Can you walk from Anglesea to other beaches?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes — sections of the 44 km Surf Coast Walk pass through Anglesea. The Anglesea to Aireys Inlet section is the standard 16 km one-way day section (4-5 hours, fit walkers). Shorter walks from Anglesea include Pt Roadknight loops and short coast sections.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">Are there family activities near Anglesea?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">Yes. Anglesea kangaroos themselves are the kid-favourite. Plus patrolled beach swimming, Lorne pier, Bells Beach viewing, the Otway Fly (90 min west). The Anglesea Family Caravan Park has playgrounds. Multiple short walks suitable for prams.</dd></details><details class=\"group\"><summary class=\"cursor-pointer list-none px-6 py-5 flex items-start justify-between gap-6 hover:bg-sand/60 transition\"><dt class=\"text-h5 font-semibold text-ocean-700\">How long should you spend exploring near Anglesea?</dt><span class=\"mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cliff-50 text-cliff-500 transition group-open:rotate-45\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg></span></summary><dd class=\"px-6 pb-6 text-body text-kelp/85 max-w-none\">1-2 days. Day 1: kangaroos in the morning, Bells Beach late morning, Memorial Arch + Aireys Inlet afternoon. Day 2: Surf Coast Walk section or south to Lorne for a longer day. Multi-night Anglesea stays let you slow down without missing major attractions.</dd></details></dl> </div> </section> <section class=\"section\"> <div class=\"container-narrow text-center\"> <h2 class=\"text-h2 max-w-3xl mx-auto text-balance\">Base in Anglesea, day-trip the central Surf Coast</h2> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/towns/anglesea/\" class=\"btn-primary\">Anglesea overview →</a> <a href=\"/towns/anglesea/where-to-stay/\" class=\"btn-secondary\">Where to stay</a> </div> </div> </section> <section class=\"section pt-0\"> <div class=\"container-content\"> <div class=\"rounded-3xl bg-sand ring-1 ring-surf p-6 md:p-8\"> <p class=\"eyebrow\">Keep reading</p> <h2 class=\"mt-2 font-display text-h3 font-bold text-ocean-700\">Things to do in Anglesea itself</h2> <p class=\"mt-3 text-body text-kelp max-w-2xl\">This page covers the day-trip radius. For the walks, beaches and places inside Anglesea, the town guide goes deeper.</p> <a href=\"/towns/anglesea/things-to-do/\" class=\"btn-secondary mt-6 text-body\">Things to do in Anglesea</a> </div> </div> </section>"
+}

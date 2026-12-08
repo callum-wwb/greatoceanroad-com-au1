@@ -1,0 +1,200 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { SEARCH_INDEX, SEARCH_GROUPS, SITE } from "../data/site";
+
+// Every page is rendered into the DOM and grouped by facet, so this doubles as
+// an HTML sitemap: it works with JavaScript disabled, it is crawlable, and the
+// filter box below just hides non-matching rows. No index fetch, no framework.
+const grouped = new Map<string, typeof SEARCH_INDEX>();
+for (const doc of SEARCH_INDEX) {
+  if (!grouped.has(doc.group)) grouped.set(doc.group, []);
+  grouped.get(doc.group)!.push(doc);
+}
+
+const ordered = SEARCH_GROUPS.filter((g) => grouped.has(g.key)).map((g) => ({
+  title: g.label,
+  docs: grouped.get(g.key)!,
+}));
+
+// Belt and braces: a facet added to the data but not to SEARCH_GROUPS still
+// renders rather than silently disappearing from the page.
+const known = new Set(SEARCH_GROUPS.map((g) => g.key));
+const leftovers = SEARCH_INDEX.filter((d) => !known.has(d.group));
+const groups = leftovers.length
+  ? [...ordered, { title: "More of the guide", docs: leftovers }]
+  : ordered;
+
+const total = SEARCH_INDEX.length;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Search the Great Ocean Road guide",
+  description: `Search or browse all ${total} pages of the guide — attractions, towns, itineraries, walks and wildlife.`,
+  url: `${SITE.url}/search/`,
+  isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: total,
+    itemListElement: SEARCH_INDEX.slice(0, 60).map((d, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: d.title,
+      url: new URL(d.href, SITE.url).toString(),
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Search the Great Ocean Road guide: every page, one list"
+  description="Search or browse every page of the Great Ocean Road guide — attractions, towns, itineraries, walks, wildlife and practical planning advice."
+  path="/search/"
+  ogImageAlt="A map of the Great Ocean Road with its towns and attractions marked"
+  schema={schema}
+>
+  <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
+
+  <div class="container-content pt-6 pb-24">
+    <span class="eyebrow">Find anything</span>
+    <h1 class="mt-3 text-balance">Search the guide</h1>
+    <p class="mt-5 text-body text-mist max-w-prose">
+      Every one of the {total} pages in this guide is listed below. Start typing to
+      narrow it down — or just browse the sections.
+    </p>
+
+    <form
+      class="mt-10 max-w-2xl"
+      role="search"
+      action="/search/"
+      method="get"
+      data-search-form
+    >
+      <label for="q" class="block text-small font-semibold text-ocean-700 mb-2">
+        Search for a town, attraction, itinerary or question
+      </label>
+      <div class="relative">
+        <svg
+          class="absolute left-4 top-1/2 -translate-y-1/2 text-mist pointer-events-none"
+          width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <input
+          type="search"
+          id="q"
+          name="q"
+          autocomplete="off"
+          placeholder="Twelve Apostles, Lorne, 3-day itinerary, koalas…"
+          class="w-full rounded-full bg-foam ring-1 ring-ocean-200 pl-12 pr-32 py-4 text-body text-kelp placeholder:text-mist/70 focus:ring-2 focus:ring-cliff-400"
+          data-search-input
+        />
+        <button type="submit" class="btn-primary absolute right-1.5 top-1/2 -translate-y-1/2 py-2.5 text-small">
+          Search
+        </button>
+      </div>
+      <p class="mt-3 text-small text-mist" aria-live="polite" data-search-count></p>
+    </form>
+
+    <p
+      class="mt-10 rounded-2xl bg-sand p-6 text-body text-ocean-700 hidden"
+      data-search-empty
+    >
+      No pages matched that. Try a shorter word — or browse the sections below.
+      Still stuck? <a href="/contact/">Tell us what you were looking for</a> and
+      we'll write it.
+    </p>
+
+    <div class="mt-14 space-y-14">
+      {groups.map((group) => (
+        <section data-search-group>
+          <h2 class="text-h4 pb-3 border-b border-surf">{group.title}</h2>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none pl-0">
+            {group.docs.map((doc) => (
+              <li
+                data-search-item
+                data-haystack={`${doc.title} ${doc.blurb} ${doc.keywords || ""} ${doc.href}`.toLowerCase()}
+              >
+                <a
+                  href={doc.href}
+                  class="card block h-full p-5 no-underline hover:text-ocean-700"
+                >
+                  <span class="block font-display text-body font-bold text-ocean-700 leading-snug">
+                    {doc.title}
+                  </span>
+                  <span class="mt-1.5 block text-small text-mist leading-relaxed">
+                    {doc.blurb}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var input = document.querySelector("[data-search-input]");
+    var form = document.querySelector("[data-search-form]");
+    if (!input || !form) return;
+
+    var items = Array.prototype.slice.call(document.querySelectorAll("[data-search-item]"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll("[data-search-group]"));
+    var countEl = document.querySelector("[data-search-count]");
+    var emptyEl = document.querySelector("[data-search-empty]");
+
+    function apply(raw) {
+      var query = (raw || "").trim().toLowerCase();
+      var terms = query.split(/\s+/).filter(Boolean);
+      var shown = 0;
+
+      items.forEach(function (li) {
+        var hay = li.getAttribute("data-haystack") || "";
+        var hit = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+
+      // Hide a section heading once all of its cards are filtered out.
+      groups.forEach(function (section) {
+        var any = section.querySelector("[data-search-item]:not([hidden])");
+        section.hidden = !any;
+      });
+
+      if (countEl) {
+        countEl.textContent = terms.length
+          ? shown + (shown === 1 ? " page matches " : " pages match ") + '"' + query + '"'
+          : "";
+      }
+      if (emptyEl) emptyEl.classList.toggle("hidden", shown !== 0 || terms.length === 0);
+    }
+
+    // Respect ?q= so the sitelinks searchbox and shared links land on results.
+    var initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) {
+      input.value = initial;
+      apply(initial);
+    }
+
+    var timer;
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { apply(input.value); }, 120);
+    });
+
+    // Filtering is live, so a submit would only cause a needless reload.
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      apply(input.value);
+      var url = input.value.trim()
+        ? "/search/?q=" + encodeURIComponent(input.value.trim())
+        : "/search/";
+      window.history.replaceState(null, "", url);
+    });
+  })();
+</script>

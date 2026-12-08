@@ -1,0 +1,326 @@
+---
+import TourAffiliateCard from "../components/TourAffiliateCard.astro";
+import GreatOceanRoadActivities from "../components/GreatOceanRoadActivities.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import AttractionCard from "../components/AttractionCard.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import Figure from "../components/Figure.astro";
+import {
+  FEATURED_ATTRACTIONS,
+  FEATURED_TOWNS,
+  HOME_FAQS,
+  SITE,
+} from "../data/site";
+
+// SEO — title max 70 chars, 3 emojis, no branding suffix
+const title = "Great Ocean Road Guide: Twelve Apostles & Itineraries";
+// Meta description max 160 chars, 3 emojis
+const description =
+  "Plan your Great Ocean Road trip: Twelve Apostles, Loch Ard Gorge, towns, wildlife and drive tips from Melbourne. Compare and book tours.";
+
+// JSON-LD: TouristDestination + WebPage
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    name: "Great Ocean Road",
+    description:
+      "Australia's most spectacular coastal drive — 243 kilometres of cliffs, rainforest, surf beaches and limestone stacks along Victoria's south-west coast.",
+    url: SITE.url,
+    image: new URL("/images/twelve-apostles-aerial-hero.webp", SITE.url).toString(),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -38.68,
+      longitude: 143.435,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "VIC",
+      addressCountry: "AU",
+    },
+    touristType: ["Self-drive travellers", "Nature lovers", "Photographers", "Surfers"],
+    includesAttraction: FEATURED_ATTRACTIONS.map((a) => ({
+      "@type": "TouristAttraction",
+      name: a.title,
+      url: new URL(a.href, SITE.url).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  ogImage="/images/twelve-apostles-aerial-hero.webp"
+  ogImageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+  schema={schema}
+  bareTop
+>
+  <Hero
+    eyebrow="The complete independent guide"
+    heading="Australia's most spectacular coastal drive"
+    sub="243 kilometres of limestone giants, rainforest waterfalls, surf temples and quiet ocean towns. Everything you need to plan the trip — without the tour-bus fluff."
+    image="/images/twelve-apostles-aerial-hero.webp"
+    imageAlt="Aerial view of the Twelve Apostles limestone stacks at golden hour along the Great Ocean Road"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "See top attractions", href: "/attractions/" }}
+  />
+
+  <TourAffiliateCard />
+
+  {/* Quick stats / intent nav */}
+  <section class="container-content mt-6 relative z-10">
+    <div class="grid gap-4 md:grid-cols-4 rounded-3xl bg-foam shadow-elev ring-1 ring-surf p-6 md:p-8">
+      <div class="text-center md:text-left">
+        <div class="text-h3 font-display font-extrabold text-ocean-700">243 km</div>
+        <div class="text-small text-mist mt-1">Torquay → Allansford</div>
+      </div>
+      <div class="text-center md:text-left">
+        <div class="text-h3 font-display font-extrabold text-ocean-700">3 days</div>
+        <div class="text-small text-mist mt-1">Recommended trip length</div>
+      </div>
+      <div class="text-center md:text-left">
+        <div class="text-h3 font-display font-extrabold text-ocean-700">8 stacks</div>
+        <div class="text-small text-mist mt-1">Twelve Apostles still standing</div>
+      </div>
+      <div class="text-center md:text-left">
+        <div class="text-h3 font-display font-extrabold text-ocean-700">Mar–May</div>
+        <div class="text-small text-mist mt-1">Best months to visit</div>
+      </div>
+    </div>
+  </section>
+
+  {/* What is the Great Ocean Road? */}
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The road in 60 seconds</span>
+      <h2 class="text-h2 mt-3">What is the Great Ocean Road?</h2>
+      <p>
+        The <strong>Great Ocean Road</strong> is a 243-kilometre stretch of coastal highway along Victoria's south-west coast, running from <a href="/towns/torquay/">Torquay</a> in the east to Allansford near <a href="/towns/warrnambool/">Warrnambool</a> in the west. It was hand-built between 1919 and 1932 by around 3,000 returned servicemen as a memorial to those killed in the First World War — making it the world's largest war memorial and one of the only roads that exists, in part, as a tribute to the people who built it.
+      </p>
+      <p>
+        For most travellers, though, it is simply the most cinematic drive in the southern hemisphere. The road threads between the Otway rainforest and the Southern Ocean, climbs over headlands, dips into surf towns, and ends at the limestone amphitheatre of <a href="/twelve-apostles/">the Twelve Apostles</a> and the broader <a href="/great-ocean-road-stops/">Shipwreck Coast</a>. You can drive the lot in a long day from Melbourne, but you should not. The towns, the koalas, the waterfalls and the side roads are the reason you came.
+      </p>
+      <p>
+        This guide is built to plan the trip the way a local would — strongest stops, smartest direction, the right number of days, and the photo light at every viewpoint.
+      </p>
+    </div>
+  </section>
+
+  {/* Featured attractions grid */}
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow">The highlights</span>
+        <h2 class="text-h2 mt-3">Top attractions on the Great Ocean Road</h2>
+        <p class="text-h5 text-mist mt-4">
+          Six stops you would regret missing. Click any card for the full guide — best viewpoint, parking, photography light, and the surrounding area.
+        </p>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {FEATURED_ATTRACTIONS.map((a) => (
+          <AttractionCard
+            title={a.title}
+            blurb={a.blurb}
+            href={a.href}
+            image={a.image}
+            alt={a.alt}
+            chip={a.chip}
+          />
+        ))}
+      </div>
+      <div class="mt-12 text-center">
+        <a href="/attractions/" class="btn-secondary">See all attractions →</a>
+      </div>
+    </div>
+  </section>
+
+  {/* The drive itself */}
+  <section class="section">
+    <div class="container-content grid gap-14 lg:grid-cols-2 items-center">
+      <div>
+        <span class="eyebrow">The drive</span>
+        <h2 class="text-h2 mt-3 mb-6">East to west, Torquay to the Apostles</h2>
+        <p class="prose-content">
+          Drive the road <strong>westbound</strong> — from <a href="/towns/torquay/">Torquay</a> toward <a href="/twelve-apostles/">Port Campbell</a>. Almost every lookout, beach access and pull-off sits on the ocean side, which is the left side of the road when you're heading west. You'll pull in safely without crossing traffic, and you'll arrive at the Twelve Apostles in late afternoon — by far the strongest light of the day.
+        </p>
+        <p class="prose-content">
+          The road has three distinct characters. The <strong>Surf Coast</strong> from Torquay to <a href="/towns/lorne/">Lorne</a> is wide beaches and surfing icons like <a href="/bells-beach/">Bells Beach</a>. The middle stretch from Lorne to <a href="/towns/apollo-bay/">Apollo Bay</a> is the most scenic — cliff-hugging curves with the ocean directly below. From Apollo Bay the road heads inland through the <a href="/great-otway-national-park/">Otway rainforest</a> and koala country before emerging onto the limestone <a href="/great-ocean-road-stops/">Shipwreck Coast</a>.
+        </p>
+        <p class="prose-content">
+          You'll spend most of your driving day at 60 to 80 km/h. Expect frequent slow vehicles, motorcyclists in the bends, and timber trucks early in the morning. The road is well-sealed throughout but tight in places — caravans can do it but should keep right and use the slow-vehicle pull-offs. Read the full <a href="/drive/">Great Ocean Road driving guide</a> for fuel stops, EV chargers, and the trickiest sections.
+        </p>
+      </div>
+      <Figure
+        src="/images/great-ocean-road-aerial-winding-coast.webp"
+        alt="Aerial view of the Great Ocean Road winding along the Victorian coastline"
+        caption="The cliff-hugging stretch between Lorne and Apollo Bay — drive it westbound for the best photo light."
+      />
+    </div>
+  </section>
+
+  <GreatOceanRoadActivities
+    disclosure="We may earn a commission if you book through GetYourGuide, at no extra cost to you."
+    disclosureClass="gyg-disclosure"
+    showReminder={false}
+  />
+
+  {/* Itinerary preview */}
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow text-cliff-300">Plan your trip</span>
+        <h2 class="text-h2 text-foam mt-3">How many days do you need?</h2>
+        <p class="text-h5 text-foam/85 mt-4">
+          The single most important decision. Pick the trip length that matches your time, then we'll fill in every stop.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <a href="/itineraries/1-day/" class="block rounded-2xl bg-ocean-800 ring-1 ring-foam/10 p-8 hover:bg-ocean-600 transition no-underline">
+          <span class="chip-cliff">1 day</span>
+          <h3 class="text-h3 text-foam mt-5">The Apostles dash</h3>
+          <p class="mt-3 text-foam/80">12-hour return from Melbourne. Fast, exhausting, hits only the highlights. The minimum that's still worth doing.</p>
+          <span class="mt-6 inline-flex items-center gap-2 text-cliff-300 font-semibold">View 1-day itinerary →</span>
+        </a>
+
+        <a href="/itineraries/3-day/" class="block rounded-2xl bg-cliff-400 text-foam p-8 hover:bg-cliff-500 transition no-underline shadow-elev">
+          <span class="chip backdrop-blur bg-foam/20 text-foam">3 days · Recommended</span>
+          <h3 class="text-h3 text-foam mt-5">The classic loop</h3>
+          <p class="mt-3 text-foam/90">Two nights, full coast, koalas at Cape Otway, sunset at the Apostles, and time to actually breathe in Apollo Bay.</p>
+          <span class="mt-6 inline-flex items-center gap-2 text-foam font-semibold">View 3-day itinerary →</span>
+        </a>
+
+        <a href="/itineraries/7-day/" class="block rounded-2xl bg-ocean-800 ring-1 ring-foam/10 p-8 hover:bg-ocean-600 transition no-underline">
+          <span class="chip-cliff">7 days</span>
+          <h3 class="text-h3 text-foam mt-5">The deep dive</h3>
+          <p class="mt-3 text-foam/80">The Otway Fly, Tower Hill, Port Fairy, every waterfall, every secret beach. The only itinerary that does the road justice.</p>
+          <span class="mt-6 inline-flex items-center gap-2 text-cliff-300 font-semibold">View 7-day itinerary →</span>
+        </a>
+      </div>
+
+      <div class="mt-10 text-foam/80 text-small">
+        Also available:
+        <a href="/itineraries/2-day/" class="text-cliff-300 hover:text-foam">2-day weekend</a> ·
+        <a href="/itineraries/with-kids/" class="text-cliff-300 hover:text-foam">With kids</a> ·
+        <a href="/itineraries/couples/" class="text-cliff-300 hover:text-foam">Romantic getaway</a> ·
+        <a href="/itineraries/family/" class="text-cliff-300 hover:text-foam">Family</a>
+      </div>
+    </div>
+  </section>
+
+  {/* Towns */}
+  <section class="section">
+    <div class="container-content">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow">Where to stay</span>
+        <h2 class="text-h2 mt-3">The towns along the road</h2>
+        <p class="text-h5 text-mist mt-4">
+          Each town has a different character. Pick wisely — your accommodation choice shapes the whole trip.
+        </p>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        {FEATURED_TOWNS.map((t) => (
+          <a href={t.href} class="card group block no-underline">
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img
+                src={t.image}
+                alt={t.alt}
+                width="1344"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-h3 font-bold text-ocean-700 group-hover:text-cliff-500 transition">{t.title}</h3>
+              <p class="mt-3 text-body text-mist">{t.blurb}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="mt-12 text-center">
+        <a href="/towns/" class="btn-secondary">All Great Ocean Road towns →</a>
+      </div>
+    </div>
+  </section>
+
+  {/* Wildlife */}
+  <section class="section bg-otway-500 text-foam">
+    <div class="container-content grid gap-14 lg:grid-cols-2 items-center">
+      <Figure
+        src="/images/wild-koala-cape-otway-eucalyptus.webp"
+        alt="Wild koala in eucalyptus tree at Cape Otway along the Great Ocean Road"
+        caption="Cape Otway and Kennett River are the most reliable wild-koala spots in Australia."
+      />
+      <div>
+        <span class="eyebrow text-cliff-300">Wildlife & nature</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Koalas, kangaroos, and southern right whales</h2>
+        <p class="prose-content text-foam/90">
+          The Great Ocean Road is one of the few places in Australia where you can reliably spot wild <a href="/wildlife/koalas/" class="text-cliff-300">koalas</a> from the road — Kennett River and the Cape Otway forest are the proven spots, best at dawn or late afternoon when they move between trees. Eastern grey kangaroos graze right on the fairways at Anglesea Golf Course, and you can drive among them at Tower Hill Wildlife Reserve.
+        </p>
+        <p class="prose-content text-foam/90">
+          From late May to early October, southern right whales calve in the warm shallows off Logans Beach in Warrnambool — one of the only nursery areas in the world where you can watch mothers and calves from a clifftop platform. Inland, the <a href="/great-otway-national-park/" class="text-cliff-300">Otway rainforest</a> is full of glow-worm gullies, tree-ferns and waterfalls — Erskine, Hopetoun and Triplet Falls are the classics.
+        </p>
+        <p class="prose-content text-foam/90">
+          See the full <a href="/wildlife/" class="text-cliff-300">Great Ocean Road wildlife guide</a> for ethical viewing tips and the best month-by-month spots.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* When to visit */}
+  <section class="section">
+    <div class="container-narrow">
+      <span class="eyebrow">Practical</span>
+      <h2 class="text-h2 mt-3 mb-8">When is the best time to visit?</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl bg-sand p-6">
+          <h3 class="text-h4 text-ocean-700">Autumn (Mar–May) <span class="chip-cliff ml-2">Best</span></h3>
+          <p class="mt-3 text-body text-kelp">Mild days, clean swell for surfers, fewer cars, deep blue light. The single best stretch of the year for photography.</p>
+        </div>
+        <div class="rounded-2xl bg-sand p-6">
+          <h3 class="text-h4 text-ocean-700">Spring (Sep–Nov) <span class="chip-wave ml-2">Excellent</span></h3>
+          <p class="mt-3 text-body text-kelp">Wildflowers in the heath, baby koalas, end of whale season. Variable weather but the green is unbeatable.</p>
+        </div>
+        <div class="rounded-2xl bg-sand p-6">
+          <h3 class="text-h4 text-ocean-700">Summer (Dec–Feb)</h3>
+          <p class="mt-3 text-body text-kelp">Warmest swimming, longest daylight, but also the most traffic and accommodation prices. Book months ahead.</p>
+        </div>
+        <div class="rounded-2xl bg-sand p-6">
+          <h3 class="text-h4 text-ocean-700">Winter (Jun–Aug)</h3>
+          <p class="mt-3 text-body text-kelp">Dramatic storms, empty viewpoints, prime whale watching at Logans Beach. Pack layers and waterproofs.</p>
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/plan/when-to-visit/" class="btn-secondary">Full month-by-month guide →</a>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Great Ocean Road FAQs</h2>
+      <FAQAccordion items={HOME_FAQS} />
+    </div>
+  </section>
+
+  {/* Final CTA */}
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Ready to plan your Great Ocean Road trip?</h2>
+      <p class="mt-5 text-h5 text-mist max-w-2xl mx-auto">
+        Start with the recommended 3-day classic — every stop, every meal, every photo timed to the light.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">Get the 3-day itinerary →</a>
+        <a href="/map/" class="btn-secondary">See the map</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,204 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Aireys Inlet: Lighthouse, Beach & Round the Twist Town";
+const description =
+  "Aireys Inlet guide — Split Point Lighthouse, Eagle Rock, A La Grecque and where to stay on the Surf Coast. Plan your visit.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Aireys Inlet worth visiting?",
+    a: "Yes — Aireys Inlet is the quietest of the major Surf Coast towns and arguably the most photogenic. The Split Point Lighthouse on the headland is one of the road's iconic landmarks; Eagle Rock and Pulpit Rock create dramatic cliff-walks; and the small main strip on the Great Ocean Road has excellent cafés (notably A La Grecque). Most travellers stop for 60–90 minutes; an overnight stay rewards visitors who appreciate quieter coastal towns.",
+  },
+  {
+    q: "How far is Aireys Inlet from Melbourne?",
+    a: "About 125 km from Melbourne CBD via the M1 to Geelong, then south on the Surf Coast Highway through Torquay, then the Great Ocean Road. Total drive time is about 1 hour 45 minutes direct, or 2.5 hours with stops at Bells Beach and Memorial Arch on the way.",
+  },
+  {
+    q: "What is there to do in Aireys Inlet?",
+    a: "Climb the Split Point Lighthouse tower (guided tours daily), walk the cliff loop linking Eagle Rock and Pulpit Rock, swim at Aireys Inlet beach, eat at A La Grecque, browse the Aireys Pub for live music, and explore the Round the Twist filming locations. The cliff walks alone fill a relaxed half-day.",
+  },
+  {
+    q: "Where should I stay in Aireys Inlet?",
+    a: "Aireys Inlet has a smaller accommodation pool than Lorne or Apollo Bay but the quality is high. Best options include Lighthouse Tea Rooms (heritage cottages), Aireys Cliff Side, multiple holiday rentals on the residential streets, and a few boutique B&Bs. For more rooms, Lorne (12 km south) is the next-door alternative.",
+  },
+  {
+    q: "What's the Round the Twist connection?",
+    a: "Split Point Lighthouse and the cliffs around Aireys Inlet were the primary filming location for the cult Australian children's TV series Round the Twist (1989–2001). The lighthouse keeper's cottage in the show is the actual cottage you can see. Generations of Australian and British kids associate this exact view with the show. See our Split Point Lighthouse guide for filming spots.",
+  },
+  {
+    q: "Can you swim at Aireys Inlet?",
+    a: "Yes — Aireys Inlet beach (the main town beach) is patrolled in summer and reasonable for swimming. The exposed coastal aspect means waves can be larger than at Lorne. For gentler swimming, Stephens Beach (just north) and the protected coves between Aireys and Anglesea offer alternatives. Always swim between the flags during patrol hours.",
+  },
+  {
+    q: "How long should I stay in Aireys Inlet?",
+    a: "A few hours covers the lighthouse, the cliff walk, and lunch. One night gives you the morning lighthouse tour plus a sunset walk around the headland. As a base for Surf Coast exploration, 1–2 nights works; for extended Great Ocean Road stays, Apollo Bay (90 min west) is more strategically positioned.",
+  },
+  {
+    q: "Is Aireys Inlet good for couples?",
+    a: "Yes — particularly couples who appreciate quieter towns over busier resort vibes. The cliff walks at sunset, the small dining scene, the lighthouse keeper cottage stays, and the absence of large coach groups make Aireys Inlet a strong alternative to Lorne for romantic short breaks.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": new URL("/towns/aireys-inlet/", SITE.url).toString(),
+    name: "Aireys Inlet",
+    description: "Quiet Surf Coast town along the Great Ocean Road with the iconic Split Point Lighthouse, dramatic cliff walks, and Round the Twist filming locations.",
+    url: new URL("/towns/aireys-inlet/", SITE.url).toString(),
+    image: new URL("/images/split-point-lighthouse-aireys-inlet.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.4634, longitude: 144.1077 },
+    address: { "@type": "PostalAddress", addressLocality: "Aireys Inlet", addressRegion: "VIC", postalCode: "3231", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/aireys-inlet/" ogImage="/images/split-point-lighthouse-aireys-inlet.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The lighthouse town"
+    heading="Aireys Inlet"
+    sub="The Surf Coast's quietest town — Split Point Lighthouse on the headland, Eagle Rock cliff walks, the best café between Torquay and Lorne, and a cult-TV pilgrimage."
+    image="/images/split-point-lighthouse-aireys-inlet.webp"
+    imageAlt="Split Point Lighthouse on the Aireys Inlet headland along the Great Ocean Road"
+    primaryCta={{ label: "3-day classic", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "All towns", href: "/towns/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Aireys Inlet" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="aireys-inlet" heading="Aireys Inlet deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">125 km</div><div class="text-small text-mist mt-1">From Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1,200</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">1891</div><div class="text-small text-mist mt-1">Lighthouse year</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Quiet</div><div class="text-small text-mist mt-1">Compared to Lorne</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">A Surf Coast town that didn't grow into a resort</h2>
+      <p>
+        Aireys Inlet is the smallest of the four major Surf Coast towns — population 1,200, a single-block main strip, and an overall feel that's closer to a sleepy seaside village than a tourism hub. While Anglesea, Lorne, and Apollo Bay developed substantial resort infrastructure across the 20th century, Aireys Inlet stayed deliberately quieter. The town protects its character; new development is limited; the original 1880s feel remains.
+      </p>
+      <p>
+        For most travellers driving the Great Ocean Road, Aireys Inlet is a stop rather than a destination — 90 minutes for the lighthouse and the cliff walk, then onward to Lorne or Apollo Bay. But for travellers willing to sleep there overnight, the town rewards: empty beaches at sunrise, the Aireys Pub for an evening drink with locals, and proximity to all the Surf Coast attractions without any of the summer crowds.
+      </p>
+      <p>
+        The town's three anchor points are <a href="/split-point-lighthouse/">Split Point Lighthouse</a> (the 1891 'White Queen' on the southern headland), Eagle Rock and the connected cliff-top walks, and the strong main-street café scene anchored by A La Grecque (one of the Surf Coast's best restaurants). All three sit within 10 minutes' walk of each other.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/aireys-inlet-eagle-rock-beach.webp"
+      alt="Aireys Inlet beach with Eagle Rock formation"
+      caption="Eagle Rock at the southern end of Aireys Inlet beach. The cliff-top walk from Split Point Lighthouse passes directly above this view."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A typical day</span>
+      <h2 class="text-h2 mt-3">What fills a stop in Aireys Inlet</h2>
+      <p>
+        For a brief stop on a road trip, focus on three things: the <strong>Split Point Lighthouse</strong> tower tour or grounds (1 hour), the <strong>cliff walk loop</strong> linking Eagle Rock and Pulpit Rock (45 min), and lunch at <strong>A La Grecque</strong>.
+      </p>
+      <p>
+        For a full half-day, add: a swim at the patrolled town beach, the Aireys Inlet historical society small museum, and a coffee at one of the secondary cafés. For an overnight, add a sunset walk along the cliff path to Pulpit Rock, dinner at A La Grecque or the Aireys Pub, and a sunrise lighthouse photography session before driving on.
+      </p>
+      <p>
+        Most travellers underestimate Aireys Inlet because the road is busy and the town is small. The actual draw — the cliffs, the lighthouse, the empty beaches — only becomes clear when you stop for longer than the 30-minute lighthouse photo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">The strip</h2>
+        <ul>
+          <li><strong>A La Grecque</strong> — modern Greek, the road's strongest café-restaurant outside Lorne and Apollo Bay. Lunch and dinner.</li>
+          <li><strong>Aireys Pub</strong> — local pub, live music, beachy vibe, family-friendly bistro.</li>
+          <li><strong>Captain Moonlite</strong> — modern Australian dinner, less formal than A La Grecque.</li>
+          <li><strong>The General Store</strong> — café and provisioning store, opens early, good coffee.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/aireys-inlet/restaurants/">Full Aireys Inlet restaurants guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Lighthouse Keepers Cottages</strong> — heritage stays at the actual lighthouse precinct.</li>
+          <li><strong>Aireys Cliff Side</strong> — modern apartments overlooking the headland.</li>
+          <li><strong>Aireys Inlet Holiday Park</strong> — caravan park with cabins, family-friendly.</li>
+          <li><strong>Holiday rentals</strong> on Inlet Crescent and the cliff streets.</li>
+          <li><strong>Lorne backup</strong> — 12 km south for more options if Aireys is full.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/aireys-inlet/where-to-stay/">Full Aireys Inlet accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Day-trip from Aireys Inlet</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Within 30 minutes</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/split-point-lighthouse/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Split Point Lighthouse</h3>
+          <p class="mt-3 text-foam/85 text-small">In town. The 1891 'White Queen' with daily tower tours and the cliff walk loop.</p>
+        </a>
+        <a href="/memorial-arch/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Memorial Arch</h3>
+          <p class="mt-3 text-foam/85 text-small">5 km north. The wooden gateway commemorating the road's WWI builders.</p>
+        </a>
+        <a href="/towns/lorne/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Lorne</h3>
+          <p class="mt-3 text-foam/85 text-small">12 km south. Bigger café strip, Erskine Falls in the hinterland.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Aireys Inlet FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Stay quieter than Lorne</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day itinerary →</a>
+        <a href="/towns/" class="btn-secondary">All towns</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

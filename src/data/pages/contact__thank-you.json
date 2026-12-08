@@ -1,0 +1,39 @@
+{
+  "path": "/contact/thank-you/",
+  "slug": "contact__thank-you",
+  "title": "Message Sent — Great Ocean Road Guide",
+  "description": "Your message has been received. The Great Ocean Road Guide editorial team will be in touch.",
+  "originalTitle": "Message Sent — Great Ocean Road Guide",
+  "originalDescription": "Your message has been received. The Great Ocean Road Guide editorial team will be in touch.",
+  "heading": "Message sent",
+  "canonical": "https://greatoceanroad.com.au/contact/thank-you/",
+  "robots": "noindex, follow",
+  "image": "https://greatoceanroad.com.au/images/twelve-apostles-aerial-hero.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Contact",
+      "url": "https://greatoceanroad.com.au/contact/"
+    },
+    {
+      "name": "Thank you",
+      "url": "https://greatoceanroad.com.au/contact/thank-you/"
+    }
+  ],
+  "schema": [],
+  "sitemap": false,
+  "mainClass": "pt-20",
+  "leaflet": false,
+  "wordCount": 54,
+  "body": "<nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <a href=\"/contact/\" class=\"text-mist hover:text-cliff-500 no-underline\">Contact</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Thank you</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow text-center py-12\"> <div class=\"inline-flex items-center justify-center w-20 h-20 rounded-full bg-wave-100 text-wave-500 mb-8\"> <svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <polyline points=\"20 6 9 17 4 12\"></polyline> </svg> </div> <h1 class=\"font-display text-h2 font-bold text-ocean-700 mb-4\">Message sent</h1> <p class=\"text-body text-mist max-w-lg mx-auto mb-4\">\nThanks for getting in touch. The editorial team will review your message and respond within the timeframes listed on the contact page.\n</p> <p class=\"text-small text-mist max-w-lg mx-auto mb-10\">\nCorrections are typically addressed within 7 days; press and partnership enquiries within 14 days.\n</p> <div class=\"flex flex-wrap justify-center gap-4\"> <a href=\"/\" class=\"btn-primary\">Back to the guide →</a> <a href=\"/contact/\" class=\"btn-secondary\">Send another message</a> </div> </div> </section>"
+}

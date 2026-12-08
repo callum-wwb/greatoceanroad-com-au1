@@ -1,0 +1,69 @@
+{
+  "path": "/itineraries/",
+  "slug": "itineraries",
+  "title": "Great Ocean Road Itineraries: 1, 2, 3 & 7 Day Routes",
+  "description": "Every Great Ocean Road itinerary length compared — 1-day from Melbourne, 3-day classic, 7-day deep dive. Pick the trip that matches your timeline",
+  "originalTitle": "🚗 Great Ocean Road Itineraries: 1, 2, 3 & 7 Day Routes 🌊✨",
+  "originalDescription": "🚗 Every Great Ocean Road itinerary length compared — 1-day from Melbourne, 3-day classic, 7-day deep dive. Pick the trip that matches your timeline 🌊✨",
+  "heading": "Great Ocean Road itineraries",
+  "canonical": "https://greatoceanroad.com.au/itineraries/",
+  "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  "image": "https://greatoceanroad.com.au/images/great-ocean-road-aerial-winding-coast.webp",
+  "imageWidth": "1344",
+  "imageHeight": "768",
+  "geo": {
+    "region": "AU-VIC",
+    "placename": "Great Ocean Road, Victoria, Australia",
+    "position": "-38.6800;143.4350"
+  },
+  "breadcrumbs": [
+    {
+      "name": "Great Ocean Road",
+      "url": "https://greatoceanroad.com.au/"
+    },
+    {
+      "name": "Itineraries",
+      "url": "https://greatoceanroad.com.au/itineraries/"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Great Ocean Road Itineraries",
+      "description": "Compare Great Ocean Road itinerary options from a 1-day Melbourne return to a full 7-day deep dive.",
+      "url": "https://greatoceanroad.com.au/itineraries/",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "1 day: The Apostles dash",
+          "url": "https://greatoceanroad.com.au/itineraries/1-day/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2 days: The weekend escape",
+          "url": "https://greatoceanroad.com.au/itineraries/2-day/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3 days: The classic loop",
+          "url": "https://greatoceanroad.com.au/itineraries/3-day/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "7 days: The deep dive",
+          "url": "https://greatoceanroad.com.au/itineraries/7-day/"
+        }
+      ]
+    }
+  ],
+  "sitemap": true,
+  "mainClass": "",
+  "leaflet": false,
+  "wordCount": 384,
+  "body": "<section class=\"relative isolate overflow-hidden bg-ocean-900 text-foam\"> <img src=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72\" srcset=\"/.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=320&amp;h=183&amp;fit=cover&amp;fm=webp&amp;q=72 320w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=480&amp;h=274&amp;fit=cover&amp;fm=webp&amp;q=72 480w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=640&amp;h=366&amp;fit=cover&amp;fm=webp&amp;q=72 640w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=768&amp;h=439&amp;fit=cover&amp;fm=webp&amp;q=72 768w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1024&amp;h=585&amp;fit=cover&amp;fm=webp&amp;q=72 1024w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1280&amp;h=731&amp;fit=cover&amp;fm=webp&amp;q=72 1280w, /.netlify/images?url=/images/great-ocean-road-aerial-winding-coast.webp&amp;w=1344&amp;h=768&amp;fit=cover&amp;fm=webp&amp;q=72 1344w\" sizes=\"100vw\" alt=\"Aerial view of the Great Ocean Road winding along the Victorian coastline\" width=\"1344\" height=\"768\" class=\"absolute inset-0 -z-10 h-full w-full object-cover\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">  <div class=\"absolute inset-0 -z-10 bg-gradient-to-b from-ocean-900/75 via-ocean-900/55 to-ocean-900/95\"></div> <div class=\"absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900/50 to-transparent\"></div> <div class=\"container-content min-h-[78vh] md:min-h-[82vh] py-28 md:py-32 flex flex-col justify-end\"> <span class=\"eyebrow text-cliff-300\">Plan your trip</span> <h1 class=\"mt-3 text-h1 font-extrabold text-foam text-balance max-w-4xl\"> Great Ocean Road itineraries </h1> <p class=\"mt-6 text-h5 md:text-h4 text-foam max-w-3xl text-pretty leading-snug\"> Pick the trip length that matches your time. We&#39;ll fill in every stop, every meal, every photo timed to the right light. </p> <div class=\"mt-10 flex flex-wrap gap-4\"> <a href=\"/itineraries/3-day/\" class=\"btn-primary text-body\"> 3-day classic </a> <a href=\"/plan/from-melbourne/\" class=\"btn-secondary text-body\"> From Melbourne </a> </div> </div> <div class=\"h-12 bg-gradient-to-t from-foam to-transparent\"></div> </section> <nav aria-label=\"Breadcrumb\" class=\"container-content pt-8\"> <ol class=\"flex flex-wrap items-center gap-2 text-small text-mist\"> <li> <a href=\"/\" class=\"text-mist hover:text-cliff-500 no-underline\">Great Ocean Road</a> </li> <li class=\"text-mist/50\" aria-hidden=\"true\">/</li><li> <span class=\"text-ocean-700 font-medium\" aria-current=\"page\">Itineraries</span> </li>  </ol> </nav>  <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">The headline answer</span> <h2 class=\"text-h2 mt-3\">Three days is the sweet spot</h2> <p>\nWe'll save you the suspense: <a href=\"/itineraries/3-day/\">three days</a> is the right answer for most first-timers. It's enough to drive the full road, see every major attraction, time your visit to the Twelve Apostles for both sunset and sunrise, and have meaningful time in two towns. Less than three days and you rush; more than three days and you're either deep into the Otway forest or exploring towns west of Warrnambool.\n</p> <p>\nIf three days doesn't fit your schedule, the table below maps trip lengths to the experience you'll get. Click any card for the full day-by-day breakdown.\n</p> </div> </section> <section class=\"section bg-sand/40\"> <div class=\"container-content\"> <h2 class=\"text-h2 mb-10\">Compare itinerary lengths</h2> <div class=\"grid gap-6 md:grid-cols-2 lg:grid-cols-4\"> <a href=\"/itineraries/1-day/\" class=\"block rounded-2xl p-8 ring-1 transition no-underline bg-foam ring-surf hover:shadow-elev hover:-translate-y-0.5\"> <span class=\"chip chip-cliff\">1 day</span> <h3 class=\"text-h3 mt-5 text-ocean-700\">The Apostles dash</h3> <p class=\"mt-3 text-body text-mist\">12-hour return from Melbourne. Fast, exhausting, hits only the highlights — but it works.</p> <span class=\"mt-6 inline-flex items-center gap-2 font-semibold text-cliff-500\">View itinerary →</span> </a><a href=\"/itineraries/2-day/\" class=\"block rounded-2xl p-8 ring-1 transition no-underline bg-foam ring-surf hover:shadow-elev hover:-translate-y-0.5\"> <span class=\"chip chip-cliff\">2 days</span> <h3 class=\"text-h3 mt-5 text-ocean-700\">The weekend escape</h3> <p class=\"mt-3 text-body text-mist\">One night in Apollo Bay or Port Campbell, both ends of the road, sunset at the Apostles.</p> <span class=\"mt-6 inline-flex items-center gap-2 font-semibold text-cliff-500\">View itinerary →</span> </a><a href=\"/itineraries/3-day/\" class=\"block rounded-2xl p-8 ring-1 transition no-underline bg-cliff-500 text-foam shadow-elev hover:bg-cliff-600 ring-cliff-400\"> <span class=\"chip bg-foam text-cliff-600\">3 days · Recommended</span> <h3 class=\"text-h3 mt-5 text-foam\">The classic loop</h3> <p class=\"mt-3 text-body text-foam/90\">Two nights, the full coast, koalas at Cape Otway, sunset at the Apostles, and time to actually breathe.</p> <span class=\"mt-6 inline-flex items-center gap-2 font-semibold text-foam\">View itinerary →</span> </a><a href=\"/itineraries/7-day/\" class=\"block rounded-2xl p-8 ring-1 transition no-underline bg-foam ring-surf hover:shadow-elev hover:-translate-y-0.5\"> <span class=\"chip chip-cliff\">7 days</span> <h3 class=\"text-h3 mt-5 text-ocean-700\">The deep dive</h3> <p class=\"mt-3 text-body text-mist\">The Otway Fly, Tower Hill, Port Fairy, every waterfall, every secret beach. The only way to do the road justice.</p> <span class=\"mt-6 inline-flex items-center gap-2 font-semibold text-cliff-500\">View itinerary →</span> </a> </div> </div> </section> <section class=\"section\"> <div class=\"container-narrow prose-content\"> <span class=\"eyebrow\">By trip type</span> <h2 class=\"text-h2 mt-3\">Niche itineraries</h2> <p>\nThe four standard durations cover most travellers, but some trip types deserve their own routing:\n</p> <ul> <li><a href=\"/itineraries/with-kids/\"><strong>With kids</strong></a> — extra beach time, the Otway Fly, kangaroos at Tower Hill, and shorter driving days.</li> <li><a href=\"/itineraries/couples/\"><strong>Couples / romantic</strong></a> — heritage cottage stays, fine-dining stops, helicopter flight at the Apostles.</li> <li><a href=\"/itineraries/family/\"><strong>Family</strong></a> — multi-generation friendly, accessible viewpoints, longer accommodation stays.</li> <li><a href=\"/itineraries/\"><strong>Photography focus</strong></a> — built around the strongest light at each location.</li> </ul> <p>\nEach starts from the 3-day classic shape and adjusts. If you don't see your specific trip type, the 3-day classic adapts to most needs — start there and tweak.\n</p> </div> </section> <section class=\"section bg-ocean-700 text-foam\"> <div class=\"container-content text-center\"> <h2 class=\"text-h2 text-foam max-w-3xl mx-auto text-balance\">Still deciding?</h2> <p class=\"mt-5 text-h5 text-foam/85 max-w-2xl mx-auto\">\nThe 3-day classic is the version locals recommend to friends. The 1-day version is for travellers with no flexibility. The 7-day version is for travellers with nothing to prove.\n</p> <div class=\"mt-10 flex flex-wrap gap-4 justify-center\"> <a href=\"/itineraries/3-day/\" class=\"btn-primary\">3-day classic</a> <a href=\"/\" class=\"btn-ghost\">Back to overview</a> </div> </div> </section>"
+}

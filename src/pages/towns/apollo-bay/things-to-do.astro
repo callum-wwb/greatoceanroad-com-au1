@@ -1,0 +1,225 @@
+---
+import TourAvailability from "../../../components/TourAvailability.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Things to Do in Apollo Bay: Otway, Cape Otway & Walks";
+const description =
+  "Things to do in Apollo Bay — Cape Otway koalas, Otway Fly, Mariners Lookout, Maits Rest, the Great Ocean Walk, harbour. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the top things to do in Apollo Bay?",
+    a: "Walk the harbour at sunset (4–5pm when boats unload), drive Lighthouse Road for koala spotting and the Cape Otway Lightstation, visit Mariners Lookout for the aerial view of the bay, do the Otway Fly Treetop Walk inland, and walk a section of the Great Ocean Walk from town. Eat at La Bimba and the Fishermen's Co-op. Combined, this is two full days of activity.",
+  },
+  {
+    q: "Is Apollo Bay good for kids?",
+    a: "Yes — one of the most kid-friendly towns on the road. The patrolled main beach is gentle and protected. The harbour is fascinating to children (boats unload most afternoons). The Otway Fly is a major hit for families. Mariners Lookout has an easy short walk. Tower Hill Wildlife Reserve (75 minutes west) lets kids see kangaroos up close.",
+  },
+  {
+    q: "How do you see koalas at Apollo Bay?",
+    a: "Drive south on Lighthouse Road toward Cape Otway. The 12 km road through manna gum forest is one of the highest-density koala areas in Australia. Drive slowly, pull over wherever you see other cars stopped, and look 8–15 metres up in the forks of trees. Late afternoon (the last 90 minutes before sunset) is the most productive time. The drive itself takes 90 minutes round-trip from Apollo Bay.",
+  },
+  {
+    q: "What is the Otway Fly Treetop Walk?",
+    a: "A 600-metre elevated steel walkway 25 metres above the rainforest canopy in the Otway Ranges, plus a 47-metre spiral lookout tower. About 45 minutes' drive inland from Apollo Bay. Allow 90 minutes on-site. Great for kids and accessibility (the walkway is mostly flat and step-free). Entry around AU$30/adult.",
+  },
+  {
+    q: "Are there walks near Apollo Bay?",
+    a: "Many. The Great Ocean Walk's eastern end is in Apollo Bay — easy day sections include Apollo Bay to Marengo (5 km return) and Marengo to Elliott Ridge (12 km return). Mariners Lookout is a 30-min uphill walk. The Otway forest has Maits Rest (30-min boardwalk), Triplet Falls (1.5 km loop), Hopetoun Falls and Beauchamp Falls. For bigger fitness levels, the Apollo Bay to Cape Otway thru-hike (32 km, 2 days) is the classic.",
+  },
+  {
+    q: "What can you do in Apollo Bay when it's raining?",
+    a: "The harbour is genuinely better in rain — drama, drama, drama. The Apollo Bay Brewing Co is a comfortable indoor afternoon. Many cafés on Great Ocean Road accommodate sit-and-watch-the-rain time. The Apollo Bay Visitor Centre and the Eco Centre have decent free indoor exhibits. The Otway rainforest walks are arguably better in light drizzle — Maits Rest in particular comes alive.",
+  },
+  {
+    q: "Can you go fishing from Apollo Bay?",
+    a: "Yes — the harbour has multiple charter operators running half-day and full-day trips for snapper, flathead, gummy shark, and bluefin tuna in season (March–June). Land-based fishing is good off the harbour wall and the Marengo rocks. Buy bait and tackle at the Apollo Bay Tackle Shop on Great Ocean Road.",
+  },
+  {
+    q: "Are there waterfalls near Apollo Bay?",
+    a: "Yes. Triplet Falls (35 minutes inland), Hopetoun Falls (35 min), Beauchamp Falls (45 min) are the classics. Sheoak Falls (Lorne direction, 35 min) and Marriners Falls (15 min) are closer alternatives. All are within day-trip distance. Best after rain. Wear closed-toe shoes for the wet boardwalks.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Things to Do in Apollo Bay",
+    description: "Complete guide to Apollo Bay activities — Cape Otway koalas, Otway Fly, Mariners Lookout, Maits Rest, the Great Ocean Walk and the working harbour.",
+    url: new URL("/towns/apollo-bay/things-to-do/", SITE.url).toString(),
+    image: new URL("/images/wild-koala-cape-otway-eucalyptus.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/apollo-bay/things-to-do/" ogImage="/images/wild-koala-cape-otway-eucalyptus.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Apollo Bay activities"
+    heading="Things to do in Apollo Bay"
+    sub="Two days' worth of attractions in town and within an hour's drive — the working harbour, Cape Otway koalas, the Otway forest, the Great Ocean Walk."
+    image="/images/wild-koala-cape-otway-eucalyptus.webp"
+    imageAlt="Wild koala in eucalyptus tree at Cape Otway along the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/apollo-bay/where-to-stay/" }}
+    secondaryCta={{ label: "Apollo Bay overview", href: "/towns/apollo-bay/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Apollo Bay", href: "/towns/apollo-bay/" },
+    { label: "Things to do" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="apollo-bay" current="things-to-do" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The shortlist</span>
+      <h2 class="text-h2 mt-3">What you should not skip</h2>
+      <p>
+        Apollo Bay sits at the gateway to two completely different landscapes — the working coastal harbour, and the deep Otway rainforest behind. Most travellers underestimate how much there is to do within 60 minutes of town. The strict shortlist:
+      </p>
+      <TourAvailability tourId="429699" />
+      <ol>
+        <li><strong>The Cape Otway drive</strong> — 12 km of manna-gum forest with near-guaranteed wild koala sightings, ending at mainland Australia's oldest surviving lighthouse. Half-day commitment.</li>
+        <li><strong>Mariners Lookout</strong> — 5 minutes' drive uphill behind town. The aerial-style view of the entire bay. Best at sunrise.</li>
+        <li><strong>The Apollo Bay harbour at 4pm</strong> — fishing boats unload daily. Pick up cooked seafood from the Co-op.</li>
+        <li><strong>Maits Rest Rainforest Walk</strong> — 30-minute boardwalk loop through soft tree-fern gully on the way to/from Cape Otway.</li>
+        <li><strong>The Otway Fly Treetop Walk</strong> — 600-metre steel walkway 25 metres above the canopy, 45 minutes inland.</li>
+      </ol>
+      <p>
+        Below: the full breakdown by activity type — from a 30-minute foreshore walk to a 32-kilometre Great Ocean Walk thru-hike.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">In town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within walking distance</h2>
+        <ul>
+          <li><strong>Apollo Bay foreshore promenade</strong> — paved path runs the full 3.5 km of the bay. Flat, dog-friendly outside summer hours.</li>
+          <li><strong>Apollo Bay harbour</strong> — the working fishing port at the eastern end of town. Visit at 4–5pm when boats unload.</li>
+          <li><strong>Apollo Bay main beach</strong> — patrolled in summer, sheltered swimming, body boarding.</li>
+          <li><strong>Apollo Bay Markets</strong> — Saturday morning foreshore market (8am–1pm) with local produce and crafts.</li>
+          <li><strong>Apollo Bay Brewing Co</strong> — local craft brewery on the eastern edge of town. Tasting paddles, bistro food.</li>
+          <li><strong>Apollo Bay Eco Centre</strong> — small free centre with rainforest and marine exhibits, good for rainy hours.</li>
+          <li><strong>Mountain to Sea sculpture trail</strong> — outdoor sculpture path running through town, free to explore.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Just out of town</span>
+        <h2 class="text-h2 mt-3 mb-6">Within a 30-minute drive</h2>
+        <ul>
+          <li><strong>Mariners Lookout</strong> (5 min) — short uphill walk to the best aerial view of Apollo Bay. Free, sunrise-best.</li>
+          <li><strong>Marriners Falls</strong> (15 min) — 20-metre cascade in a small Otway gully. 30-min return walk.</li>
+          <li><strong>Maits Rest Rainforest Walk</strong> (15 min) — 30-min boardwalk loop through tree-fern gully. Step-free.</li>
+          <li><strong>Cape Otway Lightstation</strong> (35 min) — historic precinct, plus the koala drive on the way in. <a href="/cape-otway-lightstation/">Full guide</a>.</li>
+          <li><strong>Triplet Falls</strong> (35 min inland) — 1.5 km loop walk through deep Otway rainforest.</li>
+          <li><strong>Hopetoun Falls</strong> (35 min) — short steep walk to a 30-metre cascade.</li>
+          <li><strong>Beauchamp Falls</strong> (45 min) — bigger walk into the Otway rainforest, 60-metre falls.</li>
+          <li><strong>Otway Fly Treetop Walk</strong> (45 min) — elevated walkway above the canopy. <a href="/otway-fly/">Full guide</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <Figure
+        src="/images/apollo-bay-fishing-harbour-trawlers.webp"
+        alt="Apollo Bay fishing harbour with crayfish boats and seafood co-op"
+        caption="The working harbour at the eastern end of town. The Apollo Bay Fishermen's Co-op opens to the public for off-the-boat fish and chips most afternoons."
+      />
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">Walking</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Walks and hikes from Apollo Bay</h2>
+        <p class="text-foam/90">
+          Apollo Bay is the eastern trailhead of the 110 km Great Ocean Walk. Even if you're not thru-hiking, several day sections start from town:
+        </p>
+        <ul class="text-foam/90">
+          <li><strong>Apollo Bay to Marengo</strong> — 5 km return, easy beach foreshore walk.</li>
+          <li><strong>Marengo to Elliott Ridge</strong> — 12 km return, moderate, coastal heath and ocean views.</li>
+          <li><strong>Apollo Bay to Shelly Beach (one-way)</strong> — 17 km. Arrange a shuttle return.</li>
+          <li><strong>Apollo Bay to Cape Otway thru-hike</strong> — 32 km, 2 days. The classic Great Ocean Walk section.</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow text-cliff-300">On the water</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Surfing, swimming, fishing</h2>
+        <ul class="text-foam/90">
+          <li><strong>Apollo Bay main beach</strong> — patrolled summer, gentle waves, family-friendly.</li>
+          <li><strong>Marengo Beach</strong> (3 km south) — gentler still, good for toddlers.</li>
+          <li><strong>Surfing</strong> — best at the western end of Apollo Bay main beach on south-west swell. Beginner-to-intermediate.</li>
+          <li><strong>Fishing charters</strong> — half- and full-day trips from the harbour for snapper, gummy shark, bluefin tuna in season.</li>
+          <li><strong>Land fishing</strong> — harbour wall, Marengo rocks. Bait at Apollo Bay Tackle Shop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A perfect day</span>
+      <h2 class="text-h2 mt-3">If you have a single day in Apollo Bay</h2>
+      <p>
+        <strong>6:30am</strong> — Drive 5 minutes up to <strong>Mariners Lookout</strong>. Watch the bay light up at sunrise.
+      </p>
+      <p>
+        <strong>7:30am</strong> — Coffee and breakfast at <strong>Bay Leaf Café</strong>.
+      </p>
+      <p>
+        <strong>9:00am</strong> — Drive to <strong>Cape Otway</strong> via Lighthouse Road. Take the koala drive slowly. 90 minutes at the lightstation.
+      </p>
+      <p>
+        <strong>12:30pm</strong> — Picnic lunch at the cape, or back in Apollo Bay at <strong>La Bimba</strong>.
+      </p>
+      <p>
+        <strong>2:30pm</strong> — Stop at <strong>Maits Rest</strong> on the way back for a 30-minute rainforest walk.
+      </p>
+      <p>
+        <strong>4:00pm</strong> — Visit the <strong>harbour</strong> as boats unload. Buy fresh fish and chips from the <strong>Fishermen's Co-op</strong>.
+      </p>
+      <p>
+        <strong>5:30pm</strong> — Beer tasting at the <strong>Apollo Bay Brewing Co</strong>.
+      </p>
+      <p>
+        <strong>7:30pm</strong> — Dinner at <strong>La Bimba</strong> (book ahead) for upstairs Italian with bay views.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Apollo Bay things-to-do FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a 2-day Apollo Bay base</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/apollo-bay/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/itineraries/3-day/" class="btn-secondary">3-day classic itinerary</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Fonts
+
+   The previous build preloaded a single Fraunces .woff2 from fonts.gstatic.com
+   but never declared an @font-face rule or loaded a font stylesheet, so
+   neither Fraunces nor Inter ever applied — every heading fell back to Georgia
+   and all body copy to system-ui, while the preloaded file downloaded unused.
+   Both families are now self-hosted, which also removes a third-party origin
+   from the critical path.
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@layer base {
+  :root {
+    --color-ocean: #0b3b4f;
+    --color-cliff: #c68b3c;
+    --color-wave: #2a8c9a;
+    --color-otway: #1f4232;
+    --color-sand: #f4ecd8;
+    --color-kelp: #1a1f22;
+    --color-mist: #5a6470;
+    --color-foam: #ffffff;
+    --color-surf: #e2dac6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-foam font-sans text-body text-kelp antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display text-ocean-700;
+    font-feature-settings: 'ss01';
+  }
+
+  h1 {
+    @apply text-h1 font-extrabold;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    @apply text-h2 font-bold;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    @apply text-h3 font-bold;
+    letter-spacing: -0.01em;
+  }
+  h4 {
+    @apply text-h4 font-semibold;
+  }
+  h5 {
+    @apply text-h5 font-semibold;
+  }
+
+  p {
+    max-width: 70ch;
+  }
+
+  a {
+    @apply text-wave-500 transition duration-200;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    @apply text-cliff-500 underline;
+  }
+
+  ::selection {
+    background: var(--color-cliff);
+    color: var(--color-ocean);
+  }
+
+  /* A visible, high-contrast focus ring. The old build drew the ring in the
+     failing gold; ocean reads clearly on both light and sand surfaces. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ocean-700 ring-offset-2;
+  }
+
+  /* Anything inside a dark panel needs the inverse ring to stay visible. */
+  .bg-ocean-900 :focus-visible,
+  .bg-ocean-800 :focus-visible,
+  .bg-ocean-700 :focus-visible {
+    @apply ring-cliff-300 ring-offset-ocean-900;
+  }
+
+  /* Respect a reduced-motion preference: the header transitions, card lifts
+     and smooth scrolling all opt out. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto max-w-content px-5 md:px-8 lg:px-12;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-narrow px-5 md:px-8;
+  }
+
+  .section {
+    @apply py-20 lg:py-28;
+  }
+
+  /*
+   * `.btn` carries the shared shape. The page templates apply it directly as
+   * well as through the three variants, so it has to exist in its own right.
+   */
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-sans font-semibold no-underline transition duration-200;
+    text-decoration: none;
+    /* 44px minimum target height on every button, per WCAG 2.5.8. */
+    min-height: 2.75rem;
+  }
+
+  .btn-primary {
+    @apply bg-cliff-500 text-foam shadow-card;
+  }
+  .btn-primary:hover {
+    @apply bg-cliff-600 text-foam no-underline shadow-lift;
+  }
+
+  .btn-secondary {
+    @apply bg-foam text-ocean-700 ring-1 ring-ocean-200;
+  }
+  .btn-secondary:hover {
+    @apply bg-sand text-ocean-700 no-underline ring-ocean-300;
+  }
+
+  .btn-ghost {
+    @apply text-foam;
+  }
+  .btn-ghost:hover {
+    @apply bg-white/10 text-foam no-underline;
+  }
+
+  .card {
+    @apply overflow-hidden rounded-2xl bg-foam shadow-card ring-1 ring-surf transition duration-200;
+  }
+  .card:hover {
+    @apply -translate-y-0.5 shadow-lift ring-cliff-200;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1 text-small font-medium text-ocean-700;
+  }
+
+  .eyebrow {
+    @apply inline-block text-small font-semibold uppercase text-cliff-500;
+    letter-spacing: 0.18em;
+  }
+
+  /* The two chip variants, recovered from the previous build's stylesheet. */
+  .chip-cliff {
+    @apply chip bg-cliff-50 text-cliff-600;
+  }
+
+  .chip-wave {
+    @apply chip bg-wave-50 text-wave-600;
+  }
+
+  .chip-otway {
+    @apply chip bg-otway-400/10 text-otway-500;
+  }
+
+  /*
+   * The long-form body style, recovered from the previous build. `max-width:
+   * 70ch` is what keeps the measure readable; the vertical rhythm comes from
+   * the element rules rather than a plugin.
+   */
+  .prose-content {
+    max-width: 70ch;
+  }
+
+  .prose-content p {
+    @apply my-5 text-body text-kelp;
+  }
+
+  .prose-content h2 {
+    @apply mt-14 mb-4;
+  }
+
+  .prose-content h3 {
+    @apply mt-10 mb-3;
+  }
+
+  .prose-content :where(ul, ol) {
+    @apply my-5 space-y-2 pl-6;
+  }
+
+  .prose-content ul {
+    @apply list-disc;
+  }
+
+  .prose-content ol {
+    @apply list-decimal;
+  }
+
+  .prose-content blockquote {
+    @apply my-7 border-l-4 border-cliff-400 pl-5 italic text-mist;
+  }
+
+  .prose-content a {
+    @apply text-wave-500 underline;
+  }
+
+  /*
+   * The recovered markup used `bg-current/10` and `hover:bg-current/10` on the
+   * section-nav pills (1190 occurrences). Tailwind has no channel syntax for
+   * "currentColor at 10% alpha", so neither class ever compiled: the pills had
+   * no resting background and no hover background, which also meant the
+   * "you are here" state was completely invisible. These two do the job in one
+   * class, and degrade to a flat tint where `color-mix()` is unsupported.
+   */
+  .tint-hover,
+  .tint-active {
+    transition: background-color 150ms ease;
+  }
+
+  .tint-active,
+  .tint-hover:hover,
+  .tint-hover:focus-visible {
+    background-color: rgb(11 59 79 / 0.08);
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Long-form editorial copy inside pages restored from the previous build. */
+  .page-body :where(p, ul, ol) {
+    @apply text-body;
+  }
+
+  /* Used on headings and standfirsts throughout the page templates. */
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .glow-ocean {
+    box-shadow: 0 0 60px -10px rgba(11, 59, 79, 0.4);
+  }
+}

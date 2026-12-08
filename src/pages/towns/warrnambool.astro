@@ -1,0 +1,203 @@
+---
+import TourAvailability from "../../components/TourAvailability.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../components/FAQAccordion.astro";
+import Figure from "../../components/Figure.astro";
+import TownClusterNav from "../../components/TownClusterNav.astro";
+import { SITE } from "../../data/site";
+import type { FAQ } from "../../data/site";
+
+const title = "Warrnambool: Whale Nursery, Lady Bay & Western GOR Town";
+const description =
+  "Warrnambool on the Great Ocean Road: things to do, where to eat and how it fits your drive. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Is Warrnambool worth visiting?",
+    a: "Yes — particularly during whale season (June to October) when southern right whales calve at Logans Beach. Even outside whale season, Warrnambool offers the road's strongest regional dining scene, the excellent Flagstaff Hill Maritime Museum (with the original Loch Ard Peacock), Lady Bay's patrolled swim beach, and the practical infrastructure of a 35,000-person regional city. Most travellers spend 1-2 nights as the natural western trip endpoint.",
+  },
+  {
+    q: "How far is Warrnambool from Melbourne?",
+    a: "265 km via the Princes Highway (the inland fast route) — about 3 hours direct. Via the Great Ocean Road coast route through Apollo Bay, it's about 320 km / 5 hours. Most travellers approach Warrnambool via the coast outbound and return via the highway.",
+  },
+  {
+    q: "What is there to do in Warrnambool?",
+    a: "Logans Beach Whale Nursery (free cliff-top viewing during winter), Flagstaff Hill Maritime Village (heritage harbour and museum), the Lady Bay foreshore, Tower Hill Wildlife Reserve nearby, regional dining (some of the best in country Victoria), surf at Logans Beach in shoulder seasons, and the Mahogany Ship walking trail. Combined: a relaxed two-day stay.",
+  },
+  {
+    q: "When is whale season in Warrnambool?",
+    a: "Late May to early October. Peak viewing is July to September when southern right whales calve in the warm shallows off Logans Beach. The cliff-top viewing platform is free and gives close-range views of mothers and calves. See our full whale watching guide for timing details.",
+  },
+  {
+    q: "Where should I stay in Warrnambool?",
+    a: "Lady Bay foreshore for walkability to beach and Flagstaff Hill. Mid-range hotels along Liebig Street and Kepler Street. Premium boutique stays at Mid City Motor Inn or Quamby. Multiple holiday rentals near the foreshore. Caravan parks at Lady Bay and Surfside. Better accommodation pool than smaller towns due to Warrnambool's regional-city scale.",
+  },
+  {
+    q: "Is Warrnambool a regional city or a tourist town?",
+    a: "Both. Warrnambool is the regional capital of south-west Victoria with a population of 35,000 — far larger than any other town on the Great Ocean Road. It has a working economy beyond tourism (port, dairy, retail), full medical and shopping infrastructure, and a year-round restaurant scene. Tourism is significant but not the only economy. That makes Warrnambool feel more substantial than the smaller resort towns east of it.",
+  },
+  {
+    q: "Can you swim at Warrnambool?",
+    a: "Yes — Lady Bay is the main town beach, patrolled in summer with gentle waves. Logans Beach (further east) is more exposed but has rideable surf. Pertobe Beach is the protected family option. Multiple beaches within 10 minutes of town accommodate every type of swimmer.",
+  },
+  {
+    q: "How long should I stay in Warrnambool?",
+    a: "One night is the minimum for the whale nursery + one major attraction. Two nights lets you do Flagstaff Hill, the whales, Tower Hill (15 min east), and a Lady Bay morning. As a base for the western Shipwreck Coast (Bay of Islands, London Arch, The Grotto), 2-3 nights works well. Beyond that, you'd be ranging far afield to fill the time.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": new URL("/towns/warrnambool/", SITE.url).toString(),
+    name: "Warrnambool",
+    description: "Regional city at the western end of the Great Ocean Road, famous for the Logans Beach Whale Nursery, Flagstaff Hill Maritime Village, and regional dining.",
+    url: new URL("/towns/warrnambool/", SITE.url).toString(),
+    image: new URL("/images/warrnambool-coastal-aerial.webp", SITE.url).toString(),
+    geo: { "@type": "GeoCoordinates", latitude: -38.3815, longitude: 142.4886 },
+    address: { "@type": "PostalAddress", addressLocality: "Warrnambool", addressRegion: "VIC", postalCode: "3280", addressCountry: "AU" },
+    containedInPlace: { "@type": "TouristDestination", name: "Great Ocean Road", url: SITE.url },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/warrnambool/" ogImage="/images/warrnambool-coastal-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="The western end"
+    heading="Warrnambool"
+    sub="The road's official western end — Logans Beach whale nursery, Flagstaff Hill Maritime Village, Lady Bay, and the strongest regional dining scene in country Victoria."
+    image="/images/warrnambool-coastal-aerial.webp"
+    imageAlt="Aerial view of Warrnambool coastal town and Lady Bay"
+    primaryCta={{ label: "7-day deep dive", href: "/itineraries/7-day/" }}
+    secondaryCta={{ label: "Whales guide", href: "/wildlife/whales/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Warrnambool" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="warrnambool" heading="Warrnambool deep-dives" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">265 km</div><div class="text-small text-mist mt-1">From Melbourne (highway)</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">35,000</div><div class="text-small text-mist mt-1">Population</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Whales</div><div class="text-small text-mist mt-1">Calving Jun–Oct</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Western end</div><div class="text-small text-mist mt-1">Of the Great Ocean Road</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The character</span>
+      <h2 class="text-h2 mt-3">A regional city, not a resort town</h2>
+      <p>
+        Warrnambool is the regional capital of south-west Victoria — by far the largest population on the Great Ocean Road, with a working port, dairy industry, regional university, and full city infrastructure. That changes the feel completely from the smaller resort towns east of it. Warrnambool is a place where people live and work year-round; tourism is significant but it's not the only economy.
+      </p>
+      <TourAvailability tourId="759942" />
+      <p>
+        For travellers, that translates to: more accommodation options across all tiers, a year-round restaurant scene that holds together outside summer peaks, full medical/retail/banking infrastructure, and the practical advantages of a regional city after several days in smaller coastal towns. The downside is that Warrnambool feels less "destination-y" than Lorne or Apollo Bay — it's a regional city that happens to have the whale nursery rather than a tourism town built around the coast.
+      </p>
+      <p>
+        The town's three main draws are the <a href="/wildlife/whales/">Logans Beach Whale Nursery</a> (free cliff-top viewing during winter calving season), the <strong>Flagstaff Hill Maritime Village</strong> (a recreated 1850s harbour with the actual recovered Loch Ard Peacock from the famous shipwreck), and <strong>Lady Bay</strong> (the patrolled town beach). Beyond those, the regional dining scene is the underrated draw — multiple restaurants in Warrnambool match anywhere outside Melbourne or Geelong for quality.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-content">
+    <Figure
+      src="/images/warrnambool-coastal-aerial.webp"
+      alt="Aerial view of Warrnambool coastal town and Lady Bay"
+      caption="Warrnambool from above. Lady Bay (the main beach) is in the foreground; Logans Beach Whale Nursery sits at the eastern edge of the city."
+    />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A typical day</span>
+      <h2 class="text-h2 mt-3">What fills a stop in Warrnambool</h2>
+      <p>
+        For a quick stop on a road trip, focus on three things: the <strong>Logans Beach Whale Nursery</strong> (in season, free, 30 minutes), <strong>Flagstaff Hill Maritime Village</strong> (~2 hours, paid entry), and lunch on <strong>Liebig Street</strong> at one of the regional restaurants.
+      </p>
+      <p>
+        For a full day, add Lady Bay foreshore, a Tower Hill drive (15 min east, drive among kangaroos and emus inside an extinct volcano), and a sunset on the cliff above Logans Beach. For an overnight, time the whale viewing for mid-morning to mid-afternoon (best light), eat dinner at Pickled Pig or Standard Dave, and use Warrnambool as a base for day trips to the western Shipwreck Coast.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Eat & drink</span>
+        <h2 class="text-h2 mt-3 mb-4">The regional scene</h2>
+        <ul>
+          <li><strong>Pickled Pig</strong> — modern Australian, the headline dinner table.</li>
+          <li><strong>Standard Dave</strong> — modern bistro, casual but excellent.</li>
+          <li><strong>Bohemia Cafe</strong> — best-of-region brunch staple.</li>
+          <li><strong>Brown's of Warrnambool</strong> — coffee and casual lunch, family-friendly.</li>
+          <li><strong>The Whaler's Inn</strong> — pub bistro with excellent counter food.</li>
+          <li><strong>Hotel Warrnambool</strong> — heritage pub on Liebig St, lively bar.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/warrnambool/restaurants/">Full Warrnambool restaurants guide</a>.</p>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Stay</span>
+        <h2 class="text-h2 mt-3 mb-4">Where to sleep</h2>
+        <ul>
+          <li><strong>Mid City Motor Inn</strong> — premium boutique stays.</li>
+          <li><strong>Quality Hotel Mid City</strong> — full-service hotel.</li>
+          <li><strong>Quamby Park</strong> — boutique B&B option.</li>
+          <li><strong>Lady Bay Resort</strong> — apartment-style on the foreshore.</li>
+          <li><strong>Surfside Holiday Park</strong> — caravan park with cabins.</li>
+          <li><strong>Holiday rentals</strong> — wide selection across town.</li>
+          <li><strong>Backpacker hostels</strong> — multiple options for budget travellers.</li>
+        </ul>
+        <p class="text-small mt-4"><a href="/towns/warrnambool/where-to-stay/">Full Warrnambool accommodation guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="grid gap-6 md:grid-cols-3 mt-2">
+        <a href="/wildlife/whales/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Logans Beach Whales</h3>
+          <p class="mt-3 text-foam/85 text-small">In town. Free public viewing platform, southern right whales June–October.</p>
+        </a>
+        <a href="/bay-of-islands/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Bay of Islands</h3>
+          <p class="mt-3 text-foam/85 text-small">35 km east. The quieter sibling to the Twelve Apostles.</p>
+        </a>
+        <a href="/towns/port-fairy/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Port Fairy</h3>
+          <p class="mt-3 text-foam/85 text-small">30 km west. Victoria's prettiest historic town with bluestone cottages.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Warrnambool FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Plan a Warrnambool stop in winter for the whales</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/7-day/" class="btn-primary">7-day itinerary →</a>
+        <a href="/wildlife/whales/" class="btn-secondary">Whales guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

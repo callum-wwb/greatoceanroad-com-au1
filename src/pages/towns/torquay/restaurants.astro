@@ -1,0 +1,197 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Torquay Restaurants: Bomboras, Bottle Rocket & Brewery";
+const description =
+  "Torquay restaurants and cafés — Bomboras, The Salty, Bottle Rocket Pizza and Blackman. Find the best places to eat at the road’s start.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "What are the best restaurants in Torquay?",
+    a: "Bomboras for upscale modern Australian dinner with sea views, Bottle Rocket Pizza for proper Neapolitan slices, The Salty for brunch, Soulful Brunch for wholefoods café, Blackman's Brewery for craft beer and pub food, and the Torquay Hotel for counter meals. The strip is denser than you'd expect for an 18,000-person town — Torquay's permanent population plus the year-round road traffic supports more food options than smaller Surf Coast towns.",
+  },
+  {
+    q: "Where can you get good coffee in Torquay?",
+    a: "The Salty is the local benchmark. Soulful Brunch pulls strong shots aimed at the surf crowd. Combi Café (a converted Volkswagen Kombi van permanently parked near Front Beach) is the cult spot. Bomboras serves café coffee during the day. Foreshore cafés open by 7am most days.",
+  },
+  {
+    q: "Is Bomboras worth the dinner book?",
+    a: "Yes for special-occasion travellers. Bomboras is Torquay's top dinner table — modern Australian with sea views from the elevated Esplanade position. Solid wine list. Book 1 week ahead for summer weekends, 1–2 days off-peak. Mains around AU$36–48.",
+  },
+  {
+    q: "Where can you get pizza in Torquay?",
+    a: "Bottle Rocket Pizza on Pearl Street. Wood-fired Neapolitan-style, family-run, busy weekends. Takeaway available; expect 20-min wait at peak times. Comparable to good Melbourne pizza. Other options include Pizza & Co. on the highway for quick takeaway.",
+  },
+  {
+    q: "Are there family-friendly restaurants in Torquay?",
+    a: "Most of the strip is family-friendly. The Torquay Hotel has a kids' menu, kids' play area, and big family bistro section. Soulful Brunch is family-friendly and accommodates fussy eaters. Bottle Rocket Pizza welcomes families. Blackman's Brewery has an outdoor area where kids can run around.",
+  },
+  {
+    q: "Where can you get craft beer in Torquay?",
+    a: "Blackman's Brewery — local craft brewery on the highway with a proper taproom, tasting paddles, food menu, and family-friendly outdoor area. Their core range plus seasonal beers. The Torquay Hotel also has a strong craft beer rotation on tap.",
+  },
+  {
+    q: "Are restaurants open early in Torquay for surfers?",
+    a: "Yes — surf-town culture means several cafés open by 6:30am. Soulful Brunch, The Salty, and Combi Café all cater to pre-dawn surfer traffic. Apollo Bay Bakery (60 min east) is the next best early option further along the road.",
+  },
+  {
+    q: "Do you need to book restaurants in Torquay?",
+    a: "In summer (December–February) and over Easter (Rip Curl Pro week) — yes, book 1–2 days ahead for Bomboras, Blackman's Brewery, and the Torquay Hotel bistro. Off-peak weekdays you can usually walk in. Bottle Rocket Pizza doesn't take bookings; expect a queue at peak summer.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Torquay Restaurants",
+    description: "Torquay restaurants and cafés guide — Bomboras, The Salty, Bottle Rocket Pizza, Blackman's Brewery and the foreshore strip ranked.",
+    url: new URL("/towns/torquay/restaurants/", SITE.url).toString(),
+    image: new URL("/images/torquay-surf-coast-aerial.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/torquay/restaurants/" ogImage="/images/torquay-surf-coast-aerial.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Torquay dining"
+    heading="Torquay restaurants & cafés"
+    sub="The strongest food strip outside Lorne or Apollo Bay — proper modern Australian dinner, surf-town brunch culture, family pubs, and a local craft brewery."
+    image="/images/torquay-surf-coast-aerial.webp"
+    imageAlt="Aerial view of Torquay surf coast at the start of the Great Ocean Road"
+    primaryCta={{ label: "Where to stay", href: "/towns/torquay/where-to-stay/" }}
+    secondaryCta={{ label: "Torquay overview", href: "/towns/torquay/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Torquay", href: "/towns/torquay/" },
+    { label: "Restaurants & cafés" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="torquay" current="restaurants" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The food story</span>
+      <h2 class="text-h2 mt-3">A surf-town strip with proper depth</h2>
+      <p>
+        Torquay's permanent population of 18,000 — by far the largest of the Surf Coast towns — supports a year-round restaurant scene that smaller towns can't match. The food strip splits across The Esplanade (foreshore cafés), Pearl Street (mid-density restaurant cluster behind the foreshore), Surf Coast Highway (highway-style options including the brewery and the pub), and Surf City Plaza (food court and casual dining).
+      </p>
+      <p>
+        Bomboras is the dinner standout — modern Australian with sea views, the most-booked premium table in town. Bottle Rocket Pizza is the casual dinner option of choice. Blackman's Brewery handles the craft beer + pub food slot. Soulful Brunch and The Salty cover the breakfast and brunch scene that the surf community demands. The Torquay Hotel is the family-friendly pub fallback when other options are booked.
+      </p>
+      <p>
+        Below: every option ranked by what each does best. Booking ahead matters in summer; off-peak weekdays you can walk in almost everywhere.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <h2 class="text-h2 mb-6">Where to eat — full strip</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="card p-6">
+          <span class="chip-cliff">Best dinner</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Bomboras</h3>
+          <p class="text-small text-mist mt-1">Esplanade · Modern Australian</p>
+          <p class="mt-4 text-small">Top dinner table. Modern Australian, sea views, real wine list. Book 1 week ahead in summer.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$36–48.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bottle Rocket Pizza</h3>
+          <p class="text-small text-mist mt-1">Pearl St · Wood-fired pizza</p>
+          <p class="mt-4 text-small">Family-run Neapolitan pizza. Best casual dinner. Walk-in only; busy summer.</p>
+          <p class="mt-4 text-small text-mist">Pizza AU$26–34.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Blackman's Brewery</h3>
+          <p class="text-small text-mist mt-1">Surf Coast Hwy · Craft beer + food</p>
+          <p class="mt-4 text-small">Local brewery with taproom, paddle tastings, and pub food. Family-friendly outdoor area.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$26–36.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">The Salty</h3>
+          <p class="text-small text-mist mt-1">Esplanade · Brunch staple</p>
+          <p class="mt-4 text-small">Best all-rounder café in town. Strong coffee, full breakfast/brunch menu, opens early.</p>
+          <p class="mt-4 text-small text-mist">Brunch AU$22–32.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Soulful Brunch</h3>
+          <p class="text-small text-mist mt-1">Surfer-favourite wholefoods café</p>
+          <p class="mt-4 text-small">Wholefoods, smoothie bowls, healthy plates aimed at the surf crowd. Strong coffee.</p>
+          <p class="mt-4 text-small text-mist">Brunch AU$20–28.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Combi Café</h3>
+          <p class="text-small text-mist mt-1">Front Beach · Coffee from a Kombi</p>
+          <p class="mt-4 text-small">Cult coffee spot — converted VW Kombi van permanently parked near Front Beach. Takeaway only, opens early.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Torquay Hotel</h3>
+          <p class="text-small text-mist mt-1">Surf Coast Hwy · Pub bistro</p>
+          <p class="mt-4 text-small">Family-friendly pub with bistro, kids' menu, kids' play area. Reliable counter food. Live music weekends.</p>
+          <p class="mt-4 text-small text-mist">Mains AU$26–38.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Torquay Bowls Club</h3>
+          <p class="text-small text-mist mt-1">Affordable casual dining</p>
+          <p class="mt-4 text-small">Open to non-members. Decent counter meals, family-friendly, very affordable. Local-favourite no-frills option.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Bird Rock Beach Café</h3>
+          <p class="text-small text-mist mt-1">Jan Juc · Beachside breakfast</p>
+          <p class="mt-4 text-small">Café at Jan Juc beach with brunch menu and ocean views. Stronger position than the in-town options for a beachside meal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">A perfect day of eating</span>
+      <h2 class="text-h2 mt-3">If you've got 24 hours</h2>
+      <p><strong>6:30am</strong> — Coffee from <strong>Combi Café</strong>. Surf or walk on Front Beach.</p>
+      <p><strong>8:00am</strong> — Breakfast at <strong>The Salty</strong> or <strong>Soulful Brunch</strong>.</p>
+      <p><strong>12:30pm</strong> — Lunch at <strong>Bird Rock Beach Café</strong> in Jan Juc.</p>
+      <p><strong>4:00pm</strong> — Tasting paddle at <strong>Blackman's Brewery</strong>.</p>
+      <p><strong>7:30pm</strong> — Dinner at <strong>Bomboras</strong>. Three courses, the chef's seafood selection, glass of regional pinot.</p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Torquay restaurants FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Eat well, then drive south</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/torquay/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/torquay/things-to-do/" class="btn-secondary">Things to do</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,262 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import Figure from "../../../components/Figure.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "Where to Stay in Apollo Bay: Hotels, Cabins & Caravans";
+const description =
+  "Where to stay in Apollo Bay — beachfront resorts, boutique cabins, mid-range motels, foreshore caravan parks, the road. Compare areas and book your stay.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "Where is the best place to stay in Apollo Bay?",
+    a: "Along Great Ocean Road or in the streets immediately behind. Staying central puts every restaurant, the harbour, and the main beach within walking distance. The premium options sit on the hill above town (Beacon Point Restaurant precinct) with sweeping bay views; mid-range motels and apartments cluster on the foreshore; budget caravan parks hold prime beachfront positions.",
+  },
+  {
+    q: "How much does Apollo Bay accommodation cost?",
+    a: "Peak summer (December–January, Easter): AU$300–500/night mid-range motel, AU$500–950 premium hillside or apartment. Off-peak: AU$140–220 mid-range, AU$280–480 premium. Caravan park sites: AU$45–95 unpowered, AU$60–130 powered, cabins AU$170–350. Apollo Bay is roughly 10–20% cheaper than Lorne for equivalent quality — better mid-range value overall.",
+  },
+  {
+    q: "When should I book Apollo Bay accommodation?",
+    a: "12+ months ahead for January peak. 6+ months ahead for school holidays and Easter. 4+ weeks for any weekend in autumn or spring. 1 week ahead for off-peak weekdays. Apollo Bay has more rooms than Lorne (a wider range of motels, apartments, holiday rentals) so last-minute booking is slightly easier — but the strongest properties (Sea Foam Villas, Beacon Point) still book out fast.",
+  },
+  {
+    q: "Is Apollo Bay or Lorne better for staying overnight?",
+    a: "For most travellers, Apollo Bay. It's the geographic midpoint of the Great Ocean Road, has the best food scene on the road, opens onto the Otway forest (Cape Otway, Otway Fly, waterfalls), and is the natural overnight stop for any 2- or 3-day trip. Lorne is prettier but smaller; Apollo Bay is more practical. The 3-day classic itinerary uses Apollo Bay for the first overnight.",
+  },
+  {
+    q: "What's the best Apollo Bay accommodation for families?",
+    a: "Apollo Bay Holiday Park (large foreshore caravan park with cabin range from basic to deluxe family). Sea Foam Villas (premium 2-bedroom apartments with kitchens and ocean balconies). Beachcomber Motel (mid-range, walking distance to beach). For larger families, holiday rentals on Pascoe Street or Diana Street work well — full kitchen plus bunk rooms.",
+  },
+  {
+    q: "Can you find pet-friendly accommodation in Apollo Bay?",
+    a: "Yes. Apollo Bay Holiday Park has dog-friendly camp sites and several dog-friendly cabins. Sandpiper Motel offers dog-friendly rooms. Many private rentals on Airbnb and Stayz allow pets — filter for 'pets allowed' when searching. Apollo Bay's main beach has dog-friendly areas year-round (with leash requirements in patrolled summer hours).",
+  },
+  {
+    q: "What's the most luxurious Apollo Bay accommodation?",
+    a: "Chris's Beacon Point — boutique cabins on the hill 5 km west of town, sweeping ocean views, fine-dining restaurant on-site. Sea Foam Villas — premium two-bedroom beachfront apartments. For the full luxury option outside town itself, Beacon Point Eco Lodges in the Otway hills offer high-end accommodation in a rainforest setting.",
+  },
+  {
+    q: "Are there caravan parks in Apollo Bay?",
+    a: "Yes — two major foreshore caravan parks: Apollo Bay Holiday Park (the larger, with the widest range of cabins) and Pisces Caravan Park (smaller, slightly quieter end of town). Both sit directly on the foreshore with prime beach access. Sites and cabins available. Pre-book in summer.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Where to Stay in Apollo Bay",
+    description: "Apollo Bay accommodation guide along the Great Ocean Road — premium hillside, mid-range motels, foreshore apartments, family caravan parks, pet-friendly options.",
+    url: new URL("/towns/apollo-bay/where-to-stay/", SITE.url).toString(),
+    image: new URL("/images/apollo-bay-foreshore-sunset.webp", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/apollo-bay/where-to-stay/" ogImage="/images/apollo-bay-foreshore-sunset.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Apollo Bay accommodation"
+    heading="Where to stay in Apollo Bay"
+    sub="From beachfront caravans to fine-dining hillside cabins, the Great Ocean Road's best overnight base has the broadest accommodation choice on the road."
+    image="/images/apollo-bay-foreshore-sunset.webp"
+    imageAlt="Apollo Bay foreshore promenade and crescent beach at sunset"
+    primaryCta={{ label: "Plan a 3-day trip", href: "/itineraries/3-day/" }}
+    secondaryCta={{ label: "Apollo Bay overview", href: "/towns/apollo-bay/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Apollo Bay", href: "/towns/apollo-bay/" },
+    { label: "Where to stay" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="apollo-bay" current="where-to-stay" />
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">The strategic answer</span>
+      <h2 class="text-h2 mt-3">Why Apollo Bay is the smartest overnight on the road</h2>
+      <p>
+        Apollo Bay sits at the exact geographic midpoint of the Great Ocean Road. Drive out from Melbourne and you reach Apollo Bay in three hours; from Apollo Bay it's another 90 minutes to the Twelve Apostles. That positioning means an overnight in Apollo Bay splits the trip almost perfectly — neither night feels rushed, and you have natural daylight either side of the bed to explore the Otway hinterland.
+      </p>
+      <p>
+        Choosing where to sleep within Apollo Bay shapes the whole trip. Stay central (within walking distance of Great Ocean Road) and you can drink at dinner, walk the foreshore at sunset, and skip the car for 12 hours. Stay on the hill (Beacon Point area) and you trade walkability for the best ocean views in town. Stay in the caravan parks and you wake up with feet in the sand. All three approaches work; the right one depends on whether your trip prioritises convenience, view, or budget.
+      </p>
+      <p>
+        Below: the full breakdown by tier, with what each property is best for and what to book first.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Premium</span>
+      <h2 class="text-h2 mt-3 mb-6">Boutique stays and best-in-class</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <span class="chip-cliff">Top pick</span>
+          <h3 class="text-h4 text-ocean-700 mt-3">Chris's Beacon Point Restaurant + Cabins</h3>
+          <p class="text-small text-mist mt-1">5 km west on Skenes Creek Road · Hillside</p>
+          <p class="mt-4">A handful of self-contained cabins set on a hill 5 km west of Apollo Bay, with sweeping ocean and town views. The Beacon Point Restaurant on-site is one of the road's best fine-dining rooms — Greek-Australian, generous wine list. Best for: special-occasion couples, view-seekers, anyone who wants a single accommodation-and-dinner combination that doesn't disappoint.</p>
+          <p class="mt-4 text-small text-mist">From AU$340/night, often weekend-minimums.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sea Foam Villas</h3>
+          <p class="text-small text-mist mt-1">Great Ocean Road · Beachfront apartments</p>
+          <p class="mt-4">Premium 2-bedroom apartments on the central foreshore with full kitchens and ocean-facing balconies. The most "boutique" feel of any in-town option. Walking distance to every restaurant. Best for: couples or two-couple trips, photographers wanting a sunset balcony, foodie weekends.</p>
+          <p class="mt-4 text-small text-mist">From AU$320/night midweek; AU$680+ summer weekends.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Beacon Point Ocean View Villas</h3>
+          <p class="text-small text-mist mt-1">Skenes Creek Road · Otway hillside</p>
+          <p class="mt-4">Higher-end self-contained villas with full views over the bay. Quieter than in-town stays. Need a car. Best for: 3+ night stays, couples who want a getaway feel, those willing to drive in for dinner.</p>
+          <p class="mt-4 text-small text-mist">From AU$380/night.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Mariner's Lookout Lodge</h3>
+          <p class="text-small text-mist mt-1">Hilltop, Apollo Bay</p>
+          <p class="mt-4">Boutique lodge near Mariner's Lookout. The aerial-style view over the bay is exceptional. Limited rooms; books out early.</p>
+          <p class="mt-4 text-small text-mist">From AU$360/night.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-content">
+      <span class="eyebrow">Mid-range</span>
+      <h2 class="text-h2 mt-3 mb-6">Motels and apartments</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Beachcomber Motel Apollo Bay</h3>
+          <p class="text-small text-mist mt-1">Great Ocean Road · Walking distance to beach</p>
+          <p class="mt-4">Solid mid-range motel two minutes' walk from the beach. Standard rooms, family-friendly options, decent breakfast available. Reliable middle-tier choice.</p>
+          <p class="mt-4 text-small text-mist">From AU$170/night midweek; AU$380+ summer.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Sandpiper Motel Apollo Bay</h3>
+          <p class="text-small text-mist mt-1">Great Ocean Road · Recently refurbished</p>
+          <p class="mt-4">Refurbished mid-range with dog-friendly options. A good pick if you're travelling with a pet. Slightly less central than Beachcomber but still walking distance.</p>
+          <p class="mt-4 text-small text-mist">From AU$160/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Apollo Bay Waterfront Motor Inn</h3>
+          <p class="text-small text-mist mt-1">Great Ocean Road · Direct ocean views</p>
+          <p class="mt-4">Older motor inn with the most direct beach-side rooms in town. Renovated bathrooms; some rooms with balconies. Good value for the location.</p>
+          <p class="mt-4 text-small text-mist">From AU$180/night midweek.</p>
+        </article>
+
+        <article class="card p-6">
+          <h3 class="text-h4 text-ocean-700">Holiday rentals (Pascoe / Diana streets)</h3>
+          <p class="text-small text-mist mt-1">Walking-distance Airbnb / Stayz</p>
+          <p class="mt-4">Apollo Bay has excellent private rental options on the streets directly behind the foreshore. 2–4 bedroom houses with kitchens and yards, often with garaging and pet-friendly options. Best value for groups of 4+ and stays of 3+ nights.</p>
+          <p class="mt-4 text-small text-mist">From AU$220/night for 2BR, up to AU$650/night for premium 4BR.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content">
+      <span class="eyebrow">Budget</span>
+      <h2 class="text-h2 mt-3 mb-6">Caravan parks and hostels</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <Figure
+          src="/images/apollo-bay-foreshore-sunset.webp"
+          alt="Apollo Bay foreshore promenade and crescent beach at sunset"
+          caption="Apollo Bay Holiday Park sits directly on the foreshore — sites within 30 metres of the sand."
+        />
+        <div class="prose-content">
+          <h3 class="text-h4 text-ocean-700">Apollo Bay Holiday Park</h3>
+          <p>The largest caravan park in town, on the central foreshore. Powered and unpowered sites, a full range of cabins from basic to deluxe family, camp kitchen, playground, direct beach access. Dog-friendly sections.</p>
+          <p>Sites: AU$45–95 unpowered, AU$60–130 powered. Cabins from AU$170 (basic) to AU$420 (deluxe family).</p>
+
+          <h3 class="text-h4 text-ocean-700 mt-8">Pisces Caravan Park</h3>
+          <p>Second foreshore park, slightly smaller and quieter than Apollo Bay Holiday Park. Western end of town. Sites and cabins. Less family-oriented; more couples and grey nomads.</p>
+          <p>Similar pricing to Apollo Bay Holiday Park.</p>
+
+          <h3 class="text-h4 text-ocean-700 mt-8">Apollo Bay YHA Eco Hostel</h3>
+          <p>Backpacker option in the centre of town. Clean, well-run, social. Dorm beds and a few private rooms. Good for solo travellers and short stays.</p>
+          <p>Dorm from AU$45/night, private from AU$140.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">Booking strategy</span>
+      <h2 class="text-h2 mt-3">Get the right room at the right price</h2>
+      <p>
+        Apollo Bay accommodation is generally easier to book last-minute than Lorne or Port Campbell — there are simply more rooms in the broader town. That said, the strongest properties (Sea Foam Villas, Beacon Point cabins, the better holiday rentals) book out months ahead in summer.
+      </p>
+      <ul>
+        <li><strong>12+ months out</strong> — January, Christmas–New Year, Easter weekend.</li>
+        <li><strong>6+ months out</strong> — School holidays, long weekends.</li>
+        <li><strong>4+ weeks out</strong> — Any weekend, especially in autumn shoulder.</li>
+        <li><strong>1 week (or less)</strong> — Most weekdays year-round outside school holidays.</li>
+      </ul>
+      <p>
+        For value, Tuesday–Thursday nights in March, May, September, or November typically offer 30–50% off summer rates. Multi-night stays at apartment-style accommodation always work out cheaper per night than nightly rates.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-ocean-700 text-foam">
+    <div class="container-content">
+      <div class="max-w-3xl">
+        <span class="eyebrow text-cliff-300">Continue exploring</span>
+        <h2 class="text-h2 text-foam mt-3 mb-6">Related Apollo Bay pages</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <a href="/towns/apollo-bay/things-to-do/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Things to do</h3>
+          <p class="mt-3 text-foam/85 text-small">Cape Otway, Maits Rest, Mariner's Lookout, the Otway Fly — every activity within reach of town.</p>
+        </a>
+        <a href="/towns/apollo-bay/restaurants/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Restaurants & cafés</h3>
+          <p class="mt-3 text-foam/85 text-small">The road's best food scene — La Bimba, the Co-op, the brewing co, every café ranked.</p>
+        </a>
+        <a href="/towns/apollo-bay/getting-here/" class="block rounded-2xl bg-ocean-800 p-6 ring-1 ring-foam/10 hover:bg-ocean-600 transition no-underline">
+          <h3 class="text-h4 text-foam">Getting here</h3>
+          <p class="mt-3 text-foam/85 text-small">Drive routes from Melbourne, V/Line bus, parking, EV charging.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Apollo Bay accommodation FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Lock in accommodation, then plan around it</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/itineraries/3-day/" class="btn-primary">3-day classic →</a>
+        <a href="/towns/apollo-bay/" class="btn-secondary">Apollo Bay overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

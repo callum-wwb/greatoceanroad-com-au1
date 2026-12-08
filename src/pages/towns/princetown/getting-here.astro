@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import FAQAccordion from "../../../components/FAQAccordion.astro";
+import TownClusterNav from "../../../components/TownClusterNav.astro";
+import { SITE } from "../../../data/site";
+import type { FAQ } from "../../../data/site";
+
+const title = "How to Get to Princetown: Drive Guide";
+const description =
+  "Getting to Princetown — drive routes from Melbourne, the closest village to the Twelve Apostles, parking, no public transport. Plan your visit with local tips.";
+
+const FAQS: FAQ[] = [
+  {
+    q: "How do you get to Princetown from Melbourne?",
+    a: "275 km from Melbourne via the Princes Highway (3 hours direct, the inland route) or 305 km via the Great Ocean Road (5+ hours, the scenic route). The highway is faster; the coast is the trip itself. Most travellers approach Princetown via the coast outbound and the highway return.",
+  },
+  {
+    q: "How long does it take to drive from Melbourne to Princetown?",
+    a: "About 3 hours via the Princes Highway through Geelong, Colac, and Camperdown. About 5 hours via the Great Ocean Road coast route. Add stops for a realistic trip duration of 4-7 hours total.",
+  },
+  {
+    q: "Can you take public transport to Princetown?",
+    a: "Limited. V/Line operates a coach to Apollo Bay (4 hours from Melbourne) but onward services to Princetown are sparse. Most non-driver travellers use a tour from Melbourne or hire a car at Apollo Bay. Princetown is one of the harder Great Ocean Road towns to reach without a car.",
+  },
+  {
+    q: "Where can you park in Princetown?",
+    a: "Free parking throughout the village. The General Store has a large car park. The recreation reserve has dedicated camping/parking. Macka's Farm Holiday Park has guest parking. Even at peak summer, parking is rarely a problem in Princetown.",
+  },
+  {
+    q: "Are there EV charging stations in Princetown?",
+    a: "No fast charging. Some accommodation properties offer slow AC charging for guests. Closest fast DC chargers are at Apollo Bay (90 min east) or Warrnambool (1 hour west). EV travellers should top up before arriving — Princetown is not a charging stop.",
+  },
+  {
+    q: "How long is the drive from Princetown to the Twelve Apostles?",
+    a: "About 10 minutes / 10 km east via the Great Ocean Road. The closest village to the main Apostles lookout. Gibson Steps is even closer — 5 km / 5 minutes east of Princetown.",
+  },
+  {
+    q: "Is Princetown caravan-friendly?",
+    a: "Yes. Macka's Farm Holiday Park accommodates caravans with full facilities. The recreation reserve also accepts caravans for casual stops. The drive in (highway from Melbourne or coast road from Apollo Bay) is uncomplicated for caravans of any size.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Getting to Princetown",
+    description: "Driving to Princetown — drive routes from Melbourne, the closest village to the Twelve Apostles, parking and EV charging.",
+    url: new URL("/towns/princetown/getting-here/", SITE.url).toString(),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/towns/princetown/getting-here/" ogImage="/images/great-ocean-road-driving-curve.webp" schema={schema} bareTop>
+  <Hero
+    eyebrow="Getting to Princetown"
+    heading="How to get to Princetown"
+    sub="275 km from Melbourne via the inland highway (3 hours), 305 km via the Great Ocean Road coast (5+ hours). The closest village to the Twelve Apostles."
+    image="/images/great-ocean-road-driving-curve.webp"
+    imageAlt="Driving the Great Ocean Road along the curving cliff highway"
+    primaryCta={{ label: "Where to stay", href: "/towns/princetown/where-to-stay/" }}
+    secondaryCta={{ label: "Princetown overview", href: "/towns/princetown/" }}
+  />
+
+  <Breadcrumbs items={[
+    { label: "Great Ocean Road", href: "/" },
+    { label: "Towns", href: "/towns/" },
+    { label: "Princetown", href: "/towns/princetown/" },
+    { label: "Getting here" },
+  ]} />
+
+  <section class="container-content mt-10">
+    <TownClusterNav townSlug="princetown" current="getting-here" />
+  </section>
+
+  <section class="container-content mt-10">
+    <div class="grid gap-6 md:grid-cols-4 rounded-3xl bg-sand p-6 md:p-8 ring-1 ring-surf">
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">275 km</div><div class="text-small text-mist mt-1">Highway from Melbourne</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">3 hrs</div><div class="text-small text-mist mt-1">Direct drive</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">10 min</div><div class="text-small text-mist mt-1">To Twelve Apostles</div></div>
+      <div><div class="text-h4 font-display font-extrabold text-ocean-700">Free</div><div class="text-small text-mist mt-1">Village parking</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose-content">
+      <span class="eyebrow">By car</span>
+      <h2 class="text-h2 mt-3">The two routes from Melbourne</h2>
+      <p>
+        <strong>Princes Highway (inland fast route).</strong> M1 west out of Melbourne to Geelong, then Princes Highway through Colac and Camperdown, then south to Princetown. Total: 275 km / 3 hours direct. The default for travellers wanting to reach Princetown directly without driving the full Great Ocean Road.
+      </p>
+      <p>
+        <strong>Great Ocean Road coast (the scenic route).</strong> M1 to Geelong, then south through Torquay, Lorne, Apollo Bay, the Otway forest, and the Shipwreck Coast to Princetown. Total: 305 km / 5+ hours direct, more with stops. The trip-as-destination route.
+      </p>
+      <p>
+        Most travellers approach Princetown via the coast outbound and return via the highway. For travellers visiting Princetown specifically (Great Ocean Walk hikers finishing the trail, sunrise photographers), the highway is the practical choice.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-content grid gap-12 lg:grid-cols-2 items-start">
+      <div class="prose-content">
+        <span class="eyebrow">Distances</span>
+        <h2 class="text-h2 mt-3 mb-6">Princetown distances</h2>
+        <ul>
+          <li><strong>Melbourne CBD → Princetown (highway):</strong> 275 km, 3h</li>
+          <li><strong>Melbourne CBD → Princetown (coast):</strong> 305 km, 5h direct</li>
+          <li><strong>Apollo Bay → Princetown:</strong> 100 km, 1h 30min</li>
+          <li><strong>Princetown → Twelve Apostles:</strong> 10 km, 10 min</li>
+          <li><strong>Princetown → Gibson Steps:</strong> 5 km, 5 min</li>
+          <li><strong>Princetown → Loch Ard Gorge:</strong> 18 km, 18 min</li>
+          <li><strong>Princetown → Port Campbell:</strong> 12 km, 12 min</li>
+          <li><strong>Princetown → Warrnambool:</strong> 75 km, 1h</li>
+        </ul>
+      </div>
+      <div class="prose-content">
+        <span class="eyebrow">Parking + EV</span>
+        <h2 class="text-h2 mt-3 mb-6">In Princetown</h2>
+        <p>
+          Free parking throughout the village. The General Store has the largest car park; the recreation reserve has parking for visitors and campers; Macka's Farm Holiday Park has guest parking. Even at peak summer, finding a spot is rarely a problem.
+        </p>
+        <p>
+          EV charging is limited. Some accommodation properties offer slow AC charging. The closest fast DC charging is at Apollo Bay (90 minutes east) or Warrnambool (1 hour west). Princetown is not a charging stop — top up before arriving.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/40">
+    <div class="container-narrow">
+      <span class="eyebrow">Frequently asked</span>
+      <h2 class="text-h2 mt-3 mb-10">Getting to Princetown FAQs</h2>
+      <FAQAccordion items={FAQS} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center">
+      <h2 class="text-h2 max-w-3xl mx-auto text-balance">Sleep closest to the Apostles</h2>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center">
+        <a href="/towns/princetown/where-to-stay/" class="btn-primary">Where to stay →</a>
+        <a href="/towns/princetown/" class="btn-secondary">Princetown overview</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

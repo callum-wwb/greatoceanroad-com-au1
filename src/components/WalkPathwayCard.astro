@@ -1,0 +1,75 @@
+---
+// "How to do the Walk" pathway selector — three approaches presented as comparable cards.
+
+export interface Props {
+  title: string;
+  cost: string;
+  duration: string;
+  bestFor: string;
+  description: string;
+  inclusions: string[];
+  tradeoffs: string[];
+  image: string;
+  imageAlt: string;
+  /** Style accent — picks card icon + accent color. */
+  accent: "ocean" | "cliff" | "otway";
+  badge?: string;
+}
+
+const {
+  title, cost, duration, bestFor, description,
+  inclusions, tradeoffs, image, imageAlt, accent, badge,
+} = Astro.props;
+
+const ACCENT: Record<string, { ring: string; chip: string; icon: string }> = {
+  ocean: { ring: "ring-ocean-200", chip: "bg-ocean-700/10 text-ocean-700", icon: "🎒" },
+  cliff: { ring: "ring-cliff-200", chip: "bg-cliff-50 text-cliff-600", icon: "🛏️" },
+  otway: { ring: "ring-otway-400/30", chip: "bg-otway-400/10 text-otway-500", icon: "🥾" },
+};
+const a = ACCENT[accent];
+---
+
+<article class={`card ${a.ring} flex flex-col h-full`}>
+  <div class="relative aspect-[16/9] overflow-hidden">
+    <img src={image} alt={imageAlt} loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/65 via-transparent to-transparent"></div>
+    <div class="absolute left-4 top-4 text-3xl bg-foam/95 w-12 h-12 rounded-full flex items-center justify-center shadow-card">{a.icon}</div>
+    {badge && <div class="absolute right-4 top-4 chip-cliff text-small font-semibold">{badge}</div>}
+    <div class="absolute left-4 bottom-4 right-4">
+      <h3 class="text-h4 text-foam leading-tight">{title}</h3>
+      <p class="text-foam/85 text-small mt-1">{bestFor}</p>
+    </div>
+  </div>
+
+  <div class="p-6 md:p-7 flex flex-col flex-1">
+    <div class="flex items-baseline gap-3 flex-wrap">
+      <span class={`text-h4 font-display font-extrabold text-ocean-700 leading-none`}>{cost}</span>
+      <span class="text-small text-mist">· {duration}</span>
+    </div>
+    <p class="mt-4 text-body text-kelp">{description}</p>
+
+    <div class="mt-5">
+      <h4 class="text-small font-semibold uppercase tracking-[0.18em] text-mist mb-2">What's included</h4>
+      <ul class="space-y-1.5">
+        {inclusions.map((i) => (
+          <li class="text-small text-kelp flex items-start gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-otway-500 shrink-0 mt-1"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>{i}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-5 pt-5 border-t border-surf">
+      <h4 class="text-small font-semibold uppercase tracking-[0.18em] text-mist mb-2">Trade-offs</h4>
+      <ul class="space-y-1.5">
+        {tradeoffs.map((t) => (
+          <li class="text-small text-mist flex items-start gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-cliff-500 shrink-0 mt-1"><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/><circle cx="12" cy="12" r="10"/></svg>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</article>
